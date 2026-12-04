@@ -24,7 +24,7 @@ export const Categories: CollectionConfig = {
     afterDelete: [revalidateAfterDelete],
   },
   fields: [
-    { name: 'name', type: 'text', label: 'Nom', localized: true, required: true },
+    { name: 'name', type: 'text', label: 'Nom', localized: true, required: true, maxLength: 120 },
     slugField('name'),
     {
       name: 'type',

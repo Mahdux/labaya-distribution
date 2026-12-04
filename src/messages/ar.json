@@ -48,7 +48,7 @@
     "prepTime": "التحضير",
     "cookTime": "الطهي",
     "servings": "{count, plural, zero {# أشخاص} one {شخص واحد} two {شخصان} few {# أشخاص} many {# شخصاً} other {# شخص}}",
-    "minutes": "{count} دقيقة",
+    "minutes": "{count, plural, zero {# دقيقة} one {دقيقة واحدة} two {دقيقتان} few {# دقائق} many {# دقيقة} other {# دقيقة}}",
     "ingredients": "المكونات",
     "steps": "طريقة التحضير",
     "products": "المنتجات المستعملة",

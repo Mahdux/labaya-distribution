@@ -6,6 +6,18 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/cairo';
 
+/* Police de secours aux mesures d'Inter : le texte ne bouge plus quand Inter arrive.
+   Limitée à l'alphabet latin, pour que l'arabe reste en Cairo. */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial');
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+  size-adjust: 107.12%;
+  unicode-range: U+0000-024F, U+2000-206F, U+20AC;
+}
+
 :root {
   /* Mouvement (grille Emil Kowalski) : une courbe franche partagée par tout le back-office */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -13,7 +25,7 @@
   --duration-press: 160ms;
   --duration-tooltip: 125ms;
   /* Inter pour l'interface ; Cairo ne sert qu'à afficher le contenu saisi en arabe dans les champs. */
-  --font-body: 'Inter Variable', 'Cairo Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter Variable', 'Inter Fallback', 'Cairo Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --labaya-green: #113d32;
   --labaya-green-700: #20453a;
@@ -172,7 +184,7 @@ html[data-theme='dark'] .template-minimal {
   color: inherit;
   text-decoration: none;
   transition:
-    border-color var(--duration-hover) var(--ease-out),
+    border-color var(--duration-hover) ease,
     transform var(--duration-press) var(--ease-out);
 }
 
@@ -753,16 +765,19 @@ html[data-theme='dark'] .labaya-stats {
   content: attr(data-tip);
   position: absolute;
   inset-block-start: 8px;
-  inset-inline-start: 50%;
-  transform: translateX(-50%) scale(0.97);
-  transform-origin: bottom center;
+  /* L'info-bulle part du bord de la colonne vers l'intérieur du graphique : elle ne dépasse jamais de la page. */
+  inset-inline-start: 0;
+  width: max-content;
+  max-width: 50cqi;
+  transform: scale(0.97);
+  /* Elle pend du haut de la colonne : elle grandit depuis ce coin-là. */
+  transform-origin: top left;
   opacity: 0;
   padding: 6px 10px;
   border-radius: 8px;
   background: var(--theme-elevation-900);
   color: var(--theme-elevation-0);
   font-size: 12px;
-  white-space: nowrap;
   z-index: 2;
   pointer-events: none;
   transition:
@@ -770,10 +785,21 @@ html[data-theme='dark'] .labaya-stats {
     transform var(--duration-tooltip) var(--ease-out);
 }
 
-.labaya-chart__col[data-tip]:hover::after,
-.labaya-chart__col[data-tip]:focus-visible::after {
+.labaya-chart__col--end[data-tip]::after {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  transform-origin: top right;
+}
+
+.labaya-chart__col[data-tip]:is(:hover, :focus-visible)::after {
   opacity: 1;
-  transform: translateX(-50%) scale(1);
+  transform: scale(1);
+}
+
+/* Sortie instantanée : en balayant le graphique, l'info-bulle précédente disparaît tout de suite
+   au lieu de se superposer à la suivante (entrée 125 ms, sortie 0). */
+.labaya-chart__col[data-tip]:not(:hover, :focus-visible)::after {
+  transition-duration: 0ms;
 }
 
 /* L'info-bulle part du bord de la colonne vers l'intérieur du graphique : elle ne dépasse jamais de la page. */
@@ -1018,9 +1044,9 @@ html[data-theme='dark'] .labaya-key__spark span:not(.is-zero) {
 .labaya-visits__periods button {
   transition:
     transform var(--duration-press) var(--ease-out),
-    background-color var(--duration-hover) var(--ease-out),
-    border-color var(--duration-hover) var(--ease-out),
-    color var(--duration-hover) var(--ease-out);
+    background-color var(--duration-hover) ease,
+    border-color var(--duration-hover) ease,
+    color var(--duration-hover) ease;
 }
 
 .labaya-dash__action:active,
@@ -1034,8 +1060,8 @@ html[data-theme='dark'] .labaya-key__spark span:not(.is-zero) {
 .lnav .lnav__link {
   transition:
     transform var(--duration-press) var(--ease-out),
-    background-color var(--duration-hover) var(--ease-out),
-    color var(--duration-hover) var(--ease-out);
+    background-color var(--duration-hover) ease,
+    color var(--duration-hover) ease;
 }
 
 .labaya-dash__kpi:active,
@@ -1054,10 +1080,10 @@ html[data-theme='dark'] .labaya-key__spark span:not(.is-zero) {
     transform: none;
   }
 
+  /* L'info-bulle apparaît en fondu seulement, sans grandir. */
   .labaya-chart__col[data-tip]::after,
-  .labaya-chart__col[data-tip]:hover::after,
-  .labaya-chart__col[data-tip]:focus-visible::after {
-    transform: translateX(-50%);
+  .labaya-chart__col[data-tip]:is(:hover, :focus-visible)::after {
+    transform: none;
   }
 }
 

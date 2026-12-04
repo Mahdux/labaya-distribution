@@ -24,7 +24,7 @@ export const Products: CollectionConfig = {
     afterDelete: [revalidateAfterDelete],
   },
   fields: [
-    { name: 'name', type: 'text', label: 'Nom du produit', localized: true, required: true },
+    { name: 'name', type: 'text', label: 'Nom du produit', localized: true, required: true, maxLength: 120 },
     slugField('name'),
     {
       name: 'category',
