@@ -127,7 +127,7 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href={{ pathname: '/espace-pro/devis', query: { produit: product.slug } }}
-              className="rounded bg-brand px-5 py-3 font-semibold text-white hover:bg-brand-700"
+              className="btn rounded bg-brand px-5 py-3 font-semibold text-white hover:bg-brand-700"
             >
               {t('requestQuote')}
             </Link>

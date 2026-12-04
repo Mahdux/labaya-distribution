@@ -1,6 +1,6 @@
 # 003 — Jetons de mouvement communs pour le site public
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: 9be1c64
 - **Severity**: MEDIUM
 - **Category**: Cohesion & tokens

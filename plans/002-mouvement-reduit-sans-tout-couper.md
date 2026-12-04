@@ -1,6 +1,6 @@
 # 002 — « Réduire les animations » : retirer le mouvement, pas tout
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: 9be1c64
 - **Severity**: MEDIUM
 - **Category**: Accessibility

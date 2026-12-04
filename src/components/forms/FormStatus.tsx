@@ -11,7 +11,10 @@ export function FormStatus({ status }: { status: SubmitStatus }) {
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (status !== 'idle') ref.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    if (status === 'idle') return
+    // Défilement instantané si l'utilisateur a demandé moins d'animations.
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ref.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
   }, [status])
 
   if (status === 'idle') return <div ref={ref} aria-live="polite" />

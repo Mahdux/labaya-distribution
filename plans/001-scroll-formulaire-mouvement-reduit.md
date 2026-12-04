@@ -1,6 +1,6 @@
 # 001 — Respecter « réduire les animations » au défilement après envoi d'un formulaire
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: 9be1c64
 - **Severity**: MEDIUM
 - **Category**: Accessibility
