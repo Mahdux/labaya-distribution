@@ -162,11 +162,11 @@ html[data-theme='dark'] .template-minimal {
 
 .labaya-dash__section-title {
   margin: 0 0 0.75rem;
-  font-size: 0.8rem;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--theme-elevation-500);
+  color: var(--theme-elevation-600);
 }
 
 .labaya-dash__kpis {
@@ -200,7 +200,8 @@ html[data-theme='dark'] .template-minimal {
 
 .labaya-dash__kpi-value {
   display: block;
-  font-size: 2rem;
+  font-size: 26px;
+  letter-spacing: -0.02em;
   font-weight: 700;
   line-height: 1.1;
   color: var(--theme-elevation-800);
@@ -210,8 +211,8 @@ html[data-theme='dark'] .template-minimal {
 .labaya-dash__kpi-label {
   display: block;
   margin-top: 0.25rem;
-  color: var(--theme-elevation-500);
-  font-size: 0.875rem;
+  color: var(--theme-elevation-600);
+  font-size: 13px;
 }
 
 .labaya-dash__columns {
@@ -237,11 +238,11 @@ html[data-theme='dark'] .template-minimal {
 
 .labaya-dash__panel-head h3 {
   margin: 0;
-  font-size: 1rem;
+  font-size: 16px;
 }
 
 .labaya-dash__panel-head a {
-  font-size: 0.875rem;
+  font-size: 13px;
   color: var(--theme-success-600);
 }
 
@@ -277,12 +278,13 @@ html[data-theme='dark'] .template-minimal {
 
 .labaya-dash__item small {
   display: block;
-  color: var(--theme-elevation-500);
+  font-size: 12px;
+  color: var(--theme-elevation-600);
 }
 
 .labaya-dash__empty {
   padding: 1rem 1.25rem;
-  color: var(--theme-elevation-500);
+  color: var(--theme-elevation-600);
 }
 
 .labaya-dash__badge {
@@ -291,7 +293,7 @@ html[data-theme='dark'] .template-minimal {
   border-radius: 999px;
   padding: 0.15rem 0.6rem;
   flex-shrink: 0;
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 600;
   background: var(--theme-elevation-100);
   color: var(--theme-elevation-800);
@@ -343,7 +345,7 @@ html[data-theme='dark'] .labaya-logo--dark { display: block; }
 .nav.lnav {
   --lnav-bg: var(--labaya-green);
   --lnav-text: rgba(255, 255, 255, 0.78);
-  --lnav-muted: rgba(255, 255, 255, 0.5);
+  --lnav-muted: rgba(255, 255, 255, 0.65);
   --lnav-line: rgba(255, 255, 255, 0.1);
   --lnav-hover: rgba(255, 255, 255, 0.06);
   --lnav-active: rgba(255, 255, 255, 0.1);
@@ -419,9 +421,9 @@ html[data-theme='dark'] .nav.lnav {
 .lnav__title {
   margin: 0 0 6px;
   padding-inline: 12px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--lnav-muted);
 }
@@ -603,7 +605,7 @@ html[data-theme='dark'] .labaya-stats {
 .labaya-stats__note,
 .labaya-stats__empty {
   margin: 0;
-  color: var(--theme-elevation-500);
+  color: var(--theme-elevation-600);
 }
 
 .labaya-stats__tiles {
@@ -628,6 +630,7 @@ html[data-theme='dark'] .labaya-stats {
 .labaya-stats__tile-value {
   font-size: 30px;
   font-weight: 700;
+  letter-spacing: -0.02em;
   line-height: 1.15;
   color: var(--theme-elevation-900);
   font-variant-numeric: tabular-nums;
@@ -640,7 +643,7 @@ html[data-theme='dark'] .labaya-stats {
 
 .labaya-stats__tile-note {
   font-size: 13px;
-  color: var(--theme-elevation-500);
+  color: var(--theme-elevation-600);
 }
 
 .labaya-stats__card {
@@ -692,8 +695,8 @@ html[data-theme='dark'] .labaya-stats {
   white-space: nowrap;
   text-align: end;
   font-style: normal;
-  font-size: 11px;
-  color: var(--theme-elevation-500);
+  font-size: 12px;
+  color: var(--theme-elevation-600);
   font-variant-numeric: tabular-nums;
 }
 
@@ -737,8 +740,8 @@ html[data-theme='dark'] .labaya-stats {
   position: absolute;
   inset-block-start: 100%;
   margin-block-start: 6px;
-  font-size: 11px;
-  color: var(--theme-elevation-500);
+  font-size: 12px;
+  color: var(--theme-elevation-600);
 }
 
 /* Graphique étroit (téléphone) : une étiquette sur trois, pour qu'elles ne se collent pas. */
@@ -809,7 +812,7 @@ html[data-theme='dark'] .labaya-stats {
 
 .labaya-chart__table summary {
   cursor: pointer;
-  color: var(--theme-elevation-500);
+  color: var(--theme-elevation-600);
 }
 
 .labaya-chart__table table {
@@ -953,7 +956,7 @@ body:has(.lnav.nav--nav-open) .template-default__nav-toggler-wrapper {
 }
 
 .labaya-dash__section-head a {
-  font-size: 0.875rem;
+  font-size: 13px;
   color: var(--theme-elevation-600);
 }
 
@@ -969,13 +972,13 @@ body:has(.lnav.nav--nav-open) .template-default__nav-toggler-wrapper {
 .labaya-key__note {
   display: block;
   margin-top: 0.35rem;
-  font-size: 0.8rem;
-  color: var(--theme-elevation-500);
+  font-size: 12px;
+  color: var(--theme-elevation-600);
 }
 
 .labaya-key__arrow {
   color: var(--theme-elevation-800);
-  font-size: 0.7rem;
+  font-size: 11px;
 }
 
 .labaya-key__spark {
@@ -1071,4 +1074,52 @@ html[data-theme='dark'] .labaya-key__spark span:not(.is-zero) {
 .labaya-chart__col:last-child .labaya-chart__value {
   inset-inline: auto 0;
   text-align: end;
+}
+
+/* ---------- Lisibilité : textes de Payload trop pâles ----------
+   Payload écrit ses textes d'aide en gris clair (contraste 2,6 à 3) : on les fonce au même gris
+   que nos textes secondaires (5,2 en clair, 7,3 en sombre). */
+.field-description,
+.doc-controls__label,
+.btn--style-icon-label .btn__label {
+  color: var(--theme-elevation-600);
+}
+
+/* Barre du haut : fond légèrement teinté, il faut un cran de plus. */
+.localizer-button__label {
+  color: var(--theme-elevation-700);
+}
+
+.required {
+  color: var(--theme-error-600);
+}
+
+/* ---------- Réglage système « augmenter le contraste » ----------
+   Textes secondaires et menu en pleine intensité, bordures plus marquées. */
+@media (prefers-contrast: more) {
+  .nav.lnav {
+    --lnav-text: #fff;
+    --lnav-muted: rgba(255, 255, 255, 0.9);
+    --lnav-line: rgba(255, 255, 255, 0.4);
+  }
+
+  .labaya-dash__section-title,
+  .labaya-dash__kpi-label,
+  .labaya-dash__item small,
+  .labaya-key__note,
+  .labaya-stats__tile-note,
+  .labaya-stats__header p,
+  .labaya-stats__empty,
+  .labaya-chart__label,
+  .labaya-chart__grid em,
+  .field-description {
+    color: var(--theme-elevation-800);
+  }
+
+  .labaya-dash__kpi,
+  .labaya-dash__panel,
+  .labaya-stats__tile,
+  .labaya-stats__card {
+    border-color: var(--theme-elevation-500);
+  }
 }
