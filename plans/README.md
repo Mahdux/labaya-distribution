@@ -6,10 +6,10 @@ peut l'exécuter tel quel.
 
 | # | Titre | Gravité | Statut |
 |---|---|---|---|
-| 001 | [Défilement après envoi de formulaire : respecter « réduire les animations »](001-scroll-formulaire-mouvement-reduit.md) | MEDIUM | TODO |
-| 002 | [« Réduire les animations » : retirer le mouvement, pas tout](002-mouvement-reduit-sans-tout-couper.md) | MEDIUM | TODO |
-| 003 | [Jetons de mouvement communs pour le site public](003-jetons-de-mouvement-site-public.md) | MEDIUM | TODO |
-| 004 | [Boutons du site public : fondu au survol et retour au clic](004-retour-au-clic-boutons-site-public.md) | MEDIUM | TODO |
+| 001 | [Défilement après envoi de formulaire : respecter « réduire les animations »](001-scroll-formulaire-mouvement-reduit.md) | MEDIUM | DONE |
+| 002 | [« Réduire les animations » : retirer le mouvement, pas tout](002-mouvement-reduit-sans-tout-couper.md) | MEDIUM | DONE |
+| 003 | [Jetons de mouvement communs pour le site public](003-jetons-de-mouvement-site-public.md) | MEDIUM | DONE |
+| 004 | [Boutons du site public : fondu au survol et retour au clic](004-retour-au-clic-boutons-site-public.md) | MEDIUM | DONE |
 
 ## Ordre d'exécution recommandé
 

@@ -34,7 +34,7 @@ export default async function HomePage({ params }: LocaleParams) {
           <h1 className="max-w-3xl text-4xl font-bold text-brand">{t('title')}</h1>
           <p className="mt-4 max-w-2xl text-lg text-ink/80">{t('intro')}</p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <Link href="/produits" className="rounded bg-brand px-5 py-3 font-semibold text-white hover:bg-brand-700">
+            <Link href="/produits" className="btn rounded bg-brand px-5 py-3 font-semibold text-white hover:bg-brand-700">
               {t('ctaProducts')}
             </Link>
             <Link href="/espace-pro" className="rounded border border-brand px-5 py-3 font-semibold text-brand">
@@ -94,7 +94,7 @@ export default async function HomePage({ params }: LocaleParams) {
             <p className="mt-2 text-white/85">{t('proText')}</p>
             <Link
               href="/espace-pro"
-              className="mt-6 inline-block rounded bg-gold px-5 py-3 font-semibold text-brand hover:opacity-90"
+              className="btn mt-6 inline-block rounded bg-gold px-5 py-3 font-semibold text-brand hover:opacity-90"
             >
               {t('ctaPro')}
             </Link>

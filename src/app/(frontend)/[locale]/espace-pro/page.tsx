@@ -32,7 +32,7 @@ export default async function ProPage({ params }: LocaleParams) {
             <p className="mt-2 text-ink/80">{card.text}</p>
             <Link
               href={card.href}
-              className="mt-6 inline-block rounded bg-brand px-5 py-2 font-semibold text-white hover:bg-brand-700"
+              className="btn mt-6 inline-block rounded bg-brand px-5 py-2 font-semibold text-white hover:bg-brand-700"
             >
               {t('start')}
             </Link>

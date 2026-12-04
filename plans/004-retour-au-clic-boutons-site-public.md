@@ -1,6 +1,6 @@
 # 004 — Boutons du site public : fondu au survol et retour au clic
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: 9be1c64
 - **Severity**: MEDIUM
 - **Category**: Physicality & origin
