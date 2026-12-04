@@ -3,6 +3,7 @@
 import { Link, NavToggler, useNav } from '@payloadcms/ui'
 import { usePathname } from 'next/navigation'
 
+import { initials as toInitials, nf } from '../format'
 import { NavIcon } from './icons'
 import type { NavItem, NavSection } from './LabayaNav'
 
@@ -23,12 +24,7 @@ export function LabayaNavClient({ sections, account, user, accountHref, logoutHr
       ? pathname === item.href || pathname === `${item.href}/`
       : pathname === item.href || pathname.startsWith(`${item.href}/`)
 
-  const initials = user.name
-    .split(/[\s@.]+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0]?.toUpperCase())
-    .join('')
+  const initials = toInitials(user.name)
 
   // Mêmes classes que le menu Payload (`nav`, `nav__scroll`) : position, ouverture et animation inchangées.
   const className = ['nav', 'lnav', navOpen && 'nav--nav-open', shouldAnimate && 'nav--nav-animate', hydrated && 'nav--nav-hydrated']
@@ -100,8 +96,8 @@ function Section({ section, isActive }: { section: NavSection; isActive: (item: 
                 <NavIcon name={item.icon} />
                 <span className="lnav__label">{item.label}</span>
                 {item.badge ? (
-                  <span className="lnav__badge" aria-label={`${item.badge} nouvelle(s)`}>
-                    {item.badge}
+                  <span className="lnav__badge" aria-label={item.badge > 1 ? `${nf(item.badge)} nouvelles` : '1 nouvelle'}>
+                    {item.badge > 99 ? '99+' : item.badge}
                   </span>
                 ) : null}
               </Link>

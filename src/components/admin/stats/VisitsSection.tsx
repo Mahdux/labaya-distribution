@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 
+import { nf, plural } from '../format'
 import { Bars, ColumnChart, Tile, type ColumnPoint, type Row } from './parts'
 
 /**
@@ -136,7 +137,7 @@ export function VisitsSection() {
         <Tile
           value="1,8 %"
           label="Visiteurs qui demandent un devis"
-          note={`${quotes} demande(s) pour ${visitors.toLocaleString('fr-FR')} visiteurs`}
+          note={`${plural(quotes, 'demande', 'demandes')} pour ${nf(visitors)} visiteurs`}
         />
       </div>
 

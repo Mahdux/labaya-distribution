@@ -2,6 +2,7 @@ import type { ServerProps, Where } from 'payload'
 
 import type { PartnershipRequest, QuoteRequest } from '@/payload-types'
 
+import { nf } from './format'
 import { KeyStats } from './KeyStats'
 
 /**
@@ -190,7 +191,7 @@ export async function Dashboard({ payload, user }: ServerProps) {
 function Kpi({ value, label, href, alert }: { value: number; label: string; href: string; alert?: boolean }) {
   return (
     <a className={`labaya-dash__kpi${alert ? ' labaya-dash__kpi--alert' : ''}`} href={href}>
-      <span className="labaya-dash__kpi-value">{value}</span>
+      <span className="labaya-dash__kpi-value">{nf(value)}</span>
       <span className="labaya-dash__kpi-label">{label}</span>
     </a>
   )
