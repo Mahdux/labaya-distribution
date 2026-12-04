@@ -5,6 +5,9 @@
  * on centralise ici couleurs et typographie pour pouvoir tout changer d'un coup.
  * Règle RTL : utiliser les classes logiques (ms-, me-, ps-, pe-, start-, end-, text-start)
  * et jamais ml-/mr-/pl-/pr-/left-/right-.
+ * Mouvement : courbes et durées dans @theme (ease-out pour entrer/sortir, jamais ease-in ; < 300 ms).
+ * Mouvement : toute animation de déplacement/agrandissement prévoit sa variante
+ * @media (prefers-reduced-motion: reduce) qui garde fondu et couleur.
  */
 @theme {
   --color-brand: #113d32;
@@ -14,6 +17,14 @@
   --color-ink: #1d2421;
 
   --font-sans: var(--font-cairo), system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Mouvement (mêmes valeurs que le back-office) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* entrées, sorties, retours au clic */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* déplacement à l'écran */
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1); /* tiroirs, menu mobile */
+  --duration-hover: 150ms; /* couleurs au survol */
+  --duration-press: 160ms; /* retour au clic */
+  --duration-popover: 200ms; /* menus, info-bulles */
 }
 
 @layer base {
@@ -28,13 +39,36 @@
     outline-offset: 2px;
   }
 
+  /*
+   * « Réduire les animations » : chaque composant qui bouge déclare sa variante
+   * (fondu et couleur gardés, mouvement retiré). Ici, seulement le défilement.
+   */
   @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* Boutons : couleur en fondu au survol, légère réduction à l'appui. */
+  .btn {
+    transition:
+      background-color var(--duration-hover) var(--ease-out),
+      border-color var(--duration-hover) var(--ease-out),
+      color var(--duration-hover) var(--ease-out),
+      opacity var(--duration-hover) var(--ease-out),
+      transform var(--duration-press) var(--ease-out);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  /* Mouvement réduit : la couleur change toujours, le bouton ne bouge plus. */
+  @media (prefers-reduced-motion: reduce) {
+    .btn:active:not(:disabled) {
+      transform: none;
     }
   }
 }

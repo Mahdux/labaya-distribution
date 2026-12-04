@@ -149,7 +149,7 @@ export function QuoteForm({ products, initialProduct }: { products: ProductOptio
       <button
         type="submit"
         disabled={isSubmitting}
-        className="rounded bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+        className="btn rounded bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
       >
         {isSubmitting ? t('submitting') : t('submit')}
       </button>

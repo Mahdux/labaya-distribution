@@ -46,7 +46,7 @@ export default async function ProductsPage({ params }: LocaleParams) {
                 <li key={c.id}>
                   <Link
                     href={`/categories/${c.slug}`}
-                    className="inline-block rounded-full border border-brand/20 bg-white px-4 py-1 text-sm text-brand hover:bg-brand/5"
+                    className="btn inline-block rounded-full border border-brand/20 bg-white px-4 py-1 text-sm text-brand hover:bg-brand/5"
                   >
                     {c.name}
                   </Link>
