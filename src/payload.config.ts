@@ -48,6 +48,7 @@ export default buildConfig({
         Icon: '/components/admin/Icon#Icon',
       },
       beforeDashboard: ['/components/admin/Dashboard#Dashboard'],
+      beforeNavLinks: ['/components/admin/NavDashboard#NavDashboard'],
     },
   },
   // Interface du back-office en français uniquement.

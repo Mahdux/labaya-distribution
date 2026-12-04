@@ -77,6 +77,30 @@ html[data-theme='dark'] .btn--style-primary {
   box-shadow: inset 3px 0 0 var(--labaya-gold);
 }
 
+/* Lien « Tableau de bord » en tête du menu */
+.labaya-nav-home {
+  align-self: stretch;
+  margin-block-end: calc(var(--base) * 0.75);
+  padding-block-end: calc(var(--base) * 0.75);
+  border-block-end: 1px solid var(--theme-elevation-100);
+}
+
+.labaya-nav-home__link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+}
+
+.labaya-nav-home__icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
 /* Focus clavier visible, aux couleurs de la marque */
 :focus-visible {
   outline-color: var(--labaya-gold);
