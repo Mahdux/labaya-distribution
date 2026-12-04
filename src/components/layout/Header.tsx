@@ -47,12 +47,12 @@ export async function Header() {
 
           {/* Menu mobile sans JavaScript : <details> natif */}
           <details className="relative md:hidden">
-            <summary className="cursor-pointer list-none rounded border border-black/10 px-3 py-1 text-sm">
+            <summary className="btn cursor-pointer list-none rounded border border-black/10 px-3 py-1 text-sm">
               {t('menu')}
             </summary>
             <nav
               aria-label={t('menu')}
-              className="absolute end-0 mt-2 w-56 rounded border border-black/10 bg-white p-4 shadow-lg"
+              className="menu-pop absolute end-0 mt-2 w-56 rounded border border-black/10 bg-white p-4 shadow-lg"
             >
               <ul>
                 {links}

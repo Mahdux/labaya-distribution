@@ -796,6 +796,12 @@ html[data-theme='dark'] .labaya-stats {
   transform: scale(1);
 }
 
+/* Sortie instantanée : en balayant le graphique, l'info-bulle précédente disparaît tout de suite
+   au lieu de se superposer à la suivante (entrée 125 ms, sortie 0). */
+.labaya-chart__col[data-tip]:not(:hover, :focus-visible)::after {
+  transition-duration: 0ms;
+}
+
 .labaya-chart__table {
   margin-block-start: 28px;
   font-size: 13px;

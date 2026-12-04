@@ -79,4 +79,30 @@
       transform: none;
     }
   }
+
+  /* Menu déroulant (menu mobile) : grandit depuis son bouton, en haut à droite (à gauche en arabe). */
+  .menu-pop {
+    transform-origin: top right;
+    transition:
+      opacity var(--duration-popover) var(--ease-out),
+      transform var(--duration-popover) var(--ease-out);
+
+    @starting-style {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+  }
+
+  [dir='rtl'] .menu-pop {
+    transform-origin: top left;
+  }
+
+  /* Mouvement réduit : fondu seul. */
+  @media (prefers-reduced-motion: reduce) {
+    .menu-pop {
+      @starting-style {
+        transform: none;
+      }
+    }
+  }
 }
