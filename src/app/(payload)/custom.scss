@@ -794,3 +794,9 @@ html[data-theme='dark'] .labaya-stats {
 body:has(.lnav.nav--nav-open) .template-default__nav-toggler-wrapper {
   visibility: hidden;
 }
+
+/* Tableau de bord : on masque les cartes par défaut de Payload (Catalogue, Contenu…),
+   le menu latéral et notre tableau de bord font déjà ce travail. */
+.widget-wrapper:has(> .widget-content > .collections) {
+  display: none;
+}
