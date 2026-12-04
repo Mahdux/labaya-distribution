@@ -31,20 +31,45 @@ Ouvrir http://localhost:3000/admin : le premier compte créé devient administra
 | `pnpm generate:types` | Régénère `src/payload-types.ts` après un changement de collection |
 | `pnpm generate:importmap` | Régénère l'import map de l'admin |
 | `pnpm test:int` | Tests unitaires et d'intégration (Vitest) |
+| `pnpm lint` | ESLint |
+| `pnpm test:e2e` | Tests navigateur (Playwright) |
 
 ## Structure
 
 ```
 src/
-  access/            Règles d'accès par rôle
-  collections/       Produits, Catégories, Recettes, Devis, Partenariats, Médias, Utilisateurs
-  globals/           Réglages du site (coordonnées, réseaux sociaux)
-  fields/            Champs réutilisables (slug)
-  lib/forms/         Validation Zod, anti-spam, limitation de débit, traitement des formulaires
-  lib/notify.ts      Emails : alerte équipe + accusé de réception FR/AR
-  app/(frontend)/    Site public et endpoints /forms/quote, /forms/partnership
-  app/(payload)/     Back-office et API Payload
+  app/(frontend)/[locale]/   Pages publiques FR/AR (accueil, produits, catégories, recettes,
+                             espace pro, à propos, contact, 404)
+  app/(frontend)/forms/      Endpoints POST /forms/quote et /forms/partnership
+  app/(payload)/             Back-office et API Payload (généré)
+  app/sitemap.ts, robots.ts  SEO
+  components/layout/         En-tête, pied de page, logo, sélecteur de langue
+  components/catalog/        Cartes produit / recette
+  components/forms/          Formulaires devis et partenariat (react-hook-form + Zod)
+  components/ui/             Briques de mise en page
+  i18n/                      Routage next-intl, langue de la requête
+  messages/                  Textes de l'interface (fr.json, ar.json)
+  proxy.ts                   Redirection / → /fr et détection de langue
+  access/                    Règles d'accès par rôle
+  collections/, globals/     Modèle de données Payload
+  hooks/revalidateSite.ts    Vide le cache du site quand un contenu change
+  lib/data.ts                Requêtes du site public (contenu publié uniquement)
+  lib/seo.ts                 Métadonnées, hreflang, JSON-LD
+  lib/forms/                 Validation partagée client/serveur, anti-spam, limitation de débit
+  lib/notify.ts              Emails : alerte équipe + accusé de réception FR/AR
+public/brand/                Logos (couleur et blanc)
 ```
+
+## Conventions
+
+- **Liens internes** : toujours `Link` de `@/i18n/navigation` (garde la langue dans l'URL).
+- **RTL** : uniquement des classes logiques Tailwind (`ms-`, `me-`, `ps-`, `pe-`, `start-`, `end-`),
+  jamais `ml-`/`mr-`/`left-`/`right-`. Valeurs techniques (« -18 °C ») isolées avec `<bdi>`.
+- **Textes d'interface** : dans `src/messages/*.json`, jamais en dur dans les composants.
+- **Couleurs et police** : jetons `@theme` dans `src/app/(frontend)/globals.css`.
+- **Cache** : les pages sont mises en cache à la première visite (ISR, 1 h) et invalidées
+  automatiquement à chaque modification dans le back-office.
+- **Données** : passer par `src/lib/data.ts` (règles d'accès publiques appliquées).
 
 ## Rôles
 

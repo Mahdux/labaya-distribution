@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { isAdminOrEditor, publishedOrLoggedIn } from '../access'
 import { slugField } from '../fields/slug'
+import { revalidateAfterChange, revalidateAfterDelete } from '../hooks/revalidateSite'
 
 export const Recipes: CollectionConfig = {
   slug: 'recipes',
@@ -17,6 +18,10 @@ export const Recipes: CollectionConfig = {
     create: isAdminOrEditor,
     update: isAdminOrEditor,
     delete: isAdminOrEditor,
+  },
+  hooks: {
+    afterChange: [revalidateAfterChange],
+    afterDelete: [revalidateAfterDelete],
   },
   fields: [
     { name: 'title', type: 'text', label: 'Titre', localized: true, required: true },

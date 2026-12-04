@@ -1,20 +1,28 @@
-import { test, expect, Page } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 
-test.describe('Frontend', () => {
-  let page: Page
-
-  test.beforeAll(async ({ browser }, testInfo) => {
-    const context = await browser.newContext()
-    page = await context.newPage()
+test.describe('Site public', () => {
+  test('redirige / vers /fr', async ({ page }) => {
+    await page.goto('http://localhost:3000/')
+    await expect(page).toHaveURL(/\/fr$/)
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr')
   })
 
-  test('can go on homepage', async ({ page }) => {
-    await page.goto('http://localhost:3000')
+  test('la version arabe est en RTL', async ({ page }) => {
+    await page.goto('http://localhost:3000/ar')
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ar')
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
+  })
 
-    await expect(page).toHaveTitle(/Payload Blank Template/)
+  test('le sélecteur de langue garde la page courante', async ({ page }) => {
+    await page.goto('http://localhost:3000/fr/recettes')
+    await page.getByRole('link', { name: 'Lire le site en arabe' }).click()
+    await expect(page).toHaveURL(/\/ar\/recettes$/)
+  })
 
-    const heading = page.locator('h1').first()
-
-    await expect(heading).toHaveText('Welcome to your new project.')
+  test('une URL inconnue renvoie une 404 traduite', async ({ page }) => {
+    const res = await page.goto('http://localhost:3000/fr/nexiste-pas')
+    expect(res?.status()).toBe(404)
+    await expect(page.locator('h1')).toHaveText('Page introuvable')
   })
 })

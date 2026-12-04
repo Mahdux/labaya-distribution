@@ -1,12 +1,14 @@
 import type { GlobalConfig } from 'payload'
 
 import { isAdminOrEditor } from '../access'
+import { revalidateGlobal } from '../hooks/revalidateSite'
 
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   label: 'Réglages du site',
   admin: { group: 'Administration' },
   access: { read: () => true, update: isAdminOrEditor },
+  hooks: { afterChange: [revalidateGlobal] },
   fields: [
     { name: 'companyName', type: 'text', label: "Nom de l'entreprise", localized: true, defaultValue: 'Labaya Distribution' },
     { name: 'tagline', type: 'text', label: 'Accroche', localized: true },
