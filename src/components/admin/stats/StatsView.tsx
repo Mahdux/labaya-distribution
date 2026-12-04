@@ -2,6 +2,9 @@ import type { AdminViewServerProps } from 'payload'
 import { DefaultTemplate } from '@payloadcms/next/templates'
 import { Gutter, SetStepNav } from '@payloadcms/ui'
 
+import { Bars, ColumnChart, Tile, type Row } from './parts'
+import { VisitsSection } from './VisitsSection'
+
 /**
  * Page « Statistiques » du back-office (/admin/statistiques) : activité de l'espace pro.
  * Réservée à l'administrateur et au commercial.
@@ -34,7 +37,6 @@ const PARTNERSHIP_TYPE: Record<string, string> = {
 const monthLabel = new Intl.DateTimeFormat('fr-FR', { month: 'short' })
 const monthLong = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' })
 
-type Row = { label: string; value: number }
 
 export async function StatsView({ initPageResult, params, searchParams }: AdminViewServerProps) {
   const { req, permissions, visibleEntities, locale } = initPageResult
@@ -59,9 +61,15 @@ export async function StatsView({ initPageResult, params, searchParams }: AdminV
         <div className="labaya-stats">
           <header className="labaya-stats__header">
             <h1>Statistiques</h1>
-            <p>Activité de l&apos;espace pro sur les 12 derniers mois.</p>
+            <p>Visites du site et activité de l&apos;espace pro.</p>
           </header>
-          {allowed ? <StatsContent payload={payload} /> : <p>Cette page est réservée à l&apos;administrateur et au commercial.</p>}
+          {allowed ? (
+            <>
+              <VisitsSection />
+              <h2 className="labaya-stats__section">Espace pro · 12 derniers mois</h2>
+              <StatsContent payload={payload} />
+            </>
+          ) : <p>Cette page est réservée à l&apos;administrateur et au commercial.</p>}
         </div>
       </Gutter>
     </DefaultTemplate>
@@ -159,7 +167,11 @@ async function StatsContent({ payload }: { payload: AdminViewServerProps['initPa
 
       <section className="labaya-stats__card labaya-stats__card--wide">
         <h2>Demandes de devis par mois</h2>
-        <MonthChart data={perMonth} />
+        <ColumnChart
+          data={perMonth.map((m) => ({ label: m.label, long: m.long, value: m.quotes }))}
+          ariaLabel="Demandes de devis par mois sur 12 mois"
+          unit="devis"
+        />
       </section>
 
       <div className="labaya-stats__grid">
@@ -181,9 +193,6 @@ async function StatsContent({ payload }: { payload: AdminViewServerProps['initPa
         </section>
       </div>
 
-      <p className="labaya-stats__note">
-        Les visites du site (pages vues, pays, appareils) s&apos;ajouteront ici une fois le site en ligne.
-      </p>
     </>
   )
 }
@@ -194,93 +203,4 @@ function capitalize(s: string) {
 
 function sameMonth(a: Date, b: Date) {
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth()
-}
-
-function Tile({ value, label, note }: { value: number | string; label: string; note: string }) {
-  return (
-    <div className="labaya-stats__tile">
-      <span className="labaya-stats__tile-value">{value}</span>
-      <span className="labaya-stats__tile-label">{label}</span>
-      <span className="labaya-stats__tile-note">{note}</span>
-    </div>
-  )
-}
-
-/** Colonnes verticales : une par mois, valeur au survol, la plus haute et la dernière étiquetées. */
-function MonthChart({ data }: { data: { label: string; long: string; quotes: number }[] }) {
-  const max = Math.max(1, ...data.map((d) => d.quotes))
-  const maxIndex = data.findIndex((d) => d.quotes === max)
-  const step = max <= 4 ? 1 : Math.ceil(max / 4)
-  const ticks = Array.from({ length: Math.floor(max / step) + 1 }, (_, i) => i * step)
-  const top = ticks[ticks.length - 1] < max ? ticks[ticks.length - 1] + step : ticks[ticks.length - 1]
-  if (ticks[ticks.length - 1] < top) ticks.push(top)
-
-  return (
-    <figure className="labaya-chart">
-      <div className="labaya-chart__plot" role="img" aria-label="Demandes de devis par mois sur 12 mois">
-        <div className="labaya-chart__grid" aria-hidden="true">
-          {ticks
-            .slice()
-            .reverse()
-            .map((t) => (
-              <span key={t} style={{ bottom: `${(t / top) * 100}%` }}>
-                <em>{t}</em>
-              </span>
-            ))}
-        </div>
-        <div className="labaya-chart__cols">
-          {data.map((d, i) => (
-            <div key={d.long} className="labaya-chart__col" data-tip={`${d.long} : ${d.quotes} devis`} tabIndex={0}>
-              <div className="labaya-chart__bar" style={{ height: `${(d.quotes / top) * 100}%` }}>
-                {(i === maxIndex || i === data.length - 1) && d.quotes > 0 ? (
-                  <span className="labaya-chart__value">{d.quotes}</span>
-                ) : null}
-              </div>
-              <span className="labaya-chart__label">{d.label}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-      <details className="labaya-chart__table">
-        <summary>Voir les chiffres</summary>
-        <table>
-          <thead>
-            <tr>
-              <th>Mois</th>
-              <th>Devis</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.map((d) => (
-              <tr key={d.long}>
-                <td>{d.long}</td>
-                <td>{d.quotes}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </details>
-    </figure>
-  )
-}
-
-/** Barres horizontales avec libellé et valeur (lisibles sans couleur). */
-function Bars({ rows, empty }: { rows: Row[]; empty: string }) {
-  if (rows.every((r) => r.value === 0)) return <p className="labaya-stats__empty">{empty}</p>
-  const max = Math.max(...rows.map((r) => r.value))
-  return (
-    <ul className="labaya-bars">
-      {rows.map((r) => (
-        <li key={r.label}>
-          <span className="labaya-bars__label">
-            <bdi>{r.label}</bdi>
-          </span>
-          <span className="labaya-bars__track">
-            {r.value > 0 ? <span className="labaya-bars__fill" style={{ width: `${(r.value / max) * 100}%` }} /> : null}
-          </span>
-          <span className="labaya-bars__value">{r.value}</span>
-        </li>
-      ))}
-    </ul>
-  )
 }
