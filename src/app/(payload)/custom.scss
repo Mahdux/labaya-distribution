@@ -861,3 +861,71 @@ body:has(.lnav.nav--nav-open) .template-default__nav-toggler-wrapper {
 .labaya-chart__label {
   white-space: nowrap;
 }
+
+/* Chiffres clés du tableau de bord */
+.labaya-dash__section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.labaya-dash__section-head a {
+  font-size: 0.875rem;
+  color: var(--theme-elevation-600);
+}
+
+.labaya-dash__kpis--key {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+
+.labaya-key {
+  display: flex;
+  flex-direction: column;
+}
+
+.labaya-key__note {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--theme-elevation-500);
+}
+
+.labaya-key__arrow {
+  color: var(--theme-elevation-800);
+  font-size: 0.7rem;
+}
+
+.labaya-key__spark {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 28px;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  box-sizing: content-box;
+}
+
+.labaya-key__spark span {
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+  background: var(--labaya-green);
+}
+
+.labaya-key__spark span.is-zero {
+  background: var(--theme-elevation-150);
+}
+
+html[data-theme='dark'] .labaya-key__spark span:not(.is-zero) {
+  background: var(--labaya-gold);
+}
+
+.labaya-key--soon {
+  border-style: dashed;
+  cursor: default;
+}
+
+.labaya-key--soon:hover {
+  border-color: var(--theme-elevation-100);
+  transform: none;
+}
