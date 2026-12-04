@@ -2,6 +2,8 @@ import type { ServerProps, Where } from 'payload'
 
 import type { PartnershipRequest, QuoteRequest } from '@/payload-types'
 
+import { KeyStats } from './KeyStats'
+
 /**
  * Tableau de bord Labaya, affiché en haut de l'accueil du back-office.
  * Il s'adapte au rôle : le commercial voit les demandes, l'éditeur le contenu, l'admin tout.
@@ -84,6 +86,8 @@ export async function Dashboard({ payload, user }: ServerProps) {
           Voir le site ↗
         </a>
       </div>
+
+      {seesLeads ? <KeyStats payload={payload} admin={admin} /> : null}
 
       {leads ? (
         <div>
