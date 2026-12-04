@@ -2,6 +2,7 @@ import type { AdminViewServerProps } from 'payload'
 import { DefaultTemplate } from '@payloadcms/next/templates'
 import { Gutter, SetStepNav } from '@payloadcms/ui'
 
+import { nf, plural } from '../format'
 import { Bars, ColumnChart, Tile, type Row } from './parts'
 import { VisitsSection } from './VisitsSection'
 
@@ -151,17 +152,17 @@ async function StatsContent({ payload }: { payload: AdminViewServerProps['initPa
   return (
     <>
       <div className="labaya-stats__tiles">
-        <Tile value={q.length} label="Demandes de devis" note={`${thisMonth.quotes} ce mois-ci, ${lastMonth.quotes} le mois dernier`} />
-        <Tile value={p.length} label="Demandes de partenariat" note={`${thisMonth.partnerships} ce mois-ci`} />
+        <Tile value={nf(q.length)} label="Demandes de devis" note={`${nf(thisMonth.quotes)} ce mois-ci, ${nf(lastMonth.quotes)} le mois dernier`} />
+        <Tile value={nf(p.length)} label="Demandes de partenariat" note={`${nf(thisMonth.partnerships)} ce mois-ci`} />
         <Tile
           value={closed ? `${Math.round((won / closed) * 100)} %` : '—'}
           label="Taux de devis gagnés"
-          note={closed ? `${won} gagné(s) sur ${closed} conclu(s)` : 'Aucun devis conclu pour le moment'}
+          note={closed ? `${plural(won, 'devis gagné', 'devis gagnés')} sur ${nf(closed)} conclus` : 'Aucun devis conclu pour le moment'}
         />
         <Tile
           value={total ? `${Math.round((arabic / total) * 100)} %` : '—'}
           label="Demandes envoyées en arabe"
-          note={`${arabic} sur ${total}`}
+          note={`${nf(arabic)} sur ${nf(total)}`}
         />
       </div>
 

@@ -1,3 +1,5 @@
+import { nf } from '../format'
+
 export type Row = { label: string; value: number }
 
 export function Tile({ value, label, note }: { value: number | string; label: string; note: string }) {
@@ -34,7 +36,7 @@ export function ColumnChart({
   if (ticks[ticks.length - 1] < top) ticks.push(top)
 
   return (
-    <figure className="labaya-chart">
+    <figure className="labaya-chart" style={{ ['--axis' as string]: `${nf(top).length + 1}ch` }}>
       <div className="labaya-chart__plot" role="img" aria-label={ariaLabel}>
         <div className="labaya-chart__grid" aria-hidden="true">
           {ticks
@@ -42,19 +44,19 @@ export function ColumnChart({
             .reverse()
             .map((t) => (
               <span key={t} style={{ bottom: `${(t / top) * 100}%` }}>
-                <em>{t}</em>
+                <em>{nf(t)}</em>
               </span>
             ))}
         </div>
         <div className="labaya-chart__cols" style={{ gridTemplateColumns: `repeat(${data.length}, 1fr)` }}>
           {data.map((d, i) => (
-            <div key={d.long} className="labaya-chart__col" data-tip={`${d.long} : ${d.value} ${unit}`} tabIndex={0}>
+            <div key={d.long} className={`labaya-chart__col${i >= data.length / 2 ? ' labaya-chart__col--end' : ''}`} data-tip={`${d.long} : ${nf(d.value)} ${unit}`} tabIndex={0}>
               <div className="labaya-chart__bar" style={{ height: `${(d.value / top) * 100}%` }}>
                 {(i === maxIndex || i === data.length - 1) && d.value > 0 ? (
-                  <span className="labaya-chart__value">{d.value}</span>
+                  <span className="labaya-chart__value">{nf(d.value)}</span>
                 ) : null}
               </div>
-              {i % labelEvery === 0 || i === data.length - 1 ? <span className="labaya-chart__label">{d.label}</span> : null}
+              {i % labelEvery === 0 || i === data.length - 1 ? <span className={`labaya-chart__label${i % (labelEvery * 3) === 0 || i === data.length - 1 ? '' : ' labaya-chart__label--minor'}`}>{d.label}</span> : null}
             </div>
           ))}
         </div>
@@ -72,7 +74,7 @@ export function ColumnChart({
             {data.map((d) => (
               <tr key={d.long}>
                 <td>{d.long}</td>
-                <td>{d.value}</td>
+                <td>{nf(d.value)}</td>
               </tr>
             ))}
           </tbody>
@@ -96,7 +98,7 @@ export function Bars({ rows, empty }: { rows: Row[]; empty: string }) {
           <span className="labaya-bars__track">
             {r.value > 0 ? <span className="labaya-bars__fill" style={{ width: `${(r.value / max) * 100}%` }} /> : null}
           </span>
-          <span className="labaya-bars__value">{r.value}</span>
+          <span className="labaya-bars__value">{nf(r.value)}</span>
         </li>
       ))}
     </ul>

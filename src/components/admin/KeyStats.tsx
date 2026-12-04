@@ -1,5 +1,7 @@
 import type { Payload } from 'payload'
 
+import { nf, plural } from './format'
+
 /**
  * « Chiffres clés » du tableau de bord : tendances sur 30 jours et points d'action.
  * Le détail complet est sur la page Statistiques.
@@ -61,13 +63,13 @@ export async function KeyStats({ payload, admin }: { payload: Payload; admin: st
       </div>
       <div className="labaya-dash__kpis labaya-dash__kpis--key">
         <a className="labaya-dash__kpi labaya-key" href={list('quote-requests')}>
-          <span className="labaya-dash__kpi-value">{quotes30}</span>
+          <span className="labaya-dash__kpi-value">{nf(quotes30)}</span>
           <span className="labaya-dash__kpi-label">Demandes de devis</span>
           <Trend now={quotes30} before={quotesPrev} />
           <Spark weeks={perWeek} />
         </a>
         <a className="labaya-dash__kpi labaya-key" href={list('partnership-requests')}>
-          <span className="labaya-dash__kpi-value">{partners30}</span>
+          <span className="labaya-dash__kpi-value">{nf(partners30)}</span>
           <span className="labaya-dash__kpi-label">Demandes de partenariat</span>
           <Trend now={partners30} before={partnersPrev} />
         </a>
@@ -75,14 +77,14 @@ export async function KeyStats({ payload, admin }: { payload: Payload; admin: st
           <span className="labaya-dash__kpi-value">{closed ? `${Math.round((won / closed) * 100)} %` : '—'}</span>
           <span className="labaya-dash__kpi-label">Taux de devis gagnés</span>
           <span className="labaya-key__note">
-            {closed ? `${won} gagné(s) sur ${closed} conclu(s), sur 12 mois` : 'Aucun devis conclu pour le moment'}
+            {closed ? `${plural(won, 'devis gagné', 'devis gagnés')} sur ${nf(closed)} conclus, sur 12 mois` : 'Aucun devis conclu pour le moment'}
           </span>
         </a>
         <a
           className={`labaya-dash__kpi labaya-key${waiting > 0 ? ' labaya-dash__kpi--alert' : ''}`}
           href={waitingUrl}
         >
-          <span className="labaya-dash__kpi-value">{waiting}</span>
+          <span className="labaya-dash__kpi-value">{nf(waiting)}</span>
           <span className="labaya-dash__kpi-label">Devis sans réponse depuis plus de 48 h</span>
           <span className="labaya-key__note">
             {waiting > 0 ? 'À traiter en priorité' : 'Tout est à jour, bravo'}
@@ -124,7 +126,7 @@ function Trend({ now, before }: { now: number; before: number }) {
 function Spark({ weeks }: { weeks: number[] }) {
   const max = Math.max(1, ...weeks)
   return (
-    <span className="labaya-key__spark" role="img" aria-label={`Devis par semaine sur 12 semaines : ${weeks.join(', ')}`}>
+    <span className="labaya-key__spark" role="img" aria-label={`Devis par semaine sur 12 semaines : ${weeks.map(nf).join(', ')}`}>
       {weeks.map((w, i) => (
         <span key={i} style={{ height: `${Math.max(8, (w / max) * 100)}%` }} className={w === 0 ? 'is-zero' : undefined} />
       ))}
