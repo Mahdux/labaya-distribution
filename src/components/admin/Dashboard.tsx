@@ -96,7 +96,7 @@ export async function Dashboard({ payload, user }: ServerProps) {
               alert={leads[0] > 0}
             />
             <Kpi value={leads[1]} label="Devis en cours" href={listUrl('quote-requests', '?where[status][in]=in_progress,quoted')} />
-            <Kpi value={leads[2]} label="Demandes de devis ce mois-ci" href={listUrl('quote-requests')} />
+            <Kpi value={leads[2]} label="Devis reçus ce mois-ci" href={listUrl('quote-requests')} />
             <Kpi
               value={leads[3]}
               label="Nouveaux partenariats"
