@@ -73,6 +73,7 @@ export const Recipes: CollectionConfig = {
       name: 'ingredients',
       type: 'array',
       label: 'Ingrédients',
+      labels: { singular: 'ingrédient', plural: 'ingrédients' },
       minRows: 1,
       required: true,
       fields: [
@@ -84,6 +85,7 @@ export const Recipes: CollectionConfig = {
       name: 'steps',
       type: 'array',
       label: 'Étapes',
+      labels: { singular: 'étape', plural: 'étapes' },
       minRows: 1,
       required: true,
       fields: [{ name: 'text', type: 'textarea', label: 'Étape', localized: true, required: true }],

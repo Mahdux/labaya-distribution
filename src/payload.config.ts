@@ -2,7 +2,6 @@ import { resendAdapter } from '@payloadcms/email-resend'
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { seoPlugin } from '@payloadcms/plugin-seo'
-import { ar } from '@payloadcms/translations/languages/ar'
 import { fr } from '@payloadcms/translations/languages/fr'
 import path from 'path'
 import { buildConfig } from 'payload'
@@ -33,13 +32,28 @@ export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SITE_URL || undefined,
   admin: {
     user: Users.slug,
+    // Avatar intégré : pas d'appel à Gravatar (image cassée hors ligne, et vie privée).
+    avatar: 'default',
     importMap: {
       baseDir: path.resolve(dirname),
     },
-    meta: { titleSuffix: ' — Labaya Distribution' },
+    meta: {
+      titleSuffix: ' — Labaya Distribution',
+      icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/brand/labaya-icon.svg' }],
+    },
+    // Identité Labaya (styles dans src/app/(payload)/custom.scss).
+    components: {
+      graphics: {
+        Logo: '/components/admin/Logo#Logo',
+        Icon: '/components/admin/Icon#Icon',
+      },
+      beforeDashboard: ['/components/admin/Dashboard#Dashboard'],
+    },
   },
+  // Interface du back-office en français uniquement.
+  // (Le contenu, lui, reste saisi en français ET en arabe : voir `localization`.)
   i18n: {
-    supportedLanguages: { fr, ar },
+    supportedLanguages: { fr },
     fallbackLanguage: 'fr',
   },
   localization: {

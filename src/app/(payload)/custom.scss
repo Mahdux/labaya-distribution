@@ -1,0 +1,308 @@
+/*
+ * Thème Labaya pour le back-office Payload.
+ * Les styles de Payload sont dans la couche CSS `payload-default` :
+ * ce fichier, hors couche, les surcharge sans !important.
+ */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/cairo';
+
+:root {
+  /* Inter pour l'interface ; Cairo ne sert qu'à afficher le contenu saisi en arabe dans les champs. */
+  --font-body: 'Inter Variable', 'Cairo Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --labaya-green: #113d32;
+  --labaya-green-700: #20453a;
+  --labaya-gold: #cbae75;
+  --labaya-cream: #faf7f0;
+
+  /* Gris de Payload teintés du vert Labaya (même luminosité, contrastes conservés). */
+  --color-base-0: rgb(255, 255, 255);
+  --color-base-50: rgb(242, 247, 246);
+  --color-base-100: rgb(230, 238, 236);
+  --color-base-150: rgb(214, 226, 223);
+  --color-base-200: rgb(200, 214, 210);
+  --color-base-250: rgb(185, 202, 198);
+  --color-base-300: rgb(169, 189, 184);
+  --color-base-350: rgb(155, 177, 172);
+  --color-base-400: rgb(139, 165, 158);
+  --color-base-450: rgb(125, 153, 146);
+  --color-base-500: rgb(110, 141, 133);
+  --color-base-550: rgb(95, 128, 119);
+  --color-base-600: rgb(81, 116, 107);
+  --color-base-650: rgb(65, 103, 93);
+  --color-base-700: rgb(51, 90, 81);
+  --color-base-750: rgb(36, 77, 67);
+  --color-base-800: rgb(21, 65, 54);
+  --color-base-850: rgb(8, 52, 41);
+  --color-base-900: rgb(0, 38, 27);
+  --color-base-950: rgb(0, 25, 14);
+  --color-base-1000: rgb(0, 18, 7);
+  --color-success-50: rgb(238, 246, 242);
+  --color-success-100: rgb(220, 238, 230);
+  --color-success-150: rgb(203, 230, 218);
+  --color-success-200: rgb(186, 221, 205);
+  --color-success-250: rgb(168, 213, 193);
+  --color-success-300: rgb(144, 195, 174);
+  --color-success-350: rgb(119, 178, 155);
+  --color-success-400: rgb(95, 160, 136);
+  --color-success-450: rgb(70, 143, 117);
+  --color-success-500: rgb(46, 125, 98);
+  --color-success-550: rgb(41, 115, 90);
+  --color-success-600: rgb(36, 105, 83);
+  --color-success-650: rgb(32, 94, 75);
+  --color-success-700: rgb(27, 84, 68);
+  --color-success-750: rgb(22, 74, 60);
+  --color-success-800: rgb(19, 63, 51);
+  --color-success-850: rgb(16, 52, 42);
+  --color-success-900: rgb(13, 42, 34);
+  --color-success-950: rgb(10, 31, 25);
+}
+
+/* ---------- Boutons : vert Labaya, survol or ---------- */
+.btn--style-primary {
+  --bg-color: var(--labaya-green);
+  --color: #fff;
+  --hover-bg: var(--labaya-green-700);
+}
+
+html[data-theme='dark'] .btn--style-primary {
+  --bg-color: var(--labaya-gold);
+  --color: var(--labaya-green);
+  --hover-bg: #d9c296;
+}
+
+/* Liens actifs du menu */
+.nav__link.active,
+.nav__link:focus-visible {
+  box-shadow: inset 3px 0 0 var(--labaya-gold);
+}
+
+/* Focus clavier visible, aux couleurs de la marque */
+:focus-visible {
+  outline-color: var(--labaya-gold);
+}
+
+/* ---------- Page de connexion ---------- */
+.template-minimal {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(203, 174, 117, 0.18), transparent 40%),
+    var(--labaya-cream);
+}
+
+html[data-theme='dark'] .template-minimal {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(203, 174, 117, 0.12), transparent 40%),
+    var(--theme-bg);
+}
+
+.template-minimal__wrap {
+  background: var(--theme-elevation-0);
+  border: 1px solid var(--theme-elevation-100);
+  border-top: 4px solid var(--labaya-gold);
+  border-radius: 12px;
+  box-shadow: 0 20px 50px -20px rgba(17, 61, 50, 0.35);
+  padding: 2.5rem;
+}
+
+.login__brand {
+  margin-bottom: 1.5rem;
+}
+
+/* ---------- Tableau de bord Labaya ---------- */
+.labaya-dash {
+  margin-bottom: 2.5rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.labaya-dash__hero {
+  border-radius: 12px;
+  padding: 1.75rem 2rem;
+  background: var(--labaya-green);
+  color: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.labaya-dash__hero h2 {
+  margin: 0;
+  color: #fff;
+}
+
+.labaya-dash__hero p {
+  margin: 0.35rem 0 0;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.labaya-dash__hero a {
+  color: var(--labaya-gold);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.labaya-dash__section-title {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--theme-elevation-500);
+}
+
+.labaya-dash__kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.labaya-dash__kpi {
+  display: block;
+  border: 1px solid var(--theme-elevation-100);
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+  background: var(--theme-elevation-0);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.labaya-dash__kpi:hover {
+  border-color: var(--labaya-gold);
+  transform: translateY(-1px);
+}
+
+.labaya-dash__kpi--alert {
+  border-inline-start: 4px solid var(--labaya-gold);
+}
+
+.labaya-dash__kpi-value {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--theme-elevation-800);
+  font-variant-numeric: tabular-nums;
+}
+
+.labaya-dash__kpi-label {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--theme-elevation-500);
+  font-size: 0.875rem;
+}
+
+.labaya-dash__columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.labaya-dash__panel {
+  border: 1px solid var(--theme-elevation-100);
+  border-radius: 10px;
+  background: var(--theme-elevation-0);
+  overflow: hidden;
+}
+
+.labaya-dash__panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--theme-elevation-100);
+}
+
+.labaya-dash__panel-head h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.labaya-dash__panel-head a {
+  font-size: 0.875rem;
+  color: var(--theme-success-600);
+}
+
+.labaya-dash__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.labaya-dash__list li + li {
+  border-top: 1px solid var(--theme-elevation-50);
+}
+
+.labaya-dash__item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1.25rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.labaya-dash__item:hover {
+  background: var(--theme-elevation-50);
+}
+
+.labaya-dash__item small {
+  display: block;
+  color: var(--theme-elevation-500);
+}
+
+.labaya-dash__empty {
+  padding: 1rem 1.25rem;
+  color: var(--theme-elevation-500);
+}
+
+.labaya-dash__badge {
+  align-self: center;
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--theme-elevation-100);
+  color: var(--theme-elevation-800);
+}
+
+.labaya-dash__badge--new {
+  background: rgba(203, 174, 117, 0.25);
+  color: #7a5c1e;
+}
+
+html[data-theme='dark'] .labaya-dash__badge--new {
+  color: var(--labaya-gold);
+}
+
+.labaya-dash__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.labaya-dash__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 8px;
+  padding: 0.55rem 1rem;
+  color: var(--theme-elevation-800);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.labaya-dash__action:hover {
+  border-color: var(--labaya-green);
+  background: var(--theme-elevation-50);
+}
+
+/* Logo de connexion : couleur en clair, blanc en sombre */
+.labaya-logo--light { display: block; }
+.labaya-logo--dark { display: none; }
+html[data-theme='dark'] .labaya-logo--light { display: none; }
+html[data-theme='dark'] .labaya-logo--dark { display: block; }
