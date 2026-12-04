@@ -12,9 +12,11 @@ import { resolveLocale, type LocaleParams } from '@/i18n/server'
 import '../globals.css'
 
 // Cairo couvre l'arabe et le latin : une seule police pour les deux langues.
+// `optional` : si la police n'est pas là au premier affichage, la page garde la police de secours
+// au lieu de sauter quand Cairo arrive (elle est en cache pour la page suivante).
 const cairo = Cairo({
   subsets: ['arabic', 'latin'],
-  display: 'swap',
+  display: 'optional',
   variable: '--font-cairo',
 })
 
