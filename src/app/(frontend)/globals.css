@@ -34,6 +34,14 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* Un nom très long sans espace (produit, recette) se coupe au lieu d'élargir la page sur téléphone. */
+  h1,
+  h2,
+  h3,
+  article p {
+    overflow-wrap: anywhere;
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-gold);
     outline-offset: 2px;

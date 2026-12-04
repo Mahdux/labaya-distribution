@@ -24,7 +24,7 @@ export const Recipes: CollectionConfig = {
     afterDelete: [revalidateAfterDelete],
   },
   fields: [
-    { name: 'title', type: 'text', label: 'Titre', localized: true, required: true },
+    { name: 'title', type: 'text', label: 'Titre', localized: true, required: true, maxLength: 120 },
     slugField('title'),
     {
       name: 'featured',
