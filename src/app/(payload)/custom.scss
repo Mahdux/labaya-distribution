@@ -77,30 +77,6 @@ html[data-theme='dark'] .btn--style-primary {
   box-shadow: inset 3px 0 0 var(--labaya-gold);
 }
 
-/* Lien « Tableau de bord » en tête du menu */
-.labaya-nav-home {
-  align-self: stretch;
-  margin-block-end: calc(var(--base) * 0.75);
-  padding-block-end: calc(var(--base) * 0.75);
-  border-block-end: 1px solid var(--theme-elevation-100);
-}
-
-.labaya-nav-home__link {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-weight: 600;
-}
-
-.labaya-nav-home__icon {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-}
-
 /* Focus clavier visible, aux couleurs de la marque */
 :focus-visible {
   outline-color: var(--labaya-gold);
@@ -330,3 +306,491 @@ html[data-theme='dark'] .labaya-dash__badge--new {
 .labaya-logo--dark { display: none; }
 html[data-theme='dark'] .labaya-logo--light { display: none; }
 html[data-theme='dark'] .labaya-logo--dark { display: block; }
+
+/* ============================================================
+   Menu latéral Labaya (src/components/admin/nav)
+   ============================================================ */
+.nav.lnav {
+  --lnav-bg: var(--labaya-green);
+  --lnav-text: rgba(255, 255, 255, 0.78);
+  --lnav-muted: rgba(255, 255, 255, 0.5);
+  --lnav-line: rgba(255, 255, 255, 0.1);
+  --lnav-hover: rgba(255, 255, 255, 0.06);
+  --lnav-active: rgba(255, 255, 255, 0.1);
+  --lnav-accent: var(--labaya-gold);
+  background: var(--lnav-bg);
+  border-inline-end: 0;
+  color: var(--lnav-text);
+}
+
+html[data-theme='dark'] .nav.lnav {
+  --lnav-bg: #0b2a22;
+}
+
+.lnav__scroll.nav__scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 20px 16px 16px;
+  min-height: 100%;
+}
+
+.lnav__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 4px 20px;
+  margin-block-end: 12px;
+  border-block-end: 1px dashed var(--lnav-line);
+}
+
+.lnav__logo {
+  height: 40px;
+  width: auto;
+}
+
+.lnav .lnav__collapse {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--lnav-line);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  cursor: pointer;
+  padding: 0;
+}
+
+.lnav .lnav__collapse:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.lnav__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.lnav__body {
+  flex: 1;
+}
+
+.lnav__section + .lnav__section {
+  margin-block-start: 18px;
+}
+
+.lnav__title {
+  margin: 0 0 6px;
+  padding-inline: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lnav-muted);
+}
+
+.lnav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.lnav .lnav__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  color: var(--lnav-text);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.lnav .lnav__link:hover {
+  background: var(--lnav-hover);
+  color: #fff;
+}
+
+.lnav .lnav__link--active {
+  background: var(--lnav-active);
+  color: var(--lnav-accent);
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Barre d'accent à l'extérieur de la pastille active */
+.lnav .lnav__link--active::after {
+  content: '';
+  position: absolute;
+  inset-block: 8px;
+  inset-inline-end: -10px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--lnav-accent);
+}
+
+.lnav__icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.lnav__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lnav__badge {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--lnav-accent);
+  color: var(--labaya-green);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.lnav__foot {
+  margin-block-start: 24px;
+  padding-block-start: 16px;
+  border-block-start: 1px dashed var(--lnav-line);
+  display: grid;
+  gap: 2px;
+}
+
+.lnav__foot .lnav__section {
+  margin-block-end: 2px;
+}
+
+.lnav__user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block-start: 12px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--lnav-line);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.lnav .lnav__user-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  color: #fff;
+  text-decoration: none;
+}
+
+.lnav__avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: var(--lnav-accent);
+  color: var(--labaya-green);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lnav__user-text {
+  display: grid;
+  min-width: 0;
+}
+
+.lnav__user-text strong,
+.lnav__user-text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lnav__user-text strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.lnav__user-text small {
+  font-size: 12px;
+  color: var(--lnav-muted);
+}
+
+.lnav .lnav__logout {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  color: var(--lnav-text);
+}
+
+.lnav .lnav__logout:hover {
+  background: var(--lnav-hover);
+  color: #fff;
+}
+
+/* ============================================================
+   Page Statistiques (src/components/admin/stats)
+   ============================================================ */
+.labaya-stats {
+  --chart-ink: var(--labaya-green);
+  display: grid;
+  gap: 24px;
+  padding-block: 8px 48px;
+}
+
+html[data-theme='dark'] .labaya-stats {
+  --chart-ink: var(--labaya-gold);
+}
+
+.labaya-stats__header h1 {
+  margin: 0 0 4px;
+}
+
+.labaya-stats__header p,
+.labaya-stats__note,
+.labaya-stats__empty {
+  margin: 0;
+  color: var(--theme-elevation-500);
+}
+
+.labaya-stats__tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.labaya-stats__tile,
+.labaya-stats__card {
+  border: 1px solid var(--theme-elevation-100);
+  border-radius: 14px;
+  background: var(--theme-elevation-0);
+}
+
+.labaya-stats__tile {
+  display: grid;
+  gap: 2px;
+  padding: 18px 20px;
+}
+
+.labaya-stats__tile-value {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--theme-elevation-900);
+  font-variant-numeric: tabular-nums;
+}
+
+.labaya-stats__tile-label {
+  font-weight: 600;
+  color: var(--theme-elevation-800);
+}
+
+.labaya-stats__tile-note {
+  font-size: 13px;
+  color: var(--theme-elevation-500);
+}
+
+.labaya-stats__card {
+  padding: 20px 22px;
+}
+
+.labaya-stats__card h2 {
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.labaya-stats__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+/* Colonnes par mois */
+.labaya-chart {
+  margin: 0;
+}
+
+.labaya-chart__plot {
+  position: relative;
+  height: 240px;
+  padding-inline-start: 28px;
+  padding-block-end: 24px;
+}
+
+.labaya-chart__grid {
+  position: absolute;
+  inset: 0 0 24px 28px;
+}
+
+.labaya-chart__grid span {
+  position: absolute;
+  inset-inline: 0;
+  border-block-start: 1px solid var(--theme-elevation-100);
+}
+
+.labaya-chart__grid em {
+  position: absolute;
+  inset-inline-start: -28px;
+  transform: translateY(-50%);
+  width: 20px;
+  text-align: end;
+  font-style: normal;
+  font-size: 11px;
+  color: var(--theme-elevation-500);
+  font-variant-numeric: tabular-nums;
+}
+
+.labaya-chart__cols {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  height: 100%;
+}
+
+.labaya-chart__col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100%;
+  outline: none;
+}
+
+.labaya-chart__bar {
+  position: relative;
+  width: min(28px, 60%);
+  min-height: 0;
+  border-radius: 4px 4px 0 0;
+  background: var(--chart-ink);
+}
+
+.labaya-chart__value {
+  position: absolute;
+  inset-block-end: calc(100% + 4px);
+  inset-inline: 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--theme-elevation-800);
+}
+
+.labaya-chart__label {
+  position: absolute;
+  inset-block-start: 100%;
+  margin-block-start: 6px;
+  font-size: 11px;
+  color: var(--theme-elevation-500);
+}
+
+/* Zone de survol = toute la colonne ; info-bulle au survol ou au clavier */
+.labaya-chart__col:hover,
+.labaya-chart__col:focus-visible {
+  background: color-mix(in srgb, var(--theme-elevation-100) 50%, transparent);
+  border-radius: 6px;
+}
+
+.labaya-chart__col[data-tip]:hover::after,
+.labaya-chart__col[data-tip]:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--theme-elevation-900);
+  color: var(--theme-elevation-0);
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.labaya-chart__table {
+  margin-block-start: 28px;
+  font-size: 13px;
+}
+
+.labaya-chart__table summary {
+  cursor: pointer;
+  color: var(--theme-elevation-500);
+}
+
+.labaya-chart__table table {
+  margin-block-start: 8px;
+  border-collapse: collapse;
+}
+
+.labaya-chart__table td,
+.labaya-chart__table th {
+  padding: 4px 16px 4px 0;
+  text-align: start;
+}
+
+/* Barres horizontales */
+.labaya-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.labaya-bars li {
+  display: grid;
+  grid-template-columns: minmax(120px, 42%) 1fr 32px;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.labaya-bars__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--theme-elevation-800);
+}
+
+.labaya-bars__track {
+  height: 10px;
+}
+
+.labaya-bars__fill {
+  display: block;
+  height: 100%;
+  min-width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--chart-ink);
+}
+
+.labaya-bars__value {
+  text-align: end;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--theme-elevation-800);
+}
+
+/* Notre menu a son propre bouton « replier » : on masque celui de Payload quand le menu est ouvert. */
+body:has(.lnav.nav--nav-open) .template-default__nav-toggler-wrapper {
+  visibility: hidden;
+}
