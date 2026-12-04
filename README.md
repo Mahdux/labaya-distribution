@@ -13,6 +13,9 @@ espace pro (demandes de devis et de partenariat) et back-office.
 
 ## Démarrer en local
 
+Prérequis : **Node.js 22.23.5 ou plus** (exigé par Payload) et **pnpm 10** (version figée
+via `packageManager` ; sans pnpm installé : `npx pnpm@10 …`).
+
 ```bash
 pnpm install
 cp .env.example .env        # puis renseigner PAYLOAD_SECRET (openssl rand -hex 32)
