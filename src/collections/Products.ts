@@ -62,6 +62,7 @@ export const Products: CollectionConfig = {
               name: 'gallery',
               type: 'array',
               label: 'Galerie',
+              labels: { singular: 'image', plural: 'images' },
               fields: [{ name: 'image', type: 'upload', relationTo: 'media', required: true }],
             },
           ],
@@ -73,6 +74,7 @@ export const Products: CollectionConfig = {
               name: 'packaging',
               type: 'array',
               label: 'Conditionnements disponibles',
+              labels: { singular: 'conditionnement', plural: 'conditionnements' },
               fields: [
                 { name: 'label', type: 'text', label: 'Libellé (ex. Sachet 1 kg)', localized: true, required: true },
               ],

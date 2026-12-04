@@ -113,6 +113,7 @@ export const QuoteRequests: CollectionConfig = {
       name: 'items',
       type: 'array',
       label: 'Produits demandés',
+      labels: { singular: 'produit', plural: 'produits' },
       fields: [
         { name: 'product', type: 'relationship', relationTo: 'products', label: 'Produit du catalogue' },
         { name: 'productName', type: 'text', label: 'Produit (texte saisi)', required: true },
