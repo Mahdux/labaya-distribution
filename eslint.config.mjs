@@ -19,5 +19,7 @@ export default defineConfig([
     'node_modules/**',
     'src/payload-types.ts',
     'src/app/(payload)/**', // fichiers générés par Payload
+    '.claude/**', // skills tierces (scripts hors du site)
+    'out/**', // rapports de la skill fix-layout-shift
   ]),
 ])
