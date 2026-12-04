@@ -48,7 +48,15 @@ export default buildConfig({
         Icon: '/components/admin/Icon#Icon',
       },
       beforeDashboard: ['/components/admin/Dashboard#Dashboard'],
-      beforeNavLinks: ['/components/admin/NavDashboard#NavDashboard'],
+      // Menu latéral Labaya (remplace celui de Payload).
+      Nav: '/components/admin/nav/LabayaNav#LabayaNav',
+      views: {
+        statistiques: {
+          Component: '/components/admin/stats/StatsView#StatsView',
+          path: '/statistiques',
+          meta: { title: 'Statistiques' },
+        },
+      },
     },
   },
   // Interface du back-office en français uniquement.
