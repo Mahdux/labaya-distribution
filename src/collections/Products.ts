@@ -1,0 +1,107 @@
+import type { CollectionConfig } from 'payload'
+
+import { isAdminOrEditor, publishedOrLoggedIn } from '../access'
+import { slugField } from '../fields/slug'
+import { revalidateAfterChange, revalidateAfterDelete } from '../hooks/revalidateSite'
+
+export const Products: CollectionConfig = {
+  slug: 'products',
+  labels: { singular: 'Produit', plural: 'Produits' },
+  admin: {
+    useAsTitle: 'name',
+    defaultColumns: ['name', 'category', 'featured', '_status', 'updatedAt'],
+    group: 'Catalogue',
+  },
+  versions: { drafts: true, maxPerDoc: 10 },
+  access: {
+    read: publishedOrLoggedIn,
+    create: isAdminOrEditor,
+    update: isAdminOrEditor,
+    delete: isAdminOrEditor,
+  },
+  hooks: {
+    afterChange: [revalidateAfterChange],
+    afterDelete: [revalidateAfterDelete],
+  },
+  fields: [
+    { name: 'name', type: 'text', label: 'Nom du produit', localized: true, required: true },
+    slugField('name'),
+    {
+      name: 'category',
+      type: 'relationship',
+      relationTo: 'categories',
+      label: 'Catégorie',
+      required: true,
+      index: true,
+      admin: { position: 'sidebar' },
+    },
+    {
+      name: 'featured',
+      type: 'checkbox',
+      label: "Mettre en avant sur l'accueil",
+      defaultValue: false,
+      admin: { position: 'sidebar' },
+    },
+    {
+      type: 'tabs',
+      tabs: [
+        {
+          label: 'Présentation',
+          fields: [
+            {
+              name: 'shortDescription',
+              type: 'textarea',
+              label: 'Description courte',
+              localized: true,
+              required: true,
+              maxLength: 240,
+            },
+            { name: 'description', type: 'richText', label: 'Description complète', localized: true },
+            { name: 'image', type: 'upload', relationTo: 'media', label: 'Image principale', required: true },
+            {
+              name: 'gallery',
+              type: 'array',
+              label: 'Galerie',
+              fields: [{ name: 'image', type: 'upload', relationTo: 'media', required: true }],
+            },
+          ],
+        },
+        {
+          label: 'Fiche technique',
+          fields: [
+            {
+              name: 'packaging',
+              type: 'array',
+              label: 'Conditionnements disponibles',
+              fields: [
+                { name: 'label', type: 'text', label: 'Libellé (ex. Sachet 1 kg)', localized: true, required: true },
+              ],
+            },
+            { name: 'origin', type: 'text', label: 'Origine', localized: true },
+            { name: 'storage', type: 'text', label: 'Conservation', localized: true, defaultValue: '-18 °C' },
+            { name: 'shelfLife', type: 'text', label: 'Durée de conservation', localized: true },
+            {
+              name: 'datasheet',
+              type: 'upload',
+              relationTo: 'media',
+              label: 'Fiche technique (PDF)',
+            },
+          ],
+        },
+        {
+          label: 'Recettes liées',
+          fields: [
+            {
+              name: 'recipes',
+              type: 'join',
+              collection: 'recipes',
+              on: 'relatedProducts',
+              label: 'Recettes utilisant ce produit',
+              admin: { description: 'Rempli automatiquement depuis les recettes.' },
+            },
+          ],
+        },
+      ],
+    },
+  ],
+}

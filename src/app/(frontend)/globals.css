@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+
+/*
+ * Jetons de marque (tirés du logo). Le design viendra plus tard :
+ * on centralise ici couleurs et typographie pour pouvoir tout changer d'un coup.
+ * Règle RTL : utiliser les classes logiques (ms-, me-, ps-, pe-, start-, end-, text-start)
+ * et jamais ml-/mr-/pl-/pr-/left-/right-.
+ */
+@theme {
+  --color-brand: #113d32;
+  --color-brand-700: #20453a;
+  --color-gold: #cbae75;
+  --color-cream: #faf7f0;
+  --color-ink: #1d2421;
+
+  --font-sans: var(--font-cairo), system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    background: #fff;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

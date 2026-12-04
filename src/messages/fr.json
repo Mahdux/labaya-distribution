@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "siteName": "Labaya Distribution",
+    "defaultTitle": "Labaya Distribution — Fruits et légumes surgelés",
+    "defaultDescription": "Fruits et légumes surgelés de qualité pour les particuliers et les professionnels : catalogue, recettes et demandes de devis."
+  },
+  "nav": {
+    "home": "Accueil",
+    "products": "Produits",
+    "recipes": "Recettes",
+    "pro": "Espace pro",
+    "about": "À propos",
+    "contact": "Contact",
+    "menu": "Menu",
+    "switchLocale": "العربية",
+    "switchLocaleLabel": "Lire le site en arabe",
+    "skipToContent": "Aller au contenu"
+  },
+  "home": {
+    "title": "Fruits et légumes surgelés, cueillis à maturité",
+    "intro": "Labaya Distribution sélectionne et distribue des fruits et légumes surgelés pour les familles et les professionnels.",
+    "ctaProducts": "Voir les produits",
+    "ctaPro": "Espace professionnel",
+    "featuredProducts": "Nos produits",
+    "featuredRecipes": "Idées recettes",
+    "proTitle": "Vous êtes un professionnel ?",
+    "proText": "Restaurants, distributeurs, industriels : demandez un devis ou proposez un partenariat.",
+    "seeAll": "Tout voir"
+  },
+  "products": {
+    "title": "Nos produits",
+    "intro": "Découvrez notre gamme de fruits et légumes surgelés.",
+    "empty": "Aucun produit pour le moment.",
+    "category": "Catégorie",
+    "packaging": "Conditionnements",
+    "origin": "Origine",
+    "storage": "Conservation",
+    "shelfLife": "Durée de conservation",
+    "datasheet": "Télécharger la fiche technique",
+    "relatedRecipes": "Recettes avec ce produit",
+    "requestQuote": "Demander un devis",
+    "technicalSheet": "Fiche technique"
+  },
+  "recipes": {
+    "title": "Recettes",
+    "intro": "Des idées simples et gourmandes avec nos produits surgelés.",
+    "empty": "Aucune recette pour le moment.",
+    "prepTime": "Préparation",
+    "cookTime": "Cuisson",
+    "servings": "{count, plural, one {# personne} other {# personnes}}",
+    "minutes": "{count} min",
+    "ingredients": "Ingrédients",
+    "steps": "Préparation",
+    "products": "Produits utilisés",
+    "difficulty": {
+      "easy": "Facile",
+      "medium": "Moyenne",
+      "hard": "Avancée"
+    }
+  },
+  "pro": {
+    "title": "Espace professionnel",
+    "intro": "Restauration, distribution, industrie : Labaya Distribution accompagne les professionnels avec des volumes adaptés.",
+    "quoteTitle": "Demande de devis",
+    "quoteText": "Indiquez les produits et quantités souhaités, nous revenons vers vous rapidement.",
+    "partnershipTitle": "Demande de partenariat",
+    "partnershipText": "Distributeur, fournisseur ou exportateur : proposez-nous un partenariat.",
+    "start": "Commencer"
+  },
+  "about": {
+    "title": "À propos",
+    "intro": "Présentation de Labaya Distribution (contenu à venir)."
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "Une question ? Contactez-nous.",
+    "phone": "Téléphone",
+    "email": "Email",
+    "address": "Adresse",
+    "proCta": "Vous êtes un professionnel ? Utilisez plutôt nos formulaires dédiés."
+  },
+  "form": {
+    "company": "Société",
+    "contactName": "Nom et prénom",
+    "email": "Email",
+    "phone": "Téléphone",
+    "city": "Ville / Pays",
+    "website": "Site web",
+    "message": "Message",
+    "activityType": "Type d'activité",
+    "partnershipType": "Type de partenariat",
+    "choose": "Choisir…",
+    "items": "Produits souhaités",
+    "productName": "Produit",
+    "quantity": "Quantité",
+    "addItem": "Ajouter un produit",
+    "removeItem": "Retirer",
+    "required": "obligatoire",
+    "submit": "Envoyer la demande",
+    "submitting": "Envoi en cours…",
+    "success": "Merci ! Votre demande a bien été envoyée. Un email de confirmation vient de vous être adressé.",
+    "activity": {
+      "foodservice": "Restauration / traiteur",
+      "retail": "Grande distribution / supermarché",
+      "wholesale": "Grossiste / distributeur",
+      "industry": "Industrie agroalimentaire",
+      "other": "Autre"
+    },
+    "partnership": {
+      "distribution": "Distribution / revente",
+      "supplier": "Fournisseur / producteur",
+      "export": "Export / import",
+      "other": "Autre"
+    },
+    "errors": {
+      "field": "Ce champ est invalide.",
+      "invalid": "Certains champs sont invalides.",
+      "rate_limited": "Trop de demandes envoyées. Réessayez dans quelques minutes.",
+      "captcha_failed": "La vérification anti-robot a échoué. Rechargez la page et réessayez.",
+      "generic": "Une erreur est survenue. Réessayez ou contactez-nous par téléphone."
+    }
+  },
+  "footer": {
+    "rights": "Tous droits réservés.",
+    "follow": "Suivez-nous",
+    "legal": "Mentions légales"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "La page demandée n'existe pas ou a été déplacée.",
+    "back": "Retour à l'accueil"
+  },
+  "error": {
+    "title": "Une erreur est survenue",
+    "retry": "Réessayer"
+  }
+}

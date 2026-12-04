@@ -1,0 +1,75 @@
+import { resendAdapter } from '@payloadcms/email-resend'
+import { sqliteAdapter } from '@payloadcms/db-sqlite'
+import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { seoPlugin } from '@payloadcms/plugin-seo'
+import { ar } from '@payloadcms/translations/languages/ar'
+import { fr } from '@payloadcms/translations/languages/fr'
+import path from 'path'
+import { buildConfig } from 'payload'
+import { fileURLToPath } from 'url'
+import sharp from 'sharp'
+
+import { Categories } from './collections/Categories'
+import { Media } from './collections/Media'
+import { PartnershipRequests } from './collections/PartnershipRequests'
+import { Products } from './collections/Products'
+import { QuoteRequests } from './collections/QuoteRequests'
+import { Recipes } from './collections/Recipes'
+import { Users } from './collections/Users'
+import { SiteSettings } from './globals/SiteSettings'
+
+const filename = fileURLToPath(import.meta.url)
+const dirname = path.dirname(filename)
+
+const emailAdapter = process.env.RESEND_API_KEY
+  ? resendAdapter({
+      apiKey: process.env.RESEND_API_KEY,
+      defaultFromAddress: process.env.EMAIL_FROM_ADDRESS || 'no-reply@example.com',
+      defaultFromName: process.env.EMAIL_FROM_NAME || 'Labaya Distribution',
+    })
+  : undefined // sans clé Resend, Payload affiche les emails dans la console (dev)
+
+export default buildConfig({
+  serverURL: process.env.NEXT_PUBLIC_SITE_URL || undefined,
+  admin: {
+    user: Users.slug,
+    importMap: {
+      baseDir: path.resolve(dirname),
+    },
+    meta: { titleSuffix: ' — Labaya Distribution' },
+  },
+  i18n: {
+    supportedLanguages: { fr, ar },
+    fallbackLanguage: 'fr',
+  },
+  localization: {
+    locales: [
+      { label: 'Français', code: 'fr' },
+      { label: 'العربية', code: 'ar', rtl: true },
+    ],
+    defaultLocale: 'fr',
+    fallback: true,
+  },
+  collections: [Products, Categories, Recipes, QuoteRequests, PartnershipRequests, Media, Users],
+  globals: [SiteSettings],
+  editor: lexicalEditor(),
+  email: emailAdapter,
+  secret: process.env.PAYLOAD_SECRET || '',
+  typescript: {
+    outputFile: path.resolve(dirname, 'payload-types.ts'),
+  },
+  db: sqliteAdapter({
+    client: {
+      url: process.env.DATABASE_URL || '',
+    },
+  }),
+  sharp,
+  plugins: [
+    seoPlugin({
+      collections: ['products', 'recipes'],
+      uploadsCollection: 'media',
+      generateTitle: ({ doc }) => `${doc?.name || doc?.title || ''} — Labaya Distribution`,
+      generateDescription: ({ doc }) => doc?.shortDescription || doc?.intro || '',
+    }),
+  ],
+})

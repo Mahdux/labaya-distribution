@@ -1,0 +1,42 @@
+import { z } from 'zod'
+
+const text = (max: number) => z.string().trim().max(max)
+const required = (max: number) => text(max).min(1)
+
+const common = {
+  locale: z.enum(['fr', 'ar']).default('fr'),
+  company: required(120),
+  contactName: required(100),
+  email: z.string().trim().toLowerCase().max(160).pipe(z.email()),
+  phone: text(40).optional(),
+  // Honeypot : un humain ne voit pas ce champ, un robot le remplit.
+  hp: z.string().max(0).optional(),
+  turnstileToken: text(2048).optional(),
+}
+
+export const quoteSchema = z.object({
+  ...common,
+  city: text(100).optional(),
+  activityType: z.enum(['foodservice', 'retail', 'wholesale', 'industry', 'other']).optional(),
+  items: z
+    .array(
+      z.object({
+        productId: z.number().int().positive().optional(),
+        productName: required(120),
+        quantity: text(60).optional(),
+      }),
+    )
+    .min(1)
+    .max(25),
+  message: text(2000).optional(),
+})
+
+export const partnershipSchema = z.object({
+  ...common,
+  website: text(200).optional(),
+  partnershipType: z.enum(['distribution', 'supplier', 'export', 'other']),
+  message: required(3000),
+})
+
+export type QuoteInput = z.infer<typeof quoteSchema>
+export type PartnershipInput = z.infer<typeof partnershipSchema>

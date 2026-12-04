@@ -1,0 +1,143 @@
+import 'server-only'
+
+import config from '@payload-config'
+import { getPayload } from 'payload'
+import { cache } from 'react'
+
+import type { Locale } from '@/i18n/routing'
+
+/**
+ * Accès aux données du site public.
+ * - `overrideAccess: false` : on applique les règles d'accès publiques (contenu publié uniquement).
+ * - `cache()` de React : une même requête n'est exécutée qu'une fois par rendu.
+ */
+const db = () => getPayload({ config })
+
+const publicQuery = { overrideAccess: false, draft: false } as const
+
+export const getSiteSettings = cache(async (locale: Locale) =>
+  (await db()).findGlobal({ slug: 'site-settings', locale, depth: 1, ...publicQuery }),
+)
+
+export const getCategories = cache(async (locale: Locale) => {
+  const res = await (await db()).find({
+    collection: 'categories',
+    locale,
+    depth: 1,
+    limit: 100,
+    sort: 'order',
+    ...publicQuery,
+  })
+  return res.docs
+})
+
+export const getCategoryBySlug = cache(async (slug: string, locale: Locale) => {
+  const res = await (await db()).find({
+    collection: 'categories',
+    where: { slug: { equals: slug } },
+    locale,
+    depth: 1,
+    limit: 1,
+    ...publicQuery,
+  })
+  return res.docs[0] ?? null
+})
+
+export const getProducts = cache(
+  async (locale: Locale, opts: { categoryId?: number; featured?: boolean; limit?: number } = {}) => {
+    const res = await (await db()).find({
+      collection: 'products',
+      where: {
+        ...(opts.categoryId ? { category: { equals: opts.categoryId } } : {}),
+        ...(opts.featured ? { featured: { equals: true } } : {}),
+      },
+      locale,
+      depth: 1,
+      limit: opts.limit ?? 200,
+      sort: 'name',
+      joins: false,
+      ...publicQuery,
+    })
+    return res.docs
+  },
+)
+
+export const getProductBySlug = cache(async (slug: string, locale: Locale) => {
+  const res = await (await db()).find({
+    collection: 'products',
+    where: { slug: { equals: slug } },
+    locale,
+    depth: 1,
+    limit: 1,
+    joins: false, // les recettes liées sont chargées à part (avec leurs images)
+    ...publicQuery,
+  })
+  return res.docs[0] ?? null
+})
+
+export const getRecipes = cache(
+  async (locale: Locale, opts: { featured?: boolean; limit?: number } = {}) => {
+    const res = await (await db()).find({
+      collection: 'recipes',
+      where: opts.featured ? { featured: { equals: true } } : {},
+      locale,
+      depth: 1,
+      limit: opts.limit ?? 100,
+      sort: '-createdAt',
+      ...publicQuery,
+    })
+    return res.docs
+  },
+)
+
+/** Recettes publiées qui utilisent un produit donné. */
+export const getRecipesForProduct = cache(async (productId: number, locale: Locale, limit = 6) => {
+  const res = await (await db()).find({
+    collection: 'recipes',
+    where: { relatedProducts: { contains: productId } },
+    locale,
+    depth: 1,
+    limit,
+    sort: '-createdAt',
+    ...publicQuery,
+  })
+  return res.docs
+})
+
+export const getRecipeBySlug = cache(async (slug: string, locale: Locale) => {
+  const res = await (await db()).find({
+    collection: 'recipes',
+    where: { slug: { equals: slug } },
+    locale,
+    depth: 2,
+    limit: 1,
+    ...publicQuery,
+  })
+  return res.docs[0] ?? null
+})
+
+/** Liste légère (id + nom) pour l'autocomplétion du formulaire de devis. */
+export const getProductOptions = cache(async (locale: Locale) => {
+  const res = await (await db()).find({
+    collection: 'products',
+    locale,
+    depth: 0,
+    limit: 500,
+    sort: 'name',
+    select: { name: true, slug: true },
+    ...publicQuery,
+  })
+  return res.docs.map((p) => ({ id: p.id, name: p.name, slug: p.slug }))
+})
+
+/** Slugs et dates de mise à jour, pour le sitemap. */
+export const getSitemapEntries = async () => {
+  const payload = await db()
+  const opts = { depth: 0, limit: 1000, select: { slug: true, updatedAt: true }, ...publicQuery } as const
+  const [products, recipes, categories] = await Promise.all([
+    payload.find({ collection: 'products', ...opts }),
+    payload.find({ collection: 'recipes', ...opts }),
+    payload.find({ collection: 'categories', ...opts }),
+  ])
+  return { products: products.docs, recipes: recipes.docs, categories: categories.docs }
+}
