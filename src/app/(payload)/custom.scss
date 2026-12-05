@@ -75,6 +75,11 @@
   --color-success-950: rgb(10, 31, 25);
 }
 
+/* Fond des pages en mode clair : gris très léger, pour que les cartes blanches se détachent. */
+html[data-theme='light'] {
+  --theme-bg: #f9fafb;
+}
+
 /* ---------- Boutons : vert Labaya, survol or ---------- */
 .btn--style-primary {
   --bg-color: var(--labaya-green);
