@@ -15,7 +15,8 @@
     "switchLocale": "Français",
     "switchLocaleLabel": "Lire le site en français",
     "skipToContent": "انتقل إلى المحتوى",
-    "quote": "اطلب عرض سعر"
+    "quote": "اطلب عرض سعر",
+    "mainNav": "القائمة الرئيسية"
   },
   "home": {
     "title": "فواكه وخضروات مجمدة في تونس",
@@ -151,7 +152,9 @@
   "footer": {
     "rights": "جميع الحقوق محفوظة.",
     "follow": "تابعونا",
-    "legal": "الإشعارات القانونية"
+    "legal": "الإشعارات القانونية",
+    "nav": "روابط الموقع",
+    "newTab": "(يفتح في نافذة جديدة)"
   },
   "notFound": {
     "title": "الصفحة غير موجودة",

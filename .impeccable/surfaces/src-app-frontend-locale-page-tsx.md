@@ -11,7 +11,7 @@ Mode : Persuade. Public : professionnels et particuliers à égalité. Actions :
 
 ## Direction contract
 
-seed: 49bd27b8c85dc826b67bc90d21d79d2f (degraded roll, no challengers)
+seed: none (roll dégradé, pas de réseau ; référence locale 561ba1bcbad3fca5) (degraded roll, no challengers)
 
 THESIS : la page d'accueil est le trajet du produit, récolte → surgélation à -18 °C → cuisine. Elle refuse le héros « titre + sous-titre + bouton » au-dessus d'une rangée de cartes.
 

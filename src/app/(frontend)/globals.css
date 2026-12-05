@@ -14,6 +14,7 @@
   --color-brand: #123d32; /* vert : titres, boutons primaires, fonds de marque */
   --color-brand-700: #0d2e25; /* survol et appui des boutons primaires */
   --color-gold: #ccaf75; /* beige : accent et texte sur vert, jamais en texte sur fond clair */
+  --color-gold-300: #d8bf8c; /* survol du bouton beige */
   --color-cream: #f9f6f0; /* ivoire : fond de page et sections */
   /* Texte et lignes */
   --color-ink: #1e2b27; /* texte courant */
@@ -130,7 +131,7 @@
 
   /* Menu déroulant (menu mobile) : grandit depuis son bouton, en haut à droite (à gauche en arabe). */
   .menu-pop {
-    transform-origin: top right;
+    transform-origin: top center;
     transition:
       opacity var(--duration-popover) var(--ease-out),
       transform var(--duration-popover) var(--ease-out);
@@ -142,7 +143,7 @@
   }
 
   [dir='rtl'] .menu-pop {
-    transform-origin: top left;
+    transform-origin: top center;
   }
 
   /* Mouvement réduit : fondu seul. */
@@ -165,11 +166,12 @@
   width: 2px;
   background: var(--color-gold);
   transform-origin: top;
-  animation: journey-draw 900ms cubic-bezier(0.23, 1, 0.32, 1) 150ms both;
+  animation: journey-draw 700ms cubic-bezier(0.23, 1, 0.32, 1) 150ms both;
 }
 @media (min-width: 64rem) {
   .journey::before {
-    inset-inline: 1.75rem 0;
+    inset-inline-start: 1.75rem;
+    inset-inline-end: calc((100% - 5rem) / 3 - 1.75rem);
     top: 1.75rem;
     bottom: auto;
     width: auto;
@@ -184,3 +186,36 @@
 @media (prefers-reduced-motion: reduce) {
   .journey::before { animation: none; }
 }
+
+/* Étapes révélées au passage de la ligne. */
+.journey-step { animation: step-in 250ms var(--ease-out) both; }
+.journey-step:nth-child(1) { animation-delay: 150ms; }
+.journey-step:nth-child(2) { animation-delay: 380ms; }
+.journey-step:nth-child(3) { animation-delay: 620ms; }
+@keyframes step-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes fade-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .journey::before { animation: fade-in 200ms both; }
+  .journey-step { animation-name: fade-in; }
+}
+
+/* Titres arabes : Cairo a besoin de plus d'interligne. */
+html[lang='ar'] :is(h1, h2, h3) { line-height: 1.4; }
+html[lang='fr'] h1 { letter-spacing: -0.025em; }
+html[lang='fr'] h3 { letter-spacing: -0.01em; }
+
+/* Contraste renforcé / transparence réduite. */
+@media (prefers-contrast: more) {
+  .text-white\/80, .text-white\/85 { color: #fff; }
+  .border-line { border-color: var(--color-control); }
+  header { background: var(--color-cream) !important; backdrop-filter: none !important; border-color: var(--color-brand) !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  header { background: var(--color-cream) !important; backdrop-filter: none !important; }
+}
+
+/* Anneau de focus lisible sur les fonds verts. */
+.bg-brand :focus-visible { outline-color: var(--color-gold); }
+
+/* Quand la page finit sur un bandeau vert, il rejoint le pied de page sans bande ivoire. */
+main:has(> section:last-child.bg-brand) + footer { margin-top: 0; }
