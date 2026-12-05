@@ -1,8 +1,8 @@
 @import 'tailwindcss';
 
 /*
- * Jetons de marque (tirés du logo). Le design viendra plus tard :
- * on centralise ici couleurs et typographie pour pouvoir tout changer d'un coup.
+ * Jetons du design system LaBaya (artifact « Labaya — Design System »).
+ * Les quatre couleurs de marque sont fournies ; les autres rôles sont des propositions [P].
  * Règle RTL : utiliser les classes logiques (ms-, me-, ps-, pe-, start-, end-, text-start)
  * et jamais ml-/mr-/pl-/pr-/left-/right-.
  * Mouvement : courbes et durées dans @theme (ease-out pour entrer/sortir, jamais ease-in ; < 300 ms).
@@ -10,13 +10,35 @@
  * @media (prefers-reduced-motion: reduce) qui garde fondu et couleur.
  */
 @theme {
-  --color-brand: #113d32;
-  --color-brand-700: #20453a;
-  --color-gold: #cbae75;
-  --color-cream: #faf7f0;
-  --color-ink: #1d2421;
+  /* Marque */
+  --color-brand: #123d32; /* vert : titres, boutons primaires, fonds de marque */
+  --color-brand-700: #0d2e25; /* survol et appui des boutons primaires */
+  --color-gold: #ccaf75; /* beige : accent et texte sur vert, jamais en texte sur fond clair */
+  --color-gold-300: #d8bf8c; /* survol du bouton beige */
+  --color-cream: #f9f6f0; /* ivoire : fond de page et sections */
+  /* Texte et lignes */
+  --color-ink: #1e2b27; /* texte courant */
+  --color-muted: #56635e; /* aide, légendes (6,3:1 sur blanc) */
+  --color-line: #ddd6c8; /* séparateurs décoratifs */
+  --color-control: #7c857f; /* contour des champs */
+  --color-sand: #eee9dd; /* fond neutre (emplacements photo, badges) */
+  /* États (toujours avec un texte) */
+  --color-error: #a32d22;
+  --color-success: #2f6b3f;
+  --color-warning: #80570a;
+  --color-focus: #1f6f8b;
 
-  --font-sans: var(--font-cairo), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Inter pour le latin, Cairo pour l'arabe (voir html[lang='ar'] plus bas) */
+  --font-sans: var(--font-inter), var(--font-cairo), Arial, sans-serif;
+  --font-arabic: var(--font-cairo), Tahoma, sans-serif;
+
+  /* Rayons : badges / boutons et champs / cartes et panneaux */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+
+  --shadow-card: 0 2px 8px rgb(18 61 50 / 0.08);
+  --shadow-card-hover: 0 8px 24px rgb(18 61 50 / 0.12);
 
   /* Mouvement (mêmes valeurs que le back-office) */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* entrées, sorties, retours au clic */
@@ -30,8 +52,35 @@
 @layer base {
   html {
     color: var(--color-ink);
-    background: #fff;
+    background: var(--color-cream);
     -webkit-text-size-adjust: 100%;
+    font-size: 100%;
+    line-height: 1.5;
+  }
+
+  /* Arabe : Cairo, un pas plus grand, interligne plus généreux, sans interlettrage. */
+  html[lang='ar'] body {
+    font-family: var(--font-arabic);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    letter-spacing: 0;
+  }
+
+  /* Titres : graisse forte, interligne serré, légèrement resserrés en grand (latin seulement). */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    line-height: 1.2;
+  }
+
+  html[lang='fr'] :is(h1, h2) {
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-brand);
   }
 
   /* Un nom très long sans espace (produit, recette) se coupe au lieu d'élargir la page sur téléphone. */
@@ -43,7 +92,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
 
@@ -82,7 +131,7 @@
 
   /* Menu déroulant (menu mobile) : grandit depuis son bouton, en haut à droite (à gauche en arabe). */
   .menu-pop {
-    transform-origin: top right;
+    transform-origin: top center;
     transition:
       opacity var(--duration-popover) var(--ease-out),
       transform var(--duration-popover) var(--ease-out);
@@ -94,7 +143,7 @@
   }
 
   [dir='rtl'] .menu-pop {
-    transform-origin: top left;
+    transform-origin: top center;
   }
 
   /* Mouvement réduit : fondu seul. */
@@ -106,3 +155,67 @@
     }
   }
 }
+
+/* Parcours du froid : ligne beige continue reliant les étapes, tracée une fois. */
+.journey::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 1.5rem;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  width: 2px;
+  background: var(--color-gold);
+  transform-origin: top;
+  animation: journey-draw 700ms cubic-bezier(0.23, 1, 0.32, 1) 150ms both;
+}
+@media (min-width: 64rem) {
+  .journey::before {
+    inset-inline-start: 1.75rem;
+    inset-inline-end: calc((100% - 5rem) / 3 - 1.75rem);
+    top: 1.75rem;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+    transform-origin: left;
+    animation-name: journey-draw-x;
+  }
+  [dir='rtl'] .journey::before { transform-origin: right; }
+}
+@keyframes journey-draw { from { transform: scaleY(0); } }
+@keyframes journey-draw-x { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .journey::before { animation: none; }
+}
+
+/* Étapes révélées au passage de la ligne. */
+.journey-step { animation: step-in 250ms var(--ease-out) both; }
+.journey-step:nth-child(1) { animation-delay: 150ms; }
+.journey-step:nth-child(2) { animation-delay: 380ms; }
+.journey-step:nth-child(3) { animation-delay: 620ms; }
+@keyframes step-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes fade-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .journey::before { animation: fade-in 200ms both; }
+  .journey-step { animation-name: fade-in; }
+}
+
+/* Titres arabes : Cairo a besoin de plus d'interligne. */
+html[lang='ar'] :is(h1, h2, h3) { line-height: 1.4; }
+html[lang='fr'] h1 { letter-spacing: -0.025em; }
+html[lang='fr'] h3 { letter-spacing: -0.01em; }
+
+/* Contraste renforcé / transparence réduite. */
+@media (prefers-contrast: more) {
+  .text-white\/80, .text-white\/85 { color: #fff; }
+  .border-line { border-color: var(--color-control); }
+  header { background: var(--color-cream) !important; backdrop-filter: none !important; border-color: var(--color-brand) !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  header { background: var(--color-cream) !important; backdrop-filter: none !important; }
+}
+
+/* Anneau de focus lisible sur les fonds verts. */
+.bg-brand :focus-visible { outline-color: var(--color-gold); }
+
+/* Quand la page finit sur un bandeau vert, il rejoint le pied de page sans bande ivoire. */
+main:has(> section:last-child.bg-brand) + footer { margin-top: 0; }
