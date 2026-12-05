@@ -10,12 +10,15 @@ Pour toute création ou modification d'interface (site public ou back-office) :
    - `impeccable:impeccable` (direction et qualité visuelle)
    - `ui-ux-pro-max` (règles UI/UX, accessibilité, mise en page)
    - Emil Kowalski : `emil-design-eng`, plus `review-animations` dès qu'il y a du mouvement
+   - `apple-design` (hiérarchie, typographie, retours au toucher, mouvement fluide, accessibilité)
 2. **Après chaque création ou modification**, lancer des agents de vérification en parallèle,
    chacun avec une seule skill, sur les fichiers modifiés :
    - agent **Impeccable** : `impeccable:impeccable-finish-reviewer` (et `impeccable:impeccable-motion-reviewer`
      s'il y a du mouvement)
    - agent **ui-ux-pro-max** : revue UI/UX et accessibilité (contraste, tailles, cibles tactiles, RTL)
    - agent **Emil Kowalski** : revue `emil-design-eng` + `review-animations`
+   - agent **Apple design** : revue `apple-design` (typographie, contraste, retours, mouvement, réglages
+     d'accessibilité : mouvement réduit, contraste renforcé)
 3. Corriger ce que les agents relèvent, puis seulement ensuite faire le commit et la PR.
    Résumer dans la PR ce que chaque agent a vérifié.
 
