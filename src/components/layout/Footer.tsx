@@ -35,11 +35,6 @@ export async function Footer({ locale }: { locale: Locale }) {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href="/espace-pro" className="hover:text-gold">
-                {tNav('pro')}
-              </Link>
-            </li>
           </ul>
         </nav>
 
