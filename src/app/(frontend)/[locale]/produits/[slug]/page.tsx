@@ -82,6 +82,16 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
   ].filter(([, v]) => Boolean(v))
   if (packaging.length > 0) specs.push([t('packaging'), packaging.join(' · ')])
   const hasSheet = specs.length > 0 || Boolean(datasheetUrl)
+
+  // « Tout savoir » : seules les rubriques remplies dans l'admin sont affichées.
+  const nutrition = (product.nutrition ?? []).filter((n) => n.nutrient && n.value)
+  const knowItems = [
+    { id: 'ingredients', title: t('ingredients'), text: product.ingredients },
+    { id: 'nutrition', title: t('nutrition'), text: null, rows: nutrition },
+    { id: 'provenance', title: t('provenance'), text: product.provenance },
+    { id: 'cooking', title: t('cooking'), text: product.cooking },
+    { id: 'storage-tips', title: t('storageTips'), text: product.storageTips },
+  ].filter((item) => item.text?.trim() || (item.rows && item.rows.length > 0))
   const crumbLink =
     'inline-flex min-h-11 items-center underline decoration-ink/30 underline-offset-4 transition-colors duration-150 hover:text-brand hover:decoration-brand'
 
@@ -134,6 +144,14 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
         </div>
 
         <div>
+          {category ? (
+            <Link
+              href={`/categories/${category.slug}`}
+              className="mb-2 inline-flex min-h-6 items-center text-sm font-semibold text-gold-700 underline-offset-4 transition-colors duration-150 hover:text-brand hover:underline"
+            >
+              {category.name}
+            </Link>
+          ) : null}
           <h1 className="text-balance text-3xl font-bold leading-[1.1] text-brand md:text-4xl ltr:tracking-[-0.01em] rtl:leading-tight">
             {product.name}
           </h1>
@@ -222,8 +240,61 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
         </div>
       </Container>
 
+      {knowItems.length > 0 ? (
+        <section aria-labelledby="know" className="border-y border-black/10 bg-cream">
+          <Container className="grid gap-8 py-12 md:py-16 lg:grid-cols-[1fr_2fr] lg:gap-16">
+            <h2 id="know" className="text-balance text-2xl font-bold text-brand md:text-3xl">
+              {t('knowTitle')}
+            </h2>
+            <div className="border-t border-black/15">
+              {knowItems.map((item) => (
+                <details key={item.id} className="faq group border-b border-black/15">
+                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-semibold text-brand [&::-webkit-details-marker]:hidden">
+                    {item.title}
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      className="faq-chevron size-5 shrink-0"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </summary>
+                  <div className="pb-6 leading-relaxed text-ink/80">
+                    {item.rows ? (
+                      <>
+                        <p className="text-sm text-ink/70">{t('nutritionPer')}</p>
+                        <dl className="mt-2">
+                          {item.rows.map((row) => (
+                            <div
+                              key={row.id ?? row.nutrient}
+                              className="flex justify-between gap-6 border-b border-black/10 py-2 last:border-b-0"
+                            >
+                              <dt>{row.nutrient}</dt>
+                              <dd className="text-end font-semibold text-ink">
+                                <bdi dir={textDir(row.value)}>{keepUnits(row.value)}</bdi>
+                              </dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </>
+                    ) : (
+                      <p className="max-w-prose whitespace-pre-line">{item.text}</p>
+                    )}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </Container>
+        </section>
+      ) : null}
+
       {recipes.length > 0 || similar.length > 0 ? (
-        <div className="border-t border-black/10">
+        <div className={knowItems.length > 0 ? undefined : 'border-t border-black/10'}>
           <Container
             className={`grid gap-12 py-12 ${recipes.length > 0 && similar.length > 0 ? 'lg:grid-cols-2' : ''}`}
           >

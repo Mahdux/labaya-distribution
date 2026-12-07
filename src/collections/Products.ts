@@ -98,6 +98,27 @@ export const Products: CollectionConfig = {
           ],
         },
         {
+          label: 'Tout savoir',
+          description:
+            'Section dépliante sur la fiche produit (fond beige). Une rubrique vide n’apparaît pas sur le site.',
+          fields: [
+            { name: 'ingredients', type: 'textarea', label: 'Ingrédients', localized: true },
+            {
+              name: 'nutrition',
+              type: 'array',
+              label: 'Valeurs nutritionnelles (pour 100 g)',
+              labels: { singular: 'valeur', plural: 'valeurs' },
+              fields: [
+                { name: 'nutrient', type: 'text', label: 'Élément (ex. Énergie)', localized: true, required: true },
+                { name: 'value', type: 'text', label: 'Valeur (ex. 32 kcal)', localized: true, required: true },
+              ],
+            },
+            { name: 'provenance', type: 'textarea', label: 'D’où vient ce produit ?', localized: true },
+            { name: 'cooking', type: 'textarea', label: 'Cuisson', localized: true },
+            { name: 'storageTips', type: 'textarea', label: 'Conservation (conseils)', localized: true },
+          ],
+        },
+        {
           label: 'Recettes liées',
           fields: [
             {

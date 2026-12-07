@@ -181,6 +181,17 @@ export interface Product {
   storage?: string | null;
   shelfLife?: string | null;
   datasheet?: (number | null) | Media;
+  ingredients?: string | null;
+  nutrition?:
+    | {
+        nutrient: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  provenance?: string | null;
+  cooking?: string | null;
+  storageTips?: string | null;
   /**
    * Rempli automatiquement depuis les recettes.
    */
@@ -510,6 +521,17 @@ export interface ProductsSelect<T extends boolean = true> {
   storage?: T;
   shelfLife?: T;
   datasheet?: T;
+  ingredients?: T;
+  nutrition?:
+    | T
+    | {
+        nutrient?: T;
+        value?: T;
+        id?: T;
+      };
+  provenance?: T;
+  cooking?: T;
+  storageTips?: T;
   recipes?: T;
   meta?:
     | T
