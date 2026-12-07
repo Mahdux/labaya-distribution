@@ -20,6 +20,8 @@ export const revalidate = 3600
 
 // Valeurs techniques (« -18 °C », « 12 mois ») : forcées en LTR si elles ne contiennent pas d'arabe.
 const textDir = (value: unknown) => (/[\u0600-\u06FF]/.test(String(value)) ? 'rtl' : 'ltr')
+// « 10 kg », « 24 mois » : le nombre ne se sépare jamais de son unité en fin de ligne.
+const keepUnits = (value: unknown) => String(value).replace(/(\d) (?=\S)/g, '$1\u00a0')
 
 // Aucune page générée au build (pas de base pendant le build Docker) : chaque page est
 // rendue à sa première visite puis mise en cache (ISR), et rafraîchie par les hooks Payload.
@@ -126,7 +128,11 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
       </Container>
 
       <Container className="grid gap-10 pb-12 pt-4 md:grid-cols-2 md:gap-12">
-        <ProductGallery images={gallery} />
+        {/* Fixe au défilement seulement si l'écran est assez haut pour montrer galerie et miniatures ;
+            décalage = en-tête (64 px + 1 px de trait) + 16 px. */}
+        <div className="md:self-start [@media(min-width:768px)_and_(min-height:640px)]:sticky [@media(min-width:768px)_and_(min-height:640px)]:top-[81px]">
+          <ProductGallery images={gallery} />
+        </div>
 
         <div>
           <h1 className="text-balance text-3xl font-bold leading-[1.1] text-brand md:text-4xl ltr:tracking-[-0.01em] rtl:leading-tight">
@@ -144,11 +150,11 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
                   {specs.map(([label, value]) => (
                     <div
                       key={label}
-                      className="flex justify-between gap-6 border-b border-black/10 py-3"
+                      className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-6 border-b border-black/10 py-3"
                     >
-                      <dt className="text-ink/70">{label}</dt>
-                      <dd className="text-end font-semibold">
-                        <bdi dir={textDir(value)}>{value}</bdi>
+                      <dt className="hyphens-auto text-ink/70 wrap-break-word">{label}</dt>
+                      <dd className="font-semibold">
+                        <bdi dir={textDir(value)}>{keepUnits(value)}</bdi>
                       </dd>
                     </div>
                   ))}
@@ -233,34 +239,36 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
       ) : null}
 
       {recipes.length > 0 || similar.length > 0 ? (
-        <Container
-          className={`grid gap-12 py-12 ${recipes.length > 0 && similar.length > 0 ? 'lg:grid-cols-2' : ''}`}
-        >
-          {recipes.length > 0 ? (
-            <section aria-labelledby="recipes">
-              <h2 id="recipes" className="mb-6 text-2xl font-bold text-brand">
-                {t('relatedRecipes')}
-              </h2>
-              <Cards wide={similar.length === 0}>
-                {recipes.map((r) => (
-                  <RecipeCard key={r.id} recipe={r} />
-                ))}
-              </Cards>
-            </section>
-          ) : null}
-          {similar.length > 0 ? (
-            <section aria-labelledby="similar">
-              <h2 id="similar" className="mb-6 text-2xl font-bold text-brand">
-                {t('similar')}
-              </h2>
-              <Cards wide={recipes.length === 0}>
-                {similar.map((p) => (
-                  <ProductCard key={p.id} product={p} />
-                ))}
-              </Cards>
-            </section>
-          ) : null}
-        </Container>
+        <div className={product.description ? undefined : 'border-t border-black/10'}>
+          <Container
+            className={`grid gap-12 py-12 ${recipes.length > 0 && similar.length > 0 ? 'lg:grid-cols-2' : ''}`}
+          >
+            {recipes.length > 0 ? (
+              <section aria-labelledby="recipes">
+                <h2 id="recipes" className="mb-6 text-2xl font-bold text-brand">
+                  {t('relatedRecipes')}
+                </h2>
+                <Cards wide={similar.length === 0}>
+                  {recipes.map((r) => (
+                    <RecipeCard key={r.id} recipe={r} />
+                  ))}
+                </Cards>
+              </section>
+            ) : null}
+            {similar.length > 0 ? (
+              <section aria-labelledby="similar">
+                <h2 id="similar" className="mb-6 text-2xl font-bold text-brand">
+                  {t('similar')}
+                </h2>
+                <Cards wide={recipes.length === 0}>
+                  {similar.map((p) => (
+                    <ProductCard key={p.id} product={p} />
+                  ))}
+                </Cards>
+              </section>
+            ) : null}
+          </Container>
+        </div>
       ) : null}
     </article>
   )
