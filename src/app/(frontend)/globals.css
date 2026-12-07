@@ -42,9 +42,14 @@
     overflow-wrap: anywhere;
   }
 
+  /* Contour de focus vert (12:1 sur blanc) ; or sur les fonds verts (pied de page), où il contraste. */
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--color-brand);
     outline-offset: 2px;
+  }
+
+  .bg-brand :focus-visible {
+    outline-color: var(--color-gold);
   }
 
   /*
@@ -104,5 +109,20 @@
         transform: none;
       }
     }
+  }
+}
+
+/*
+ * « Contraste renforcé » demandé par le système : textes estompés en encre pleine,
+ * traits de séparation nettement plus visibles. Hors couche : passe devant les utilitaires.
+ */
+@media (prefers-contrast: more) {
+  [class*='text-ink/'] {
+    color: var(--color-ink);
+  }
+
+  [class*='border-black/'],
+  [class*='divide-black/'] > * + * {
+    border-color: rgb(0 0 0 / 0.45);
   }
 }

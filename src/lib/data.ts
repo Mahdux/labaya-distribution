@@ -75,6 +75,23 @@ export const getProductBySlug = cache(async (slug: string, locale: Locale) => {
   return res.docs[0] ?? null
 })
 
+/** Autres produits publiés de la même catégorie (pour « Produits similaires »). */
+export const getSimilarProducts = cache(
+  async (categoryId: number, excludeId: number, locale: Locale, limit = 3) => {
+    const res = await (await db()).find({
+      collection: 'products',
+      where: { and: [{ category: { equals: categoryId } }, { id: { not_equals: excludeId } }] },
+      locale,
+      depth: 1,
+      limit,
+      sort: 'name',
+      joins: false,
+      ...publicQuery,
+    })
+    return res.docs
+  },
+)
+
 export const getRecipes = cache(
   async (locale: Locale, opts: { featured?: boolean; limit?: number } = {}) => {
     const res = await (await db()).find({
