@@ -184,8 +184,8 @@ export interface Product {
   ingredients?: string | null;
   nutrition?:
     | {
-        nutrient: string;
-        value: string;
+        nutrient?: string | null;
+        value?: string | null;
         id?: string | null;
       }[]
     | null;

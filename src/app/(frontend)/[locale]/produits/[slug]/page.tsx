@@ -147,7 +147,7 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
           {category ? (
             <Link
               href={`/categories/${category.slug}`}
-              className="mb-2 inline-flex min-h-6 items-center text-sm font-semibold text-gold-700 underline-offset-4 transition-colors duration-150 hover:text-brand hover:underline"
+              className="-mb-0.5 -mt-2.5 inline-flex min-h-11 items-center text-sm font-semibold text-gold-700 underline-offset-4 transition-colors duration-150 hover:text-brand hover:underline"
             >
               {category.name}
             </Link>
@@ -243,14 +243,17 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
       {knowItems.length > 0 ? (
         <section aria-labelledby="know" className="border-y border-black/10 bg-cream">
           <Container className="grid gap-8 py-12 md:py-16 lg:grid-cols-[1fr_2fr] lg:gap-16">
-            <h2 id="know" className="text-balance text-2xl font-bold text-brand md:text-3xl">
+            <h2
+              id="know"
+              className="text-balance text-2xl font-bold leading-tight text-brand md:text-3xl lg:sticky lg:top-[97px] lg:self-start ltr:tracking-[-0.01em]"
+            >
               {t('knowTitle')}
             </h2>
             <div className="border-t border-black/15">
               {knowItems.map((item) => (
                 <details key={item.id} className="faq group border-b border-black/15">
-                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-semibold text-brand [&::-webkit-details-marker]:hidden">
-                    {item.title}
+                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-4 text-brand transition-[color,opacity] duration-150 hover:text-gold-700 active:opacity-70 [&::-webkit-details-marker]:hidden">
+                    <h3 className="text-lg font-semibold">{item.title}</h3>
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 24 24"
@@ -274,8 +277,10 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
                               key={row.id ?? row.nutrient}
                               className="flex justify-between gap-6 border-b border-black/10 py-2 last:border-b-0"
                             >
-                              <dt>{row.nutrient}</dt>
-                              <dd className="text-end font-semibold text-ink">
+                              <dt>
+                                <bdi dir={textDir(row.nutrient)}>{row.nutrient}</bdi>
+                              </dt>
+                              <dd className="text-end font-semibold tabular-nums text-ink">
                                 <bdi dir={textDir(row.value)}>{keepUnits(row.value)}</bdi>
                               </dd>
                             </div>
@@ -283,7 +288,9 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
                         </dl>
                       </>
                     ) : (
-                      <p className="max-w-prose whitespace-pre-line">{item.text}</p>
+                      <p dir={textDir(item.text)} className="max-w-prose whitespace-pre-line">
+                        {item.text}
+                      </p>
                     )}
                   </div>
                 </details>

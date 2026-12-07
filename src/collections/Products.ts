@@ -109,8 +109,9 @@ export const Products: CollectionConfig = {
               label: 'Valeurs nutritionnelles (pour 100 g)',
               labels: { singular: 'valeur', plural: 'valeurs' },
               fields: [
-                { name: 'nutrient', type: 'text', label: 'Élément (ex. Énergie)', localized: true, required: true },
-                { name: 'value', type: 'text', label: 'Valeur (ex. 32 kcal)', localized: true, required: true },
+                { name: 'nutrient', type: 'text', label: 'Élément (ex. Énergie)', localized: true },
+                // Même chiffre dans les deux langues : saisi une seule fois.
+                { name: 'value', type: 'text', label: 'Valeur (ex. 32 kcal)' },
               ],
             },
             { name: 'provenance', type: 'textarea', label: 'D’où vient ce produit ?', localized: true },
