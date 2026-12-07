@@ -13,6 +13,7 @@
   --color-brand: #113d32;
   --color-brand-700: #20453a;
   --color-gold: #cbae75;
+  --color-gold-700: #8a6a2f; /* or foncé : texte sur fond clair (5:1 sur blanc) ; l'or clair y est illisible */
   --color-cream: #faf7f0;
   --color-ink: #1d2421;
 
@@ -95,6 +96,21 @@
     @starting-style {
       opacity: 0;
       transform: scale(0.95);
+    }
+  }
+
+  /* Rubriques dépliantes (« Tout savoir ») : la flèche pivote à l'ouverture, rien d'autre ne bouge. */
+  .faq-chevron {
+    transition: transform var(--duration-popover) var(--ease-out);
+  }
+
+  .faq[open] .faq-chevron {
+    transform: rotate(180deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-chevron {
+      transition: none;
     }
   }
 

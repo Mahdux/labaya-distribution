@@ -47,7 +47,14 @@
     "consumerText": "Vous cherchez ce produit près de chez vous ? Écrivez-nous, nous vous indiquerons où le trouver.",
     "contactUs": "Nous contacter",
     "similar": "Dans la même catégorie",
-    "viewImage": "Image {n} sur {total}"
+    "viewImage": "Image {n} sur {total}",
+    "knowTitle": "Tout savoir sur ce produit",
+    "ingredients": "Ingrédients",
+    "nutrition": "Valeurs nutritionnelles",
+    "nutritionPer": "Pour 100 g",
+    "provenance": "D'où vient ce produit ?",
+    "cooking": "Cuisson",
+    "storageTips": "Conservation"
   },
   "recipes": {
     "title": "Recettes",
