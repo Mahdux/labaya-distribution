@@ -128,7 +128,9 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
       </Container>
 
       <Container className="grid gap-10 pb-12 pt-4 md:grid-cols-2 md:gap-12">
-        <div className="md:sticky md:top-20 md:self-start">
+        {/* Fixe au défilement seulement si l'écran est assez haut pour montrer galerie et miniatures ;
+            décalage = en-tête (64 px + 1 px de trait) + 16 px. */}
+        <div className="md:self-start [@media(min-width:768px)_and_(min-height:640px)]:sticky [@media(min-width:768px)_and_(min-height:640px)]:top-[81px]">
           <ProductGallery images={gallery} />
         </div>
 
@@ -150,7 +152,7 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
                       key={label}
                       className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-6 border-b border-black/10 py-3"
                     >
-                      <dt className="text-ink/70">{label}</dt>
+                      <dt className="hyphens-auto text-ink/70 wrap-break-word">{label}</dt>
                       <dd className="font-semibold">
                         <bdi dir={textDir(value)}>{keepUnits(value)}</bdi>
                       </dd>
