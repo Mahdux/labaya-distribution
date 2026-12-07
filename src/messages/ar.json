@@ -39,7 +39,16 @@
     "datasheet": "تحميل البطاقة التقنية",
     "relatedRecipes": "وصفات بهذا المنتج",
     "requestQuote": "اطلب عرض سعر",
-    "technicalSheet": "البطاقة التقنية"
+    "technicalSheet": "البطاقة التقنية",
+    "breadcrumb": "مسار التنقل",
+    "proTitle": "المهنيون",
+    "proText": "مطاعم، موزعون، صناعيون: احصلوا على عرض سعر لهذا المنتج.",
+    "consumerTitle": "الأفراد",
+    "consumerText": "تبحثون عن هذا المنتج قرب منزلكم؟ راسلونا وسندلّكم على مكان توفره.",
+    "contactUs": "اتصلوا بنا",
+    "description": "الوصف",
+    "similar": "من نفس الفئة",
+    "viewImage": "عرض الصورة"
   },
   "recipes": {
     "title": "الوصفات",

@@ -39,7 +39,16 @@
     "datasheet": "Télécharger la fiche technique",
     "relatedRecipes": "Recettes avec ce produit",
     "requestQuote": "Demander un devis",
-    "technicalSheet": "Fiche technique"
+    "technicalSheet": "Fiche technique",
+    "breadcrumb": "Fil d'Ariane",
+    "proTitle": "Professionnels",
+    "proText": "Restaurants, distributeurs, industriels : recevez un devis pour ce produit.",
+    "consumerTitle": "Particuliers",
+    "consumerText": "Vous cherchez ce produit près de chez vous ? Écrivez-nous, nous vous indiquerons où le trouver.",
+    "contactUs": "Nous contacter",
+    "description": "Description",
+    "similar": "Dans la même catégorie",
+    "viewImage": "Afficher l'image"
   },
   "recipes": {
     "title": "Recettes",
