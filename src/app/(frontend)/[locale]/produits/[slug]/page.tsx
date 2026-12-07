@@ -1,4 +1,3 @@
-import { RichText } from '@payloadcms/richtext-lexical/react'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { getTranslations } from 'next-intl/server'
@@ -150,10 +149,10 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
                   {specs.map(([label, value]) => (
                     <div
                       key={label}
-                      className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-6 border-b border-black/10 py-3"
+                      className="flex justify-between gap-6 border-b border-black/10 py-3"
                     >
                       <dt className="hyphens-auto text-ink/70 wrap-break-word">{label}</dt>
-                      <dd className="font-semibold">
+                      <dd className="text-end font-semibold">
                         <bdi dir={textDir(value)}>{keepUnits(value)}</bdi>
                       </dd>
                     </div>
@@ -223,23 +222,8 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
         </div>
       </Container>
 
-      {product.description ? (
-        <div className="border-y border-black/10 bg-cream">
-          <Container className="py-12">
-            <section aria-labelledby="description">
-              <h2 id="description" className="text-2xl font-bold text-brand">
-                {t('description')}
-              </h2>
-              <div className="mt-4 max-w-prose leading-relaxed text-ink/85 [&_li]:mt-1 [&_ol]:list-decimal [&_ol]:ps-5 [&_p+p]:mt-4 [&_ul]:list-disc [&_ul]:ps-5">
-                <RichText data={product.description} />
-              </div>
-            </section>
-          </Container>
-        </div>
-      ) : null}
-
       {recipes.length > 0 || similar.length > 0 ? (
-        <div className={product.description ? undefined : 'border-t border-black/10'}>
+        <div className="border-t border-black/10">
           <Container
             className={`grid gap-12 py-12 ${recipes.length > 0 && similar.length > 0 ? 'lg:grid-cols-2' : ''}`}
           >
