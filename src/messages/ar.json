@@ -48,7 +48,7 @@
     "contactUs": "اتصلوا بنا",
     "description": "الوصف",
     "similar": "من نفس الفئة",
-    "viewImage": "عرض الصورة"
+    "viewImage": "الصورة {n} من {total}"
   },
   "recipes": {
     "title": "الوصفات",

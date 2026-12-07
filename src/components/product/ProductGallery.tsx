@@ -3,30 +3,32 @@
 import Image from 'next/image'
 import { useState } from 'react'
 
-export type GalleryImage = { src: string; thumb: string; alt: string }
+export type GalleryImage = { src: string; thumb: string; alt: string; label: string }
 
 /**
  * Galerie de la fiche produit : une grande image et, s'il y en a plusieurs, des miniatures.
- * Le changement d'image est instantané (action répétée, aucune animation à attendre).
+ * Toutes les grandes images sont chargées et empilées : le changement est instantané
+ * (action répétée, aucune animation) et sans cadre vide pendant le chargement.
  */
-export function ProductGallery({ images, thumbLabel }: { images: GalleryImage[]; thumbLabel: string }) {
+export function ProductGallery({ images }: { images: GalleryImage[] }) {
   const [active, setActive] = useState(0)
-  const current = images[active]
 
   return (
     <div>
       <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-cream">
-        {current ? (
+        {images.map((img, i) => (
           <Image
-            key={current.src}
-            src={current.src}
-            alt={current.alt}
+            key={img.src}
+            src={img.src}
+            alt={img.alt}
             fill
-            priority={active === 0}
+            priority={i === 0}
+            loading={i === 0 ? undefined : 'eager'}
             sizes="(min-width: 768px) 50vw, 100vw"
-            className="object-cover"
+            aria-hidden={i !== active}
+            className={`object-cover ${i === active ? '' : 'invisible'}`}
           />
-        ) : null}
+        ))}
       </div>
 
       {images.length > 1 ? (
@@ -37,10 +39,8 @@ export function ProductGallery({ images, thumbLabel }: { images: GalleryImage[];
                 type="button"
                 onClick={() => setActive(i)}
                 aria-pressed={i === active}
-                aria-label={`${thumbLabel} ${i + 1}`}
-                className={`btn relative block size-16 overflow-hidden rounded bg-cream outline-offset-2 ${
-                  i === active ? 'ring-2 ring-brand ring-offset-2' : 'opacity-80 hover:opacity-100'
-                }`}
+                aria-label={img.label}
+                className="btn relative block size-16 overflow-hidden rounded bg-cream focus-visible:outline-offset-4 aria-pressed:ring-2 aria-pressed:ring-brand aria-pressed:ring-offset-2 forced-colors:aria-pressed:outline forced-colors:aria-pressed:outline-2 forced-colors:aria-pressed:outline-offset-2 forced-colors:aria-pressed:outline-[Highlight]"
               >
                 <Image src={img.thumb} alt="" fill sizes="64px" className="object-cover" />
               </button>

@@ -1,5 +1,6 @@
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 
@@ -61,9 +62,16 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
     const media = asMedia(value)
     const src = mediaUrl(value, 'hero')
     if (media && src && !gallery.some((g) => g.src === src)) {
-      gallery.push({ src, thumb: mediaUrl(value, 'thumbnail') ?? src, alt: media.alt ?? product.name })
+      gallery.push({
+        src,
+        thumb: mediaUrl(value, 'thumbnail') ?? src,
+        alt: media.alt ?? product.name,
+        label: '',
+      })
     }
   }
+  for (const [i, g] of gallery.entries())
+    g.label = t('viewImage', { n: i + 1, total: gallery.length })
 
   const packaging = [...new Set((product.packaging ?? []).map((p) => p.label).filter(Boolean))]
   const specs = [
@@ -71,7 +79,10 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
     [t('storage'), product.storage],
     [t('shelfLife'), product.shelfLife],
   ].filter(([, v]) => Boolean(v))
-  const hasSheet = specs.length > 0 || packaging.length > 0 || Boolean(datasheetUrl)
+  if (packaging.length > 0) specs.push([t('packaging'), packaging.join(' · ')])
+  const hasSheet = specs.length > 0 || Boolean(datasheetUrl)
+  const crumbLink =
+    'inline-flex min-h-11 items-center underline decoration-ink/30 underline-offset-4 transition-colors duration-150 hover:text-brand hover:decoration-brand'
 
   return (
     <article>
@@ -88,11 +99,11 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
         })}
       />
 
-      <Container className="pt-6">
+      <Container className="pt-4">
         <nav aria-label={t('breadcrumb')}>
           <ol className="flex flex-wrap items-center gap-x-2 text-sm text-ink/70">
             <li>
-              <Link href="/produits" className="underline-offset-4 hover:text-brand hover:underline">
+              <Link href="/produits" className={crumbLink}>
                 {tNav('products')}
               </Link>
             </li>
@@ -100,10 +111,7 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
               <>
                 <li aria-hidden="true">/</li>
                 <li>
-                  <Link
-                    href={`/categories/${category.slug}`}
-                    className="underline-offset-4 hover:text-brand hover:underline"
-                  >
+                  <Link href={`/categories/${category.slug}`} className={crumbLink}>
                     {category.name}
                   </Link>
                 </li>
@@ -117,52 +125,86 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
         </nav>
       </Container>
 
-      <Container className="grid gap-10 py-8 md:grid-cols-2 md:gap-12">
-        <ProductGallery images={gallery} thumbLabel={t('viewImage')} />
+      <Container className="grid gap-10 pb-12 pt-4 md:grid-cols-2 md:gap-12">
+        <ProductGallery images={gallery} />
 
         <div>
-          <h1 className="text-balance text-3xl font-bold leading-tight text-brand md:text-4xl">{product.name}</h1>
+          <h1 className="text-balance text-3xl font-bold leading-[1.1] text-brand md:text-4xl ltr:tracking-[-0.01em] rtl:leading-tight">
+            {product.name}
+          </h1>
           <p className="mt-4 max-w-prose text-lg text-ink/80">{product.shortDescription}</p>
 
-          {packaging.length > 0 ? (
-            <section aria-labelledby="packaging" className="mt-6">
-              <h2 id="packaging" className="text-sm font-semibold text-ink/70">
-                {t('packaging')}
+          {hasSheet ? (
+            <section aria-labelledby="sheet" className="mt-8">
+              <h2 id="sheet" className="text-lg font-bold text-brand">
+                {t('technicalSheet')}
               </h2>
-              <ul className="mt-2 flex flex-wrap gap-2">
-                {packaging.map((label) => (
-                  <li key={label} dir="auto" className="rounded border border-brand/20 bg-white px-3 py-1.5 text-sm text-brand">
-                    {label}
-                  </li>
-                ))}
-              </ul>
+              {specs.length > 0 ? (
+                <dl className="mt-3 border-t border-black/10">
+                  {specs.map(([label, value]) => (
+                    <div
+                      key={label}
+                      className="flex justify-between gap-6 border-b border-black/10 py-3"
+                    >
+                      <dt className="text-ink/70">{label}</dt>
+                      <dd className="text-end font-semibold">
+                        <bdi dir={textDir(value)}>{value}</bdi>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : null}
+              {datasheetUrl ? (
+                <a
+                  href={datasheetUrl}
+                  download
+                  className="btn mt-4 inline-flex min-h-12 items-center gap-2 rounded border border-brand px-5 font-semibold text-brand hover:bg-brand/5"
+                >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    className="size-5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14" />
+                  </svg>
+                  {t('datasheet')}
+                </a>
+              ) : null}
             </section>
           ) : null}
 
-          <div className="mt-8 divide-y divide-black/10 rounded-lg border border-black/10">
-            <section aria-labelledby="for-pro" className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="@container mt-8 divide-y divide-black/10 rounded-lg border border-black/10">
+            <section
+              aria-labelledby="for-pro"
+              className="flex flex-col gap-4 p-5 @md:flex-row @md:items-center @md:justify-between"
+            >
               <div>
                 <h2 id="for-pro" className="font-bold text-brand">
                   {t('proTitle')}
                 </h2>
-                <p className="mt-1 text-sm text-ink/70">{t('proText')}</p>
+                <p className="mt-1 text-sm leading-6 text-ink/70">{t('proText')}</p>
               </div>
               <Link
                 href={{ pathname: '/espace-pro/devis', query: { produit: product.slug } }}
-                className="btn inline-flex min-h-12 shrink-0 items-center justify-center rounded bg-brand px-5 font-semibold text-white hover:bg-brand-700"
+                className="btn inline-flex min-h-12 shrink-0 items-center justify-center rounded border border-transparent bg-brand px-5 font-semibold text-white hover:bg-brand-700"
               >
                 {t('requestQuote')}
               </Link>
             </section>
             <section
               aria-labelledby="for-consumer"
-              className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-4 p-5 @md:flex-row @md:items-center @md:justify-between"
             >
               <div>
                 <h2 id="for-consumer" className="font-bold text-brand">
                   {t('consumerTitle')}
                 </h2>
-                <p className="mt-1 text-sm text-ink/70">{t('consumerText')}</p>
+                <p className="mt-1 text-sm leading-6 text-ink/70">{t('consumerText')}</p>
               </div>
               <Link
                 href="/contact"
@@ -175,84 +217,60 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
         </div>
       </Container>
 
-      {product.description || hasSheet ? (
-        <div className="border-y border-black/5 bg-cream">
-          <Container
-            className={`grid gap-10 py-12 ${product.description && hasSheet ? 'md:grid-cols-[3fr_2fr] md:gap-16' : ''}`}
-          >
-            {product.description ? (
-              <section aria-labelledby="description">
-                <h2 id="description" className="text-2xl font-bold text-brand">
-                  {t('description')}
-                </h2>
-                <div className="mt-4 max-w-prose leading-relaxed text-ink/85 [&_li]:mt-1 [&_ol]:list-decimal [&_ol]:ps-5 [&_p+p]:mt-4 [&_ul]:list-disc [&_ul]:ps-5">
-                  <RichText data={product.description} />
-                </div>
-              </section>
-            ) : null}
-
-            {hasSheet ? (
-              <section aria-labelledby="sheet" className="max-w-xl">
-                <h2 id="sheet" className="text-2xl font-bold text-brand">
-                  {t('technicalSheet')}
-                </h2>
-                <dl className="mt-4 rounded-lg border border-black/10 bg-white">
-                  {specs.map(([label, value]) => (
-                    <div key={label} className="flex justify-between gap-6 border-b border-black/10 px-4 py-3 last:border-b-0">
-                      <dt className="text-ink/70">{label}</dt>
-                      <dd className="text-end font-semibold">
-                        <bdi dir={textDir(value)}>{value}</bdi>
-                      </dd>
-                    </div>
-                  ))}
-                  {packaging.length > 0 ? (
-                    <div className="flex justify-between gap-6 px-4 py-3">
-                      <dt className="text-ink/70">{t('packaging')}</dt>
-                      <dd className="text-end font-semibold">
-                        <bdi dir="auto">{packaging.join(' · ')}</bdi>
-                      </dd>
-                    </div>
-                  ) : null}
-                </dl>
-                {datasheetUrl ? (
-                  <a
-                    href={datasheetUrl}
-                    download
-                    className="btn mt-4 inline-flex min-h-12 items-center gap-2 rounded border border-brand bg-white px-5 font-semibold text-brand hover:bg-brand/5"
-                  >
-                    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14" />
-                    </svg>
-                    {t('datasheet')}
-                  </a>
-                ) : null}
-              </section>
-            ) : null}
+      {product.description ? (
+        <div className="border-y border-black/10 bg-cream">
+          <Container className="py-12">
+            <section aria-labelledby="description">
+              <h2 id="description" className="text-2xl font-bold text-brand">
+                {t('description')}
+              </h2>
+              <div className="mt-4 max-w-prose leading-relaxed text-ink/85 [&_li]:mt-1 [&_ol]:list-decimal [&_ol]:ps-5 [&_p+p]:mt-4 [&_ul]:list-disc [&_ul]:ps-5">
+                <RichText data={product.description} />
+              </div>
+            </section>
           </Container>
         </div>
       ) : null}
 
-      {recipes.length > 0 ? (
-        <Container className="py-12">
-          <h2 className="mb-6 text-2xl font-bold text-brand">{t('relatedRecipes')}</h2>
-          <CardGrid>
-            {recipes.map((r) => (
-              <RecipeCard key={r.id} recipe={r} />
-            ))}
-          </CardGrid>
-        </Container>
-      ) : null}
-
-      {similar.length > 0 ? (
-        <Container className={recipes.length > 0 ? 'pb-16' : 'py-12 pb-16'}>
-          <h2 className="mb-6 text-2xl font-bold text-brand">{t('similar')}</h2>
-          <CardGrid>
-            {similar.map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
-          </CardGrid>
+      {recipes.length > 0 || similar.length > 0 ? (
+        <Container
+          className={`grid gap-12 py-12 ${recipes.length > 0 && similar.length > 0 ? 'lg:grid-cols-2' : ''}`}
+        >
+          {recipes.length > 0 ? (
+            <section aria-labelledby="recipes">
+              <h2 id="recipes" className="mb-6 text-2xl font-bold text-brand">
+                {t('relatedRecipes')}
+              </h2>
+              <Cards wide={similar.length === 0}>
+                {recipes.map((r) => (
+                  <RecipeCard key={r.id} recipe={r} />
+                ))}
+              </Cards>
+            </section>
+          ) : null}
+          {similar.length > 0 ? (
+            <section aria-labelledby="similar">
+              <h2 id="similar" className="mb-6 text-2xl font-bold text-brand">
+                {t('similar')}
+              </h2>
+              <Cards wide={recipes.length === 0}>
+                {similar.map((p) => (
+                  <ProductCard key={p.id} product={p} />
+                ))}
+              </Cards>
+            </section>
+          ) : null}
         </Container>
       ) : null}
     </article>
+  )
+}
+
+/** Grille de cartes : pleine largeur (3 colonnes) quand la section est seule, sinon 2 colonnes. */
+function Cards({ wide, children }: { wide: boolean; children: ReactNode }) {
+  return wide ? (
+    <CardGrid>{children}</CardGrid>
+  ) : (
+    <div className="grid gap-6 sm:grid-cols-2">{children}</div>
   )
 }

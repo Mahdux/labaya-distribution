@@ -48,7 +48,7 @@
     "contactUs": "Nous contacter",
     "description": "Description",
     "similar": "Dans la même catégorie",
-    "viewImage": "Afficher l'image"
+    "viewImage": "Image {n} sur {total}"
   },
   "recipes": {
     "title": "Recettes",
