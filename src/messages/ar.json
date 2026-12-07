@@ -47,7 +47,14 @@
     "consumerText": "تبحثون عن هذا المنتج قرب منزلكم؟ راسلونا وسندلّكم على مكان توفره.",
     "contactUs": "اتصلوا بنا",
     "similar": "من نفس الفئة",
-    "viewImage": "الصورة {n} من {total}"
+    "viewImage": "الصورة {n} من {total}",
+    "knowTitle": "كل ما تريد معرفته عن هذا المنتج",
+    "ingredients": "المكونات",
+    "nutrition": "القيم الغذائية",
+    "nutritionPer": "لكل 100 غ",
+    "provenance": "من أين يأتي هذا المنتج؟",
+    "cooking": "الطهي",
+    "storageTips": "الحفظ"
   },
   "recipes": {
     "title": "الوصفات",
