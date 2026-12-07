@@ -51,12 +51,19 @@ export const Products: CollectionConfig = {
             {
               name: 'shortDescription',
               type: 'textarea',
-              label: 'Description courte',
+              label: 'Description produit',
               localized: true,
               required: true,
               maxLength: 240,
             },
-            { name: 'description', type: 'richText', label: 'Description complète', localized: true },
+            {
+              name: 'description',
+              type: 'richText',
+              label: 'Description complète',
+              localized: true,
+              // Plus affichée sur le site : masquée dans l'admin, les textes déjà saisis sont conservés.
+              admin: { hidden: true },
+            },
             { name: 'image', type: 'upload', relationTo: 'media', label: 'Image principale', required: true },
             {
               name: 'gallery',
