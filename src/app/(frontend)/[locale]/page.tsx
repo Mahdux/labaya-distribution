@@ -5,6 +5,7 @@ import { CardGrid } from '@/components/catalog/CardGrid'
 import { ProductCard } from '@/components/catalog/ProductCard'
 import { RecipeCard } from '@/components/catalog/RecipeCard'
 import { AudienceCards, type AudienceContent } from '@/components/home/AudienceCards'
+import { HomeHero } from '@/components/home/HomeHero'
 import { NileCarousel, type NileItem } from '@/components/home/NileCarousel'
 import { RangeCatalogue, type RangeContent } from '@/components/home/RangeCatalogue'
 import { WhyLabaya } from '@/components/home/WhyLabaya'
@@ -19,6 +20,15 @@ export const revalidate = 3600
 
 // Section « trajet » (Récolte → Surgélation → Votre cuisine) masquée à la demande du client ; passer à true pour la réafficher.
 const SHOW_JOURNEY = false
+
+async function optionalItems<T>(section: string, request: Promise<T[]>): Promise<T[]> {
+  try {
+    return await request
+  } catch (error) {
+    console.error(`[accueil] Section « ${section} » indisponible.`, error)
+    return []
+  }
+}
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const locale = await resolveLocale(params)
@@ -46,8 +56,8 @@ export default async function HomePage({ params }: LocaleParams) {
   const locale = await resolveLocale(params)
   const [t, products, recipes, home, editable] = await Promise.all([
     getTranslations('home'),
-    getProducts(locale, { featured: true, limit: 6 }),
-    getRecipes(locale, { featured: true, limit: 3 }),
+    optionalItems('produits en vedette', getProducts(locale, { featured: true, limit: 6 })),
+    optionalItems('recettes en vedette', getRecipes(locale, { featured: true, limit: 3 })),
     getHomePage(locale),
     getHomeEditable(locale),
   ])
@@ -67,7 +77,7 @@ export default async function HomePage({ params }: LocaleParams) {
   const nileItems: NileItem[] =
     chosenItems.length > 0
       ? chosenItems
-      : (await getProducts(locale, { limit: 8 })).flatMap((product) => {
+      : (await optionalItems('carrousel The Nile', getProducts(locale, { limit: 8 }))).flatMap((product) => {
           const src = mediaUrl(product.image)
           if (!src) return []
           return [{ id: `p${product.id}`, name: product.name, href: `/produits/${product.slug}`, src, alt: product.name }]
@@ -106,20 +116,7 @@ export default async function HomePage({ params }: LocaleParams) {
 
   return (
     <>
-      <section className="page-section bg-brand text-white" aria-labelledby="home-title">
-        <Container>
-          <h1 id="home-title" className="type-h1 max-w-3xl">
-            {t('title')}
-          </h1>
-          <p className="type-body mt-(--space-title-text) max-w-[65ch] text-white/85">{t('intro')}</p>
-          <Link
-            href="/produits"
-            className="btn mt-(--space-text-action) inline-flex max-w-full min-h-12 py-2 text-center items-center rounded-md bg-gold px-6 font-semibold text-brand hover:bg-gold-300 active:bg-gold-300"
-          >
-            {t('heroCta')}
-          </Link>
-        </Container>
-      </section>
+      <HomeHero title={t('title')} intro={t('intro')} cta={t('heroCta')} />
 
       <WhyLabaya />
 

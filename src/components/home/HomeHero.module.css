@@ -1,0 +1,18 @@
+.hero {
+  display: grid;
+  align-items: center;
+  min-block-size: clamp(23rem, 54svh, 34rem);
+  padding-block: clamp(2.75rem, 6vw, 5.25rem);
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    min-block-size: clamp(27rem, 58svh, 37rem);
+  }
+}
+
+@media (max-height: 30rem) {
+  .hero {
+    min-block-size: auto;
+  }
+}
