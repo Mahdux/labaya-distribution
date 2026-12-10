@@ -1,9 +1,10 @@
-/* « Pourquoi choisir LaBaya ? » : une colonne sur mobile, deux à partir de 64rem. */
+/*
+ * « Pourquoi choisir LaBaya ? » (maquette « Sections équilibrées ») : deux colonnes égales (.split),
+ * introduction centrée verticalement face aux trois atouts. Propriétés logiques : miroir en arabe.
+ */
 
 .layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-head);
+  align-items: center;
 }
 
 /* Texte agrandi sur petit écran : un mot trop long se coupe plutôt que de déborder.
@@ -14,22 +15,21 @@
   overflow-wrap: break-word;
 }
 
-@media (min-width: 64rem) {
-  .layout {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    align-items: start;
-    gap: 4rem;
-  }
+.lead {
+  max-inline-size: 35rem;
 }
 
 .title {
   text-wrap: balance;
 }
 
+/* Introduction : 16 px (17 px en arabe, Cairo paraît plus petite). */
 .intro {
-  max-inline-size: 38ch;
-  margin-block-start: var(--space-title-text);
+  max-inline-size: 49ch;
+  margin-block-start: 0.8125rem;
   color: var(--color-muted);
+  font-size: 1rem;
+  line-height: 1.55;
   text-wrap: pretty;
 }
 
@@ -39,43 +39,73 @@
   list-style: none;
 }
 
+/* Pictogramme 24 px + écart : le texte commence à --split-inset (42 px, 36 px sur téléphone). */
 .row {
   display: grid;
-  grid-template-columns: 1.5rem minmax(0, 1fr);
-  gap: 1rem;
-  padding-block: 1.5rem;
-  border-block-end: 1px solid var(--color-line);
+  grid-template-columns: 24px minmax(0, 1fr);
+  column-gap: calc(var(--split-inset) - 24px);
+  padding-block: 13px;
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 761px) {
   .row {
-    padding-block: 1.75rem;
+    padding-block: 16px;
   }
 }
 
-/* Pas de filet au-dessus du premier point : « Depuis 2015 » démarre à la hauteur du titre de section. */
-.row:first-child {
-  padding-block-start: 0;
+/* Filets entre les atouts seulement. */
+.row + .row {
+  border-block-start: 1px solid var(--color-line);
 }
 
-/* 1lh = hauteur de ligne du titre (type-h3) : le pictogramme se centre sur la première ligne. */
+/* 1lh = hauteur de ligne du titre : le pictogramme se centre sur sa première ligne. */
 .iconBox {
   display: flex;
   align-items: center;
+  justify-content: center;
   block-size: 1lh;
 }
 
 .icon {
   flex: none;
-  inline-size: 1.5rem;
-  block-size: 1.5rem;
+  inline-size: 22px;
+  block-size: 22px;
   color: var(--color-gold-700);
 }
 
+/* Titre d'atout 21 px, description 15 px. */
+.rowTitle {
+  margin: 0;
+  color: var(--color-brand);
+  font-size: 1.3125rem;
+  font-weight: 700;
+  line-height: 1.17;
+  text-wrap: balance;
+}
+
 .text {
-  margin-block-start: var(--space-sub-text);
+  margin-block-start: 5px;
   color: var(--color-muted);
+  font-size: 0.9375rem;
+  line-height: 1.47;
   text-wrap: pretty;
+}
+
+:global(html[lang='fr']) .rowTitle {
+  letter-spacing: -0.01em;
+}
+
+/* Arabe : Cairo sans interlettrage, interligne plus généreux, texte courant un cran au-dessus. */
+:global(html[lang='ar']) .rowTitle {
+  line-height: 1.4;
+}
+:global(html[lang='ar']) .intro {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+:global(html[lang='ar']) .text {
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
 @media (prefers-contrast: more) {
@@ -84,7 +114,7 @@
     color: var(--color-ink);
   }
 
-  .row {
+  .row + .row {
     border-color: var(--color-control);
   }
 }

@@ -30,27 +30,27 @@ export async function WhyLabaya() {
 
   return (
     <section className="page-section is-plain" aria-labelledby="home-why">
-      <Container className={s.layout}>
-        <div>
+      <Container className={`split ${s.layout}`}>
+        <div className={s.lead}>
           <h2 id="home-why" className={`type-h2 text-brand ${s.title}`}>
             {t('whyTitle')}
           </h2>
-          <p className={`type-body ${s.intro}`}>{t('whyIntro')}</p>
+          <p className={s.intro}>{t('whyIntro')}</p>
         </div>
         {/* role="list" : Safari retire la sémantique de liste quand les puces sont masquées. */}
         <ul role="list" className={s.rows}>
           {POINTS.map((id) => (
             <li key={id} className={s.row}>
               {/* Boîte à la hauteur de ligne du titre : le pictogramme reste centré sur sa première ligne, en français comme en arabe. */}
-              <span className={`type-h3 ${s.iconBox}`}>
+              <span className={`${s.rowTitle} ${s.iconBox}`}>
                 <PointIcon id={id} />
               </span>
               <div>
-                <h3 className="type-h3 text-brand">
+                <h3 className={s.rowTitle}>
                   {/* La température reste lisible de gauche à droite dans une phrase arabe. */}
                   {t.rich(`why${id}Title`, { temp: (chunks) => <bdi dir="ltr">{chunks}</bdi> })}
                 </h3>
-                <p className={`type-body ${s.text}`}>{t(`why${id}Text`)}</p>
+                <p className={s.text}>{t(`why${id}Text`)}</p>
               </div>
             </li>
           ))}
