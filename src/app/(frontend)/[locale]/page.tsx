@@ -5,6 +5,7 @@ import { CardGrid } from '@/components/catalog/CardGrid'
 import { ProductCard } from '@/components/catalog/ProductCard'
 import { RecipeCard } from '@/components/catalog/RecipeCard'
 import { AudienceCards, type AudienceContent } from '@/components/home/AudienceCards'
+import { HomeClosingSections } from '@/components/home/HomeClosingSections'
 import { HomeHero } from '@/components/home/HomeHero'
 import { NileCarousel, type NileItem } from '@/components/home/NileCarousel'
 import { RangeCatalogue, type RangeContent } from '@/components/home/RangeCatalogue'
@@ -115,7 +116,7 @@ export default async function HomePage({ params }: LocaleParams) {
   const steps = [1, 2, 3] as const
 
   return (
-    <>
+    <div className="home-page">
       <HomeHero title={t('title')} intro={t('intro')} cta={t('heroCta')} />
 
       <WhyLabaya />
@@ -190,24 +191,6 @@ export default async function HomePage({ params }: LocaleParams) {
         </section>
       ) : null}
 
-      <section className="page-section is-plain" aria-labelledby="home-facts">
-        <Container>
-          <h2 id="home-facts" className="type-h2 text-brand">{t('factsTitle')}</h2>
-          <dl className="mt-(--space-head) grid gap-6 sm:grid-cols-3">
-            <div className="border-t-2 border-brand pt-4">
-              <dt className="type-small font-semibold text-muted">{t('factCold')}</dt>
-              <dd className="type-card-title mt-(--space-sub-text) text-ink">{t('factColdValue')}</dd>
-            </div>
-            {(['factZone', 'factYears'] as const).map((k) => (
-              <div key={k} className="border-t-2 border-line pt-4">
-                <dt className="type-small font-semibold text-muted">{t(k)}</dt>
-                <dd className="type-card-title mt-(--space-sub-text) text-warning">{t('toProvide')}</dd>
-              </div>
-            ))}
-          </dl>
-        </Container>
-      </section>
-
       {recipes.length > 0 ? (
         <section className="page-section is-plain" aria-labelledby="home-recipes">
           <Container>
@@ -225,17 +208,7 @@ export default async function HomePage({ params }: LocaleParams) {
         </section>
       ) : null}
 
-      <section className="page-section bg-brand text-white" aria-labelledby="home-close">
-        <Container className="flex flex-col items-start gap-(--space-text-action) lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <h2 id="home-close" className="type-h2">{t('closeTitle')}</h2>
-            <p className="type-body mt-(--space-title-text) max-w-xl text-white/85">{t('closeText')}</p>
-          </div>
-          <Link href="/contact" className="btn inline-flex max-w-full min-h-12 py-2 text-center shrink-0 items-center rounded-md bg-white px-6 font-semibold text-brand hover:bg-cream">
-            {t('closeCta')}
-          </Link>
-        </Container>
-      </section>
-    </>
+      <HomeClosingSections locale={locale} />
+    </div>
   )
 }

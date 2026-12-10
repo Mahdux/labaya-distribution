@@ -31,10 +31,10 @@
   margin: var(--space-sub-text) 0 0;
 }
 
-/* Paragraphe en face du titre : commence au niveau du texte des atouts de la section précédente. */
+/* Paragraphe en face du titre, sur le repère de la colonne des atouts. */
 .intro {
   margin: 0;
-  max-inline-size: calc(49ch + var(--split-inset));
+  max-inline-size: 49ch;
   color: var(--color-muted);
   font-size: 1rem;
   line-height: 1.55;
@@ -42,8 +42,8 @@
 }
 
 @media (min-width: 47.5625rem) {
-  .intro {
-    padding-inline-start: var(--split-inset);
+  .head {
+    margin-block-end: clamp(2.5rem, 5.3vw, 4.75rem);
   }
 }
 

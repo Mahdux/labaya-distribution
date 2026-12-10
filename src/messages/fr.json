@@ -43,15 +43,6 @@
     "featuredProducts": "Produits à découvrir",
     "featuredRecipes": "Idées recettes",
     "recipesText": "Des plats simples avec les produits LaBaya.",
-    "factsTitle": "LaBaya en bref",
-    "factCold": "Chaîne du froid",
-    "factColdValue": "-18 °C, du stockage à la livraison",
-    "factZone": "Zone de livraison",
-    "factYears": "Années d'activité",
-    "toProvide": "À fournir",
-    "closeTitle": "Une question, une commande ?",
-    "closeText": "Notre équipe vous répond par téléphone, par e-mail ou via le formulaire de contact.",
-    "closeCta": "Nous contacter",
     "seeAll": "Tout voir",
     "ctaProducts": "Voir les produits",
     "ctaPro": "Espace professionnel",
@@ -59,12 +50,12 @@
     "whyEyebrow": "Collaborer avec nous",
     "whyTitle": "LaBaya en bref",
     "whyIntro": "LaBaya Distribution accompagne ses clients et partenaires avec un approvisionnement régulier en fruits et légumes surgelés toute l'année.",
-    "whySinceTitle": "Depuis 2015",
-    "whySinceText": "Importation et distribution de surgelés en Tunisie.",
-    "whyReadyTitle": "Prêts à cuisiner",
+    "whySinceTitle": "Une expérience depuis 2015",
+    "whySinceText": "Dans l’importation et la distribution de surgelés en Tunisie.",
+    "whyReadyTitle": "Une offre diversifiée",
     "whyReadyText": "Fruits, légumes, frites et quartiers de pommes de terre.",
-    "whyColdTitle": "Stockage à <temp>−18 °C</temp>",
-    "whyColdText": "Dans nos propres installations frigorifiques.",
+    "whyColdTitle": "Des infrastructures propres",
+    "whyColdText": "Stockage à <temp>−18 °C</temp> dans nos propres installations frigorifiques.",
     "nileEyebrow": "Découvrez notre gamme",
     "nileTitle": "The Nile – Fruits et légumes surgelés",
     "nileText": "Une sélection de fruits et légumes surgelés, choisis avec soin pour répondre aux besoins des professionnels et simplifier la cuisine au quotidien des particuliers.",
@@ -74,6 +65,57 @@
     "nileRoledescription": "carrousel",
     "nilePrev": "Produit précédent",
     "nileNext": "Produit suivant"
+  },
+  "homeClosing": {
+    "catalogLink": "Voir le catalogue",
+    "quoteLink": "Demander un devis",
+    "contactLink": "Nous contacter",
+    "logistics": {
+      "title": "Une logistique au service de nos clients",
+      "intro": "LaBaya Distribution dispose de ses propres installations frigorifiques et d’une flotte de camions réfrigérés pour maintenir la chaîne du froid du stockage à la livraison.",
+      "photoPlaceholder": "Photo de la flotte et des chambres froides",
+      "storage": "Stockage frigorifique",
+      "transport": "Camions réfrigérés",
+      "distribution": "Distribution réactive"
+    },
+    "partners": {
+      "title": "Ils nous font confiance",
+      "intro": "Nous développons des relations durables avec les enseignes de la grande distribution et nos partenaires commerciaux.",
+      "logoPlaceholder": "Logos des partenaires"
+    },
+    "contact": {
+      "title": "PARLONS de vos besoins",
+      "intro": "Vous êtes un professionnel ou un particulier ? Notre équipe est à votre écoute."
+    },
+    "faq": {
+      "title": "Questions fréquentes",
+      "intro": "Nos produits, la livraison et les demandes de devis.",
+      "contactPrompt": "Une autre question ?",
+      "supplier": {
+        "question": "Quel fournisseur propose des fruits et légumes surgelés aux professionnels en Tunisie ?",
+        "answer": "LaBaya Distribution importe et distribue des fruits et légumes surgelés en Tunisie. Elle fournit les restaurants, hôtels, traiteurs, commerces et enseignes de la grande distribution."
+      },
+      "brands": {
+        "question": "Quelles marques et gammes LaBaya Distribution propose-t-elle ?",
+        "answer": "LaBaya Distribution distribue en Tunisie les fruits et légumes surgelés The Nile, les quartiers de pommes de terre The Crown et les frites surgelées Crispy. Les fiches du catalogue précisent les conditionnements par produit."
+      },
+      "coldChain": {
+        "question": "Comment LaBaya maintient-elle la chaîne du froid ?",
+        "answer": "LaBaya Distribution maintient la chaîne du froid à −18 °C du stockage à la livraison, grâce à ses installations frigorifiques et à sa flotte de camions réfrigérés."
+      },
+      "delivery": {
+        "question": "LaBaya Distribution livre-t-elle dans ma ville ?",
+        "answer": "Indiquez votre ville et les produits souhaités à LaBaya Distribution. L’équipe vous précisera si votre établissement peut être livré et selon quelles modalités."
+      },
+      "quote": {
+        "question": "Comment obtenir un devis professionnel pour des produits surgelés ?",
+        "answer": "Remplissez le formulaire de devis LaBaya Distribution en indiquant votre établissement, les produits souhaités et les quantités. L’équipe vous répondra par e-mail ou par téléphone."
+      },
+      "stores": {
+        "question": "Où acheter les produits The Nile en Tunisie ?",
+        "answer": "Si vous cherchez un produit The Nile en magasin, contactez LaBaya Distribution en précisant le produit et votre ville. L’équipe vous orientera vers les points de vente selon les informations disponibles."
+      }
+    }
   },
   "products": {
     "title": "Nos produits",
