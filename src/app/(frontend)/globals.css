@@ -152,9 +152,11 @@
    * Carte produit : l'ombre s'approfondit au survol (pointeur fin seulement, pas au toucher),
    * légère réduction à l'appui. Mouvement réduit : l'ombre change, la carte ne bouge pas.
    */
+  /* Ombre posée ici (et non en utilitaire) pour que l'état survol puisse la remplacer. */
   .product-card {
+    box-shadow: var(--shadow-card);
     transition:
-      box-shadow var(--duration-popover) var(--ease-out),
+      box-shadow var(--duration-hover) ease,
       transform var(--duration-press) var(--ease-out);
   }
 
@@ -162,6 +164,20 @@
     .product-card:hover {
       box-shadow: var(--shadow-card-hover);
     }
+
+    .product-card:hover .product-card-link {
+      text-decoration-line: underline;
+    }
+  }
+
+  /* Le lien couvre la carte : l'anneau de focus entoure toute la carte, pas seulement le nom. */
+  .product-card-link:focus-visible {
+    outline: none;
+  }
+
+  .product-card:has(.product-card-link:focus-visible) {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
   }
 
   .product-card:active {
@@ -256,14 +272,24 @@ html[lang='fr'] h3 { letter-spacing: -0.01em; }
   .text-white\/80, .text-white\/85 { color: #fff; }
   .border-line { border-color: var(--color-control); }
   .product-card { box-shadow: 0 0 0 1px var(--color-control); }
-  header { background: var(--color-cream) !important; backdrop-filter: none !important; border-color: var(--color-brand) !important; }
+  .product-card:hover { box-shadow: 0 0 0 2px var(--color-brand); }
+  .site-header { background: var(--color-cream) !important; backdrop-filter: none !important; border-color: var(--color-brand) !important; }
+  /* Barre verte (tablette, bureau) : liens en blanc plein, fond vert opaque. */
+  @media (min-width: 48rem) {
+    .site-header { background: var(--color-brand) !important; }
+    .site-header .text-white\/85 { color: #fff; }
+  }
 }
 @media (prefers-reduced-transparency: reduce) {
-  header { background: var(--color-cream) !important; backdrop-filter: none !important; }
+  .site-header { background: var(--color-cream) !important; backdrop-filter: none !important; }
+  @media (min-width: 48rem) { .site-header { background: var(--color-brand) !important; } }
 }
 
-/* Anneau de focus lisible sur les fonds verts. */
+/* Anneau de focus lisible sur les fonds verts (dont la barre d'en-tête à partir de la tablette). */
 .bg-brand :focus-visible { outline-color: var(--color-gold); }
+@media (min-width: 48rem) {
+  .site-header :focus-visible { outline-color: var(--color-gold); }
+}
 
 /* Quand la page finit sur un bandeau vert, il rejoint le pied de page sans bande ivoire. */
 main:has(> section:last-child.bg-brand) + footer { margin-top: 0; }

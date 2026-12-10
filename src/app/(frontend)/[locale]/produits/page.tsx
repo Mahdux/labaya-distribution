@@ -40,35 +40,41 @@ export default async function ProductsPage({ params }: LocaleParams) {
   return (
     <>
       <Container className="pt-10 lg:pt-16">
-        <h1 className="text-[32px] font-bold text-brand lg:text-5xl">{t('title')}</h1>
-        <p className="mt-3 max-w-2xl text-lg text-muted">{t('intro')}</p>
+        <h1 className="text-[32px] font-bold text-brand lg:text-5xl lg:leading-[1.1]">{t('title')}</h1>
+        <p className="mt-3 max-w-2xl text-lg text-muted [html[lang=ar]_&]:leading-[1.75]">{t('intro')}</p>
         <div className="mt-8">
           <CategoryNav categories={categories} counts={counts} total={products.length} current={null} />
         </div>
       </Container>
 
-      <Container className="mt-10 space-y-14 lg:mt-14 lg:space-y-20">
+      <Container className="mt-12 space-y-16 lg:mt-16 lg:space-y-24">
         {groups.length === 0 ? <p className="text-lg text-muted">{t('empty')}</p> : null}
         {groups.map(({ category, items }) => (
           <section key={category.id} aria-labelledby={`cat-${category.id}`}>
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-t border-line pt-6">
-              <div>
-                <h2 id={`cat-${category.id}`} className="text-[26px] font-bold text-brand lg:text-[32px]">
+            <div className="mb-5 sm:mb-6">
+              <h2 id={`cat-${category.id}`} className="text-[26px] font-bold text-brand lg:text-[32px]">
+                <Link
+                  href={`/categories/${category.slug}`}
+                  className="group inline-flex items-center gap-2 underline-offset-[6px] transition-[color,text-decoration-color] duration-150 ease-[ease] hover:underline hover:decoration-2"
+                >
                   {category.name}
-                </h2>
-                {category.description ? (
-                  <p className="mt-1 max-w-prose text-muted">{category.description}</p>
-                ) : null}
-              </div>
-              <Link
-                href={`/categories/${category.slug}`}
-                aria-describedby={`cat-${category.id}`}
-                className="inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4 hover:text-brand-700 hover:decoration-2"
-              >
-                {t('seeCategory')}
-              </Link>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    className="size-6 shrink-0 text-gold-700 transition-transform duration-150 ease-[ease] group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="m9 6 6 6-6 6" />
+                  </svg>
+                </Link>
+              </h2>
+              {category.description ? <p className="mt-1 max-w-prose text-muted">{category.description}</p> : null}
             </div>
-            <CardGrid>
+            <CardGrid variant="products">
               {items.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}

@@ -65,7 +65,7 @@ export default async function CategoryPage({ params }: LocaleSlugParams) {
             <li>
               <Link
                 href="/produits"
-                className="inline-flex min-h-11 items-center underline decoration-line underline-offset-4 transition-colors duration-150 hover:text-brand hover:decoration-brand"
+                className="inline-flex min-h-11 items-center text-brand underline decoration-control underline-offset-4 transition-[color,text-decoration-color] duration-150 ease-[ease] hover:text-brand-700 hover:decoration-brand"
               >
                 {tNav('products')}
               </Link>
@@ -79,13 +79,10 @@ export default async function CategoryPage({ params }: LocaleSlugParams) {
       </Container>
 
       <Container className="pt-4 lg:pt-8">
-        <h1 className="text-[32px] font-bold text-brand lg:text-5xl">{category.name}</h1>
+        <h1 className="text-[32px] font-bold text-brand lg:text-5xl lg:leading-[1.1]">{category.name}</h1>
         {category.description ? (
-          <p className="mt-3 max-w-2xl text-lg text-muted">{category.description}</p>
+          <p className="mt-3 max-w-2xl text-lg text-muted [html[lang=ar]_&]:leading-[1.75]">{category.description}</p>
         ) : null}
-        <p className="mt-3 text-[15px] font-semibold text-ink tabular-nums">
-          {t('count', { count: products.length })}
-        </p>
         <div className="mt-8">
           <CategoryNav categories={categories} counts={counts} total={all.length} current={category.slug} />
         </div>
@@ -97,15 +94,15 @@ export default async function CategoryPage({ params }: LocaleSlugParams) {
             <p className="text-lg text-ink">{t('emptyCategory')}</p>
             <Link
               href="/produits"
-              className="mt-2 inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4 hover:text-brand-700 hover:decoration-2"
+              className="mt-2 inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4 transition-[color,text-decoration-color] duration-150 ease-[ease] hover:text-brand-700 hover:decoration-2"
             >
               {t('backToAll')}
             </Link>
           </div>
         ) : (
-          <CardGrid>
+          <CardGrid variant="products">
             {products.map((p) => (
-              <ProductCard key={p.id} product={p} />
+              <ProductCard key={p.id} product={p} headingLevel={2} />
             ))}
           </CardGrid>
         )}

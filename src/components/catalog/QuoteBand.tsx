@@ -18,7 +18,7 @@ export async function QuoteBand() {
         </div>
         <Link
           href="/espace-pro/devis"
-          className="btn inline-flex h-12 shrink-0 items-center rounded-md bg-gold px-6 font-semibold text-brand hover:bg-gold-300 active:bg-gold-300"
+          className="btn inline-flex min-h-12 shrink-0 items-center justify-center rounded-md py-3 text-center bg-gold px-6 font-semibold text-brand hover:bg-gold-300 active:bg-gold-300"
         >
           {t('requestQuote')}
         </Link>

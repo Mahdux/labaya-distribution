@@ -117,7 +117,7 @@ export default async function HomePage({ params }: LocaleParams) {
               </div>
               <Link href="/produits" className="inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4 hover:decoration-2 hover:text-brand-700">{t('seeAll')}</Link>
             </div>
-            <CardGrid>
+            <CardGrid variant="products">
               {products.map((p) => <ProductCard key={p.id} product={p} />)}
             </CardGrid>
           </Container>

@@ -41,10 +41,13 @@ export async function CategoryNav({ categories, counts, total, current }: Props)
             <Link
               href={item.href}
               aria-current={item.active ? 'page' : undefined}
-              className="btn inline-flex min-h-11 items-center gap-2 rounded-md border border-line bg-white px-4 text-[15px] font-semibold text-brand hover:border-brand aria-[current=page]:border-brand aria-[current=page]:bg-brand aria-[current=page]:text-white"
+              className="btn inline-flex min-h-11 items-center gap-2 rounded-md border border-line bg-white px-4 text-[15px] font-semibold text-brand hover:border-brand aria-[current=page]:border-brand aria-[current=page]:bg-brand aria-[current=page]:text-white forced-colors:aria-[current=page]:border-[3px] forced-colors:aria-[current=page]:bg-[Highlight] forced-colors:aria-[current=page]:text-[HighlightText]"
             >
               {item.label}
-              <span className="text-sm font-medium tabular-nums opacity-75">{item.count}</span>
+              <span aria-hidden="true" className="text-sm font-medium tabular-nums opacity-75 contrast-more:opacity-100">
+                {item.count}
+              </span>
+              <span className="sr-only">({t('count', { count: item.count })})</span>
             </Link>
           </li>
         ))}
