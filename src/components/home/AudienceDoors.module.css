@@ -17,6 +17,8 @@
   overflow: hidden;
   border-radius: var(--radius-lg);
   background: var(--color-cream);
+  /* Un survol ne redessine que la carte, pas toute la page. */
+  contain: layout paint;
 }
 
 /* Mobile : la photo en bandeau au-dessus du texte. */
@@ -122,9 +124,8 @@
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.3em;
-  transition:
-    color var(--duration-hover) ease,
-    text-decoration-thickness var(--duration-hover) ease;
+  /* L'épaisseur du soulignement change d'un coup : animée, elle saute à mi-course et donne un temps de retard. */
+  transition: color var(--duration-hover) ease;
 }
 
 .link:active {
