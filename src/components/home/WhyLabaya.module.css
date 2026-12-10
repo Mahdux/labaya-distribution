@@ -20,6 +20,7 @@
 }
 
 .title {
+  margin-block-start: var(--space-sub-text);
   text-wrap: balance;
 }
 

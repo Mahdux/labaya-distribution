@@ -32,6 +32,7 @@ export async function WhyLabaya() {
     <section className="page-section is-plain" aria-labelledby="home-why">
       <Container className={`split ${s.layout}`}>
         <div className={s.lead}>
+          <p className="type-eyebrow">{t('whyEyebrow')}</p>
           <h2 id="home-why" className={`type-h2 text-brand ${s.title}`}>
             {t('whyTitle')}
           </h2>
