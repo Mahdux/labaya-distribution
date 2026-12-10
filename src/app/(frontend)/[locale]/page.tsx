@@ -116,7 +116,7 @@ export default async function HomePage({ params }: LocaleParams) {
   const steps = [1, 2, 3] as const
 
   return (
-    <>
+    <div className="home-page">
       <HomeHero title={t('title')} intro={t('intro')} cta={t('heroCta')} />
 
       <WhyLabaya />
@@ -227,6 +227,6 @@ export default async function HomePage({ params }: LocaleParams) {
       </section>
 
       <HomeClosingSections locale={locale} />
-    </>
+    </div>
   )
 }
