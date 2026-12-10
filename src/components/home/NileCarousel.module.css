@@ -86,15 +86,13 @@
 }
 
 /* Largeur plafonnée par l'écran : avec un texte agrandi, un sachet tient toujours dans le cadre. */
+/*
+ * Ordinateur : cinq sachets entiers et le début d'un sixième ; téléphone : un sachet et la moitié du
+ * suivant. Le sachet coupé montre que la rangée continue.
+ */
 .item {
   flex: none;
-  width: min(12.5rem, 70vw);
-}
-
-@media (min-width: 64rem) {
-  .item {
-    width: min(15rem, 70vw);
-  }
+  width: min(12rem, 70vw);
 }
 
 .link {

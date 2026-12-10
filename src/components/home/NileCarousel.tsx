@@ -298,7 +298,7 @@ export function NileCarousel({ items, labels, header }: { items: NileItem[]; lab
             src={item.src}
             alt={item.alt}
             fill
-            sizes="(min-width: 64rem) 240px, 200px"
+            sizes="min(12rem, 70vw)"
             className={s.pack}
             draggable={false}
           />
