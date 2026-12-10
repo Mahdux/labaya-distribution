@@ -8,7 +8,7 @@
   "scripts": {
     "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=8000\" next build",
     "db:repair": "node --no-warnings scripts/db-repair-home.mjs",
-    "db:sync": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/db-sync.ts",
+    "db:sync": "cross-env NODE_OPTIONS=--no-deprecation PAYLOAD_MIGRATING=true payload run scripts/db-sync.ts",
     "predev": "node --no-warnings scripts/db-repair-home.mjs --quiet && pnpm db:sync",
     "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
     "devsafe": "rm -rf .next && cross-env NODE_OPTIONS=--no-deprecation next dev",
