@@ -31,4 +31,7 @@ sont des propositions non validées par le client.
 
 ## Git
 
-Une branche et une PR par étape ; le client fusionne lui-même. Jamais de force-push.
+Branche officielle du site public (front-end) : `claude/amazing-curie-y142bj`.
+Tout le travail front-end s'y fait, étape après étape (un commit par étape), avec une seule PR
+ouverte vers `main` ([PR #24](https://github.com/Mahdux/labaya-distribution/pull/24)) ; le client fusionne
+lui-même. Jamais de force-push.
