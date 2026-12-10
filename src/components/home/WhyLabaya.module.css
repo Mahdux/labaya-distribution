@@ -42,12 +42,12 @@
 /* Pictogramme 24 px + écart : le texte commence à --split-inset (42 px, 36 px sur téléphone). */
 .row {
   display: grid;
-  grid-template-columns: 24px minmax(0, 1fr);
-  column-gap: calc(var(--split-inset) - 24px);
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  column-gap: calc(var(--split-inset) - 1.5rem);
   padding-block: 13px;
 }
 
-@media (min-width: 761px) {
+@media (min-width: 47.5625rem) {
   .row {
     padding-block: 16px;
   }
@@ -68,8 +68,8 @@
 
 .icon {
   flex: none;
-  inline-size: 22px;
-  block-size: 22px;
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
   color: var(--color-gold-700);
 }
 

@@ -35,13 +35,13 @@
 .intro {
   margin: 0;
   max-inline-size: calc(49ch + var(--split-inset));
-  color: var(--secondary);
+  color: var(--color-muted);
   font-size: 1rem;
   line-height: 1.55;
   text-wrap: pretty;
 }
 
-@media (min-width: 761px) {
+@media (min-width: 47.5625rem) {
   .intro {
     padding-inline-start: var(--split-inset);
   }
@@ -299,14 +299,14 @@
 }
 
 /* Quatre cartes au-dessus de 1 080 px, deux de 621 à 1 080 px, une jusqu'à 620 px. */
-@media (max-width: 1080px) {
+@media (max-width: 67.5rem) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
   .card { --card-pad: 24px; }
   .visual { aspect-ratio: auto; height: clamp(220px, 33vw, 310px); }
   .cardTitle { font-size: clamp(1.25rem, 3.2vw, 1.5rem); }
 }
 
-@media (max-width: 620px) {
+@media (max-width: 38.75rem) {
   .grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .visual { height: auto; aspect-ratio: 1.03; margin-inline: 0; }
   .detailContent { display: block; }
@@ -346,6 +346,7 @@
 @media (prefers-contrast: more) {
   .card { box-shadow: inset 0 0 0 1px var(--secondary); }
   .copy p, .detailCopy li { color: var(--green); }
+  .intro { color: var(--color-ink); }
 }
 
 @media (forced-colors: active) {
