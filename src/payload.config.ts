@@ -15,6 +15,7 @@ import { Products } from './collections/Products'
 import { QuoteRequests } from './collections/QuoteRequests'
 import { Recipes } from './collections/Recipes'
 import { Users } from './collections/Users'
+import { HomePage } from './globals/HomePage'
 import { SiteSettings } from './globals/SiteSettings'
 
 const filename = fileURLToPath(import.meta.url)
@@ -74,7 +75,7 @@ export default buildConfig({
     fallback: true,
   },
   collections: [Products, Categories, Recipes, QuoteRequests, PartnershipRequests, Media, Users],
-  globals: [SiteSettings],
+  globals: [HomePage, SiteSettings],
   editor: lexicalEditor(),
   email: emailAdapter,
   secret: process.env.PAYLOAD_SECRET || '',

@@ -1,0 +1,165 @@
+/* Carrousel The Nile : sachets détourés seuls (ni carte, ni fond, ni texte), en défilement continu. */
+.root {
+  position: relative;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-block-end: var(--space-head);
+}
+
+.head > div:first-child {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: 0.5rem;
+}
+
+.control {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  /* Contour 3,9:1 sur blanc : la forme du bouton se voit (WCAG 1.4.11). */
+  border: 1px solid var(--color-control);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-brand);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-hover) ease,
+    border-color var(--duration-hover) ease,
+    scale var(--duration-press) var(--ease-out);
+}
+
+.control:active {
+  scale: 0.97;
+}
+
+/* Les flèches suivent le sens de lecture. */
+:global([dir='rtl']) .arrow svg {
+  transform: scaleX(-1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .control:hover {
+    border-color: var(--color-brand);
+    background: var(--color-cream);
+  }
+}
+
+/* Le cadre : coupe sur les bords avec un léger fondu ; marge verticale pour le sachet agrandi. */
+.viewport {
+  overflow: hidden;
+  overflow: clip; /* pas de défilement natif en plus de la piste (focus clavier) */
+  padding-block: 1rem;
+  margin-block: -1rem;
+  touch-action: pan-y; /* le défilement vertical de la page reste au navigateur */
+  overscroll-behavior-x: contain;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
+}
+
+.viewport[data-moving] {
+  cursor: grabbing;
+}
+
+.track {
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  will-change: transform;
+}
+
+/* Largeur plafonnée par l'écran : avec un texte agrandi, un sachet tient toujours dans le cadre. */
+.item {
+  flex: none;
+  width: min(12.5rem, 70vw);
+}
+
+@media (min-width: 64rem) {
+  .item {
+    width: min(15rem, 70vw);
+  }
+}
+
+.link {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-md);
+  -webkit-touch-callout: none;
+}
+
+.pack {
+  object-fit: contain;
+  pointer-events: none;
+  transition: scale var(--duration-hover) var(--ease-out);
+}
+
+/* Survol (souris) : seul le sachet survolé grandit un peu ; sa place ne change pas, les autres ne bougent pas. */
+@media (hover: hover) and (pointer: fine) {
+  .link:hover .pack {
+    scale: 1.05;
+  }
+  /* Pendant un glisser ou un élan, les sachets défilent sous le curseur : pas d'agrandissement en cascade. */
+  .viewport[data-moving] .link:hover .pack {
+    scale: none;
+  }
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+/* Contraste renforcé / couleurs forcées : pas de fondu sur les bords. */
+@media (prefers-contrast: more) {
+  .viewport {
+    mask-image: none;
+  }
+  .control {
+    border-color: var(--color-ink);
+  }
+}
+
+@media (forced-colors: active) {
+  .viewport {
+    mask-image: none;
+  }
+  .control {
+    border-color: ButtonText;
+  }
+  .link:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* Mouvement réduit : rien ne défile seul (pas de bouton pause), rien ne grandit. */
+@media (prefers-reduced-motion: reduce) {
+  .toggle {
+    display: none;
+  }
+  .pack,
+  .control {
+    transition-property: background-color, border-color;
+  }
+  .link:hover .pack,
+  .control:active {
+    scale: none;
+  }
+}
