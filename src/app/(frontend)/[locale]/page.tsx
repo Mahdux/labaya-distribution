@@ -111,7 +111,7 @@ export default async function HomePage({ params }: LocaleParams) {
           <h1 id="home-title" className="type-h1 max-w-3xl">
             {t('title')}
           </h1>
-          <p className="type-body mt-(--space-title-text) max-w-2xl text-white/85">{t('intro')}</p>
+          <p className="type-body mt-(--space-title-text) max-w-[65ch] text-white/85">{t('intro')}</p>
           <Link
             href="/produits"
             className="btn mt-(--space-text-action) inline-flex max-w-full min-h-12 py-2 text-center items-center rounded-md bg-gold px-6 font-semibold text-brand hover:bg-gold-300 active:bg-gold-300"
@@ -168,7 +168,7 @@ export default async function HomePage({ params }: LocaleParams) {
                   <h2 id="home-nile" className="type-h2 mt-(--space-sub-text) text-brand">
                     {t('nileTitle')}
                   </h2>
-                  <p className="type-body mt-(--space-title-text) max-w-2xl text-muted">{t('nileText')}</p>
+                  <p className="type-body mt-(--space-title-text) max-w-[65ch] text-muted">{t('nileText')}</p>
                 </>
               }
             />

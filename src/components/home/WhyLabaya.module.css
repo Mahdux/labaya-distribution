@@ -6,7 +6,8 @@
   gap: var(--space-head);
 }
 
-/* Texte agrandi sur petit écran : un mot trop long se coupe plutôt que de déborder (sans césure au tiret à taille normale). */
+/* Texte agrandi sur petit écran : un mot trop long se coupe plutôt que de déborder.
+   Pas de césure automatique : Safari ignorerait la limite de longueur et couperait « surge-lés ». */
 .layout h2,
 .layout h3,
 .layout p {

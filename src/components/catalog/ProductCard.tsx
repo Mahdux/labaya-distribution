@@ -45,8 +45,8 @@ export function ProductCard({ product, headingLevel = 3 }: { product: Product; h
           )}
         </div>
         <div className="flex flex-1 flex-col p-3 sm:p-5">
-          {/* Carte étroite (deux colonnes sur téléphone) : un nom long se coupe à la syllabe, avec tiret, plutôt qu'au hasard. */}
-          <Heading className="type-card-title text-brand hyphens-auto">
+          {/* Téléphone (cartes étroites) seulement : un nom long se coupe à la syllabe, avec tiret, plutôt qu'au hasard. */}
+          <Heading className="type-card-title text-brand hyphens-auto [hyphenate-limit-chars:10_4_4] sm:hyphens-manual">
             <Link
               href={`/produits/${product.slug}`}
               className="product-card-link underline-offset-4 after:absolute after:inset-0 after:rounded-lg after:content-['']"
@@ -60,7 +60,7 @@ export function ProductCard({ product, headingLevel = 3 }: { product: Product; h
           {packaging.length > 0 ? (
             <ul className="mt-auto flex flex-wrap gap-1 pt-3 sm:gap-1.5 sm:pt-4">
               {packaging.map((label) => (
-                <li key={label} className="rounded-sm bg-sand forced-colors:border forced-colors:border-[CanvasText] px-1.5 py-0.5 text-[13px] font-medium text-ink sm:px-2 sm:text-sm">
+                <li key={label} className="rounded-sm bg-sand forced-colors:border forced-colors:border-[CanvasText] px-1.5 py-0.5 text-[0.8125rem] font-medium text-ink sm:px-2 sm:text-sm">
                   <bdi>{keepUnits(label)}</bdi>
                 </li>
               ))}

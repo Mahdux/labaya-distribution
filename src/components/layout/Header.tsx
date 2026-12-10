@@ -26,7 +26,7 @@ export async function Header() {
   return (
     // Barre verte pleine sur tous les écrans, logo blanc. Tablette et bureau (md+) : liens au centre, « Espace pro » en beige et langue à droite.
     <header className="site-header sticky top-0 z-40 border-b border-brand bg-brand">
-      <Container className="flex min-h-18 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2 md:grid md:h-18 md:flex-nowrap md:py-0 md:grid-cols-[1fr_auto_1fr] md:gap-4">
+      <Container className="flex min-h-18 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2 md:grid md:h-18 md:flex-nowrap md:py-0 md:grid-cols-[1fr_auto_1fr] md:gap-4">
         <Link href="/" aria-label={t('home')} className="shrink-0 justify-self-start">
           {/* Couleurs forcées (contraste élevé Windows) : fond imposé clair, on garde le logo couleur. */}
           <Logo className="hidden !h-11 forced-colors:block" />

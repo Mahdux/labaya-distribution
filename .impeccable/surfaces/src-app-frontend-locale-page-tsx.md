@@ -24,3 +24,7 @@ MEMORABLE MOMENT : la ligne beige qui court d'une étape à l'autre et aboutit a
 PROOF : -18 °C affiché comme fait ; gamme réelle depuis Payload ; recettes réelles ; emplacements « à fournir » pour zone et chiffres.
 
 AVOID : faux chiffres, fausses photos, témoignages inventés, cartes identiques en rangée comme seule structure, crème + serif, dégradés décoratifs.
+
+## Adaptations décidées par le client
+
+- 10 décembre 2026 : la section « trajet » (Récolte → Surgélation à -18 °C → Votre cuisine) est masquée à la demande du client (`SHOW_JOURNEY = false` dans la page) ; elle est remplacée, juste après le héros, par la section « Pourquoi choisir LaBaya ? » (maquette fournie par le client : titre et introduction à gauche, trois points à filets à droite).

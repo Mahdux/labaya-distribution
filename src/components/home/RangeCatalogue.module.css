@@ -145,8 +145,10 @@
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.2;
-  /* Très petit écran avec texte agrandi : le libellé se coupe plutôt que de sortir de la carte. */
-  overflow-wrap: anywhere;
+  /* Texte agrandi sur petit écran : la flèche passe sous le libellé, le libellé reste entier. */
+  flex-wrap: wrap;
+  row-gap: 0.5rem;
+  overflow-wrap: break-word;
   transition:
     background-color var(--duration-hover) ease;
 }
