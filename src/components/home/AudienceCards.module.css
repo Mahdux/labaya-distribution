@@ -1,7 +1,6 @@
 /*
- * Accès professionnels / particuliers : une carte pleine largeur par ligne, texte puis photo (en
- * bandeau au-dessus sur téléphone). La pleine largeur laisse au bouton et au lien la place d'être
- * côte à côte.
+ * Accès professionnels / particuliers : texte puis photo (en bandeau au-dessus sur téléphone).
+ * Deux cartes côte à côte à partir de 64rem ; en dessous, une carte pleine largeur par ligne.
  *
  * Fluidité au survol : seules des couleurs changent, sur deux petits éléments. Pas d'ombre, pas
  * de flou, pas de rognage de toute la carte, pas d'animation du soulignement : chaque survol ne
@@ -17,14 +16,29 @@
   list-style: none;
 }
 
+@media (min-width: 64rem) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/*
+ * La carte s'adapte à sa propre largeur, pas à celle de l'écran : avec un texte agrandi, une carte
+ * devenue trop étroite repasse d'elle-même à la photo en bandeau et aux actions l'une sous l'autre.
+ */
+.list > li {
+  container-type: inline-size;
+}
+
 .card {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  block-size: 100%;
   border-radius: var(--radius-lg);
   background: var(--color-cream);
 }
 
-/* Photo : bandeau en haut sur téléphone, colonne en fin de ligne à partir de la tablette. */
+/* Photo : bandeau en haut dans une carte étroite, colonne en fin de ligne à partir de 28rem de carte. */
 .media {
   position: relative;
   grid-row: 1;
@@ -36,7 +50,7 @@
   background: color-mix(in srgb, var(--color-brand) 12%, var(--color-cream));
 }
 
-@media (min-width: 48rem) {
+@container (min-width: 28rem) {
   .card {
     grid-template-columns: minmax(0, 1fr) minmax(0, 34%);
   }
@@ -99,7 +113,9 @@
   }
 }
 
+/* Le texte prend la hauteur libre : les boutons des deux cartes restent alignés. */
 .text {
+  flex: 1;
   max-inline-size: 50ch;
   margin-block: var(--space-sub-text) var(--space-text-action);
   color: var(--color-muted);
@@ -107,9 +123,10 @@
 }
 
 /*
- * Actions : l'une sous l'autre sur téléphone, côte à côte à partir de 40rem, dans les deux cartes à
- * la fois (la longueur des libellés ne décide pas). Le retour à la ligne reste un filet de sécurité
- * pour le texte très agrandi.
+ * Actions : côte à côte dans une carte d'au moins 40rem (pleine largeur sur tablette), l'une sous
+ * l'autre sinon : sur téléphone, et dans les deux cartes côte à côte, trop étroites pour le lien
+ * pro. Le choix dépend de la largeur de la carte, jamais de la longueur des libellés : les deux
+ * cartes restent identiques. Le retour à la ligne reste un filet de sécurité.
  */
 
 .actions {
@@ -120,7 +137,7 @@
   max-inline-size: 100%;
 }
 
-@media (min-width: 40rem) {
+@container (min-width: 40rem) {
   .actions {
     flex-direction: row;
     flex-wrap: wrap;
