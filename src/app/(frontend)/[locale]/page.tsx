@@ -5,11 +5,11 @@ import { CardGrid } from '@/components/catalog/CardGrid'
 import { ProductCard } from '@/components/catalog/ProductCard'
 import { RecipeCard } from '@/components/catalog/RecipeCard'
 import { NileCarousel, type NileItem } from '@/components/home/NileCarousel'
-import { RangeCatalogue } from '@/components/home/RangeCatalogue'
+import { RangeCatalogue, type RangeContent } from '@/components/home/RangeCatalogue'
 import { Container } from '@/components/ui/Container'
 import { Link } from '@/i18n/navigation'
 import { resolveLocale, type LocaleParams } from '@/i18n/server'
-import { getHomePage, getProducts, getRecipes } from '@/lib/data'
+import { getHomePage, getHomeRanges, getProducts, getRecipes } from '@/lib/data'
 import { asMedia, mediaUrl } from '@/lib/media'
 import { pageMetadata } from '@/lib/seo'
 
@@ -39,11 +39,12 @@ function StepIcon({ step }: { step: 1 | 2 | 3 }) {
 
 export default async function HomePage({ params }: LocaleParams) {
   const locale = await resolveLocale(params)
-  const [t, products, recipes, home] = await Promise.all([
+  const [t, products, recipes, home, ranges] = await Promise.all([
     getTranslations('home'),
     getProducts(locale, { featured: true, limit: 6 }),
     getRecipes(locale, { featured: true, limit: 3 }),
     getHomePage(locale),
+    getHomeRanges(locale),
   ])
 
   // Carrousel The Nile (back-office › Page d'accueil) : visuel du sachet, sinon image principale du produit.
@@ -56,6 +57,21 @@ export default async function HomePage({ params }: LocaleParams) {
     // Pas de texte affiché : le nom du produit (dans la langue de la page) nomme le lien du sachet.
     return [{ id: `${row.id ?? i}`, name: product.name, href: `/produits/${product.slug}`, src, alt: product.name }]
   })
+
+  // Cartes des gammes (back-office › Page d'accueil › Gammes) : seuls les champs remplis remplacent le contenu d'origine.
+  const filled = (v: string | null | undefined) => v?.trim() || undefined
+  const rangeContent: RangeContent = {}
+  for (const key of ['crown', 'crispy', 'fruit', 'veg'] as const) {
+    const card = ranges?.[key]
+    if (!card) continue
+    rangeContent[key] = {
+      image: mediaUrl(card.image) ?? undefined,
+      detailImage: 'detailImage' in card ? (mediaUrl(card.detailImage) ?? undefined) : undefined,
+      title: filled(card.title),
+      text: filled(card.text),
+      button: filled(card.button),
+    }
+  }
 
   const steps = [1, 2, 3] as const
 
@@ -96,7 +112,7 @@ export default async function HomePage({ params }: LocaleParams) {
         </Container>
       </section>
 
-      <RangeCatalogue />
+      <RangeCatalogue content={rangeContent} />
 
       <section className="page-section bg-brand" aria-labelledby="home-doors">
         <Container>

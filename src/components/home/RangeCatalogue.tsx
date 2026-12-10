@@ -14,13 +14,28 @@ const RANGES = [
 
 type RangeId = (typeof RANGES)[number]['id']
 
+/** Contenu saisi dans le back-office (Page d'accueil › Gammes) ; tout champ vide garde le contenu d'origine. */
+export type RangeContent = Partial<
+  Record<RangeId, { image?: string; detailImage?: string; title?: string; text?: string; button?: string }>
+>
+
 /** Section « Nos produits surgelés » de l'accueil : modèle du client, avec fiche en fenêtre. */
-export function RangeCatalogue() {
+export function RangeCatalogue({ content = {} }: { content?: RangeContent }) {
   const t = useTranslations('ranges')
   const dialog = useRef<HTMLDialogElement>(null)
   const opener = useRef<HTMLButtonElement | null>(null)
   const [active, setActive] = useState<RangeId | null>(null)
   const range = RANGES.find((r) => r.id === active)
+  type Range = (typeof RANGES)[number]
+  const cardImage = (r: Range) => content[r.id]?.image ?? r.image
+  const detailImage = (r: Range) =>
+    content[r.id]?.detailImage ?? content[r.id]?.image ?? ('detailImage' in r ? r.detailImage : r.image)
+  const plainTitle = (r: Range) =>
+    content[r.id]?.title ?? String(t.raw(`${r.id}.title`)).replace(/<br><\/br>/g, ' ').replace(/\s+/g, ' ')
+  const buttonText = (r: Range) => content[r.id]?.button ?? t(r.id === 'crispy' ? 'seeProduct' : 'seeRange')
+  // Le nom accessible commence par le texte visible du bouton (WCAG 2.5.3).
+  const buttonLabel = (r: Range) =>
+    content[r.id]?.button || content[r.id]?.title ? `${buttonText(r)} : ${r.brand}, ${plainTitle(r)}` : t(`${r.id}.aria`)
 
   const open = (id: RangeId, button: HTMLButtonElement) => {
     opener.current = button
@@ -48,21 +63,21 @@ export function RangeCatalogue() {
                 <p className={s.brand}>{r.brand}</p>
                 <div className={s.visual}>
                   {/* eslint-disable-next-line @next/next/no-img-element -- visuels détourés, rendus tels quels */}
-                  <img src={r.image} alt="" width={600} height={600} loading="lazy" decoding="async" />
+                  <img src={cardImage(r)} alt="" width={600} height={600} loading="lazy" decoding="async" />
                 </div>
                 <div className={s.copy}>
                   <h3 id={`range-${r.id}`} className={`type-card-title ${s.cardTitle}`}>
-                    {t.rich(`${r.id}.title`, { br: () => <br /> })}
+                    {content[r.id]?.title ?? t.rich(`${r.id}.title`, { br: () => <br /> })}
                   </h3>
-                  <p className="type-small">{t(`${r.id}.text`)}</p>
+                  <p className="type-small">{content[r.id]?.text ?? t(`${r.id}.text`)}</p>
                 </div>
                 <button
                   className={s.action}
                   type="button"
-                  aria-label={t(`${r.id}.aria`)}
+                  aria-label={buttonLabel(r)}
                   onClick={(e) => open(r.id, e.currentTarget)}
                 >
-                  {t(r.id === 'crispy' ? 'seeProduct' : 'seeRange')} <span aria-hidden="true">↗</span>
+                  {buttonText(r)} <span aria-hidden="true">↗</span>
                 </button>
               </article>
             </li>
@@ -85,7 +100,7 @@ export function RangeCatalogue() {
             <figure className={s.detailVisual}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={'detailImage' in range ? range.detailImage : range.image}
+                src={detailImage(range)}
                 alt={range.id === 'crispy' ? t('crispy.packshotAlt') : ''}
                 width={600}
                 height={600}
@@ -94,7 +109,7 @@ export function RangeCatalogue() {
             <div className={s.detailCopy}>
               <p className={s.brand}>{range.brand}</p>
               <h2 id="range-detail-title" className={`type-h2 ${s.detailTitle}`}>
-                {String(t.raw(`${range.id}.title`)).replace(/<br><\/br>/g, ' ').replace(/\s+/g, ' ')}
+                {plainTitle(range)}
               </h2>
               <ul>
                 {t(`${range.id}.items`)

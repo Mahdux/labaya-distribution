@@ -24,6 +24,14 @@ export const getHomePage = cache(async (locale: Locale) =>
   (await db()).findGlobal({ slug: 'home-page', locale, depth: 2, ...publicQuery }),
 )
 
+/**
+ * Cartes des gammes de l'accueil, sans repli sur le français : un texte non traduit en arabe
+ * garde le texte d'origine du site (traduit), au lieu d'afficher du français sur la page arabe.
+ */
+export const getHomeRanges = cache(async (locale: Locale) =>
+  (await (await db()).findGlobal({ slug: 'home-page', locale, depth: 1, fallbackLocale: false, ...publicQuery })).ranges,
+)
+
 export const getCategories = cache(async (locale: Locale) => {
   const res = await (await db()).find({
     collection: 'categories',

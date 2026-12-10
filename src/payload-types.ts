@@ -767,6 +767,60 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  */
 export interface HomePage {
   id: number;
+  ranges?: {
+    /**
+     * Champs vides : le contenu actuel du site est conservé. Les textes se saisissent en français et en arabe (sélecteur de langue en haut).
+     */
+    crown?: {
+      /**
+       * Visuel détouré (PNG ou WebP à fond transparent), carré de préférence (600 × 600 px ou plus).
+       */
+      image?: (number | null) | Media;
+      title?: string | null;
+      text?: string | null;
+      button?: string | null;
+    };
+    /**
+     * Champs vides : le contenu actuel du site est conservé. Les textes se saisissent en français et en arabe (sélecteur de langue en haut).
+     */
+    crispy?: {
+      /**
+       * Visuel détouré (PNG ou WebP à fond transparent), carré de préférence (600 × 600 px ou plus).
+       */
+      image?: (number | null) | Media;
+      /**
+       * Photo affichée quand on ouvre la carte (le sachet). Si vide, la photo de la carte est utilisée.
+       */
+      detailImage?: (number | null) | Media;
+      title?: string | null;
+      text?: string | null;
+      button?: string | null;
+    };
+    /**
+     * Champs vides : le contenu actuel du site est conservé. Les textes se saisissent en français et en arabe (sélecteur de langue en haut).
+     */
+    fruit?: {
+      /**
+       * Visuel détouré (PNG ou WebP à fond transparent), carré de préférence (600 × 600 px ou plus).
+       */
+      image?: (number | null) | Media;
+      title?: string | null;
+      text?: string | null;
+      button?: string | null;
+    };
+    /**
+     * Champs vides : le contenu actuel du site est conservé. Les textes se saisissent en français et en arabe (sélecteur de langue en haut).
+     */
+    veg?: {
+      /**
+       * Visuel détouré (PNG ou WebP à fond transparent), carré de préférence (600 × 600 px ou plus).
+       */
+      image?: (number | null) | Media;
+      title?: string | null;
+      text?: string | null;
+      button?: string | null;
+    };
+  };
   /**
    * Produits affichés dans le carrousel « The Nile », dans cet ordre (6 conseillés). Seuls les produits publiés apparaissent sur le site.
    */
@@ -809,6 +863,43 @@ export interface SiteSetting {
  * via the `definition` "home-page_select".
  */
 export interface HomePageSelect<T extends boolean = true> {
+  ranges?:
+    | T
+    | {
+        crown?:
+          | T
+          | {
+              image?: T;
+              title?: T;
+              text?: T;
+              button?: T;
+            };
+        crispy?:
+          | T
+          | {
+              image?: T;
+              detailImage?: T;
+              title?: T;
+              text?: T;
+              button?: T;
+            };
+        fruit?:
+          | T
+          | {
+              image?: T;
+              title?: T;
+              text?: T;
+              button?: T;
+            };
+        veg?:
+          | T
+          | {
+              image?: T;
+              title?: T;
+              text?: T;
+              button?: T;
+            };
+      };
   nileCarousel?:
     | T
     | {
