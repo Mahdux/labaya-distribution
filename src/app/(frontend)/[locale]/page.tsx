@@ -55,7 +55,7 @@ export default async function HomePage({ params }: LocaleParams) {
           <p className="type-body mt-(--space-title-text) max-w-2xl text-white/85">{t('intro')}</p>
           <Link
             href="/produits"
-            className="btn mt-(--space-text-action) inline-flex h-12 items-center rounded-md bg-gold px-6 font-semibold text-brand hover:bg-gold-300 active:bg-gold-300"
+            className="btn mt-(--space-text-action) inline-flex max-w-full min-h-12 py-2 text-center items-center rounded-md bg-gold px-6 font-semibold text-brand hover:bg-gold-300 active:bg-gold-300"
           >
             {t('heroCta')}
           </Link>
@@ -63,7 +63,7 @@ export default async function HomePage({ params }: LocaleParams) {
           <h2 className="sr-only">{t('journeyLabel')}</h2>
           <ol className="journey relative mt-(--section-space) grid gap-8 lg:grid-cols-3 lg:gap-10">
             {steps.map((s) => (
-              <li key={s} className="journey-step relative ps-16 lg:ps-0 lg:pt-20">
+              <li key={s} className="journey-step relative min-w-0 ps-14 sm:ps-16 lg:ps-0 lg:pt-20">
                 <span className="absolute start-0 top-0 grid size-12 place-items-center rounded-full border border-gold bg-brand text-gold lg:size-14">
                   <StepIcon step={s} />
                 </span>
@@ -79,12 +79,12 @@ export default async function HomePage({ params }: LocaleParams) {
           <h2 id="home-doors" className="sr-only">
             {t('doorsLabel')}
           </h2>
-          <div className="mt-(--section-space) grid gap-6 md:grid-cols-2">
-            <div className="flex flex-col rounded-lg bg-white p-6 text-ink lg:p-8">
+          <div className="mt-(--section-space) grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-2">
+            <div className="flex min-w-0 flex-col rounded-lg bg-white p-5 text-ink sm:p-6 lg:p-8">
               <h3 className="type-h3 text-brand">{t('proDoorTitle')}</h3>
               <p className="type-body mt-(--space-sub-text) text-muted">{t('proDoorText')}</p>
               <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-(--space-text-action)">
-                <Link href="/espace-pro/devis" className="btn inline-flex h-12 items-center rounded-md bg-brand px-6 font-semibold text-white hover:bg-brand-700 active:bg-brand-700">
+                <Link href="/espace-pro/devis" className="btn inline-flex max-w-full min-h-12 py-2 text-center items-center rounded-md bg-brand px-6 font-semibold text-white hover:bg-brand-700 active:bg-brand-700">
                   {t('proDoorCta')}
                 </Link>
                 <Link href="/espace-pro/partenariat" className="inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4 hover:decoration-2 hover:text-brand-700">
@@ -92,11 +92,11 @@ export default async function HomePage({ params }: LocaleParams) {
                 </Link>
               </div>
             </div>
-            <div className="flex flex-col rounded-lg bg-white p-6 text-ink lg:p-8">
+            <div className="flex min-w-0 flex-col rounded-lg bg-white p-5 text-ink sm:p-6 lg:p-8">
               <h3 className="type-h3 text-brand">{t('homeDoorTitle')}</h3>
               <p className="type-body mt-(--space-sub-text) text-muted">{t('homeDoorText')}</p>
               <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-(--space-text-action)">
-                <Link href="/produits" className="btn inline-flex h-12 items-center rounded-md border border-brand px-6 font-semibold text-brand hover:bg-brand/5">
+                <Link href="/produits" className="btn inline-flex max-w-full min-h-12 py-2 text-center items-center rounded-md border border-brand px-6 font-semibold text-brand hover:bg-brand/5">
                   {t('homeDoorCta')}
                 </Link>
                 <Link href="/recettes" className="inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4 hover:decoration-2 hover:text-brand-700">
@@ -132,13 +132,13 @@ export default async function HomePage({ params }: LocaleParams) {
           <h2 id="home-facts" className="type-h2 text-brand">{t('factsTitle')}</h2>
           <dl className="mt-(--space-head) grid gap-6 sm:grid-cols-3">
             <div className="border-t-2 border-brand pt-4">
-              <dt className="text-[15px] font-semibold text-muted">{t('factCold')}</dt>
-              <dd className="mt-1 text-lg font-semibold text-ink">{t('factColdValue')}</dd>
+              <dt className="type-small font-semibold text-muted">{t('factCold')}</dt>
+              <dd className="type-card-title mt-(--space-sub-text) text-ink">{t('factColdValue')}</dd>
             </div>
             {(['factZone', 'factYears'] as const).map((k) => (
               <div key={k} className="border-t-2 border-line pt-4">
-                <dt className="text-[15px] font-semibold text-muted">{t(k)}</dt>
-                <dd className="mt-1 text-lg font-semibold text-warning">{t('toProvide')}</dd>
+                <dt className="type-small font-semibold text-muted">{t(k)}</dt>
+                <dd className="type-card-title mt-(--space-sub-text) text-warning">{t('toProvide')}</dd>
               </div>
             ))}
           </dl>
@@ -168,7 +168,7 @@ export default async function HomePage({ params }: LocaleParams) {
             <h2 id="home-close" className="type-h2">{t('closeTitle')}</h2>
             <p className="type-body mt-(--space-title-text) max-w-xl text-white/85">{t('closeText')}</p>
           </div>
-          <Link href="/contact" className="btn inline-flex h-12 shrink-0 items-center rounded-md bg-white px-6 font-semibold text-brand hover:bg-cream">
+          <Link href="/contact" className="btn inline-flex max-w-full min-h-12 py-2 text-center shrink-0 items-center rounded-md bg-white px-6 font-semibold text-brand hover:bg-cream">
             {t('closeCta')}
           </Link>
         </Container>

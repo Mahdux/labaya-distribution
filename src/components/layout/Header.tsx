@@ -90,13 +90,13 @@ export async function Header() {
                   </li>
                 ))}
               </ul>
-              <div className="page-container mt-4">
-              <Link
-                href="/espace-pro/devis"
-                className="btn flex h-12 items-center justify-center rounded-md bg-brand text-base font-bold text-white hover:bg-brand-700"
-              >
-                {t('quote')}
-              </Link>
+              <div className="page-container mt-(--space-title-text)">
+                <Link
+                  href="/espace-pro/devis"
+                  className="btn flex min-h-12 items-center justify-center rounded-md bg-brand py-2 text-center text-base font-bold text-white hover:bg-brand-700"
+                >
+                  {t('quote')}
+                </Link>
               </div>
             </nav>
           </details>

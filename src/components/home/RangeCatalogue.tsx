@@ -51,10 +51,10 @@ export function RangeCatalogue() {
                   <img src={r.image} alt="" width={600} height={600} loading="lazy" decoding="async" />
                 </div>
                 <div className={s.copy}>
-                  <h3 id={`range-${r.id}`} className={`type-h3 ${s.cardTitle}`}>
+                  <h3 id={`range-${r.id}`} className={`type-card-title ${s.cardTitle}`}>
                     {t.rich(`${r.id}.title`, { br: () => <br /> })}
                   </h3>
-                  <p className="type-body">{t(`${r.id}.text`)}</p>
+                  <p className="type-small">{t(`${r.id}.text`)}</p>
                 </div>
                 <button
                   className={s.action}

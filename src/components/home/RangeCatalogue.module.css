@@ -30,7 +30,6 @@
 
 .title {
   margin: var(--space-sub-text) 0 0;
-  max-width: 20ch;
 }
 
 .intro {
@@ -41,12 +40,11 @@
 }
 
 /* Deux colonnes : titre au début, paragraphe en face, aligné sur le bas du titre. */
-@media (min-width: 960px) {
+@media (min-width: 64rem) {
   .head {
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    align-items: end;
+    align-items: last baseline;
   }
-  .intro { padding-block-end: 0.25em; }
 }
 
 
@@ -68,17 +66,18 @@
 .card {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto 1fr auto;
   flex: 1;
   min-width: 0;
-  padding: 24px;
+  --card-pad: 1.5rem;
+  padding: var(--card-pad);
   border-radius: 28px;
   background: var(--card-color);
   box-shadow: inset 0 0 0 1px var(--card-border);
   transition:
-    translate 200ms var(--ease-out),
-    scale var(--duration-press) var(--ease-out),
-    box-shadow 200ms var(--ease-out);
+    box-shadow var(--duration-hover) ease,
+    scale var(--duration-press) var(--ease-out);
 }
 
 .crown { --brand-color: #654419; }
@@ -99,7 +98,7 @@
 .visual {
   display: grid;
   place-items: center;
-  margin: 8px calc(-1 * clamp(28px, 2.8vw, 46px)) 8px;
+  margin: 8px calc(-1 * var(--card-pad));
   aspect-ratio: 1.01;
   pointer-events: none;
 }
@@ -110,9 +109,7 @@
   min-height: 0;
   object-fit: contain;
   filter: drop-shadow(0 10px 8px #2b251f31);
-  transition:
-    scale 250ms var(--ease-out),
-    translate 250ms var(--ease-out);
+  transition: scale var(--duration-popover) var(--ease-out);
 }
 
 .copy {
@@ -131,22 +128,23 @@
 
 .action {
   justify-self: start;
+  max-width: 100%;
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 48px;
-  padding-block: 6px;
-  padding-inline: 16px 6px;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding-block: 0.25rem;
+  padding-inline: 1rem 0.25rem;
   border: 0;
   border-radius: 32px;
   background: var(--green);
   color: #fff;
   cursor: pointer;
   font: inherit;
-  font-size: 14px;
-  font-weight: 650;
-  line-height: 1.1;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
   transition:
     background-color var(--duration-hover) ease;
 }
@@ -154,12 +152,13 @@
 .action span {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
   border-radius: 50%;
   background: var(--ivory);
   color: var(--green);
-  font-size: 22px;
+  font-size: 1.375rem;
   font-weight: 400;
   line-height: 1;
   transition: background-color var(--duration-hover) ease;
@@ -185,20 +184,21 @@
 
 @media (hover: hover) and (pointer: fine) {
   .card:hover {
-    translate: 0 -3px;
     box-shadow:
       inset 0 0 0 1px var(--card-border),
-      0 12px 30px #123d3211;
+      var(--shadow-card-hover);
   }
   .card:hover .visual img {
     scale: 1.025;
-    translate: 0 -2px;
   }
   .card:hover .action {
-    background-color: #0c2c24;
+    background-color: var(--color-brand-700);
   }
   .card:hover .action span {
-    background: var(--gold);
+    background: var(--color-gold);
+  }
+  .close:hover {
+    background: #ece8dd;
   }
 }
 
@@ -235,7 +235,7 @@
   display: grid;
   place-items: center;
   background: var(--card-color);
-  padding: 12px;
+  padding: 1rem;
   margin: 0;
 }
 
@@ -268,47 +268,65 @@
 
 .close {
   position: absolute;
-  inset-block-start: 10px;
-  inset-inline-end: 10px;
-  width: 44px;
-  height: 44px;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   padding: 0;
   border: 1px solid var(--line);
   border-radius: 50%;
   background: var(--ivory);
   color: var(--green);
-  font-size: 25px;
+  font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
+  transition:
+    background-color var(--duration-hover) ease,
+    scale var(--duration-press) var(--ease-out);
 }
 
-.close:hover {
-  background: #ece8dd;
+.close:active {
+  scale: 0.97;
 }
 
-@media (max-width: 1080px) {
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  .card { padding: 24px; }
+/* Quatre colonnes seulement quand chaque carte garde assez de largeur (80rem et plus). */
+@media (max-width: 79.99rem) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .visual { aspect-ratio: auto; height: clamp(235px, 35vw, 350px); }
 }
 
-@media (max-width: 620px) {
-  .grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .visual { height: auto; aspect-ratio: 1.03; margin-inline: -32px; }
+@media (max-width: 39.99rem) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .card { --card-pad: 1.25rem; }
+  .visual { height: auto; aspect-ratio: 1.03; }
   .detailContent { display: block; }
   .detailVisual { height: 205px; }
   .detailVisual img { height: 181px; }
   .detailCopy { padding: 24px; }
 }
 
-/* Ouverture de la fiche : le voile et la carte arrivent en fondu, la carte grandit à peine. */
+/* Fiche : arrive en fondu en grandissant à peine, repart plus vite par le même chemin. */
 .detail {
   transition:
     opacity var(--duration-popover) var(--ease-out),
-    scale var(--duration-popover) var(--ease-out);
+    scale var(--duration-popover) var(--ease-out),
+    display var(--duration-popover) allow-discrete,
+    overlay var(--duration-popover) allow-discrete;
 }
 .detail::backdrop {
-  transition: opacity var(--duration-popover) var(--ease-out);
+  transition:
+    opacity var(--duration-popover) var(--ease-out),
+    display var(--duration-popover) allow-discrete,
+    overlay var(--duration-popover) allow-discrete;
+}
+.detail:not([open]) {
+  opacity: 0;
+  scale: 0.96;
+  transition-duration: 150ms;
+}
+.detail:not([open])::backdrop {
+  opacity: 0;
+  transition-duration: 150ms;
 }
 @starting-style {
   .detail[open] { opacity: 0; scale: 0.96; }
@@ -329,16 +347,17 @@
 @media (prefers-reduced-motion: reduce) {
   .card,
   .visual img,
-  .action {
+  .action,
+  .close {
     transition-property: box-shadow, background-color;
   }
-  .card:hover,
   .card:hover .visual img,
-  .card:active {
-    translate: none;
+  .card:active,
+  .close:active {
     scale: none;
   }
-  .detail { transition-property: opacity; }
+  .detail { transition-property: opacity, display, overlay; }
+  .detail:not([open]) { scale: none; }
   @starting-style {
     .detail[open] { scale: none; }
   }

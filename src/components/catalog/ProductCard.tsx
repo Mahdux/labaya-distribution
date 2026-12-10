@@ -45,7 +45,7 @@ export function ProductCard({ product, headingLevel = 3 }: { product: Product; h
           )}
         </div>
         <div className="flex flex-1 flex-col p-3 sm:p-5">
-          <Heading className="text-base font-semibold leading-snug text-brand sm:text-lg">
+          <Heading className="type-card-title text-brand">
             <Link
               href={`/produits/${product.slug}`}
               className="product-card-link underline-offset-4 after:absolute after:inset-0 after:rounded-lg after:content-['']"
@@ -54,7 +54,7 @@ export function ProductCard({ product, headingLevel = 3 }: { product: Product; h
             </Link>
           </Heading>
           {product.shortDescription ? (
-            <p className="mt-1.5 line-clamp-2 hidden text-[15px] text-muted sm:block">{product.shortDescription}</p>
+            <p className="type-small mt-(--space-sub-text) line-clamp-2 hidden text-muted sm:block">{product.shortDescription}</p>
           ) : null}
           {packaging.length > 0 ? (
             <ul className="mt-auto flex flex-wrap gap-1 pt-3 sm:gap-1.5 sm:pt-4">

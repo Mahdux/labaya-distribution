@@ -19,8 +19,8 @@ export async function Footer({ locale }: { locale: Locale }) {
   )
 
   return (
-    <footer className="mt-16 bg-brand text-white">
-      <Container className="grid gap-8 py-12 md:grid-cols-3">
+    <footer className="mt-(--section-space) border-t border-white/10 bg-brand text-white">
+      <Container className="grid gap-8 py-(--section-space) md:grid-cols-3">
         <div>
           <Logo variant="white" className="h-16" />
           {settings.tagline ? <p className="mt-3 text-white/80">{settings.tagline}</p> : null}
