@@ -177,6 +177,104 @@ export const HomePage: GlobalConfig = {
           ],
         },
         {
+          name: 'doors',
+          label: 'Professionnel / Particulier',
+          description:
+            "Les deux cartes « Je suis professionnel » et « Je cuisine chez moi » de l'accueil.",
+          fields: [
+            {
+              name: 'pro',
+              type: 'group',
+              label: 'Carte « Je suis professionnel »',
+              admin: {
+                description:
+                  'Champs vides : le contenu actuel du site est conservé. Les textes se saisissent en français et en arabe (sélecteur de langue en haut).',
+              },
+              fields: [
+                {
+                  name: 'image',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Photo',
+                  admin: {
+                    description:
+                      "Photo carrée (800 × 800 px ou plus), sujet au centre : elle est recadrée selon la taille d'écran.",
+                  },
+                },
+                { name: 'title', type: 'text', label: 'Titre', localized: true, maxLength: 40 },
+                {
+                  name: 'text',
+                  type: 'textarea',
+                  label: 'Description',
+                  localized: true,
+                  maxLength: 140,
+                },
+                {
+                  name: 'cta',
+                  type: 'text',
+                  label: 'Texte du bouton',
+                  localized: true,
+                  maxLength: 30,
+                  admin: { description: 'Mène à la demande de devis.' },
+                },
+                {
+                  name: 'link',
+                  type: 'text',
+                  label: 'Texte du lien',
+                  localized: true,
+                  maxLength: 40,
+                  admin: { description: 'Mène à la demande de partenariat.' },
+                },
+              ],
+            },
+            {
+              name: 'home',
+              type: 'group',
+              label: 'Carte « Je cuisine chez moi »',
+              admin: {
+                description:
+                  'Champs vides : le contenu actuel du site est conservé. Les textes se saisissent en français et en arabe (sélecteur de langue en haut).',
+              },
+              fields: [
+                {
+                  name: 'image',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Photo',
+                  admin: {
+                    description:
+                      "Photo carrée (800 × 800 px ou plus), sujet au centre : elle est recadrée selon la taille d'écran.",
+                  },
+                },
+                { name: 'title', type: 'text', label: 'Titre', localized: true, maxLength: 40 },
+                {
+                  name: 'text',
+                  type: 'textarea',
+                  label: 'Description',
+                  localized: true,
+                  maxLength: 140,
+                },
+                {
+                  name: 'cta',
+                  type: 'text',
+                  label: 'Texte du bouton',
+                  localized: true,
+                  maxLength: 30,
+                  admin: { description: 'Mène à la page Produits.' },
+                },
+                {
+                  name: 'link',
+                  type: 'text',
+                  label: 'Texte du lien',
+                  localized: true,
+                  maxLength: 40,
+                  admin: { description: 'Mène à la page Recettes.' },
+                },
+              ],
+            },
+          ],
+        },
+        {
           label: 'Carrousel The Nile',
           fields: [
             {

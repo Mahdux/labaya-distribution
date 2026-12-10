@@ -26,6 +26,8 @@ const nextConfig: NextConfig = {
       {
         pathname: '/api/media/file/**',
       },
+      // Photos par défaut de l'accueil (remplaçables dans le back-office).
+      { pathname: '/home/**' },
     ],
   },
   async headers() {

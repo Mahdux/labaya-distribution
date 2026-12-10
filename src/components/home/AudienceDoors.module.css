@@ -1,0 +1,145 @@
+/* Accès professionnels / particuliers : texte à gauche, photo à droite (au-dessus sur mobile). */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--color-cream);
+}
+
+/* Mobile : la photo en bandeau au-dessus du texte. */
+.visual {
+  position: relative;
+  grid-row: 1;
+  aspect-ratio: 2.1;
+}
+
+@media (min-width: 48rem) {
+  .card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 29%);
+  }
+  .visual {
+    grid-row: auto;
+    aspect-ratio: auto;
+    min-block-size: 100%;
+  }
+}
+
+@media (min-width: 72rem) {
+  .card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 34%);
+  }
+}
+
+.photo {
+  object-fit: cover;
+}
+
+.pro .photo {
+  object-position: 50% 65%;
+}
+
+.home .photo {
+  object-position: 50% 64%;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-inline-size: 0;
+  padding: 1.25rem;
+}
+
+@media (min-width: 40rem) {
+  .copy {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 72rem) {
+  .copy {
+    padding: 2rem;
+  }
+}
+
+.text {
+  flex: 1;
+  max-inline-size: 34ch;
+  margin-block: var(--space-sub-text) var(--space-text-action);
+  color: var(--color-muted);
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+  max-inline-size: 100%;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-inline-size: 100%;
+  min-block-size: 3rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--color-brand);
+  border-radius: 8px;
+  background: var(--color-brand);
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+}
+
+.home .button {
+  background: transparent;
+  color: var(--color-brand);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  color: var(--color-brand);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    background: var(--color-brand-700);
+    border-color: var(--color-brand-700);
+  }
+  .home .button:hover {
+    background: rgb(18 61 50 / 0.06);
+    border-color: var(--color-brand);
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+    color: var(--color-brand-700);
+  }
+}
+
+.button:active {
+  background: var(--color-brand-700);
+}
+
+.home .button:active {
+  background: rgb(18 61 50 / 0.1);
+}

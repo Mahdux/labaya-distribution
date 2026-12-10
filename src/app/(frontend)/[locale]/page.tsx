@@ -4,12 +4,13 @@ import { getTranslations } from 'next-intl/server'
 import { CardGrid } from '@/components/catalog/CardGrid'
 import { ProductCard } from '@/components/catalog/ProductCard'
 import { RecipeCard } from '@/components/catalog/RecipeCard'
+import { AudienceDoors, type DoorsContent } from '@/components/home/AudienceDoors'
 import { NileCarousel, type NileItem } from '@/components/home/NileCarousel'
 import { RangeCatalogue, type RangeContent } from '@/components/home/RangeCatalogue'
 import { Container } from '@/components/ui/Container'
 import { Link } from '@/i18n/navigation'
 import { resolveLocale, type LocaleParams } from '@/i18n/server'
-import { getHomePage, getHomeRanges, getProducts, getRecipes } from '@/lib/data'
+import { getHomePage, getHomeEditable, getProducts, getRecipes } from '@/lib/data'
 import { asMedia, mediaUrl } from '@/lib/media'
 import { pageMetadata } from '@/lib/seo'
 
@@ -39,12 +40,12 @@ function StepIcon({ step }: { step: 1 | 2 | 3 }) {
 
 export default async function HomePage({ params }: LocaleParams) {
   const locale = await resolveLocale(params)
-  const [t, products, recipes, home, ranges] = await Promise.all([
+  const [t, products, recipes, home, editable] = await Promise.all([
     getTranslations('home'),
     getProducts(locale, { featured: true, limit: 6 }),
     getRecipes(locale, { featured: true, limit: 3 }),
     getHomePage(locale),
-    getHomeRanges(locale),
+    getHomeEditable(locale),
   ])
 
   // Carrousel The Nile (back-office › Page d'accueil) : visuel du sachet, sinon image principale du produit.
@@ -62,7 +63,7 @@ export default async function HomePage({ params }: LocaleParams) {
   const filled = (v: string | null | undefined) => v?.trim() || undefined
   const rangeContent: RangeContent = {}
   for (const key of ['crown', 'crispy', 'fruit', 'veg'] as const) {
-    const card = ranges?.[key]
+    const card = editable.ranges?.[key]
     if (!card) continue
     rangeContent[key] = {
       image: mediaUrl(card.image) ?? undefined,
@@ -70,6 +71,20 @@ export default async function HomePage({ params }: LocaleParams) {
       title: filled(card.title),
       text: filled(card.text),
       button: filled(card.button),
+    }
+  }
+
+  // Accès pro / particulier (back-office › Page d'accueil › Professionnel / Particulier).
+  const doorsContent: DoorsContent = {}
+  for (const key of ['pro', 'home'] as const) {
+    const door = editable.doors?.[key]
+    if (!door) continue
+    doorsContent[key] = {
+      image: mediaUrl(door.image) ?? undefined,
+      title: filled(door.title),
+      text: filled(door.text),
+      cta: filled(door.cta),
+      link: filled(door.link),
     }
   }
 
@@ -114,39 +129,7 @@ export default async function HomePage({ params }: LocaleParams) {
 
       <RangeCatalogue content={rangeContent} />
 
-      <section className="page-section bg-brand" aria-labelledby="home-doors">
-        <Container>
-          <h2 id="home-doors" className="sr-only">
-            {t('doorsLabel')}
-          </h2>
-          <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-2">
-            <div className="flex min-w-0 flex-col rounded-lg bg-white p-5 text-ink sm:p-6 lg:p-8">
-              <h3 className="type-h3 text-brand">{t('proDoorTitle')}</h3>
-              <p className="type-body mt-(--space-sub-text) text-muted">{t('proDoorText')}</p>
-              <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-(--space-text-action)">
-                <Link href="/espace-pro/devis" className="btn inline-flex max-w-full min-h-12 py-2 text-center items-center rounded-md bg-brand px-6 font-semibold text-white hover:bg-brand-700 active:bg-brand-700">
-                  {t('proDoorCta')}
-                </Link>
-                <Link href="/espace-pro/partenariat" className="inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4 hover:decoration-2 hover:text-brand-700">
-                  {t('proDoorLink')}
-                </Link>
-              </div>
-            </div>
-            <div className="flex min-w-0 flex-col rounded-lg bg-white p-5 text-ink sm:p-6 lg:p-8">
-              <h3 className="type-h3 text-brand">{t('homeDoorTitle')}</h3>
-              <p className="type-body mt-(--space-sub-text) text-muted">{t('homeDoorText')}</p>
-              <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-(--space-text-action)">
-                <Link href="/produits" className="btn inline-flex max-w-full min-h-12 py-2 text-center items-center rounded-md border border-brand px-6 font-semibold text-brand hover:bg-brand/5">
-                  {t('homeDoorCta')}
-                </Link>
-                <Link href="/recettes" className="inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4 hover:decoration-2 hover:text-brand-700">
-                  {t('homeDoorLink')}
-                </Link>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <AudienceDoors content={doorsContent} />
 
       {nileItems.length > 0 ? (
         <section className="page-section is-plain" aria-labelledby="home-nile">

@@ -821,6 +821,46 @@ export interface HomePage {
       button?: string | null;
     };
   };
+  doors?: {
+    /**
+     * Champs vides : le contenu actuel du site est conservé. Les textes se saisissent en français et en arabe (sélecteur de langue en haut).
+     */
+    pro?: {
+      /**
+       * Photo carrée (800 × 800 px ou plus), sujet au centre : elle est recadrée selon la taille d'écran.
+       */
+      image?: (number | null) | Media;
+      title?: string | null;
+      text?: string | null;
+      /**
+       * Mène à la demande de devis.
+       */
+      cta?: string | null;
+      /**
+       * Mène à la demande de partenariat.
+       */
+      link?: string | null;
+    };
+    /**
+     * Champs vides : le contenu actuel du site est conservé. Les textes se saisissent en français et en arabe (sélecteur de langue en haut).
+     */
+    home?: {
+      /**
+       * Photo carrée (800 × 800 px ou plus), sujet au centre : elle est recadrée selon la taille d'écran.
+       */
+      image?: (number | null) | Media;
+      title?: string | null;
+      text?: string | null;
+      /**
+       * Mène à la page Produits.
+       */
+      cta?: string | null;
+      /**
+       * Mène à la page Recettes.
+       */
+      link?: string | null;
+    };
+  };
   /**
    * Produits affichés dans le carrousel « The Nile », dans cet ordre (6 conseillés). Seuls les produits publiés apparaissent sur le site.
    */
@@ -898,6 +938,28 @@ export interface HomePageSelect<T extends boolean = true> {
               title?: T;
               text?: T;
               button?: T;
+            };
+      };
+  doors?:
+    | T
+    | {
+        pro?:
+          | T
+          | {
+              image?: T;
+              title?: T;
+              text?: T;
+              cta?: T;
+              link?: T;
+            };
+        home?:
+          | T
+          | {
+              image?: T;
+              title?: T;
+              text?: T;
+              cta?: T;
+              link?: T;
             };
       };
   nileCarousel?:

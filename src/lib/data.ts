@@ -25,11 +25,11 @@ export const getHomePage = cache(async (locale: Locale) =>
 )
 
 /**
- * Cartes des gammes de l'accueil, sans repli sur le français : un texte non traduit en arabe
- * garde le texte d'origine du site (traduit), au lieu d'afficher du français sur la page arabe.
+ * Textes et photos de l'accueil saisis dans le back-office (gammes, accès pro / particulier), sans repli
+ * sur le français : un texte non traduit en arabe garde le texte d'origine du site, traduit.
  */
-export const getHomeRanges = cache(async (locale: Locale) =>
-  (await (await db()).findGlobal({ slug: 'home-page', locale, depth: 1, fallbackLocale: false, ...publicQuery })).ranges,
+export const getHomeEditable = cache(async (locale: Locale) =>
+  (await db()).findGlobal({ slug: 'home-page', locale, depth: 1, fallbackLocale: false, ...publicQuery }),
 )
 
 export const getCategories = cache(async (locale: Locale) => {
