@@ -18,7 +18,7 @@ export function LocaleSwitcher() {
       hrefLang={target}
       lang={target}
       aria-label={t('switchLocaleLabel')}
-      className="btn rounded border border-brand/20 px-3 py-1 text-sm font-semibold text-brand hover:bg-brand/5"
+      className="btn inline-flex h-11 items-center rounded-md px-3 text-[15px] font-semibold text-brand hover:bg-brand/5"
     >
       {t('switchLocale')}
     </Link>

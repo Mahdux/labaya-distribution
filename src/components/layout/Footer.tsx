@@ -26,50 +26,46 @@ export async function Footer({ locale }: { locale: Locale }) {
           {settings.tagline ? <p className="mt-3 text-white/80">{settings.tagline}</p> : null}
         </div>
 
-        <nav aria-label={tNav('menu')}>
-          <ul className="space-y-2">
+        <nav aria-label={t('nav')}>
+          <ul>
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="hover:text-gold">
+                <Link href={item.href} className="inline-flex min-h-11 items-center underline-offset-4 hover:text-gold hover:underline focus-visible:text-gold">
                   {tNav(item.key)}
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href="/espace-pro" className="hover:text-gold">
-                {tNav('pro')}
-              </Link>
-            </li>
           </ul>
         </nav>
 
-        <address className="space-y-2 not-italic text-white/90">
+        <address className="not-italic text-white/90">
           {settings.phone ? (
             <p>
-              <a href={`tel:${settings.phone.replace(/\s+/g, '')}`} dir="ltr" className="hover:text-gold">
+              <a href={`tel:${settings.phone.replace(/\s+/g, '')}`} dir="ltr" className="inline-flex min-h-11 items-center underline-offset-4 hover:text-gold hover:underline focus-visible:text-gold">
                 {settings.phone}
               </a>
             </p>
           ) : null}
           {settings.email ? (
             <p>
-              <a href={`mailto:${settings.email}`} className="hover:text-gold">
+              <a href={`mailto:${settings.email}`} dir="ltr" className="inline-flex min-h-11 items-center underline-offset-4 hover:text-gold hover:underline focus-visible:text-gold break-all">
                 {settings.email}
               </a>
             </p>
           ) : null}
           {settings.address ? <p className="whitespace-pre-line">{settings.address}</p> : null}
           {social.length > 0 ? (
-            <ul className="flex gap-4 pt-2" aria-label={t('follow')}>
+            <ul className="flex flex-wrap gap-2 pt-2" aria-label={t('follow')}>
               {social.map(([network, url]) => (
                 <li key={network}>
                   <a
                     href={network === 'whatsapp' ? `https://wa.me/${url.replace(/\D/g, '')}` : url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="capitalize hover:text-gold"
+                    className="inline-flex min-h-11 items-center underline-offset-4 hover:text-gold hover:underline focus-visible:text-gold capitalize"
                   >
                     {network}
+                    <span className="sr-only"> {t('newTab')}</span>
                   </a>
                 </li>
               ))}
