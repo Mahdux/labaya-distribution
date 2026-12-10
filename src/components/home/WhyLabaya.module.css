@@ -1,10 +1,11 @@
 /*
- * « Pourquoi choisir LaBaya ? » (maquette « Sections équilibrées ») : deux colonnes égales (.split),
- * introduction centrée verticalement face aux trois atouts. Propriétés logiques : miroir en arabe.
+ * « LaBaya en bref » : le titre et le premier atout commencent sur la même ligne de grille.
+ * Les colonnes suivent la grille du catalogue, en miroir en arabe.
  */
 
 .layout {
-  align-items: center;
+  align-items: start;
+  row-gap: var(--space-sub-text);
 }
 
 /* Texte agrandi sur petit écran : un mot trop long se coupe plutôt que de déborder.
@@ -20,7 +21,6 @@
 }
 
 .title {
-  margin-block-start: var(--space-sub-text);
   text-wrap: balance;
 }
 
@@ -49,8 +49,31 @@
 }
 
 @media (min-width: 47.5625rem) {
+  .eyebrow {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .lead {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .rows {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
   .row {
     padding-block: 16px;
+  }
+
+  .row:first-child {
+    padding-block-start: 0;
+  }
+
+  .row:last-child {
+    padding-block-end: 0;
   }
 }
 

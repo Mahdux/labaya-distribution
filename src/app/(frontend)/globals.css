@@ -152,9 +152,13 @@
     padding-block: var(--section-space);
   }
 
+  .home-page {
+    --section-space: clamp(2.375rem, 5.55vw, 5rem);
+  }
+
   /*
-   * Deux colonnes égales (atouts, en-tête du catalogue) : même grille d'une section à l'autre.
-   * --split-inset = colonne du pictogramme + écart : le texte d'en face s'aligne sur le texte des atouts.
+   * Le début de la deuxième colonne des atouts et du catalogue suit le repère à 58 %.
+   * --split-inset réserve la largeur du pictogramme et de son écart dans les atouts.
    * Jusqu’à 760 px (47.5rem, suit la taille de texte choisie) : blocs empilés, 14 px d’écart.
    */
   .split {
@@ -167,7 +171,7 @@
   @media (min-width: 47.5625rem) {
     .split {
       --split-inset: 2.625rem;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, calc(58% - var(--space-split))) minmax(0, 1fr);
       gap: var(--space-split);
     }
   }
