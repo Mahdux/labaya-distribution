@@ -31,9 +31,15 @@ export function RangeCatalogue() {
   return (
     <section className={s.section} aria-labelledby="ranges-title">
       <div className={s.wrap}>
-        <h2 id="ranges-title" className={s.title}>
-          {t('title')}
-        </h2>
+        <header className={s.head}>
+          <div>
+            <p className={s.eyebrow}>{t('eyebrow')}</p>
+            <h2 id="ranges-title" className={s.title}>
+              {t('title')}
+            </h2>
+          </div>
+          <p className={s.intro}>{t('intro')}</p>
+        </header>
 
         <ul className={s.grid}>
           {RANGES.map((r) => (

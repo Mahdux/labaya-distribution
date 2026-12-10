@@ -190,12 +190,14 @@
     "retry": "Réessayer"
   },
   "ranges": {
-    "title": "Nos produits surgelés",
+    "eyebrow": "Nos trois marques distribuées",
+    "title": "Quatre gammes, un même niveau d’exigence.",
+    "intro": "Chaque marque couvre un usage précis en cuisine, du légume prêt à mijoter aux fruits surgelés et pommes de terre calibrées.",
     "seeRange": "Voir la gamme",
     "seeProduct": "Voir le produit",
     "close": "Fermer",
     "crown": {
-      "title": "Pommes de terre <br></br>& frites",
+      "title": "Potatos",
       "text": "Potato Wedges et frites classiques",
       "aria": "Voir la gamme The Crown",
       "items": "Potato Wedges|Frites classiques"
