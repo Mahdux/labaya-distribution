@@ -51,7 +51,7 @@ export async function AudienceDoors({ content = {} }: { content?: DoorsContent }
                     src={c.image ?? d.image}
                     alt=""
                     fill
-                    sizes="(min-width: 72rem) 22rem, (min-width: 48rem) 30vw, 100vw"
+                    sizes="(min-width: 64rem) 14rem, (min-width: 48rem) 34vw, 100vw"
                     className={s.photo}
                   />
                 </div>

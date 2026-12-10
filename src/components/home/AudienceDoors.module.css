@@ -5,7 +5,7 @@
   gap: 1.5rem;
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 64rem) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -15,7 +15,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   background: var(--color-cream);
 }
 
@@ -28,18 +28,12 @@
 
 @media (min-width: 48rem) {
   .card {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 29%);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 34%);
   }
   .visual {
     grid-row: auto;
     aspect-ratio: auto;
     min-block-size: 100%;
-  }
-}
-
-@media (min-width: 72rem) {
-  .card {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 34%);
   }
 }
 
@@ -63,6 +57,13 @@
   padding: 1.25rem;
 }
 
+/* Très petits écrans ou texte agrandi : plus de place pour le texte. */
+@media (max-width: 22.5rem) {
+  .copy {
+    padding: 1rem;
+  }
+}
+
 @media (min-width: 40rem) {
   .copy {
     padding: 1.5rem;
@@ -83,11 +84,12 @@
   text-wrap: pretty;
 }
 
+/* Bouton puis lien, l'un sous l'autre : même disposition dans les deux cartes, boutons alignés. */
 .actions {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 1.25rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
   max-inline-size: 100%;
 }
 
@@ -99,7 +101,7 @@
   min-block-size: 3rem;
   padding: 0.5rem 1.25rem;
   border: 1px solid var(--color-brand);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--color-brand);
   color: #fff;
   font-weight: 600;
@@ -118,7 +120,21 @@
   color: var(--color-brand);
   font-weight: 600;
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition:
+    color var(--duration-hover) ease,
+    text-decoration-thickness var(--duration-hover) ease;
+}
+
+.link:active {
+  color: var(--color-brand-700);
+  text-decoration-thickness: 2px;
+}
+
+/* La section est sur fond vert (anneau doré par défaut) : sur la carte ivoire, anneau bleu, 5,2:1. */
+.card a:focus-visible {
+  outline-color: var(--color-focus);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -127,7 +143,7 @@
     border-color: var(--color-brand-700);
   }
   .home .button:hover {
-    background: rgb(18 61 50 / 0.06);
+    background: color-mix(in srgb, var(--color-brand) 6%, transparent);
     border-color: var(--color-brand);
   }
   .link:hover {
@@ -138,8 +154,28 @@
 
 .button:active {
   background: var(--color-brand-700);
+  border-color: var(--color-brand-700);
 }
 
 .home .button:active {
-  background: rgb(18 61 50 / 0.1);
+  background: color-mix(in srgb, var(--color-brand) 10%, transparent);
+}
+
+@media (prefers-contrast: more) {
+  .text {
+    color: var(--color-ink);
+  }
+  .home .button {
+    border-width: 2px;
+  }
+  .link {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Couleurs forcées : le fond ivoire disparaît, un contour garde le bord de la carte. */
+@media (forced-colors: active) {
+  .card {
+    outline: 1px solid CanvasText;
+  }
 }
