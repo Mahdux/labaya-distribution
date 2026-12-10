@@ -5,6 +5,7 @@ import { getPayload } from 'payload'
 import { cache } from 'react'
 
 import type { Locale } from '@/i18n/routing'
+import type { HomePage as HomePageGlobal } from '@/payload-types'
 
 /**
  * Accès aux données du site public.
@@ -19,18 +20,30 @@ export const getSiteSettings = cache(async (locale: Locale) =>
   (await db()).findGlobal({ slug: 'site-settings', locale, depth: 1, ...publicQuery }),
 )
 
+/**
+ * Les contenus de l'accueil saisis au back-office sont facultatifs : si la lecture échoue (par exemple une
+ * base pas encore mise à jour après l'ajout de champs), l'accueil s'affiche avec ses contenus d'origine.
+ */
+async function readHome(locale: Locale, options: { depth: number; fallbackLocale?: false }): Promise<Partial<HomePageGlobal>> {
+  try {
+    return await (await db()).findGlobal({ slug: 'home-page', locale, ...options, ...publicQuery })
+  } catch (error) {
+    console.error(
+      "[accueil] Lecture de « Page d'accueil » impossible : contenus d'origine affichés. Base de données à mettre à jour ?",
+      error instanceof Error ? error.message.split('\n')[0] : error,
+    )
+    return {}
+  }
+}
+
 /** Contenus de l'accueil (carrousel The Nile) : produits et visuels chargés avec leurs images. */
-export const getHomePage = cache(async (locale: Locale) =>
-  (await db()).findGlobal({ slug: 'home-page', locale, depth: 2, ...publicQuery }),
-)
+export const getHomePage = cache((locale: Locale) => readHome(locale, { depth: 2 }))
 
 /**
  * Textes et photos de l'accueil saisis dans le back-office (gammes, accès pro / particulier), sans repli
  * sur le français : un texte non traduit en arabe garde le texte d'origine du site, traduit.
  */
-export const getHomeEditable = cache(async (locale: Locale) =>
-  (await db()).findGlobal({ slug: 'home-page', locale, depth: 1, fallbackLocale: false, ...publicQuery }),
-)
+export const getHomeEditable = cache((locale: Locale) => readHome(locale, { depth: 1, fallbackLocale: false }))
 
 export const getCategories = cache(async (locale: Locale) => {
   const res = await (await db()).find({
