@@ -208,24 +208,6 @@ export default async function HomePage({ params }: LocaleParams) {
         </section>
       ) : null}
 
-      <section className="page-section is-plain" aria-labelledby="home-facts">
-        <Container>
-          <h2 id="home-facts" className="type-h2 text-brand">{t('factsTitle')}</h2>
-          <dl className="mt-(--space-head) grid gap-6 sm:grid-cols-3">
-            <div className="border-t-2 border-brand pt-4">
-              <dt className="type-small font-semibold text-muted">{t('factCold')}</dt>
-              <dd className="type-card-title mt-(--space-sub-text) text-ink">{t('factColdValue')}</dd>
-            </div>
-            {(['factZone', 'factYears'] as const).map((k) => (
-              <div key={k} className="border-t-2 border-line pt-4">
-                <dt className="type-small font-semibold text-muted">{t(k)}</dt>
-                <dd className="type-card-title mt-(--space-sub-text) text-warning">{t('toProvide')}</dd>
-              </div>
-            ))}
-          </dl>
-        </Container>
-      </section>
-
       <HomeClosingSections locale={locale} />
     </div>
   )
