@@ -22,37 +22,40 @@
 
 
 .head {
-  display: grid;
-  gap: var(--space-title-text) 4rem;
+  align-items: end;
   margin-block-end: var(--space-head);
 }
 
-
 .title {
+  max-inline-size: 20ch;
   margin: var(--space-sub-text) 0 0;
 }
 
+/* Paragraphe en face du titre : commence au niveau du texte des atouts de la section précédente. */
 .intro {
   margin: 0;
-  max-width: 60ch;
+  max-inline-size: calc(49ch + var(--split-inset));
   color: var(--secondary);
+  font-size: 1rem;
+  line-height: 1.55;
   text-wrap: pretty;
 }
 
-/* Deux colonnes : titre au début, paragraphe en face, aligné sur le bas du titre. */
-@media (min-width: 64rem) {
-  .head {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    align-items: last baseline;
+@media (min-width: 761px) {
+  .intro {
+    padding-inline-start: var(--split-inset);
   }
 }
 
-
+:global(html[lang='ar']) .intro {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
 
 .grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.5rem; /* même écart que les autres grilles de l’accueil */
+  gap: clamp(18px, 1.8vw, 24px);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -70,9 +73,9 @@
   grid-template-rows: auto auto 1fr auto;
   flex: 1;
   min-width: 0;
-  --card-pad: 1.5rem;
+  --card-pad: 20px;
   padding: var(--card-pad);
-  border-radius: 28px;
+  border-radius: 22px;
   background: var(--card-color);
   box-shadow: inset 0 0 0 1px var(--card-border);
   transition:
@@ -98,7 +101,7 @@
 .visual {
   display: grid;
   place-items: center;
-  margin: 8px calc(-1 * var(--card-pad));
+  margin: 5px -10px 9px;
   aspect-ratio: 1.01;
   pointer-events: none;
 }
@@ -113,11 +116,13 @@
 }
 
 .copy {
-  margin-block: 8px var(--space-text-action);
+  margin-block: 6px 20px;
 }
 
 .cardTitle {
   margin: 0 0 var(--space-sub-text);
+  font-size: clamp(1.125rem, 1.65vw, 1.5rem);
+  text-wrap: balance;
 }
 
 .copy p {
@@ -133,9 +138,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  min-height: 3rem;
-  padding-block: 0.25rem;
-  padding-inline: 1rem 0.25rem;
+  min-height: 46px; /* bouton de 46 px au moins (maquette), au-dessus des 44 px tactiles */
+  padding-block: 5px;
+  padding-inline: 0.9375rem 5px;
   border: 0;
   border-radius: 32px;
   background: var(--green);
@@ -156,8 +161,8 @@
 .action span {
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.25rem;
+  height: 2.25rem;
   flex-shrink: 0;
   border-radius: 50%;
   background: var(--ivory);
@@ -173,7 +178,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 28px;
+  border-radius: 22px;
 }
 .card:has(.action:focus-visible) {
   outline: 2px solid var(--green);
@@ -216,7 +221,7 @@
   margin: auto;
   color: var(--green);
   border: 0;
-  border-radius: 28px;
+  border-radius: 22px;
   background: var(--ivory);
   padding: 0;
   width: min(680px, calc(100% - 32px));
@@ -293,16 +298,17 @@
   scale: 0.97;
 }
 
-/* Quatre colonnes seulement quand chaque carte garde assez de largeur (80rem et plus). */
-@media (max-width: 79.99rem) {
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .visual { aspect-ratio: auto; height: clamp(235px, 35vw, 350px); }
+/* Quatre cartes au-dessus de 1 080 px, deux de 621 à 1 080 px, une jusqu'à 620 px. */
+@media (max-width: 1080px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  .card { --card-pad: 24px; }
+  .visual { aspect-ratio: auto; height: clamp(220px, 33vw, 310px); }
+  .cardTitle { font-size: clamp(1.25rem, 3.2vw, 1.5rem); }
 }
 
-@media (max-width: 39.99rem) {
-  .grid { grid-template-columns: minmax(0, 1fr); }
-  .card { --card-pad: 1.25rem; }
-  .visual { height: auto; aspect-ratio: 1.03; }
+@media (max-width: 620px) {
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .visual { height: auto; aspect-ratio: 1.03; margin-inline: 0; }
   .detailContent { display: block; }
   .detailVisual { height: 205px; }
   .detailVisual img { height: 181px; }

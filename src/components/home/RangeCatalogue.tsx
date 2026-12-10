@@ -46,14 +46,14 @@ export function RangeCatalogue({ content = {} }: { content?: RangeContent }) {
   return (
     <section className={`${s.section} page-section is-plain`} aria-labelledby="ranges-title">
       <div className="page-container">
-        <header className={s.head}>
+        <header className={`split ${s.head}`}>
           <div>
             <p className="type-eyebrow">{t('eyebrow')}</p>
             <h2 id="ranges-title" className={`type-h2 ${s.title}`}>
               {t('title')}
             </h2>
           </div>
-          <p className={`type-body ${s.intro}`}>{t('intro')}</p>
+          <p className={s.intro}>{t('intro')}</p>
         </header>
 
         <ul className={s.grid}>

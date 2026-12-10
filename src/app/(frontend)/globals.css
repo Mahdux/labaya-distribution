@@ -125,36 +125,18 @@
  * un rythme vertical. Valeurs en rem, sur la base 8 du design system.
  */
 :root {
-  --page-max: 72rem; /* largeur utile du contenu (1152 px) */
-  /* Marge latérale : 24 px téléphone (20 px très petit écran), 32 px tablette et bureau.
-     min() : elle ne double pas quand le texte est agrandi, le texte garde la place. */
-  --page-gutter: min(1.5rem, 24px);
-  --section-space: 3.5rem; /* haut et bas d'une section : 56 / 64 / 80 px */
-  --space-head: 2.5rem; /* en-tête de section → contenu (grille, liste) : 40 / 48 px */
+  /*
+   * Grille commune (maquette « Sections équilibrées ») : contenu de 1 312 px au plus, centré,
+   * marges latérales fluides de 20 à 64 px (64 px à 1 440 px). Les fonds restent en pleine largeur.
+   */
+  --page-max: 82rem;
+  --page-gutter: clamp(20px, 4.45vw, 64px);
+  --section-space: clamp(38px, 4.15vw, 60px); /* haut et bas d'une section : 38 à 60 px */
+  --space-head: clamp(24px, 2.45vw, 34px); /* en-tête de section → cartes : 24 à 34 px */
+  --space-split: clamp(24px, 4.45vw, 64px); /* écart entre deux colonnes égales */
   --space-title-text: 1rem; /* titre (H1, H2) → paragraphe */
   --space-sub-text: 0.5rem; /* sous-titre (H3) → paragraphe */
   --space-text-action: 2rem; /* paragraphe → boutons */
-}
-
-/* Très petit téléphone (320–359 px) : un peu moins de marge pour garder deux cartes produit lisibles. */
-@media (width < 22.5rem) {
-  :root {
-    --page-gutter: min(1.25rem, 20px);
-  }
-}
-
-@media (min-width: 40rem) {
-  :root {
-    --page-gutter: min(2rem, 32px);
-    --section-space: 4rem;
-  }
-}
-
-@media (min-width: 64rem) {
-  :root {
-    --section-space: 5rem;
-    --space-head: 3rem;
-  }
 }
 
 @layer components {
@@ -170,6 +152,26 @@
     padding-block: var(--section-space);
   }
 
+  /*
+   * Deux colonnes égales (atouts, en-tête du catalogue) : même grille d'une section à l'autre.
+   * --split-inset = colonne du pictogramme + écart : le texte d'en face s'aligne sur le texte des atouts.
+   * Jusqu'à 760 px : blocs empilés, 14 px d'écart.
+   */
+  .split {
+    --split-inset: 36px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  @media (min-width: 761px) {
+    .split {
+      --split-inset: 42px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-split);
+    }
+  }
+
   /* Deux sections blanches qui se suivent : un seul intervalle entre elles, pas deux. */
   .page-section.is-plain + .page-section.is-plain {
     padding-block-start: 0;
@@ -182,10 +184,11 @@
     line-height: 1.1;
   }
 
+  /* Titre de section : 28 à 43 px selon la largeur (maquette). */
   .type-h2 {
-    font-size: 1.75rem;
+    font-size: clamp(1.75rem, 3.1vw, 2.6875rem);
     font-weight: 700;
-    line-height: 1.2;
+    line-height: 1.1;
   }
 
   .type-h3 {
@@ -226,10 +229,6 @@
     .type-h1 {
       font-size: 3rem;
       line-height: 1.1;
-    }
-    .type-h2 {
-      font-size: 2.5rem;
-      line-height: 1.15;
     }
     .type-h3 {
       font-size: 1.5rem;
