@@ -4,7 +4,7 @@ import { getTranslations } from 'next-intl/server'
 import { CardGrid } from '@/components/catalog/CardGrid'
 import { ProductCard } from '@/components/catalog/ProductCard'
 import { RecipeCard } from '@/components/catalog/RecipeCard'
-import { AudienceDoors, type DoorsContent } from '@/components/home/AudienceDoors'
+import { AudienceCards, type AudienceContent } from '@/components/home/AudienceCards'
 import { NileCarousel, type NileItem } from '@/components/home/NileCarousel'
 import { RangeCatalogue, type RangeContent } from '@/components/home/RangeCatalogue'
 import { Container } from '@/components/ui/Container'
@@ -85,7 +85,7 @@ export default async function HomePage({ params }: LocaleParams) {
   }
 
   // Accès pro / particulier (back-office › Page d'accueil › Professionnel / Particulier).
-  const doorsContent: DoorsContent = {}
+  const doorsContent: AudienceContent = {}
   for (const key of ['pro', 'home'] as const) {
     const door = editable.doors?.[key]
     if (!door) continue
@@ -139,7 +139,7 @@ export default async function HomePage({ params }: LocaleParams) {
 
       <RangeCatalogue content={rangeContent} />
 
-      <AudienceDoors content={doorsContent} />
+      <AudienceCards content={doorsContent} />
 
       {nileItems.length > 0 ? (
         <section className="page-section is-plain" aria-labelledby="home-nile">

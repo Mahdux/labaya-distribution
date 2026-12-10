@@ -1,0 +1,257 @@
+/*
+ * Accès professionnels / particuliers : texte, puis photo (en bandeau au-dessus sur téléphone).
+ *
+ * Fluidité au survol : seules des couleurs changent, sur deux petits éléments. Pas d'ombre, pas
+ * de flou, pas de rognage de toute la carte, pas d'animation du soulignement : chaque survol ne
+ * repeint que le bouton ou le lien concerné.
+ */
+
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 64rem) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  block-size: 100%;
+  border-radius: var(--radius-lg);
+  background: var(--color-cream);
+}
+
+/* Photo : bandeau en haut sur téléphone, colonne en fin de ligne à partir de la tablette. */
+.media {
+  position: relative;
+  grid-row: 1;
+  aspect-ratio: 2.1;
+  overflow: hidden;
+  border-start-start-radius: var(--radius-lg);
+  border-start-end-radius: var(--radius-lg);
+  /* Teinte de la marque pendant le chargement : pas de trou blanc. */
+  background: color-mix(in srgb, var(--color-brand) 12%, var(--color-cream));
+}
+
+@media (min-width: 48rem) {
+  .card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 34%);
+  }
+
+  /* Côté fin de ligne : à droite en français, à gauche en arabe (propriétés logiques). */
+  .media {
+    grid-row: auto;
+    aspect-ratio: auto;
+    border-start-start-radius: 0;
+    border-end-end-radius: var(--radius-lg);
+  }
+}
+
+.photo {
+  object-fit: cover;
+  object-position: 50% 65%;
+}
+
+[data-audience='home'] .photo {
+  object-position: 50% 64%;
+}
+
+/* Texte */
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-inline-size: 0;
+  padding: 1.25rem;
+}
+
+@media (max-width: 22.5rem) {
+  .body {
+    padding: 1rem;
+  }
+}
+
+@media (min-width: 40rem) {
+  .body {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 72rem) {
+  .body {
+    padding: 2rem;
+  }
+}
+
+.title {
+  color: var(--color-brand);
+  text-wrap: balance;
+}
+
+/* Arabe, sous 64rem : Cairo agrandit le texte courant, le titre monte d'un cran pour rester au-dessus. */
+@media (max-width: 63.99rem) {
+  :global(html[lang='ar']) .title {
+    font-size: 1.375rem;
+  }
+}
+
+.text {
+  flex: 1;
+  max-inline-size: 34ch;
+  margin-block: var(--space-sub-text) var(--space-text-action);
+  color: var(--color-muted);
+  text-wrap: pretty;
+}
+
+/* Actions : bouton puis lien, l'un sous l'autre, alignés d'une carte à l'autre. */
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  max-inline-size: 100%;
+}
+
+.button,
+.link {
+  font-weight: 600;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-inline-size: 100%;
+  min-block-size: 3rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--color-brand);
+  border-radius: var(--radius-md);
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-hover) ease,
+    border-color var(--duration-hover) ease,
+    transform var(--duration-press) var(--ease-out);
+}
+
+.primary {
+  background: var(--color-brand);
+  color: #fff;
+}
+
+.secondary {
+  background: transparent;
+  color: var(--color-brand);
+}
+
+/* Appui : réponse immédiate (couleur sans délai) et légère réduction. */
+.button:active {
+  transform: scale(0.97);
+  transition-duration: 0s, 0s, var(--duration-press);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  color: var(--color-brand);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+/* Survol : seulement avec une souris, jamais au toucher. */
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover {
+    background: var(--color-brand-700);
+    border-color: var(--color-brand-700);
+  }
+
+  .secondary:hover {
+    background: color-mix(in srgb, var(--color-brand) 6%, transparent);
+  }
+
+  .link:hover {
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--color-gold-700);
+  }
+}
+
+/*
+ * Appui, après le survol pour l'emporter sur lui. Le lien change net, sans transition : un
+ * soulignement animé se repeint à chaque image.
+ */
+.primary:active {
+  background: var(--color-brand-700);
+  border-color: var(--color-brand-700);
+}
+
+.secondary:active {
+  background: color-mix(in srgb, var(--color-brand) 10%, transparent);
+}
+
+.link:active {
+  color: var(--color-brand-700);
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--color-gold-700);
+}
+
+/* La section est verte (anneau doré) ; sur la carte ivoire l'anneau bleu reste lisible (5,2:1). */
+.card a:focus-visible {
+  outline-color: var(--color-focus);
+}
+
+/* Accessibilité */
+
+@media (prefers-reduced-motion: reduce) {
+  .button:active {
+    transform: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .text {
+    color: var(--color-ink);
+  }
+
+  .secondary {
+    border-width: 2px;
+  }
+
+  .link {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Couleurs forcées : le fond ivoire disparaît, un contour garde le bord de la carte. */
+@media (forced-colors: active) {
+  .card {
+    outline: 1px solid CanvasText;
+  }
+
+  /* Les fonds sont remplacés : le bouton principal se distingue par son trait, survol et appui par la couleur système. */
+  .primary {
+    border-width: 2px;
+  }
+
+  .button:hover,
+  .button:active {
+    border-color: Highlight;
+  }
+
+  .link:hover,
+  .link:active {
+    text-decoration-thickness: 2px;
+  }
+}
