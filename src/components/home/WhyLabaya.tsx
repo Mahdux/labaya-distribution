@@ -48,10 +48,12 @@ export async function WhyLabaya() {
               </span>
               <div>
                 <h3 className={s.rowTitle}>
-                  {/* La température reste lisible de gauche à droite dans une phrase arabe. */}
-                  {t.rich(`why${id}Title`, { temp: (chunks) => <bdi dir="ltr">{chunks}</bdi> })}
+                  {t(`why${id}Title`)}
                 </h3>
-                <p className={s.text}>{t(`why${id}Text`)}</p>
+                <p className={s.text}>
+                  {/* La température reste lisible de gauche à droite dans une phrase arabe. */}
+                  {t.rich(`why${id}Text`, { temp: (chunks) => <bdi dir="ltr">{chunks}</bdi> })}
+                </p>
               </div>
             </li>
           ))}
