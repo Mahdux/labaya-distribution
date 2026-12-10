@@ -46,6 +46,19 @@
 
 .photo {
   object-fit: cover;
+  transition: opacity 200ms var(--ease-out);
+}
+
+/* Photo encore en chargement : invisible sur la teinte, puis fondu (voir DoorPhoto). */
+.photo[data-state='loading'] {
+  opacity: 0;
+}
+
+/* Arabe, sous 64rem : Cairo agrandit le texte courant, le titre monte d'un cran pour rester au-dessus. */
+@media (max-width: 63.99rem) {
+  :global(html[lang='ar']) .title {
+    font-size: 1.375rem;
+  }
 }
 
 .pro .photo {
@@ -190,6 +203,13 @@
 
 .home .button:active {
   background: color-mix(in srgb, var(--color-brand) 10%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Pas de déplacement ici : le fondu reste, plus court. */
+  .photo {
+    transition-duration: 150ms;
+  }
 }
 
 @media (prefers-contrast: more) {

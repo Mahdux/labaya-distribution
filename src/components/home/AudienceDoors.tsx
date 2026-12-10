@@ -1,9 +1,9 @@
-import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
 
 import { Link } from '@/i18n/navigation'
 
 import s from './AudienceDoors.module.css'
+import { DoorPhoto } from './DoorPhoto'
 
 type DoorId = 'pro' | 'home'
 
@@ -33,7 +33,7 @@ export async function AudienceDoors({ content = {} }: { content?: DoorsContent }
             return (
               <article key={d.id} className={`${s.card} ${s[d.id]}`} aria-labelledby={`door-${d.id}`}>
                 <div className={s.copy}>
-                  <h3 id={`door-${d.id}`} className="type-h3 text-brand">
+                  <h3 id={`door-${d.id}`} className={`type-h3 text-brand ${s.title}`}>
                     {c.title ?? t(`${d.id}DoorTitle`)}
                   </h3>
                   <p className={`type-body ${s.text}`}>{c.text ?? t(`${d.id}DoorText`)}</p>
@@ -47,13 +47,7 @@ export async function AudienceDoors({ content = {} }: { content?: DoorsContent }
                   </div>
                 </div>
                 <div className={s.visual}>
-                  <Image
-                    src={c.image ?? d.image}
-                    alt=""
-                    fill
-                    sizes="(min-width: 64rem) 14rem, (min-width: 48rem) 34vw, 100vw"
-                    className={s.photo}
-                  />
+                  <DoorPhoto src={c.image ?? d.image} />
                 </div>
               </article>
             )
