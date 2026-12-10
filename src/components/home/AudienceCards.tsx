@@ -65,7 +65,7 @@ export async function AudienceCards({ content = {} }: { content?: AudienceConten
                       src={c.image ?? card.image}
                       alt=""
                       fill
-                      sizes="(min-width: 64rem) 20rem, (min-width: 48rem) 34vw, 100vw"
+                      sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 34vw, 100vw"
                       className={s.photo}
                     />
                   </div>
