@@ -29,16 +29,16 @@ export function RangeCatalogue() {
   }
 
   return (
-    <section className={s.section} aria-labelledby="ranges-title">
-      <div className={s.wrap}>
+    <section className={`${s.section} page-section is-plain`} aria-labelledby="ranges-title">
+      <div className="page-container">
         <header className={s.head}>
           <div>
-            <p className={s.eyebrow}>{t('eyebrow')}</p>
-            <h2 id="ranges-title" className={s.title}>
+            <p className="type-eyebrow">{t('eyebrow')}</p>
+            <h2 id="ranges-title" className={`type-h2 ${s.title}`}>
               {t('title')}
             </h2>
           </div>
-          <p className={s.intro}>{t('intro')}</p>
+          <p className={`type-body ${s.intro}`}>{t('intro')}</p>
         </header>
 
         <ul className={s.grid}>
@@ -51,10 +51,10 @@ export function RangeCatalogue() {
                   <img src={r.image} alt="" width={600} height={600} loading="lazy" decoding="async" />
                 </div>
                 <div className={s.copy}>
-                  <h3 id={`range-${r.id}`} className={s.cardTitle}>
+                  <h3 id={`range-${r.id}`} className={`type-h3 ${s.cardTitle}`}>
                     {t.rich(`${r.id}.title`, { br: () => <br /> })}
                   </h3>
-                  <p>{t(`${r.id}.text`)}</p>
+                  <p className="type-body">{t(`${r.id}.text`)}</p>
                 </div>
                 <button
                   className={s.action}
@@ -93,7 +93,7 @@ export function RangeCatalogue() {
             </figure>
             <div className={s.detailCopy}>
               <p className={s.brand}>{range.brand}</p>
-              <h2 id="range-detail-title" className={s.detailTitle}>
+              <h2 id="range-detail-title" className={`type-h2 ${s.detailTitle}`}>
                 {String(t.raw(`${range.id}.title`)).replace(/<br><\/br>/g, ' ').replace(/\s+/g, ' ')}
               </h2>
               <ul>

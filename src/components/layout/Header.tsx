@@ -76,9 +76,9 @@ export async function Header() {
             </summary>
             <nav
               aria-label={t('mainNav')}
-              className="menu-pop absolute inset-x-0 top-full border-b border-line bg-cream px-4 pb-6 pt-2 shadow-[0_16px_32px_rgb(18_61_50/0.12)]"
+              className="menu-pop absolute inset-x-0 top-full border-b border-line bg-cream pb-6 pt-2 shadow-[0_16px_32px_rgb(18_61_50/0.12)]"
             >
-              <ul className="mx-auto max-w-6xl divide-y divide-line">
+              <ul className="page-container divide-y divide-line">
                 {NAV_ITEMS.map((item) => (
                   <li key={item.href}>
                     <NavLink
@@ -90,12 +90,14 @@ export async function Header() {
                   </li>
                 ))}
               </ul>
+              <div className="page-container mt-4">
               <Link
                 href="/espace-pro/devis"
-                className="btn mx-auto mt-4 flex h-12 max-w-6xl items-center justify-center rounded-md bg-brand text-base font-bold text-white hover:bg-brand-700"
+                className="btn flex h-12 items-center justify-center rounded-md bg-brand text-base font-bold text-white hover:bg-brand-700"
               >
                 {t('quote')}
               </Link>
+              </div>
             </nav>
           </details>
         </div>

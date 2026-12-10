@@ -114,6 +114,115 @@
   }
 }
 
+/*
+ * Mise en page commune (accueil d'abord) : un seul conteneur, une échelle de titres,
+ * un rythme vertical. Valeurs en rem, sur la base 8 du design system.
+ */
+:root {
+  --page-max: 72rem; /* largeur utile du contenu (1152 px) */
+  --page-gutter: 1rem; /* marge latérale : 16 px téléphone, 24 px tablette, 32 px bureau */
+  --section-space: 3.5rem; /* haut et bas d'une section : 56 / 64 / 80 px */
+  --space-head: 2.5rem; /* en-tête de section → contenu (grille, liste) : 40 / 48 px */
+  --space-title-text: 1rem; /* titre (H1, H2) → paragraphe */
+  --space-sub-text: 0.5rem; /* sous-titre (H3) → paragraphe */
+  --space-text-action: 2rem; /* paragraphe → boutons */
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --page-gutter: 1.5rem;
+    --section-space: 4rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --page-gutter: 2rem;
+    --section-space: 5rem;
+    --space-head: 3rem;
+  }
+}
+
+@layer components {
+  /* Conteneur commun : menu, sections et pied de page partagent les mêmes bords. Fonds en pleine largeur. */
+  .page-container {
+    width: 100%;
+    max-width: calc(var(--page-max) + 2 * var(--page-gutter));
+    margin-inline: auto;
+    padding-inline: var(--page-gutter);
+  }
+
+  .page-section {
+    padding-block: var(--section-space);
+  }
+
+  /* Deux sections blanches qui se suivent : un seul intervalle entre elles, pas deux. */
+  .page-section.is-plain + .page-section.is-plain {
+    padding-block-start: 0;
+  }
+
+  /* Échelle typographique : à niveau égal, même taille, même graisse, même interligne. */
+  .type-h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .type-h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .type-h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .type-body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  /* Petit libellé au-dessus d'un titre : or foncé (l'or de marque est illisible en petit sur blanc). */
+  .type-eyebrow {
+    color: var(--color-gold-700);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 64rem) {
+    .type-h1 {
+      font-size: 3rem;
+      line-height: 1.1;
+    }
+    .type-h2 {
+      font-size: 2.5rem;
+      line-height: 1.15;
+    }
+    .type-h3 {
+      font-size: 1.5rem;
+      line-height: 1.25;
+    }
+  }
+
+  /* Arabe : Cairo a besoin de plus d'interligne et ne prend jamais d'interlettrage. */
+  html[lang='ar'] :is(.type-h1, .type-h2, .type-h3) {
+    line-height: 1.4;
+  }
+  html[lang='ar'] .type-body {
+    line-height: 1.75;
+  }
+  html[lang='ar'] .type-eyebrow {
+    letter-spacing: 0;
+    font-size: 0.9375rem;
+  }
+}
+
 @layer components {
   /* Boutons : couleur en fondu au survol, légère réduction à l'appui. */
   .btn {

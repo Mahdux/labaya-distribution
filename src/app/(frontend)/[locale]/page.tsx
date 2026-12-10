@@ -47,31 +47,31 @@ export default async function HomePage({ params }: LocaleParams) {
 
   return (
     <>
-      <section className="bg-brand text-white" aria-labelledby="home-title">
-        <Container className="py-14 lg:py-24">
-          <h1 id="home-title" className="max-w-3xl text-[32px] font-bold lg:text-5xl">
+      <section className="page-section bg-brand text-white" aria-labelledby="home-title">
+        <Container>
+          <h1 id="home-title" className="type-h1 max-w-3xl">
             {t('title')}
           </h1>
-          <p className="mt-5 max-w-2xl text-lg text-white/85">{t('intro')}</p>
+          <p className="type-body mt-(--space-title-text) max-w-2xl text-white/85">{t('intro')}</p>
           <Link
             href="/produits"
-            className="btn mt-8 inline-flex h-12 items-center rounded-md bg-gold px-6 font-semibold text-brand hover:bg-gold-300 active:bg-gold-300"
+            className="btn mt-(--space-text-action) inline-flex h-12 items-center rounded-md bg-gold px-6 font-semibold text-brand hover:bg-gold-300 active:bg-gold-300"
           >
             {t('heroCta')}
           </Link>
 
           <h2 className="sr-only">{t('journeyLabel')}</h2>
-          <ol className="journey relative mt-14 grid gap-8 lg:mt-20 lg:grid-cols-3 lg:gap-10">
+          <ol className="journey relative mt-(--section-space) grid gap-8 lg:grid-cols-3 lg:gap-10">
             {steps.map((s) => (
               <li key={s} className="journey-step relative ps-16 lg:ps-0 lg:pt-20">
                 <span className="absolute start-0 top-0 grid size-12 place-items-center rounded-full border border-gold bg-brand text-gold lg:size-14">
                   <StepIcon step={s} />
                 </span>
-                <h3 className="text-lg font-semibold">
-                  <span className="me-2 font-semibold text-gold tabular-nums">{s}.</span>
+                <h3 className="type-h3">
+                  <span className="me-2 text-gold tabular-nums">{s}.</span>
                   {t(`step${s}Title`)}
                 </h3>
-                <p className="mt-1 text-white/85">{t(`step${s}Text`)}</p>
+                <p className="type-body mt-(--space-sub-text) text-white/85">{t(`step${s}Text`)}</p>
               </li>
             ))}
           </ol>
@@ -79,11 +79,11 @@ export default async function HomePage({ params }: LocaleParams) {
           <h2 id="home-doors" className="sr-only">
             {t('doorsLabel')}
           </h2>
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:mt-20">
+          <div className="mt-(--section-space) grid gap-6 md:grid-cols-2">
             <div className="flex flex-col rounded-lg bg-white p-6 text-ink lg:p-8">
-              <h3 className="text-[21px] font-bold text-brand lg:text-[26px]">{t('proDoorTitle')}</h3>
-              <p className="mt-2 text-muted">{t('proDoorText')}</p>
-              <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-6">
+              <h3 className="type-h3 text-brand">{t('proDoorTitle')}</h3>
+              <p className="type-body mt-(--space-sub-text) text-muted">{t('proDoorText')}</p>
+              <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-(--space-text-action)">
                 <Link href="/espace-pro/devis" className="btn inline-flex h-12 items-center rounded-md bg-brand px-6 font-semibold text-white hover:bg-brand-700 active:bg-brand-700">
                   {t('proDoorCta')}
                 </Link>
@@ -93,9 +93,9 @@ export default async function HomePage({ params }: LocaleParams) {
               </div>
             </div>
             <div className="flex flex-col rounded-lg bg-white p-6 text-ink lg:p-8">
-              <h3 className="text-[21px] font-bold text-brand lg:text-[26px]">{t('homeDoorTitle')}</h3>
-              <p className="mt-2 text-muted">{t('homeDoorText')}</p>
-              <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-6">
+              <h3 className="type-h3 text-brand">{t('homeDoorTitle')}</h3>
+              <p className="type-body mt-(--space-sub-text) text-muted">{t('homeDoorText')}</p>
+              <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-(--space-text-action)">
                 <Link href="/produits" className="btn inline-flex h-12 items-center rounded-md border border-brand px-6 font-semibold text-brand hover:bg-brand/5">
                   {t('homeDoorCta')}
                 </Link>
@@ -111,12 +111,12 @@ export default async function HomePage({ params }: LocaleParams) {
       <RangeCatalogue />
 
       {products.length > 0 ? (
-        <section aria-labelledby="home-products">
-          <Container className="py-14 lg:py-20">
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <section className="page-section is-plain" aria-labelledby="home-products">
+          <Container>
+            <div className="mb-(--space-head) flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
               <div>
-                <h2 id="home-products" className="text-[26px] font-bold text-brand lg:text-4xl">{t('featuredProducts')}</h2>
-                <p className="mt-1 text-muted">{t('rangeText')}</p>
+                <h2 id="home-products" className="type-h2 text-brand">{t('featuredProducts')}</h2>
+                <p className="type-body mt-(--space-title-text) text-muted">{t('rangeText')}</p>
               </div>
               <Link href="/produits" className="inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4 hover:decoration-2 hover:text-brand-700">{t('seeAll')}</Link>
             </div>
@@ -127,10 +127,10 @@ export default async function HomePage({ params }: LocaleParams) {
         </section>
       ) : null}
 
-      <section aria-labelledby="home-facts">
-        <Container className="pb-14 lg:pb-20">
-          <h2 id="home-facts" className="text-[26px] font-bold text-brand lg:text-4xl">{t('factsTitle')}</h2>
-          <dl className="mt-8 grid gap-6 sm:grid-cols-3">
+      <section className="page-section is-plain" aria-labelledby="home-facts">
+        <Container>
+          <h2 id="home-facts" className="type-h2 text-brand">{t('factsTitle')}</h2>
+          <dl className="mt-(--space-head) grid gap-6 sm:grid-cols-3">
             <div className="border-t-2 border-brand pt-4">
               <dt className="text-[15px] font-semibold text-muted">{t('factCold')}</dt>
               <dd className="mt-1 text-lg font-semibold text-ink">{t('factColdValue')}</dd>
@@ -146,12 +146,12 @@ export default async function HomePage({ params }: LocaleParams) {
       </section>
 
       {recipes.length > 0 ? (
-        <section aria-labelledby="home-recipes">
-          <Container className="pb-14 lg:pb-20">
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <section className="page-section is-plain" aria-labelledby="home-recipes">
+          <Container>
+            <div className="mb-(--space-head) flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
               <div>
-                <h2 id="home-recipes" className="text-[26px] font-bold text-brand lg:text-4xl">{t('featuredRecipes')}</h2>
-                <p className="mt-1 text-muted">{t('recipesText')}</p>
+                <h2 id="home-recipes" className="type-h2 text-brand">{t('featuredRecipes')}</h2>
+                <p className="type-body mt-(--space-title-text) text-muted">{t('recipesText')}</p>
               </div>
               <Link href="/recettes" className="inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4 hover:decoration-2 hover:text-brand-700">{t('seeAll')}</Link>
             </div>
@@ -162,11 +162,11 @@ export default async function HomePage({ params }: LocaleParams) {
         </section>
       ) : null}
 
-      <section className="bg-brand text-white" aria-labelledby="home-close">
-        <Container className="flex flex-col items-start gap-6 py-14 lg:flex-row lg:items-center lg:justify-between">
+      <section className="page-section bg-brand text-white" aria-labelledby="home-close">
+        <Container className="flex flex-col items-start gap-(--space-text-action) lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h2 id="home-close" className="text-[26px] font-bold lg:text-4xl">{t('closeTitle')}</h2>
-            <p className="mt-2 max-w-xl text-white/85">{t('closeText')}</p>
+            <h2 id="home-close" className="type-h2">{t('closeTitle')}</h2>
+            <p className="type-body mt-(--space-title-text) max-w-xl text-white/85">{t('closeText')}</p>
           </div>
           <Link href="/contact" className="btn inline-flex h-12 shrink-0 items-center rounded-md bg-white px-6 font-semibold text-brand hover:bg-cream">
             {t('closeCta')}
