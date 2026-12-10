@@ -1,0 +1,315 @@
+/*
+ * Section « Nos produits surgelés » : reprise à l'identique du modèle du client
+ * (LaBaya_Cartes_Catalogue_Sans_Logo.html). Propriétés logiques pour la page arabe.
+ */
+.section {
+  --ivory: #f9f5f0;
+  --card-color: #f9f5f0;
+  --card-border: #ded7cd;
+  --green: #123d32;
+  --gold: #ccaf75;
+  --secondary: #40544c;
+  --line: #123d322b;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: var(--green);
+  background: #fff;
+}
+
+:global(html[lang='ar']) .section {
+  font-family: var(--font-arabic);
+}
+
+.section button:focus-visible,
+.section a:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+
+.wrap {
+  width: min(1312px, calc(100% - clamp(40px, 9vw, 128px)));
+  margin-inline: auto;
+  padding-block: clamp(44px, 5.25vw, 76px) clamp(60px, 8vw, 120px);
+}
+
+.title {
+  margin: 0 0 38px;
+  max-width: 18ch;
+  font-size: clamp(42px, 6.1vw, 86px);
+  font-weight: 650;
+  line-height: 0.97;
+  letter-spacing: -0.052em;
+  text-wrap: balance;
+}
+
+:global(html[lang='ar']) .title,
+:global(html[lang='ar']) .cardTitle,
+:global(html[lang='ar']) .detailTitle {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(24px, 2vw, 32px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grid > li {
+  min-width: 0;
+  display: flex;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  flex: 1;
+  min-width: 0;
+  padding: 24px clamp(20px, 1.9vw, 28px) 24px;
+  border-radius: 28px;
+  background: var(--card-color);
+  box-shadow: inset 0 0 0 1px var(--card-border);
+  transition:
+    translate 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.crown { --brand-color: #654419; }
+.crispy { --brand-color: #803c2a; }
+.fruit { --brand-color: #703a4b; }
+.veg { --brand-color: #34573b; }
+
+.brand {
+  margin: 0;
+  color: var(--brand-color);
+  font-size: 13px;
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+  font-weight: 720;
+  text-transform: uppercase;
+}
+
+.visual {
+  display: grid;
+  place-items: center;
+  margin: 6px calc(-1 * clamp(28px, 2.8vw, 46px)) 8px;
+  aspect-ratio: 1.01;
+  pointer-events: none;
+}
+
+.visual img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 8px #2b251f31);
+  transition:
+    scale 0.35s ease,
+    translate 0.35s ease;
+}
+
+.copy {
+  margin-block: 6px 20px;
+}
+
+.cardTitle {
+  margin: 0 0 8px;
+  font-size: clamp(27px, 2.4vw, 38px);
+  font-weight: 680;
+  line-height: 1;
+  letter-spacing: -0.052em;
+  text-wrap: balance;
+}
+
+.copy p {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 15px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.action {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  padding-block: 5px;
+  padding-inline: 15px 5px;
+  border: 0;
+  border-radius: 32px;
+  background: var(--green);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.1;
+  transition:
+    background-color 0.2s ease,
+    translate 0.2s ease;
+}
+
+.action span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ivory);
+  color: var(--green);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+  transition: background-color 0.2s ease;
+}
+
+/* La flèche ↗ pointe vers la fin de la ligne : miroir en arabe. */
+:global([dir='rtl']) .action span {
+  transform: scaleX(-1);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    translate: 0 -3px;
+    box-shadow:
+      inset 0 0 0 1px var(--card-border),
+      0 12px 30px #123d3211;
+  }
+  .card:hover .visual img {
+    scale: 1.025;
+    translate: 0 -2px;
+  }
+  .action:hover {
+    background-color: #0c2c24;
+  }
+  .action:hover span {
+    background: var(--gold);
+  }
+}
+
+.action:active {
+  translate: 0 1px;
+}
+
+.detail {
+  /* Centrage natif des fenêtres modales (annulé par la remise à zéro de Tailwind). */
+  margin: auto;
+  color: var(--green);
+  border: 0;
+  border-radius: 28px;
+  background: var(--ivory);
+  padding: 0;
+  width: min(680px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+:global(html[lang='ar']) .detail {
+  font-family: var(--font-arabic);
+}
+
+.detail::backdrop {
+  background: #081d18a6;
+}
+
+.detailContent {
+  display: grid;
+  grid-template-columns: 44% 1fr;
+  min-height: 305px;
+}
+
+.detailVisual {
+  display: grid;
+  place-items: center;
+  background: var(--card-color);
+  padding: 12px;
+  margin: 0;
+}
+
+.detailVisual img {
+  width: 100%;
+  max-height: 330px;
+  object-fit: contain;
+}
+
+.detailCopy {
+  padding: 44px 28px 28px;
+}
+
+.detailTitle {
+  font-size: clamp(30px, 4vw, 45px);
+  margin: 10px 0 20px;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.detailCopy ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.detailCopy li {
+  padding-block: 9px;
+  border-top: 1px solid var(--line);
+  color: var(--secondary);
+  line-height: 1.4;
+}
+
+.close {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--ivory);
+  color: var(--green);
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: #ece8dd;
+}
+
+@media (max-width: 1080px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  .card { padding: 24px; }
+  .visual { aspect-ratio: auto; height: clamp(235px, 35vw, 350px); }
+  .cardTitle { font-size: clamp(30px, 4.2vw, 43px); }
+}
+
+@media (max-width: 620px) {
+  .wrap { max-width: 440px; }
+  .title { margin-bottom: 28px; }
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .visual { height: auto; aspect-ratio: 1.03; margin-inline: -32px; }
+  .detailContent { display: block; }
+  .detailVisual { height: 205px; }
+  .detailVisual img { height: 181px; }
+  .detailCopy { padding: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section *,
+  .detail * {
+    transition: none !important;
+  }
+  .card:hover,
+  .card:hover .visual img {
+    translate: none;
+    scale: none;
+  }
+}

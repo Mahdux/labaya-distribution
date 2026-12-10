@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server'
 import { CardGrid } from '@/components/catalog/CardGrid'
 import { ProductCard } from '@/components/catalog/ProductCard'
 import { RecipeCard } from '@/components/catalog/RecipeCard'
+import { RangeCatalogue } from '@/components/home/RangeCatalogue'
 import { Container } from '@/components/ui/Container'
 import { Link } from '@/i18n/navigation'
 import { resolveLocale, type LocaleParams } from '@/i18n/server'
@@ -106,6 +107,8 @@ export default async function HomePage({ params }: LocaleParams) {
           </div>
         </Container>
       </section>
+
+      <RangeCatalogue />
 
       {products.length > 0 ? (
         <section aria-labelledby="home-products">

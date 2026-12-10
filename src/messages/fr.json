@@ -188,5 +188,36 @@
   "error": {
     "title": "Une erreur est survenue",
     "retry": "Réessayer"
+  },
+  "ranges": {
+    "title": "Nos produits surgelés",
+    "seeRange": "Voir la gamme",
+    "seeProduct": "Voir le produit",
+    "close": "Fermer",
+    "crown": {
+      "title": "Pommes de terre <br></br>& frites",
+      "text": "Potato Wedges et frites classiques",
+      "aria": "Voir la gamme The Crown",
+      "items": "Potato Wedges|Frites classiques"
+    },
+    "crispy": {
+      "title": "Frites",
+      "text": "HOT & CRISPY",
+      "aria": "Voir les frites Crispy HOT & CRISPY",
+      "items": "HOT & CRISPY · 450 g",
+      "packshotAlt": "Sachet de frites Crispy HOT & CRISPY, 450 g"
+    },
+    "fruit": {
+      "title": "Fruits surgelés",
+      "text": "Fraises, mangues, myrtilles et grenades",
+      "aria": "Voir la gamme de fruits surgelés The Nile",
+      "items": "Fraises|Mangues|Myrtilles|Grenades"
+    },
+    "veg": {
+      "title": "Légumes surgelés",
+      "text": "Brocolis, carottes, petits pois et plus",
+      "aria": "Voir la gamme de légumes surgelés The Nile",
+      "items": "Brocolis|Carottes|Petits pois|Haricots verts|Artichauts|Ail haché"
+    }
   }
 }
