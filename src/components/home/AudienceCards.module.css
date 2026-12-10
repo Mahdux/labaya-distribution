@@ -1,5 +1,7 @@
 /*
- * Accès professionnels / particuliers : texte, puis photo (en bandeau au-dessus sur téléphone).
+ * Accès professionnels / particuliers : une carte pleine largeur par ligne, texte puis photo (en
+ * bandeau au-dessus sur téléphone). La pleine largeur laisse au bouton et au lien la place d'être
+ * côte à côte.
  *
  * Fluidité au survol : seules des couleurs changent, sur deux petits éléments. Pas d'ombre, pas
  * de flou, pas de rognage de toute la carte, pas d'animation du soulignement : chaque survol ne
@@ -15,16 +17,9 @@
   list-style: none;
 }
 
-@media (min-width: 64rem) {
-  .list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 .card {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  block-size: 100%;
   border-radius: var(--radius-lg);
   background: var(--color-cream);
 }
@@ -105,14 +100,17 @@
 }
 
 .text {
-  flex: 1;
-  max-inline-size: 34ch;
+  max-inline-size: 50ch;
   margin-block: var(--space-sub-text) var(--space-text-action);
   color: var(--color-muted);
   text-wrap: pretty;
 }
 
-/* Actions : bouton puis lien, l'un sous l'autre, alignés d'une carte à l'autre. */
+/*
+ * Actions : l'une sous l'autre sur téléphone, côte à côte à partir de 40rem, dans les deux cartes à
+ * la fois (la longueur des libellés ne décide pas). Le retour à la ligne reste un filet de sécurité
+ * pour le texte très agrandi.
+ */
 
 .actions {
   display: flex;
@@ -120,6 +118,15 @@
   align-items: flex-start;
   gap: 0.5rem;
   max-inline-size: 100%;
+}
+
+@media (min-width: 40rem) {
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 1.5rem;
+  }
 }
 
 .button,
