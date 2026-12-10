@@ -19,6 +19,11 @@ export const getSiteSettings = cache(async (locale: Locale) =>
   (await db()).findGlobal({ slug: 'site-settings', locale, depth: 1, ...publicQuery }),
 )
 
+/** Contenus de l'accueil (carrousel The Nile) : produits et visuels chargés avec leurs images. */
+export const getHomePage = cache(async (locale: Locale) =>
+  (await db()).findGlobal({ slug: 'home-page', locale, depth: 2, ...publicQuery }),
+)
+
 export const getCategories = cache(async (locale: Locale) => {
   const res = await (await db()).find({
     collection: 'categories',

@@ -4,11 +4,13 @@ import { getTranslations } from 'next-intl/server'
 import { CardGrid } from '@/components/catalog/CardGrid'
 import { ProductCard } from '@/components/catalog/ProductCard'
 import { RecipeCard } from '@/components/catalog/RecipeCard'
+import { NileCarousel, type NileItem } from '@/components/home/NileCarousel'
 import { RangeCatalogue } from '@/components/home/RangeCatalogue'
 import { Container } from '@/components/ui/Container'
 import { Link } from '@/i18n/navigation'
 import { resolveLocale, type LocaleParams } from '@/i18n/server'
-import { getProducts, getRecipes } from '@/lib/data'
+import { getHomePage, getProducts, getRecipes } from '@/lib/data'
+import { asMedia, mediaUrl } from '@/lib/media'
 import { pageMetadata } from '@/lib/seo'
 
 export const revalidate = 3600
@@ -37,11 +39,22 @@ function StepIcon({ step }: { step: 1 | 2 | 3 }) {
 
 export default async function HomePage({ params }: LocaleParams) {
   const locale = await resolveLocale(params)
-  const [t, products, recipes] = await Promise.all([
+  const [t, products, recipes, home] = await Promise.all([
     getTranslations('home'),
     getProducts(locale, { featured: true, limit: 6 }),
     getRecipes(locale, { featured: true, limit: 3 }),
+    getHomePage(locale),
   ])
+
+  // Carrousel The Nile (back-office › Page d'accueil) : visuel du sachet, sinon image principale du produit.
+  const nileItems: NileItem[] = (home.nileCarousel ?? []).flatMap((row, i) => {
+    const product = row.product
+    if (!product || typeof product !== 'object') return [] // produit non publié ou supprimé
+    const media = asMedia(row.image) ?? asMedia(product.image)
+    const src = mediaUrl(media)
+    if (!src) return []
+    return [{ id: `${row.id ?? i}`, name: product.name, href: `/produits/${product.slug}`, src, alt: media?.alt || product.name }]
+  })
 
   const steps = [1, 2, 3] as const
 
@@ -117,6 +130,26 @@ export default async function HomePage({ params }: LocaleParams) {
           </div>
         </Container>
       </section>
+
+      {nileItems.length > 0 ? (
+        <section className="page-section is-plain" aria-labelledby="home-nile">
+          <Container>
+            <NileCarousel
+              items={nileItems}
+              labels={{ region: t('nileCarouselLabel'), pause: t('nilePause'), play: t('nilePlay') }}
+              header={
+                <>
+                  <p className="type-eyebrow">{t('nileEyebrow')}</p>
+                  <h2 id="home-nile" className="type-h2 mt-(--space-sub-text) text-brand">
+                    {t('nileTitle')}
+                  </h2>
+                  <p className="type-body mt-(--space-title-text) max-w-2xl text-muted">{t('nileText')}</p>
+                </>
+              }
+            />
+          </Container>
+        </section>
+      ) : null}
 
       {products.length > 0 ? (
         <section className="page-section is-plain" aria-labelledby="home-products">

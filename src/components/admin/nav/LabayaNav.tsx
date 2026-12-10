@@ -56,7 +56,13 @@ export async function LabayaNav({ payload, user, permissions }: ServerProps) {
     },
     {
       title: 'Contenu',
-      items: [...col('recipes', 'Recettes', 'recipes', undefined, seesContent), ...col('media', 'Médias', 'media', undefined, seesContent)],
+      items: [
+        ...(seesContent && canReadGlobal('home-page')
+          ? [{ label: "Page d'accueil", href: `${admin}/globals/home-page`, icon: 'site' as IconName }]
+          : []),
+        ...col('recipes', 'Recettes', 'recipes', undefined, seesContent),
+        ...col('media', 'Médias', 'media', undefined, seesContent),
+      ],
     },
     {
       title: 'Espace pro',

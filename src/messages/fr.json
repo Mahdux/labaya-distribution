@@ -55,7 +55,13 @@
     "seeAll": "Tout voir",
     "ctaProducts": "Voir les produits",
     "ctaPro": "Espace professionnel",
-    "heroCta": "Découvrir nos produits"
+    "heroCta": "Découvrir nos produits",
+    "nileEyebrow": "Découvrez notre gamme",
+    "nileTitle": "The Nile – Fruits et légumes surgelés",
+    "nileText": "Une sélection de fruits et légumes surgelés, choisis avec soin pour répondre aux besoins des professionnels et simplifier la cuisine au quotidien des particuliers.",
+    "nileCarouselLabel": "Produits The Nile",
+    "nilePause": "Mettre le défilement en pause",
+    "nilePlay": "Relancer le défilement"
   },
   "products": {
     "title": "Nos produits",
