@@ -275,7 +275,8 @@ html[lang='fr'] h3 { letter-spacing: -0.01em; }
   .border-line { border-color: var(--color-control); }
   .product-card { box-shadow: 0 0 0 1px var(--color-control); }
   .product-card:hover { box-shadow: 0 0 0 2px var(--color-brand); }
-  .site-header { background: var(--color-cream) !important; backdrop-filter: none !important; border-color: var(--color-brand) !important; }
+  .site-header { background: var(--color-brand) !important; }
+  .site-header summary { border-color: #fff; }
   /* Barre verte (tablette, bureau) : liens en blanc plein, fond vert opaque. */
   @media (min-width: 48rem) {
     .site-header { background: var(--color-brand) !important; }
@@ -283,15 +284,13 @@ html[lang='fr'] h3 { letter-spacing: -0.01em; }
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .site-header { background: var(--color-cream) !important; backdrop-filter: none !important; }
   @media (min-width: 48rem) { .site-header { background: var(--color-brand) !important; } }
 }
 
 /* Anneau de focus lisible sur les fonds verts (dont la barre d'en-tête à partir de la tablette). */
 .bg-brand :focus-visible { outline-color: var(--color-gold); }
-@media (min-width: 48rem) {
-  .site-header :focus-visible { outline-color: var(--color-gold); }
-}
+.site-header > div :focus-visible { outline-color: var(--color-gold); }
+.site-header nav.menu-pop :focus-visible { outline-color: var(--color-focus); }
 
 /* Quand la page finit sur un bandeau vert, il rejoint le pied de page sans bande ivoire. */
 main:has(> section:last-child.bg-brand) + footer { margin-top: 0; }

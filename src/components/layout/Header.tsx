@@ -24,14 +24,13 @@ export async function Header() {
   const t = await getTranslations('nav')
 
   return (
-    // Téléphone : barre ivoire translucide. Tablette et bureau (md+) : barre verte pleine,
-    // logo blanc, liens au centre, « Espace pro » en beige et langue à droite.
-    <header className="site-header sticky top-0 z-40 border-b border-line/70 bg-cream/95 backdrop-blur supports-[backdrop-filter]:bg-cream/85 md:border-brand md:bg-brand md:backdrop-blur-none md:supports-[backdrop-filter]:bg-brand">
+    // Barre verte pleine sur tous les écrans, logo blanc. Tablette et bureau (md+) : liens au centre, « Espace pro » en beige et langue à droite.
+    <header className="site-header sticky top-0 z-40 border-b border-brand bg-brand">
       <Container className="flex min-h-18 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2 md:grid md:h-18 md:flex-nowrap md:py-0 md:grid-cols-[1fr_auto_1fr] md:gap-4">
         <Link href="/" aria-label={t('home')} className="shrink-0 justify-self-start">
           {/* Couleurs forcées (contraste élevé Windows) : fond imposé clair, on garde le logo couleur. */}
-          <Logo className="!h-11 md:hidden forced-colors:md:block" />
-          <Logo variant="white" className="hidden !h-11 md:block forced-colors:md:hidden" />
+          <Logo className="hidden !h-11 forced-colors:block" />
+          <Logo variant="white" className="!h-11 forced-colors:hidden" />
         </Link>
 
         {/* Navigation tablette et bureau : l'accueil passe par le logo, les pros par « Espace pro ». */}
@@ -53,7 +52,7 @@ export async function Header() {
         <div className="flex flex-wrap items-center justify-end gap-2 justify-self-end md:flex-nowrap md:gap-1 lg:gap-4">
           <Link
             href="/espace-pro/devis"
-            className="btn hidden h-11 items-center rounded-md bg-brand px-5 text-[15px] font-bold text-white hover:bg-brand-700 sm:inline-flex md:hidden"
+            className="btn hidden h-11 items-center rounded-md bg-gold px-5 text-[15px] font-bold text-brand hover:bg-gold-300 sm:inline-flex md:hidden"
           >
             {t('quote')}
           </Link>
@@ -68,7 +67,7 @@ export async function Header() {
           {/* Menu mobile sans JavaScript : <details> natif, panneau sous l'en-tête */}
           <details id="mobile-menu" className="group md:hidden">
             <MenuCloser id="mobile-menu" />
-            <summary className="btn flex h-11 cursor-pointer list-none items-center gap-2 rounded-md border border-brand/25 px-4 group-open:border-brand group-open:bg-brand/5 text-[15px] font-semibold text-brand [&::-webkit-details-marker]:hidden">
+            <summary className="btn flex h-11 cursor-pointer list-none items-center gap-2 rounded-md border border-white/40 px-4 group-open:border-white group-open:bg-white/10 text-[15px] font-semibold text-white [&::-webkit-details-marker]:hidden">
               <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
                 <path d="M4 7h16M4 12h16M4 17h16" className="group-open:hidden" />
                 <path d="M6 6l12 12M18 6L6 18" className="hidden group-open:block" />
