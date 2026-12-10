@@ -5,6 +5,8 @@ import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { jsonLd } from '@/lib/seo'
 
+import s from './HomeFaq.module.css'
+
 const logisticsServices = ['storage', 'transport', 'distribution'] as const
 
 const faqTopics = [
@@ -67,26 +69,36 @@ export async function HomeClosingSections({ locale }: { locale: Locale }) {
       </section>
 
       <section className="page-section border-t border-line bg-cream" aria-labelledby="home-faq">
-        <Container className="grid gap-(--space-head) lg:grid-cols-[1fr_2fr] lg:gap-(--space-split)">
-          <h2 id="home-faq" className="type-h2 text-brand">{t('faq.title')}</h2>
-          <div className="divide-y divide-line border-y border-line">
-            {faq.map((item) => (
-              <details key={item.id} className="group" open={item.id === 'supplier'}>
-                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-4 text-start font-semibold text-brand hover:text-brand-700 [&::-webkit-details-marker]:hidden">
-                  <span>{item.question}</span>
-                  <span className="grid size-5 shrink-0 place-items-center" aria-hidden="true">
-                    <span className="col-start-1 row-start-1 h-0.5 w-3.5 rounded-sm bg-current" />
-                    <span className="col-start-1 row-start-1 h-3.5 w-0.5 rounded-sm bg-current group-open:hidden" />
-                  </span>
-                </summary>
-                <p className="type-body max-w-[68ch] pb-4 text-muted">{item.answer}</p>
-                {'href' in item ? (
-                  <Link href={item.href} className="mb-1 inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4 hover:decoration-2">
-                    {t(item.label)}
-                  </Link>
-                ) : null}
-              </details>
-            ))}
+        <Container>
+          <div className={s.panel}>
+            <div className={s.lead}>
+              <h2 id="home-faq" className="type-h2 text-brand">{t('faq.title')}</h2>
+              <p className="type-small mt-(--space-title-text) max-w-[34ch] text-muted">{t('faq.intro')}</p>
+            </div>
+            <div className={s.questions}>
+              {faq.map((item) => (
+                <details key={item.id} name="home-faq" className={s.card} open={item.id === 'coldChain'}>
+                  <summary className={`${s.summary} type-small font-semibold text-brand`}>
+                    <span>{item.question}</span>
+                    <span className={s.indicator} aria-hidden="true" />
+                  </summary>
+                  <div className={s.answer}>
+                    <p className="type-small max-w-[68ch] text-muted">{item.answer}</p>
+                    {'href' in item ? (
+                      <Link href={item.href} className="type-small inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4 hover:decoration-2">
+                        {t(item.label)}
+                      </Link>
+                    ) : null}
+                  </div>
+                </details>
+              ))}
+            </div>
+            <div className={s.contact}>
+              <p className="type-small font-bold text-brand">{t('faq.contactPrompt')}</p>
+              <Link href="/contact" className="btn mt-2 inline-flex min-h-11 items-center justify-center rounded-md bg-brand px-4 py-2 font-semibold text-white hover:bg-brand-700">
+                {t('contactLink')}
+              </Link>
+            </div>
           </div>
         </Container>
         <script

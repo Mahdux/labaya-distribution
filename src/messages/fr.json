@@ -89,6 +89,8 @@
     },
     "faq": {
       "title": "Questions fréquentes",
+      "intro": "Nos produits, la livraison et les demandes de devis.",
+      "contactPrompt": "Une autre question ?",
       "supplier": {
         "question": "Quel fournisseur propose des fruits et légumes surgelés aux professionnels en Tunisie ?",
         "answer": "LaBaya Distribution importe et distribue des fruits et légumes surgelés en Tunisie. Elle fournit les restaurants, hôtels, traiteurs, commerces et enseignes de la grande distribution."
