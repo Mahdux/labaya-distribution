@@ -17,6 +17,9 @@ import { pageMetadata } from '@/lib/seo'
 
 export const revalidate = 3600
 
+// Section « trajet » (Récolte → Surgélation → Votre cuisine) masquée à la demande du client ; passer à true pour la réafficher.
+const SHOW_JOURNEY = false
+
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const locale = await resolveLocale(params)
   const t = await getTranslations({ locale, namespace: 'meta' })
@@ -120,25 +123,27 @@ export default async function HomePage({ params }: LocaleParams) {
 
       <WhyLabaya />
 
-      <section className="page-section is-plain" aria-labelledby="home-journey">
-        <Container>
-          <h2 id="home-journey" className="sr-only">{t('journeyLabel')}</h2>
-          <ol className="journey relative grid gap-8 lg:grid-cols-3 lg:gap-10">
-            {steps.map((s) => (
-              <li key={s} className="journey-step relative min-w-0 ps-14 sm:ps-16 lg:ps-0 lg:pt-20">
-                <span className="absolute start-0 top-0 grid size-12 place-items-center rounded-full border border-gold bg-white text-gold-700 lg:size-14">
-                  <StepIcon step={s} />
-                </span>
-                <h3 className="type-h3 text-brand">
-                  <span className="me-2 text-gold-700 tabular-nums">{s}.</span>
-                  {t(`step${s}Title`)}
-                </h3>
-                <p className="type-body mt-(--space-sub-text) text-muted">{t(`step${s}Text`)}</p>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
+      {SHOW_JOURNEY ? (
+        <section className="page-section is-plain" aria-labelledby="home-journey">
+          <Container>
+            <h2 id="home-journey" className="sr-only">{t('journeyLabel')}</h2>
+            <ol className="journey relative grid gap-8 lg:grid-cols-3 lg:gap-10">
+              {steps.map((s) => (
+                <li key={s} className="journey-step relative min-w-0 ps-14 sm:ps-16 lg:ps-0 lg:pt-20">
+                  <span className="absolute start-0 top-0 grid size-12 place-items-center rounded-full border border-gold bg-white text-gold-700 lg:size-14">
+                    <StepIcon step={s} />
+                  </span>
+                  <h3 className="type-h3 text-brand">
+                    <span className="me-2 text-gold-700 tabular-nums">{s}.</span>
+                    {t(`step${s}Title`)}
+                  </h3>
+                  <p className="type-body mt-(--space-sub-text) text-muted">{t(`step${s}Text`)}</p>
+                </li>
+              ))}
+            </ol>
+          </Container>
+        </section>
+      ) : null}
 
       <RangeCatalogue content={rangeContent} />
 
