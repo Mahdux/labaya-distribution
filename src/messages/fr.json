@@ -61,7 +61,10 @@
     "nileText": "Une sélection de fruits et légumes surgelés, choisis avec soin pour répondre aux besoins des professionnels et simplifier la cuisine au quotidien des particuliers.",
     "nileCarouselLabel": "Produits The Nile",
     "nilePause": "Mettre le défilement en pause",
-    "nilePlay": "Relancer le défilement"
+    "nilePlay": "Relancer le défilement",
+    "nileRoledescription": "carrousel",
+    "nilePrev": "Produit précédent",
+    "nileNext": "Produit suivant"
   },
   "products": {
     "title": "Nos produits",

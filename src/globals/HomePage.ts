@@ -20,6 +20,7 @@ export const HomePage: GlobalConfig = {
         description:
           'Produits affichés dans le carrousel « The Nile », dans cet ordre (6 conseillés). Seuls les produits publiés apparaissent sur le site.',
         initCollapsed: true,
+        components: { RowLabel: '/components/admin/NileRowLabel#NileRowLabel' },
       },
       maxRows: 12,
       fields: [
@@ -29,6 +30,8 @@ export const HomePage: GlobalConfig = {
           relationTo: 'products',
           label: 'Produit',
           required: true,
+          // Un brouillon n'apparaîtrait pas sur le site : on ne propose que les produits publiés.
+          filterOptions: { _status: { equals: 'published' } },
         },
         {
           name: 'image',
@@ -36,7 +39,7 @@ export const HomePage: GlobalConfig = {
           relationTo: 'media',
           label: 'Visuel du sachet',
           admin: {
-            description: "Photo du sachet sur fond clair ou détourée. Si vide, l'image principale du produit est utilisée.",
+            description: "Photo du sachet détourée (PNG ou WebP à fond transparent), sans texte autour. Si vide, l'image principale du produit est utilisée.",
           },
         },
       ],

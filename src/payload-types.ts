@@ -774,7 +774,7 @@ export interface HomePage {
     | {
         product: number | Product;
         /**
-         * Photo du sachet sur fond clair ou détourée. Si vide, l'image principale du produit est utilisée.
+         * Photo du sachet détourée (PNG ou WebP à fond transparent), sans texte autour. Si vide, l'image principale du produit est utilisée.
          */
         image?: (number | null) | Media;
         id?: string | null;

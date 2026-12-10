@@ -53,7 +53,8 @@ export default async function HomePage({ params }: LocaleParams) {
     const media = asMedia(row.image) ?? asMedia(product.image)
     const src = mediaUrl(media)
     if (!src) return []
-    return [{ id: `${row.id ?? i}`, name: product.name, href: `/produits/${product.slug}`, src, alt: media?.alt || product.name }]
+    // Pas de texte affiché : le nom du produit (dans la langue de la page) nomme le lien du sachet.
+    return [{ id: `${row.id ?? i}`, name: product.name, href: `/produits/${product.slug}`, src, alt: product.name }]
   })
 
   const steps = [1, 2, 3] as const
@@ -136,7 +137,14 @@ export default async function HomePage({ params }: LocaleParams) {
           <Container>
             <NileCarousel
               items={nileItems}
-              labels={{ region: t('nileCarouselLabel'), pause: t('nilePause'), play: t('nilePlay') }}
+              labels={{
+                region: t('nileCarouselLabel'),
+                roledescription: t('nileRoledescription'),
+                pause: t('nilePause'),
+                play: t('nilePlay'),
+                prev: t('nilePrev'),
+                next: t('nileNext'),
+              }}
               header={
                 <>
                   <p className="type-eyebrow">{t('nileEyebrow')}</p>

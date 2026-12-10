@@ -1,4 +1,4 @@
-/* Carrousel The Nile : défilement continu, sachets sur fond ivoire. */
+/* Carrousel The Nile : sachets détourés seuls (ni carte, ni fond, ni texte), en défilement continu. */
 .root {
   position: relative;
 }
@@ -12,18 +12,25 @@
   margin-block-end: var(--space-head);
 }
 
-.head > div {
+.head > div:first-child {
   flex: 1 1 20rem;
   min-width: 0;
 }
 
-.toggle {
-  flex: none;
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: 0.5rem;
+}
+
+.control {
   display: grid;
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  border: 1px solid var(--color-line);
+  /* Contour 3,9:1 sur blanc : la forme du bouton se voit (WCAG 1.4.11). */
+  border: 1px solid var(--color-control);
   border-radius: 50%;
   background: #fff;
   color: var(--color-brand);
@@ -34,12 +41,17 @@
     scale var(--duration-press) var(--ease-out);
 }
 
-.toggle:active {
+.control:active {
   scale: 0.97;
 }
 
+/* Les flèches suivent le sens de lecture. */
+:global([dir='rtl']) .arrow svg {
+  transform: scaleX(-1);
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .toggle:hover {
+  .control:hover {
     border-color: var(--color-brand);
     background: var(--color-cream);
   }
@@ -48,12 +60,19 @@
 /* Le cadre : coupe sur les bords avec un léger fondu ; marge verticale pour le sachet agrandi. */
 .viewport {
   overflow: hidden;
+  overflow: clip; /* pas de défilement natif en plus de la piste (focus clavier) */
   padding-block: 1rem;
   margin-block: -1rem;
   touch-action: pan-y; /* le défilement vertical de la page reste au navigateur */
+  overscroll-behavior-x: contain;
   user-select: none;
   -webkit-user-select: none;
+  cursor: grab;
   mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
+}
+
+.viewport[data-moving] {
+  cursor: grabbing;
 }
 
 .track {
@@ -66,89 +85,81 @@
   will-change: transform;
 }
 
+/* Largeur plafonnée par l'écran : avec un texte agrandi, un sachet tient toujours dans le cadre. */
 .item {
   flex: none;
-  width: 12.5rem;
+  width: min(12.5rem, 70vw);
 }
 
 @media (min-width: 64rem) {
   .item {
-    width: 15rem;
+    width: min(15rem, 70vw);
   }
 }
 
 .link {
+  position: relative;
   display: block;
-  color: var(--color-brand);
-  text-decoration: none;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-md);
   -webkit-touch-callout: none;
 }
 
-.visual {
-  position: relative;
-  display: block;
-  aspect-ratio: 3 / 4;
-  border-radius: var(--radius-lg);
-  background: var(--color-cream);
-  box-shadow: inset 0 0 0 1px rgb(18 61 50 / 0.06);
-  transition: scale var(--duration-popover) var(--ease-out);
-}
-
-.image {
+.pack {
   object-fit: contain;
-  padding: 1.25rem;
   pointer-events: none;
-}
-
-.name {
-  display: block;
-  margin-block-start: var(--space-sub-text);
-  font-weight: 600;
+  transition: scale var(--duration-hover) var(--ease-out);
 }
 
 /* Survol (souris) : seul le sachet survolé grandit un peu ; sa place ne change pas, les autres ne bougent pas. */
 @media (hover: hover) and (pointer: fine) {
-  .link:hover .visual {
-    scale: 1.04;
+  .link:hover .pack {
+    scale: 1.05;
   }
-  .link:hover .name {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  /* Pendant un glisser ou un élan, les sachets défilent sous le curseur : pas d'agrandissement en cascade. */
+  .viewport[data-moving] .link:hover .pack {
+    scale: none;
   }
 }
 
 .link:focus-visible {
-  outline: none;
-}
-
-.link:focus-visible .visual {
   outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+  outline-offset: 4px;
 }
 
+/* Contraste renforcé / couleurs forcées : pas de fondu sur les bords. */
 @media (prefers-contrast: more) {
-  .visual {
-    box-shadow: inset 0 0 0 1px var(--color-control);
+  .viewport {
+    mask-image: none;
+  }
+  .control {
+    border-color: var(--color-ink);
   }
 }
 
 @media (forced-colors: active) {
-  .visual {
-    outline: 1px solid CanvasText;
+  .viewport {
+    mask-image: none;
   }
-  .link:focus-visible .visual {
-    outline: 2px solid Highlight;
+  .control {
+    border-color: ButtonText;
+  }
+  .link:focus-visible {
+    outline-color: Highlight;
   }
 }
 
-/* Mouvement réduit : rien ne grandit (le défilement automatique est coupé dans le composant). */
+/* Mouvement réduit : rien ne défile seul (pas de bouton pause), rien ne grandit. */
 @media (prefers-reduced-motion: reduce) {
-  .visual,
   .toggle {
+    display: none;
+  }
+  .pack,
+  .control {
     transition-property: background-color, border-color;
   }
-  .link:hover .visual,
-  .toggle:active {
+  .link:hover .pack,
+  .control:active {
     scale: none;
   }
 }
