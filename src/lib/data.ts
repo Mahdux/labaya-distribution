@@ -28,9 +28,15 @@ async function readHome(locale: Locale, options: { depth: number; fallbackLocale
   try {
     return await (await db()).findGlobal({ slug: 'home-page', locale, ...options, ...publicQuery })
   } catch (error) {
+    // Toute la chaîne des causes : la première ligne seule (la requête) ne dit pas pourquoi elle a échoué.
+    const causes: string[] = []
+    for (let e: unknown = error; e && causes.length < 4; e = (e as { cause?: unknown }).cause) {
+      causes.push(e instanceof Error ? e.message.split('\n')[0].slice(0, 300) : String(e))
+    }
     console.error(
-      "[accueil] Lecture de « Page d'accueil » impossible : contenus d'origine affichés. Base de données à mettre à jour ?",
-      error instanceof Error ? error.message.split('\n')[0] : error,
+      "[accueil] Lecture de « Page d'accueil » impossible : contenus d'origine affichés. " +
+        'Base de données à réparer : arrêter le serveur, lancer « pnpm db:repair », puis « pnpm dev ».\n  → ' +
+        causes.join('\n  → '),
     )
     return {}
   }

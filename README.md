@@ -29,7 +29,9 @@ Ouvrir http://localhost:3000/admin : le premier compte créé devient administra
 
 | Commande | Rôle |
 |---|---|
-| `pnpm dev` | Serveur de développement |
+| `pnpm dev` | Serveur de développement (met d'abord la base à jour, une seule fois : voir `db:sync`) |
+| `pnpm db:sync` | Aligne la base SQLite sur le code, en un seul processus (lancé avant `pnpm dev`) |
+| `pnpm db:repair` | Répare la base de la page d'accueil après une mise à jour interrompue (sauvegarde la base avant toute correction) |
 | `pnpm build` / `pnpm start` | Build et serveur de production |
 | `pnpm generate:types` | Régénère `src/payload-types.ts` après un changement de collection |
 | `pnpm generate:importmap` | Régénère l'import map de l'admin |
