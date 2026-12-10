@@ -16,7 +16,7 @@
   --color-gold: #ccaf75; /* beige : accent et texte sur vert, jamais en texte sur fond clair */
   --color-gold-700: #8a6a2f; /* or foncé : texte doré sur fond clair (5:1 sur blanc, 4,7:1 sur ivoire) */
   --color-gold-300: #d8bf8c; /* survol du bouton beige */
-  --color-cream: #f9f6f0; /* ivoire : fond de page et sections */
+  --color-cream: #f9f6f0; /* ivoire : bandes et emplacements photo (le fond de page est blanc) */
   /* Texte et lignes */
   --color-ink: #1e2b27; /* texte courant */
   --color-muted: #56635e; /* aide, légendes (6,3:1 sur blanc) */
@@ -53,7 +53,8 @@
 @layer base {
   html {
     color: var(--color-ink);
-    background: var(--color-cream);
+    /* Fond de page blanc : jeton Tailwind --tw-ring-offset-color (#fff), repli explicite si absent. */
+    background: var(--tw-ring-offset-color, #fff);
     -webkit-text-size-adjust: 100%;
     font-size: 100%;
     line-height: 1.5;
@@ -153,8 +154,9 @@
    * légère réduction à l'appui. Mouvement réduit : l'ombre change, la carte ne bouge pas.
    */
   /* Ombre posée ici (et non en utilitaire) pour que l'état survol puisse la remplacer. */
+  /* Sur fond blanc, un filet très léger s'ajoute à l'ombre pour détacher la carte. */
   .product-card {
-    box-shadow: var(--shadow-card);
+    box-shadow: 0 0 0 1px rgb(18 61 50 / 0.06), var(--shadow-card);
     transition:
       box-shadow var(--duration-hover) ease,
       transform var(--duration-press) var(--ease-out);
@@ -162,7 +164,7 @@
 
   @media (hover: hover) and (pointer: fine) {
     .product-card:hover {
-      box-shadow: var(--shadow-card-hover);
+      box-shadow: 0 0 0 1px rgb(18 61 50 / 0.06), var(--shadow-card-hover);
     }
 
     .product-card:hover .product-card-link {

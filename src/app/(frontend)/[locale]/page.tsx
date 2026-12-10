@@ -108,7 +108,7 @@ export default async function HomePage({ params }: LocaleParams) {
       </section>
 
       {products.length > 0 ? (
-        <section className="bg-cream" aria-labelledby="home-products">
+        <section aria-labelledby="home-products">
           <Container className="py-14 lg:py-20">
             <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
               <div>
@@ -124,7 +124,7 @@ export default async function HomePage({ params }: LocaleParams) {
         </section>
       ) : null}
 
-      <section className="bg-cream" aria-labelledby="home-facts">
+      <section aria-labelledby="home-facts">
         <Container className="pb-14 lg:pb-20">
           <h2 id="home-facts" className="text-[26px] font-bold text-brand lg:text-4xl">{t('factsTitle')}</h2>
           <dl className="mt-8 grid gap-6 sm:grid-cols-3">
@@ -143,7 +143,7 @@ export default async function HomePage({ params }: LocaleParams) {
       </section>
 
       {recipes.length > 0 ? (
-        <section className="bg-cream" aria-labelledby="home-recipes">
+        <section aria-labelledby="home-recipes">
           <Container className="pb-14 lg:pb-20">
             <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
               <div>

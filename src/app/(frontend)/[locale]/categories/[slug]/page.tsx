@@ -90,7 +90,7 @@ export default async function CategoryPage({ params }: LocaleSlugParams) {
 
       <Container className="mt-10 lg:mt-14">
         {products.length === 0 ? (
-          <div className="rounded-lg bg-white p-8 shadow-card">
+          <div className="rounded-lg bg-cream p-8">
             <p className="text-lg text-ink">{t('emptyCategory')}</p>
             <Link
               href="/produits"
