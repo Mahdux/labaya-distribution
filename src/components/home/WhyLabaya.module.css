@@ -17,7 +17,7 @@
 @media (min-width: 64rem) {
   .layout {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    align-items: center;
+    align-items: start;
     gap: 4rem;
   }
 }
@@ -37,7 +37,6 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-block-start: 1px solid var(--color-line);
 }
 
 .row {
@@ -52,6 +51,11 @@
   .row {
     padding-block: 1.75rem;
   }
+}
+
+/* Pas de filet au-dessus du premier point : « Depuis 2015 » démarre à la hauteur du titre de section. */
+.row:first-child {
+  padding-block-start: 0;
 }
 
 /* 1lh = hauteur de ligne du titre (type-h3) : le pictogramme se centre sur la première ligne. */
@@ -80,7 +84,6 @@
     color: var(--color-ink);
   }
 
-  .rows,
   .row {
     border-color: var(--color-control);
   }
