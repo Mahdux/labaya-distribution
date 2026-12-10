@@ -59,27 +59,37 @@ export default async function HomePage({ params }: LocaleParams) {
           >
             {t('heroCta')}
           </Link>
+        </Container>
+      </section>
 
-          <h2 className="sr-only">{t('journeyLabel')}</h2>
-          <ol className="journey relative mt-(--section-space) grid gap-8 lg:grid-cols-3 lg:gap-10">
+      <section className="page-section is-plain" aria-labelledby="home-journey">
+        <Container>
+          <h2 id="home-journey" className="sr-only">{t('journeyLabel')}</h2>
+          <ol className="journey relative grid gap-8 lg:grid-cols-3 lg:gap-10">
             {steps.map((s) => (
               <li key={s} className="journey-step relative min-w-0 ps-14 sm:ps-16 lg:ps-0 lg:pt-20">
-                <span className="absolute start-0 top-0 grid size-12 place-items-center rounded-full border border-gold bg-brand text-gold lg:size-14">
+                <span className="absolute start-0 top-0 grid size-12 place-items-center rounded-full border border-gold bg-white text-gold-700 lg:size-14">
                   <StepIcon step={s} />
                 </span>
-                <h3 className="type-h3">
-                  <span className="me-2 text-gold tabular-nums">{s}.</span>
+                <h3 className="type-h3 text-brand">
+                  <span className="me-2 text-gold-700 tabular-nums">{s}.</span>
                   {t(`step${s}Title`)}
                 </h3>
-                <p className="type-body mt-(--space-sub-text) text-white/85">{t(`step${s}Text`)}</p>
+                <p className="type-body mt-(--space-sub-text) text-muted">{t(`step${s}Text`)}</p>
               </li>
             ))}
           </ol>
+        </Container>
+      </section>
 
+      <RangeCatalogue />
+
+      <section className="page-section bg-brand" aria-labelledby="home-doors">
+        <Container>
           <h2 id="home-doors" className="sr-only">
             {t('doorsLabel')}
           </h2>
-          <div className="mt-(--section-space) grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-2">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-2">
             <div className="flex min-w-0 flex-col rounded-lg bg-white p-5 text-ink sm:p-6 lg:p-8">
               <h3 className="type-h3 text-brand">{t('proDoorTitle')}</h3>
               <p className="type-body mt-(--space-sub-text) text-muted">{t('proDoorText')}</p>
@@ -107,8 +117,6 @@ export default async function HomePage({ params }: LocaleParams) {
           </div>
         </Container>
       </section>
-
-      <RangeCatalogue />
 
       {products.length > 0 ? (
         <section className="page-section is-plain" aria-labelledby="home-products">
