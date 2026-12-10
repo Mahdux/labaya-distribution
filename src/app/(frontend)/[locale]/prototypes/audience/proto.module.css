@@ -1,0 +1,276 @@
+/* Prototype : trois directions pour les cartes pro / particulier. À supprimer après le choix. */
+
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 64rem) {
+  .twoUp {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.card {
+  block-size: 100%;
+  border-radius: var(--radius-lg);
+  background: var(--color-cream);
+}
+
+.photo {
+  object-fit: cover;
+  object-position: 50% 65%;
+}
+
+.title {
+  color: var(--color-brand);
+  text-wrap: balance;
+}
+
+.text {
+  max-inline-size: 50ch;
+  margin-block: var(--space-sub-text) var(--space-text-action);
+  color: var(--color-muted);
+  text-wrap: pretty;
+}
+
+/* Actions (identiques dans les trois directions) */
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  max-inline-size: 100%;
+  margin-block-start: auto;
+}
+
+@media (min-width: 30rem) {
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 1.5rem;
+  }
+}
+
+.button,
+.link {
+  font-weight: 600;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-inline-size: 100%;
+  min-block-size: 3rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--color-brand);
+  border-radius: var(--radius-md);
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-hover) ease,
+    border-color var(--duration-hover) ease,
+    transform var(--duration-press) var(--ease-out);
+}
+
+.primary {
+  background: var(--color-brand);
+  color: #fff;
+}
+
+.secondary {
+  background: transparent;
+  color: var(--color-brand);
+}
+
+.button:active {
+  transform: scale(0.97);
+  transition-duration: 0s, 0s, var(--duration-press);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  color: var(--color-brand);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover {
+    background: var(--color-brand-700);
+    border-color: var(--color-brand-700);
+  }
+  .secondary:hover {
+    background: color-mix(in srgb, var(--color-brand) 6%, transparent);
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--color-gold-700);
+  }
+}
+
+.primary:active {
+  background: var(--color-brand-700);
+  border-color: var(--color-brand-700);
+}
+
+.secondary:active {
+  background: color-mix(in srgb, var(--color-brand) 10%, transparent);
+}
+
+.link:active {
+  color: var(--color-brand-700);
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--color-gold-700);
+}
+
+.card a:focus-visible,
+.panel a:focus-visible {
+  outline-color: var(--color-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:active {
+    transform: none;
+  }
+}
+
+/* Colonnes */
+
+.colonnes {
+  display: flex;
+  flex-direction: column;
+}
+
+.banner {
+  position: relative;
+  aspect-ratio: 2.1;
+  overflow: hidden;
+  border-start-start-radius: var(--radius-lg);
+  border-start-end-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-brand) 12%, var(--color-cream));
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.25rem;
+}
+
+@media (min-width: 40rem) {
+  .body {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 72rem) {
+  .body {
+    padding: 2rem;
+  }
+}
+
+/* Immersif : la photo occupe toute la carte, le panneau ivoire est opaque (contraste garanti). */
+
+.immersif {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  block-size: 100%;
+  min-block-size: 30rem;
+  padding: 0.75rem;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-brand) 30%, var(--color-cream));
+}
+
+@media (min-width: 64rem) {
+  .immersif {
+    min-block-size: 34rem;
+  }
+}
+
+.immersif .photo {
+  object-position: 50% 40%;
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  inline-size: 100%;
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--color-cream);
+}
+
+@media (min-width: 72rem) {
+  .panel {
+    padding: 1.5rem;
+  }
+}
+
+.panel .text {
+  margin-block-end: 1.25rem;
+}
+
+/* Compact */
+
+.compact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.25rem;
+}
+
+@media (min-width: 40rem) {
+  .compact {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 72rem) {
+  .compact {
+    padding: 2rem;
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.thumb {
+  position: relative;
+  flex: none;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-brand) 12%, var(--color-cream));
+}
+
+.compact .text {
+  margin-block-start: 1rem;
+}
+
+@media (forced-colors: active) {
+  .card,
+  .panel {
+    outline: 1px solid CanvasText;
+  }
+}
