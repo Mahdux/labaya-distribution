@@ -5,63 +5,98 @@ import { Link } from '@/i18n/navigation'
 import { Container } from '../ui/Container'
 import { LocaleSwitcher } from './LocaleSwitcher'
 import { Logo } from './Logo'
+import { MenuCloser } from './MenuCloser'
+import { NavLink } from './NavLink'
 
 export const NAV_ITEMS = [
+  { href: '/', key: 'home' },
   { href: '/produits', key: 'products' },
   { href: '/recettes', key: 'recipes' },
+  { href: '/espace-pro', key: 'pro' },
   { href: '/a-propos', key: 'about' },
   { href: '/contact', key: 'contact' },
 ] as const
 
+/** Liens du centre de la barre (tablette et bureau). */
+const DESKTOP_NAV = NAV_ITEMS.filter((item) => item.key !== 'home' && item.key !== 'pro')
+
 export async function Header() {
   const t = await getTranslations('nav')
 
-  const links = NAV_ITEMS.map((item) => (
-    <li key={item.href}>
-      <Link href={item.href} className="block py-2 font-medium text-ink hover:text-brand">
-        {t(item.key)}
-      </Link>
-    </li>
-  ))
-
   return (
-    <header className="sticky top-0 z-40 border-b border-black/5 bg-white/95 backdrop-blur">
-      <Container className="flex items-center justify-between gap-6 py-2">
-        <Link href="/" aria-label={t('home')}>
-          <Logo />
+    // Téléphone : barre ivoire translucide. Tablette et bureau (md+) : barre verte pleine,
+    // logo blanc, liens au centre, « Espace pro » en beige et langue à droite.
+    <header className="site-header sticky top-0 z-40 border-b border-line/70 bg-cream/95 backdrop-blur supports-[backdrop-filter]:bg-cream/85 md:border-brand md:bg-brand md:backdrop-blur-none md:supports-[backdrop-filter]:bg-brand">
+      <Container className="flex min-h-18 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2 md:grid md:h-18 md:flex-nowrap md:py-0 md:grid-cols-[1fr_auto_1fr] md:gap-4">
+        <Link href="/" aria-label={t('home')} className="shrink-0 justify-self-start">
+          {/* Couleurs forcées (contraste élevé Windows) : fond imposé clair, on garde le logo couleur. */}
+          <Logo className="!h-11 md:hidden forced-colors:md:block" />
+          <Logo variant="white" className="hidden !h-11 md:block forced-colors:md:hidden" />
         </Link>
 
-        {/* Navigation bureau */}
-        <nav aria-label={t('menu')} className="hidden md:block">
-          <ul className="flex items-center gap-6">{links}</ul>
+        {/* Navigation tablette et bureau : l'accueil passe par le logo, les pros par « Espace pro ». */}
+        <nav aria-label={t('mainNav')} className="hidden md:block">
+          <ul className="flex items-center lg:gap-2">
+            {DESKTOP_NAV.map((item) => (
+              <li key={item.href}>
+                <NavLink
+                  href={item.href}
+                  className="flex min-h-11 items-center whitespace-nowrap rounded-md px-2.5 text-[15px] font-medium text-white/85 underline-offset-8 transition-colors duration-150 ease-[ease] hover:text-white lg:px-3 aria-[current=page]:text-white aria-[current=page]:underline aria-[current=page]:decoration-gold aria-[current=page]:decoration-2"
+                >
+                  {t(item.key)}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-end gap-2 justify-self-end md:flex-nowrap md:gap-1 lg:gap-4">
           <Link
-            href="/espace-pro"
-            className="btn hidden rounded bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 sm:inline-block"
+            href="/espace-pro/devis"
+            className="btn hidden h-11 items-center rounded-md bg-brand px-5 text-[15px] font-bold text-white hover:bg-brand-700 sm:inline-flex md:hidden"
           >
-            {t('pro')}
+            {t('quote')}
           </Link>
+          <NavLink
+            href="/espace-pro"
+            className="hidden min-h-11 items-center whitespace-nowrap rounded-md px-2.5 text-[15px] font-semibold text-gold underline-offset-8 transition-colors duration-150 ease-[ease] hover:text-gold-300 md:flex lg:px-3 aria-[current=page]:underline aria-[current=page]:decoration-2"
+          >
+            {t('proSpace')}
+          </NavLink>
           <LocaleSwitcher />
 
-          {/* Menu mobile sans JavaScript : <details> natif */}
-          <details className="relative md:hidden">
-            <summary className="btn cursor-pointer list-none rounded border border-black/10 px-3 py-1 text-sm">
+          {/* Menu mobile sans JavaScript : <details> natif, panneau sous l'en-tête */}
+          <details id="mobile-menu" className="group md:hidden">
+            <MenuCloser id="mobile-menu" />
+            <summary className="btn flex h-11 cursor-pointer list-none items-center gap-2 rounded-md border border-brand/25 px-4 group-open:border-brand group-open:bg-brand/5 text-[15px] font-semibold text-brand [&::-webkit-details-marker]:hidden">
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
+                <path d="M4 7h16M4 12h16M4 17h16" className="group-open:hidden" />
+                <path d="M6 6l12 12M18 6L6 18" className="hidden group-open:block" />
+              </svg>
               {t('menu')}
             </summary>
             <nav
-              aria-label={t('menu')}
-              className="menu-pop absolute end-0 mt-2 w-56 rounded border border-black/10 bg-white p-4 shadow-lg"
+              aria-label={t('mainNav')}
+              className="menu-pop absolute inset-x-0 top-full border-b border-line bg-cream px-4 pb-6 pt-2 shadow-[0_16px_32px_rgb(18_61_50/0.12)]"
             >
-              <ul>
-                {links}
-                <li>
-                  <Link href="/espace-pro" className="block py-2 font-semibold text-brand">
-                    {t('pro')}
-                  </Link>
-                </li>
+              <ul className="mx-auto max-w-6xl divide-y divide-line">
+                {NAV_ITEMS.map((item) => (
+                  <li key={item.href}>
+                    <NavLink
+                      href={item.href}
+                      className="flex min-h-12 items-center py-3 text-lg font-medium text-ink aria-[current=page]:font-bold aria-[current=page]:text-brand"
+                    >
+                      {t(item.key)}
+                    </NavLink>
+                  </li>
+                ))}
               </ul>
+              <Link
+                href="/espace-pro/devis"
+                className="btn mx-auto mt-4 flex h-12 max-w-6xl items-center justify-center rounded-md bg-brand text-base font-bold text-white hover:bg-brand-700"
+              >
+                {t('quote')}
+              </Link>
             </nav>
           </details>
         </div>

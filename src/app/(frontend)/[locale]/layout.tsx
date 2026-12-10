@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { NextIntlClientProvider } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
-import { Cairo } from 'next/font/google'
+import { Cairo, Inter } from 'next/font/google'
 import type { ReactNode } from 'react'
 
 import { Footer } from '@/components/layout/Footer'
@@ -11,7 +11,13 @@ import { resolveLocale, type LocaleParams } from '@/i18n/server'
 
 import '../globals.css'
 
-// Cairo couvre l'arabe et le latin : une seule police pour les deux langues.
+// Inter pour le latin, Cairo pour l'arabe (design system LaBaya).
+const inter = Inter({
+  subsets: ['latin'],
+  display: 'optional',
+  variable: '--font-inter',
+})
+
 // `optional` : si la police n'est pas là au premier affichage, la page garde la police de secours
 // au lieu de sauter quand Cairo arrive (elle est en cache pour la page suivante).
 const cairo = Cairo({
@@ -40,14 +46,14 @@ export function generateStaticParams() {
   return []
 }
 
-export const viewport: Viewport = { themeColor: '#113d32' }
+export const viewport: Viewport = { themeColor: '#123d32' }
 
 export default async function LocaleLayout({ children, params }: LocaleParams & { children: ReactNode }) {
   const locale = await resolveLocale(params)
   const t = await getTranslations({ locale, namespace: 'nav' })
 
   return (
-    <html lang={locale} dir={localeDir(locale)} className={cairo.variable}>
+    <html lang={locale} dir={localeDir(locale)} className={`${inter.variable} ${cairo.variable}`}>
       <body className="flex min-h-screen flex-col font-sans antialiased">
         <a
           href="#contenu"
