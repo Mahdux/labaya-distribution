@@ -1,0 +1,87 @@
+/* « Pourquoi choisir LaBaya ? » : une colonne sur mobile, deux à partir de 64rem. */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-head);
+}
+
+/* Texte agrandi sur petit écran : un mot long passe à la ligne plutôt que de déborder. */
+.layout h2,
+.layout h3,
+.layout p {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: 4rem;
+  }
+}
+
+.title {
+  text-wrap: balance;
+}
+
+.intro {
+  max-inline-size: 38ch;
+  margin-block-start: var(--space-title-text);
+  color: var(--color-muted);
+  text-wrap: pretty;
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--color-line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1.5rem;
+  border-block-end: 1px solid var(--color-line);
+}
+
+@media (min-width: 64rem) {
+  .row {
+    padding-block: 1.75rem;
+  }
+}
+
+/* 1lh = hauteur de ligne du titre (type-h3) : le pictogramme se centre sur la première ligne. */
+.iconBox {
+  display: flex;
+  align-items: center;
+  block-size: 1lh;
+}
+
+.icon {
+  flex: none;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  color: var(--color-gold-700);
+}
+
+.text {
+  margin-block-start: var(--space-sub-text);
+  color: var(--color-muted);
+  text-wrap: pretty;
+}
+
+@media (prefers-contrast: more) {
+  .intro,
+  .text {
+    color: var(--color-ink);
+  }
+
+  .rows,
+  .row {
+    border-color: var(--color-control);
+  }
+}

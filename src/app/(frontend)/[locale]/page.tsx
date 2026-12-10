@@ -7,6 +7,7 @@ import { RecipeCard } from '@/components/catalog/RecipeCard'
 import { AudienceCards, type AudienceContent } from '@/components/home/AudienceCards'
 import { NileCarousel, type NileItem } from '@/components/home/NileCarousel'
 import { RangeCatalogue, type RangeContent } from '@/components/home/RangeCatalogue'
+import { WhyLabaya } from '@/components/home/WhyLabaya'
 import { Container } from '@/components/ui/Container'
 import { Link } from '@/i18n/navigation'
 import { resolveLocale, type LocaleParams } from '@/i18n/server'
@@ -116,6 +117,8 @@ export default async function HomePage({ params }: LocaleParams) {
           </Link>
         </Container>
       </section>
+
+      <WhyLabaya />
 
       <section className="page-section is-plain" aria-labelledby="home-journey">
         <Container>
