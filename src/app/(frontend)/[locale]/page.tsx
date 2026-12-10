@@ -49,7 +49,7 @@ export default async function HomePage({ params }: LocaleParams) {
   ])
 
   // Carrousel The Nile (back-office › Page d'accueil) : visuel du sachet, sinon image principale du produit.
-  const nileItems: NileItem[] = (home.nileCarousel ?? []).flatMap((row, i) => {
+  const chosenItems: NileItem[] = (home.nileCarousel ?? []).flatMap((row, i) => {
     const product = row.product
     if (!product || typeof product !== 'object') return [] // produit non publié ou supprimé
     const media = asMedia(row.image) ?? asMedia(product.image)
@@ -58,6 +58,16 @@ export default async function HomePage({ params }: LocaleParams) {
     // Pas de texte affiché : le nom du produit (dans la langue de la page) nomme le lien du sachet.
     return [{ id: `${row.id ?? i}`, name: product.name, href: `/produits/${product.slug}`, src, alt: product.name }]
   })
+
+  // Liste vide (ou illisible) au back-office : le carrousel ne disparaît pas, il montre les produits publiés.
+  const nileItems: NileItem[] =
+    chosenItems.length > 0
+      ? chosenItems
+      : (await getProducts(locale, { limit: 8 })).flatMap((product) => {
+          const src = mediaUrl(product.image)
+          if (!src) return []
+          return [{ id: `p${product.id}`, name: product.name, href: `/produits/${product.slug}`, src, alt: product.name }]
+        })
 
   // Cartes des gammes (back-office › Page d'accueil › Gammes) : seuls les champs remplis remplacent le contenu d'origine.
   const filled = (v: string | null | undefined) => v?.trim() || undefined
