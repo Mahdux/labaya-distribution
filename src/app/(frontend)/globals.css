@@ -148,6 +148,32 @@
     }
   }
 
+  /*
+   * Carte produit : l'ombre s'approfondit au survol (pointeur fin seulement, pas au toucher),
+   * légère réduction à l'appui. Mouvement réduit : l'ombre change, la carte ne bouge pas.
+   */
+  .product-card {
+    transition:
+      box-shadow var(--duration-popover) var(--ease-out),
+      transform var(--duration-press) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .product-card:hover {
+      box-shadow: var(--shadow-card-hover);
+    }
+  }
+
+  .product-card:active {
+    transform: scale(0.99);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .product-card:active {
+      transform: none;
+    }
+  }
+
   /* Rubriques dépliantes (« Tout savoir ») : la flèche pivote à l'ouverture, rien d'autre ne bouge. */
   .faq-chevron {
     transition: transform var(--duration-popover) var(--ease-out);
@@ -229,6 +255,7 @@ html[lang='fr'] h3 { letter-spacing: -0.01em; }
 @media (prefers-contrast: more) {
   .text-white\/80, .text-white\/85 { color: #fff; }
   .border-line { border-color: var(--color-control); }
+  .product-card { box-shadow: 0 0 0 1px var(--color-control); }
   header { background: var(--color-cream) !important; backdrop-filter: none !important; border-color: var(--color-brand) !important; }
 }
 @media (prefers-reduced-transparency: reduce) {

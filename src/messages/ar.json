@@ -83,7 +83,15 @@
     "nutritionPer": "لكل 100 غ",
     "provenance": "من أين يأتي هذا المنتج؟",
     "cooking": "الطهي",
-    "storageTips": "الحفظ"
+    "storageTips": "الحفظ",
+    "all": "كل التشكيلة",
+    "categoriesNav": "فئات المنتجات",
+    "count": "{count, plural, =0 {لا توجد منتجات} one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجًا} other {# منتج}}",
+    "seeCategory": "عرض الفئة",
+    "emptyCategory": "لا توجد منتجات في هذه الفئة حالياً.",
+    "backToAll": "عرض كل التشكيلة",
+    "quoteBandTitle": "تشترون لمؤسسة؟",
+    "quoteBandText": "مطاعم، فنادق، ممونو حفلات، محلات: حدّدوا المنتجات والكميات، ونرسل لكم عرض سعر."
   },
   "recipes": {
     "title": "الوصفات",

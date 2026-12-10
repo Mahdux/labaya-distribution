@@ -3,11 +3,14 @@ import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 
 import { CardGrid } from '@/components/catalog/CardGrid'
+import { CategoryNav } from '@/components/catalog/CategoryNav'
 import { ProductCard } from '@/components/catalog/ProductCard'
+import { QuoteBand } from '@/components/catalog/QuoteBand'
 import { Container } from '@/components/ui/Container'
-import { PageHeader } from '@/components/ui/PageHeader'
+import { Link } from '@/i18n/navigation'
 import { resolveLocale, type LocaleSlugParams } from '@/i18n/server'
-import { getCategoryBySlug, getProducts } from '@/lib/data'
+import { categoryId } from '@/lib/catalog'
+import { getCategories, getCategoryBySlug, getProducts } from '@/lib/data'
 import { mediaUrl } from '@/lib/media'
 import { pageMetadata } from '@/lib/seo'
 
@@ -39,17 +42,66 @@ export default async function CategoryPage({ params }: LocaleSlugParams) {
   const category = await getCategoryBySlug(slug, locale)
   if (!category) notFound()
 
-  const [t, products] = await Promise.all([
+  // Toute la gamme (requête mise en cache, partagée avec /produits) : sert aux compteurs
+  // de la navigation et à la liste de cette catégorie.
+  const [t, tNav, categories, all] = await Promise.all([
     getTranslations('products'),
-    getProducts(locale, { categoryId: category.id }),
+    getTranslations('nav'),
+    getCategories(locale),
+    getProducts(locale),
   ])
+  const counts = new Map<number, number>()
+  for (const p of all) {
+    const id = categoryId(p)
+    if (id) counts.set(id, (counts.get(id) ?? 0) + 1)
+  }
+  const products = all.filter((p) => categoryId(p) === category.id)
 
   return (
     <>
-      <PageHeader title={category.name} intro={category.description} />
-      <Container className="py-10">
+      <Container className="pt-4">
+        <nav aria-label={t('breadcrumb')}>
+          <ol className="flex flex-wrap items-center gap-x-2 text-sm text-muted">
+            <li>
+              <Link
+                href="/produits"
+                className="inline-flex min-h-11 items-center underline decoration-line underline-offset-4 transition-colors duration-150 hover:text-brand hover:decoration-brand"
+              >
+                {tNav('products')}
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="font-semibold text-ink">
+              {category.name}
+            </li>
+          </ol>
+        </nav>
+      </Container>
+
+      <Container className="pt-4 lg:pt-8">
+        <h1 className="text-[32px] font-bold text-brand lg:text-5xl">{category.name}</h1>
+        {category.description ? (
+          <p className="mt-3 max-w-2xl text-lg text-muted">{category.description}</p>
+        ) : null}
+        <p className="mt-3 text-[15px] font-semibold text-ink tabular-nums">
+          {t('count', { count: products.length })}
+        </p>
+        <div className="mt-8">
+          <CategoryNav categories={categories} counts={counts} total={all.length} current={category.slug} />
+        </div>
+      </Container>
+
+      <Container className="mt-10 lg:mt-14">
         {products.length === 0 ? (
-          <p>{t('empty')}</p>
+          <div className="rounded-lg bg-white p-8 shadow-card">
+            <p className="text-lg text-ink">{t('emptyCategory')}</p>
+            <Link
+              href="/produits"
+              className="mt-2 inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4 hover:text-brand-700 hover:decoration-2"
+            >
+              {t('backToAll')}
+            </Link>
+          </div>
         ) : (
           <CardGrid>
             {products.map((p) => (
@@ -58,6 +110,8 @@ export default async function CategoryPage({ params }: LocaleSlugParams) {
           </CardGrid>
         )}
       </Container>
+
+      <QuoteBand />
     </>
   )
 }
