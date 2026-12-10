@@ -5,6 +5,7 @@ import { CardGrid } from '@/components/catalog/CardGrid'
 import { ProductCard } from '@/components/catalog/ProductCard'
 import { RecipeCard } from '@/components/catalog/RecipeCard'
 import { AudienceCards, type AudienceContent } from '@/components/home/AudienceCards'
+import { HomeClosingSections } from '@/components/home/HomeClosingSections'
 import { HomeHero } from '@/components/home/HomeHero'
 import { NileCarousel, type NileItem } from '@/components/home/NileCarousel'
 import { RangeCatalogue, type RangeContent } from '@/components/home/RangeCatalogue'
@@ -190,6 +191,23 @@ export default async function HomePage({ params }: LocaleParams) {
         </section>
       ) : null}
 
+      {recipes.length > 0 ? (
+        <section className="page-section is-plain" aria-labelledby="home-recipes">
+          <Container>
+            <div className="mb-(--space-head) flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+              <div>
+                <h2 id="home-recipes" className="type-h2 text-brand">{t('featuredRecipes')}</h2>
+                <p className="type-body mt-(--space-title-text) text-muted">{t('recipesText')}</p>
+              </div>
+              <Link href="/recettes" className="inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4 hover:decoration-2 hover:text-brand-700">{t('seeAll')}</Link>
+            </div>
+            <CardGrid>
+              {recipes.map((r) => <RecipeCard key={r.id} recipe={r} />)}
+            </CardGrid>
+          </Container>
+        </section>
+      ) : null}
+
       <section className="page-section is-plain" aria-labelledby="home-facts">
         <Container>
           <h2 id="home-facts" className="type-h2 text-brand">{t('factsTitle')}</h2>
@@ -208,34 +226,7 @@ export default async function HomePage({ params }: LocaleParams) {
         </Container>
       </section>
 
-      {recipes.length > 0 ? (
-        <section className="page-section is-plain" aria-labelledby="home-recipes">
-          <Container>
-            <div className="mb-(--space-head) flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
-              <div>
-                <h2 id="home-recipes" className="type-h2 text-brand">{t('featuredRecipes')}</h2>
-                <p className="type-body mt-(--space-title-text) text-muted">{t('recipesText')}</p>
-              </div>
-              <Link href="/recettes" className="inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4 hover:decoration-2 hover:text-brand-700">{t('seeAll')}</Link>
-            </div>
-            <CardGrid>
-              {recipes.map((r) => <RecipeCard key={r.id} recipe={r} />)}
-            </CardGrid>
-          </Container>
-        </section>
-      ) : null}
-
-      <section className="page-section bg-brand text-white" aria-labelledby="home-close">
-        <Container className="flex flex-col items-start gap-(--space-text-action) lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <h2 id="home-close" className="type-h2">{t('closeTitle')}</h2>
-            <p className="type-body mt-(--space-title-text) max-w-xl text-white/85">{t('closeText')}</p>
-          </div>
-          <Link href="/contact" className="btn inline-flex max-w-full min-h-12 py-2 text-center shrink-0 items-center rounded-md bg-white px-6 font-semibold text-brand hover:bg-cream">
-            {t('closeCta')}
-          </Link>
-        </Container>
-      </section>
+      <HomeClosingSections locale={locale} />
     </>
   )
 }
