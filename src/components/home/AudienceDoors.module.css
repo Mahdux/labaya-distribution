@@ -39,6 +39,11 @@
   }
 }
 
+/* Teinte de la marque sous la photo : pas de bloc vide pendant le chargement. */
+.visual {
+  background: color-mix(in srgb, var(--color-brand) 12%, var(--color-cream));
+}
+
 .photo {
   object-fit: cover;
 }
@@ -125,12 +130,36 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 0.3em;
   /* L'épaisseur du soulignement change d'un coup : animée, elle saute à mi-course et donne un temps de retard. */
-  transition: color var(--duration-hover) ease;
+  transition:
+    color var(--duration-hover) ease,
+    text-decoration-color var(--duration-hover) ease;
+}
+
+/* Le retour visuel au toucher est celui du composant : pas de flash gris du navigateur. */
+.button,
+.link {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Appui : la couleur change dès que le doigt ou le clic se pose, sans attendre la transition. */
+.button:active,
+.link:active {
+  transition-duration: 0s;
+}
+
+.button:active {
+  /* … mais l'échelle d'appui de .btn garde sa courbe. */
+  transition:
+    background-color 0s,
+    border-color 0s,
+    color 0s,
+    transform var(--duration-press) var(--ease-out);
 }
 
 .link:active {
   color: var(--color-brand-700);
   text-decoration-thickness: 2px;
+  text-decoration-color: var(--color-gold-700);
 }
 
 /* La section est sur fond vert (anneau doré par défaut) : sur la carte ivoire, anneau bleu, 5,2:1. */
@@ -147,9 +176,10 @@
     background: color-mix(in srgb, var(--color-brand) 6%, transparent);
     border-color: var(--color-brand);
   }
+  /* Survol visible : soulignement plus épais et doré (le vert foncé seul ne se distinguait pas). */
   .link:hover {
     text-decoration-thickness: 2px;
-    color: var(--color-brand-700);
+    text-decoration-color: var(--color-gold-700);
   }
 }
 
