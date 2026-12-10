@@ -126,7 +126,7 @@
  */
 :root {
   --page-max: 72rem; /* largeur utile du contenu (1152 px) */
-  --page-gutter: 1rem; /* marge latérale : 16 px téléphone, 24 px tablette, 32 px bureau */
+  --page-gutter: 1.5rem; /* marge latérale : 24 px téléphone (20 px très petit écran), 32 px tablette et bureau */
   --section-space: 3.5rem; /* haut et bas d'une section : 56 / 64 / 80 px */
   --space-head: 2.5rem; /* en-tête de section → contenu (grille, liste) : 40 / 48 px */
   --space-title-text: 1rem; /* titre (H1, H2) → paragraphe */
@@ -134,16 +134,22 @@
   --space-text-action: 2rem; /* paragraphe → boutons */
 }
 
+/* Très petit téléphone (320–359 px) : un peu moins de marge pour garder deux cartes produit lisibles. */
+@media (max-width: 22.49rem) {
+  :root {
+    --page-gutter: 1.25rem;
+  }
+}
+
 @media (min-width: 40rem) {
   :root {
-    --page-gutter: 1.5rem;
+    --page-gutter: 2rem;
     --section-space: 4rem;
   }
 }
 
 @media (min-width: 64rem) {
   :root {
-    --page-gutter: 2rem;
     --section-space: 5rem;
     --space-head: 3rem;
   }

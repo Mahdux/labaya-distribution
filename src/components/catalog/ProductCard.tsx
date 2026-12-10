@@ -45,7 +45,8 @@ export function ProductCard({ product, headingLevel = 3 }: { product: Product; h
           )}
         </div>
         <div className="flex flex-1 flex-col p-3 sm:p-5">
-          <Heading className="type-card-title text-brand">
+          {/* Carte étroite (deux colonnes sur téléphone) : un nom long se coupe à la syllabe, avec tiret, plutôt qu'au hasard. */}
+          <Heading className="type-card-title text-brand hyphens-auto">
             <Link
               href={`/produits/${product.slug}`}
               className="product-card-link underline-offset-4 after:absolute after:inset-0 after:rounded-lg after:content-['']"

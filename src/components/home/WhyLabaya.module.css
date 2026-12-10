@@ -6,12 +6,11 @@
   gap: var(--space-head);
 }
 
-/* Texte agrandi sur petit écran : un mot long passe à la ligne plutôt que de déborder. */
+/* Texte agrandi sur petit écran : un mot trop long se coupe plutôt que de déborder (sans césure au tiret à taille normale). */
 .layout h2,
 .layout h3,
 .layout p {
   overflow-wrap: break-word;
-  hyphens: auto;
 }
 
 @media (min-width: 64rem) {

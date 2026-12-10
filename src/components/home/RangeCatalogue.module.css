@@ -145,6 +145,8 @@
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.2;
+  /* Très petit écran avec texte agrandi : le libellé se coupe plutôt que de sortir de la carte. */
+  overflow-wrap: anywhere;
   transition:
     background-color var(--duration-hover) ease;
 }
