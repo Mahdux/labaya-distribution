@@ -317,6 +317,54 @@ export const HomePage: GlobalConfig = {
           ],
         },
         {
+          name: 'logistics',
+          label: 'Logistique',
+          description:
+            "Section « Une logistique au service de nos clients » : texte et atouts à gauche, photo à droite. Champ vide : le contenu d'origine du site est conservé. Les textes se saisissent en français et en arabe (sélecteur de langue en haut).",
+          fields: [
+            { name: 'title', type: 'text', label: 'Titre', localized: true, maxLength: 70 },
+            { name: 'intro', type: 'textarea', label: 'Description', localized: true, maxLength: 300 },
+            {
+              name: 'photo',
+              type: 'upload',
+              relationTo: 'media',
+              label: 'Photo',
+              admin: {
+                description:
+                  "Photo paysage, 1600 px de large ou plus. Pour la recadrer : ouvrez-la (crayon), puis « Modifier l'image » : recadrage à la souris et point focal. Le point focal reste toujours visible sur le site, quelle que soit la taille de l'écran.",
+              },
+            },
+            {
+              name: 'points',
+              type: 'array',
+              label: 'Atouts',
+              labels: { singular: 'atout', plural: 'atouts' },
+              admin: {
+                description: "Atouts sous la description, dans cet ordre (3 conseillés, 5 au maximum). Liste vide : les trois atouts d'origine restent affichés.",
+                initCollapsed: true,
+              },
+              maxRows: 5,
+              fields: [
+                {
+                  name: 'icon',
+                  type: 'select',
+                  label: 'Pictogramme',
+                  required: true,
+                  defaultValue: 'storage',
+                  options: [
+                    { label: 'Entrepôt froid', value: 'storage' },
+                    { label: 'Camion', value: 'transport' },
+                    { label: 'Itinéraire (distribution)', value: 'distribution' },
+                    { label: 'Flocon (froid)', value: 'snowflake' },
+                    { label: 'Horloge (rapidité)', value: 'clock' },
+                  ],
+                },
+                { name: 'label', type: 'text', label: 'Texte', localized: true, required: true, maxLength: 60 },
+              ],
+            },
+          ],
+        },
+        {
           label: 'Partenaires',
           fields: [
             {

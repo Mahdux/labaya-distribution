@@ -221,7 +221,7 @@ export default async function HomePage({ params }: LocaleParams) {
         </section>
       ) : null}
 
-      <HomeClosingSections locale={locale} partners={partners} />
+      <HomeClosingSections locale={locale} partners={partners} logistics={editable.logistics} />
     </div>
   )
 }

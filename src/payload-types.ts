@@ -910,6 +910,24 @@ export interface HomePage {
         }[]
       | null;
   };
+  logistics?: {
+    title?: string | null;
+    intro?: string | null;
+    /**
+     * Photo paysage, 1600 px de large ou plus. Pour la recadrer : ouvrez-la (crayon), puis « Modifier l'image » : recadrage à la souris et point focal. Le point focal reste toujours visible sur le site, quelle que soit la taille de l'écran.
+     */
+    photo?: (number | null) | Media;
+    /**
+     * Atouts sous la description, dans cet ordre (3 conseillés, 5 au maximum). Liste vide : les trois atouts d'origine restent affichés.
+     */
+    points?:
+      | {
+          icon: 'storage' | 'transport' | 'distribution' | 'snowflake' | 'clock';
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
   /**
    * Logos qui défilent dans la section « Ils nous font confiance », dans cet ordre (8 au maximum). Liste vide : les logos d'exemple restent affichés.
    */
@@ -1040,6 +1058,20 @@ export interface HomePageSelect<T extends boolean = true> {
               icon?: T;
               title?: T;
               text?: T;
+              id?: T;
+            };
+      };
+  logistics?:
+    | T
+    | {
+        title?: T;
+        intro?: T;
+        photo?: T;
+        points?:
+          | T
+          | {
+              icon?: T;
+              label?: T;
               id?: T;
             };
       };
