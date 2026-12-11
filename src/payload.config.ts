@@ -9,6 +9,7 @@ import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 
 import { Brands } from './collections/Brands'
+import { withArabicEverywhere } from './fields/arabic'
 import { Categories } from './collections/Categories'
 import { Media } from './collections/Media'
 import { ContactMessages } from './collections/ContactMessages'
@@ -102,5 +103,8 @@ export default buildConfig({
       generateTitle: ({ doc }) => `${doc?.name || doc?.title || ''} — Labaya Distribution`,
       generateDescription: ({ doc }) => doc?.shortDescription || doc?.intro || '',
     }),
+    // RÈGLE : tout texte français a son champ arabe, sur le même écran (voir src/fields/arabic.ts).
+    // Toujours en dernier : s'applique aussi aux champs des plugins et à tout champ ajouté plus tard.
+    withArabicEverywhere,
   ],
 })

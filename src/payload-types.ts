@@ -243,7 +243,9 @@ export interface Product {
   };
   meta?: {
     title?: string | null;
+    titleAr?: string | null;
     description?: string | null;
+    descriptionAr?: string | null;
     /**
      * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
      */
@@ -260,6 +262,7 @@ export interface Product {
 export interface Category {
   id: number;
   name: string;
+  nameAr?: string | null;
   /**
    * Généré automatiquement depuis le titre en français : créez donc d'abord le contenu en français. Ne le changez pas après publication.
    */
@@ -269,6 +272,7 @@ export interface Category {
    */
   type: 'legumes' | 'fruits' | 'frites' | 'autres';
   description?: string | null;
+  descriptionAr?: string | null;
   image?: (number | null) | Media;
   /**
    * Ordre à l’intérieur d’un même rayon (le plus petit en premier).
@@ -287,6 +291,7 @@ export interface Media {
    * Décrit l'image (accessibilité et SEO), en français puis en arabe.
    */
   alt: string;
+  altAr?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -337,6 +342,7 @@ export interface Brand {
    * Tel qu’il est écrit sur l’emballage (ex. The Nile). En arabe, laissez vide pour garder le nom français.
    */
   name: string;
+  nameAr?: string | null;
   logo?: (number | null) | Media;
   updatedAt: string;
   createdAt: string;
@@ -348,6 +354,7 @@ export interface Brand {
 export interface Recipe {
   id: number;
   title: string;
+  titleAr?: string | null;
   /**
    * Généré automatiquement depuis le titre en français : créez donc d'abord le contenu en français. Ne le changez pas après publication.
    */
@@ -356,23 +363,29 @@ export interface Recipe {
   difficulty?: ('easy' | 'medium' | 'hard') | null;
   mealType?: ('starter' | 'main' | 'dessert' | 'drink' | 'side')[] | null;
   intro: string;
+  introAr?: string | null;
   image: number | Media;
   prepTime: number;
   cookTime?: number | null;
   servings: number;
   ingredients: {
     quantity?: string | null;
+    quantityAr?: string | null;
     item: string;
+    itemAr?: string | null;
     id?: string | null;
   }[];
   steps: {
     text: string;
+    textAr?: string | null;
     id?: string | null;
   }[];
   relatedProducts?: (number | Product)[] | null;
   meta?: {
     title?: string | null;
+    titleAr?: string | null;
     description?: string | null;
+    descriptionAr?: string | null;
     /**
      * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
      */
@@ -660,7 +673,9 @@ export interface ProductsSelect<T extends boolean = true> {
     | T
     | {
         title?: T;
+        titleAr?: T;
         description?: T;
+        descriptionAr?: T;
         image?: T;
       };
   updatedAt?: T;
@@ -673,9 +688,11 @@ export interface ProductsSelect<T extends boolean = true> {
  */
 export interface CategoriesSelect<T extends boolean = true> {
   name?: T;
+  nameAr?: T;
   slug?: T;
   type?: T;
   description?: T;
+  descriptionAr?: T;
   image?: T;
   order?: T;
   updatedAt?: T;
@@ -687,6 +704,7 @@ export interface CategoriesSelect<T extends boolean = true> {
  */
 export interface BrandsSelect<T extends boolean = true> {
   name?: T;
+  nameAr?: T;
   logo?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -697,11 +715,13 @@ export interface BrandsSelect<T extends boolean = true> {
  */
 export interface RecipesSelect<T extends boolean = true> {
   title?: T;
+  titleAr?: T;
   slug?: T;
   featured?: T;
   difficulty?: T;
   mealType?: T;
   intro?: T;
+  introAr?: T;
   image?: T;
   prepTime?: T;
   cookTime?: T;
@@ -710,13 +730,16 @@ export interface RecipesSelect<T extends boolean = true> {
     | T
     | {
         quantity?: T;
+        quantityAr?: T;
         item?: T;
+        itemAr?: T;
         id?: T;
       };
   steps?:
     | T
     | {
         text?: T;
+        textAr?: T;
         id?: T;
       };
   relatedProducts?: T;
@@ -724,7 +747,9 @@ export interface RecipesSelect<T extends boolean = true> {
     | T
     | {
         title?: T;
+        titleAr?: T;
         description?: T;
+        descriptionAr?: T;
         image?: T;
       };
   updatedAt?: T;
@@ -809,6 +834,7 @@ export interface NewsletterSubscribersSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  altAr?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -936,8 +962,11 @@ export interface HomePage {
        */
       image?: (number | null) | Media;
       title?: string | null;
+      titleAr?: string | null;
       text?: string | null;
+      textAr?: string | null;
       button?: string | null;
+      buttonAr?: string | null;
     };
     /**
      * Champs vides : le contenu actuel du site est conservé. Les textes se saisissent en français et en arabe (sélecteur de langue en haut).
@@ -952,8 +981,11 @@ export interface HomePage {
        */
       detailImage?: (number | null) | Media;
       title?: string | null;
+      titleAr?: string | null;
       text?: string | null;
+      textAr?: string | null;
       button?: string | null;
+      buttonAr?: string | null;
     };
     /**
      * Champs vides : le contenu actuel du site est conservé. Les textes se saisissent en français et en arabe (sélecteur de langue en haut).
@@ -964,8 +996,11 @@ export interface HomePage {
        */
       image?: (number | null) | Media;
       title?: string | null;
+      titleAr?: string | null;
       text?: string | null;
+      textAr?: string | null;
       button?: string | null;
+      buttonAr?: string | null;
     };
     /**
      * Champs vides : le contenu actuel du site est conservé. Les textes se saisissent en français et en arabe (sélecteur de langue en haut).
@@ -976,8 +1011,11 @@ export interface HomePage {
        */
       image?: (number | null) | Media;
       title?: string | null;
+      titleAr?: string | null;
       text?: string | null;
+      textAr?: string | null;
       button?: string | null;
+      buttonAr?: string | null;
     };
   };
   doors?: {
@@ -990,15 +1028,19 @@ export interface HomePage {
        */
       image?: (number | null) | Media;
       title?: string | null;
+      titleAr?: string | null;
       text?: string | null;
+      textAr?: string | null;
       /**
        * Mène à la demande de devis.
        */
       cta?: string | null;
+      ctaAr?: string | null;
       /**
        * Mène à la demande de partenariat.
        */
       link?: string | null;
+      linkAr?: string | null;
     };
     /**
      * Champs vides : le contenu actuel du site est conservé. Les textes se saisissent en français et en arabe (sélecteur de langue en haut).
@@ -1009,21 +1051,28 @@ export interface HomePage {
        */
       image?: (number | null) | Media;
       title?: string | null;
+      titleAr?: string | null;
       text?: string | null;
+      textAr?: string | null;
       /**
        * Mène à la page Produits.
        */
       cta?: string | null;
+      ctaAr?: string | null;
       /**
        * Mène à la page Recettes.
        */
       link?: string | null;
+      linkAr?: string | null;
     };
   };
   why?: {
     eyebrow?: string | null;
+    eyebrowAr?: string | null;
     title?: string | null;
+    titleAr?: string | null;
     intro?: string | null;
+    introAr?: string | null;
     /**
      * Atouts affichés en liste à droite, dans cet ordre (3 conseillés, 6 au maximum). Liste vide : les trois atouts d'origine restent affichés.
      */
@@ -1031,15 +1080,20 @@ export interface HomePage {
       | {
           icon: 'calendar' | 'pot' | 'warehouse' | 'truck' | 'snowflake' | 'handshake';
           title: string;
+          titleAr?: string | null;
           text?: string | null;
+          textAr?: string | null;
           id?: string | null;
         }[]
       | null;
   };
   logistics?: {
     eyebrow?: string | null;
+    eyebrowAr?: string | null;
     title?: string | null;
+    titleAr?: string | null;
     intro?: string | null;
+    introAr?: string | null;
     /**
      * Photo paysage, 1600 px de large ou plus. Pour la recadrer : ouvrez-la (crayon), puis « Modifier l'image » : recadrage à la souris et point focal. Le point focal reste toujours visible sur le site, quelle que soit la taille de l'écran.
      */
@@ -1051,6 +1105,7 @@ export interface HomePage {
       | {
           icon: 'storage' | 'transport' | 'distribution' | 'snowflake' | 'clock';
           label: string;
+          labelAr?: string | null;
           id?: string | null;
         }[]
       | null;
@@ -1077,8 +1132,11 @@ export interface HomePage {
    */
   nileIntro?: {
     eyebrow?: string | null;
+    eyebrowAr?: string | null;
     title?: string | null;
+    titleAr?: string | null;
     text?: string | null;
+    textAr?: string | null;
   };
   /**
    * Produits affichés dans le carrousel « The Nile », dans cet ordre (6 conseillés). Seuls les produits publiés apparaissent sur le site.
@@ -1103,14 +1161,18 @@ export interface HomePage {
 export interface SiteSetting {
   id: number;
   companyName?: string | null;
+  companyNameAr?: string | null;
   tagline?: string | null;
+  taglineAr?: string | null;
   phone?: string | null;
   email?: string | null;
   address?: string | null;
+  addressAr?: string | null;
   /**
    * Affichés sous le téléphone, page Contact. Ex. : « Lundi – samedi, 8 h – 17 h ». Vide : rien n’est affiché.
    */
   openingHours?: string | null;
+  openingHoursAr?: string | null;
   /**
    * Carte OpenStreetMap en haut de la page Contact. Pour trouver les coordonnées : sur openstreetmap.org ou Google Maps, clic droit sur l’emplacement, puis copier les deux nombres (latitude, longitude). Sans coordonnées, la carte n’est pas affichée.
    */
@@ -1125,6 +1187,7 @@ export interface SiteSetting {
      * Ex. : « Dépôt LaBaya Distribution ». Vide : nom de l’entreprise.
      */
     label?: string | null;
+    labelAr?: string | null;
   };
   social?: {
     facebook?: string | null;
@@ -1152,8 +1215,11 @@ export interface HomePageSelect<T extends boolean = true> {
           | {
               image?: T;
               title?: T;
+              titleAr?: T;
               text?: T;
+              textAr?: T;
               button?: T;
+              buttonAr?: T;
             };
         crispy?:
           | T
@@ -1161,24 +1227,33 @@ export interface HomePageSelect<T extends boolean = true> {
               image?: T;
               detailImage?: T;
               title?: T;
+              titleAr?: T;
               text?: T;
+              textAr?: T;
               button?: T;
+              buttonAr?: T;
             };
         fruit?:
           | T
           | {
               image?: T;
               title?: T;
+              titleAr?: T;
               text?: T;
+              textAr?: T;
               button?: T;
+              buttonAr?: T;
             };
         veg?:
           | T
           | {
               image?: T;
               title?: T;
+              titleAr?: T;
               text?: T;
+              textAr?: T;
               button?: T;
+              buttonAr?: T;
             };
       };
   doors?:
@@ -1189,32 +1264,45 @@ export interface HomePageSelect<T extends boolean = true> {
           | {
               image?: T;
               title?: T;
+              titleAr?: T;
               text?: T;
+              textAr?: T;
               cta?: T;
+              ctaAr?: T;
               link?: T;
+              linkAr?: T;
             };
         home?:
           | T
           | {
               image?: T;
               title?: T;
+              titleAr?: T;
               text?: T;
+              textAr?: T;
               cta?: T;
+              ctaAr?: T;
               link?: T;
+              linkAr?: T;
             };
       };
   why?:
     | T
     | {
         eyebrow?: T;
+        eyebrowAr?: T;
         title?: T;
+        titleAr?: T;
         intro?: T;
+        introAr?: T;
         points?:
           | T
           | {
               icon?: T;
               title?: T;
+              titleAr?: T;
               text?: T;
+              textAr?: T;
               id?: T;
             };
       };
@@ -1222,14 +1310,18 @@ export interface HomePageSelect<T extends boolean = true> {
     | T
     | {
         eyebrow?: T;
+        eyebrowAr?: T;
         title?: T;
+        titleAr?: T;
         intro?: T;
+        introAr?: T;
         photo?: T;
         points?:
           | T
           | {
               icon?: T;
               label?: T;
+              labelAr?: T;
               id?: T;
             };
       };
@@ -1245,8 +1337,11 @@ export interface HomePageSelect<T extends boolean = true> {
     | T
     | {
         eyebrow?: T;
+        eyebrowAr?: T;
         title?: T;
+        titleAr?: T;
         text?: T;
+        textAr?: T;
       };
   nileCarousel?:
     | T
@@ -1265,11 +1360,15 @@ export interface HomePageSelect<T extends boolean = true> {
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
   companyName?: T;
+  companyNameAr?: T;
   tagline?: T;
+  taglineAr?: T;
   phone?: T;
   email?: T;
   address?: T;
+  addressAr?: T;
   openingHours?: T;
+  openingHoursAr?: T;
   map?:
     | T
     | {
@@ -1277,6 +1376,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         longitude?: T;
         zoom?: T;
         label?: T;
+        labelAr?: T;
       };
   social?:
     | T
