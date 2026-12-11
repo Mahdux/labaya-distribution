@@ -1,7 +1,7 @@
 /* « Une logistique au service de nos clients » : texte et atouts à gauche, photo à droite
    (empilés jusqu'à 760 px). Mêmes pictogrammes et filets que « LaBaya en bref ». */
 .layout {
-  align-items: center;
+  align-items: stretch;
 }
 
 .intro {
@@ -34,6 +34,11 @@
 
 .point + .point {
   border-block-start: 1px solid var(--color-line);
+}
+
+/* Le dernier atout ferme le bloc : le bas du texte et le bas de la photo s'alignent. */
+.point:last-child {
+  padding-block-end: 0;
 }
 
 .iconBox {
@@ -76,6 +81,14 @@
 .img {
   object-fit: cover;
   object-position: 22% 60%;
+}
+
+/* Deux colonnes : la photo prend exactement la hauteur du texte (du haut du titre à la dernière ligne). */
+@media (min-width: 47.5625rem) {
+  .photo {
+    aspect-ratio: auto;
+    min-block-size: 18rem;
+  }
 }
 
 @media (max-width: 47.5rem) {
