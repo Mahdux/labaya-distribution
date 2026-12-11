@@ -154,7 +154,8 @@
     "eyebrow": "Catalogue",
     "familiesNav": "Rayons du catalogue",
     "sizes": "Tailles disponibles",
-    "moreSizes": "{count, plural, one {et # autre taille} other {et # autres tailles}}"
+    "moreSizes": "{count, plural, one {et # autre taille} other {et # autres tailles}}",
+    "view": "Consulter"
   },
   "recipes": {
     "title": "Recettes",

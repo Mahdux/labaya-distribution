@@ -352,16 +352,20 @@
     transform: scale(0.99);
   }
 
-  /* Flèche « voir » : pastille vide qui se remplit de vert au survol ou au toucher de la carte. */
+  /* Bouton « Consulter » : pastille grise qui passe au vert au survol ou au toucher de la carte. */
   .product-card-go {
-    display: grid;
+    display: inline-flex;
     flex: none;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border: 1.5px solid var(--color-brand);
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    padding-inline: 1.125rem;
     border-radius: 9999px;
-    color: var(--color-brand);
+    background: var(--color-cream);
+    box-shadow: inset 0 0 0 1px rgb(18 61 50 / 0.08);
+    color: var(--color-ink);
+    font-size: 0.9375rem;
+    font-weight: 700;
     transition:
       background-color var(--duration-hover) ease,
       color var(--duration-hover) ease;
@@ -485,7 +489,7 @@
   .text-white\/80, .text-white\/85 { color: #fff; }
   .border-line { border-color: var(--color-control); }
   .product-card { box-shadow: 0 0 0 1px var(--color-control); }
-  .product-card-go { border-width: 2px; }
+  .product-card-go { box-shadow: inset 0 0 0 2px var(--color-ink); }
   .product-card:hover { box-shadow: 0 0 0 2px var(--color-brand); }
   .site-header { background: var(--color-brand) !important; }
   .site-header summary { border-color: #fff; }

@@ -178,7 +178,7 @@ export interface Product {
       }[]
     | null;
   /**
-   * Les 3 premières tailles apparaissent en capsules sur la carte produit (au-delà : « +2 »). Le libellé complet reste sur la fiche produit.
+   * Les 2 premières tailles apparaissent en capsules sur la carte produit (au-delà : « +2 »). Le libellé complet reste sur la fiche produit.
    */
   packaging?:
     | {

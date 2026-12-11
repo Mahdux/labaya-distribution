@@ -1,0 +1,32 @@
+
+> labaya-distribution@1.0.0 predev /home/user/labaya-distribution
+> node --no-warnings scripts/db-repair-home.mjs --quiet && pnpm db:sync
+
+
+> labaya-distribution@1.0.0 db:sync /home/user/labaya-distribution
+> cross-env NODE_OPTIONS=--no-deprecation PAYLOAD_MIGRATING=true payload run scripts/db-sync.ts
+
+[16:03:14] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+[⣷] Pulling schema from database...
+[2K[1G[✓] Pulling schema from database...
+Base de données à jour.
+
+> labaya-distribution@1.0.0 dev /home/user/labaya-distribution
+> node scripts/copy-maplibre-worker.mjs && cross-env NODE_OPTIONS=--no-deprecation next dev
+
+▲ Next.js 16.4.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.0.2.2:3000
+- Environments: .env
+✓ Ready in 623ms
+✓ Running next.config.ts took 217ms
+- Experiments (use with caution):
+  ⨯ turbopackServerFastRefresh
+
+[⣷] Pulling schema from database...
+[2K[1G[✓] Pulling schema from database...
+[16:03:57] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+ GET /fr/produits 200 in 7.1s (next.js: 4.4s, proxy.ts: 139ms, application-code: 2.6s)
+ GET /fr/produits 200 in 322ms (next.js: 25ms, proxy.ts: 14ms, application-code: 283ms)
+ GET /ar/produits 200 in 186ms (next.js: 6ms, proxy.ts: 9ms, application-code: 171ms)
+ GET /ar/produits 200 in 213ms (next.js: 5ms, proxy.ts: 5ms, application-code: 204ms)
