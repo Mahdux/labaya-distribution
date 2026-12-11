@@ -1,8 +1,10 @@
 /* Newsletter : panneau vert dans la largeur de la page, mêmes marges intérieures et rayon que la FAQ.
    Texte à gauche, formulaire à droite (empilés en mobile). */
 .section {
-  /* Un seul intervalle entre la carte de la FAQ et ce panneau. */
-  padding-block-start: 0;
+  /* FAQ et newsletter vont ensemble : 32 → 56 px entre les deux panneaux (moitié du rythme de l'accueil),
+     puis le rythme complet avant le pied de page (dont la marge haute, 38 → 60 px, est déduite). */
+  margin-block-start: calc(clamp(2rem, 3.9vw, 3.5rem) - var(--home-rhythm, 0px));
+  padding-block: 0 calc(var(--home-rhythm, 0px) - clamp(38px, 4.15vw, 60px));
 }
 
 .panel {

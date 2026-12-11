@@ -154,6 +154,12 @@
 
   .home-page {
     --section-space: clamp(2.375rem, 5.55vw, 5rem);
+    /* Rythme unique entre deux sections blanches de l'accueil : 64 px en mobile, 112 px en grand écran. */
+    --home-rhythm: clamp(4rem, 7.8vw, 7rem);
+  }
+
+  .home-page .page-section.is-plain {
+    padding-block: var(--home-rhythm);
   }
 
   /*
@@ -181,11 +187,6 @@
     padding-block-start: 0;
   }
 
-  /* Section aérée (« Ils nous font confiance ») : 72 → 128 px au-dessus, 64 → 112 px en dessous. */
-  .page-section.is-airy,
-  .page-section.is-plain + .page-section.is-plain.is-airy {
-    padding-block: clamp(4.5rem, 8.9vw, 8rem) clamp(4rem, 7.8vw, 7rem);
-  }
 
   /* Échelle typographique : à niveau égal, même taille, même graisse, même interligne. */
   .type-h1 {
