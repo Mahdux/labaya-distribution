@@ -1,6 +1,6 @@
 /*
  * Page Nos produits, version « Index » : grand titre typographique, texte en regard,
- * sommaire numéroté collé sous l'en-tête du site.
+ * sommaire des rayons collé sous l'en-tête du site.
  */
 
 /* Ancres du sommaire : défilement doux, sauf réglage « réduire les animations ». */
@@ -148,14 +148,6 @@
   outline-offset: -2px;
 }
 
-.num {
-  color: var(--color-gold-700);
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
 .name {
   font-weight: 700;
 }
@@ -172,9 +164,8 @@
 }
 
 /* Cairo paraît plus petite qu'Inter : un cran au-dessus, comme le reste du texte arabe. */
-:global(html[lang='ar']) :is(.num, .count) {
+:global(html[lang='ar']) .count {
   font-size: 0.9375rem;
-  letter-spacing: 0;
 }
 
 /* Trait du rayon lu : il se déploie depuis son centre. */

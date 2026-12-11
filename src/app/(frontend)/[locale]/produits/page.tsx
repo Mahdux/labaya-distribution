@@ -21,8 +21,6 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
   return pageMetadata({ locale, path: '/produits', title: t('title'), description: t('intro') })
 }
 
-const pad = (n: number) => String(n).padStart(2, '0')
-
 /**
  * Nos produits : un rayon par catégorie, dans l'ordre des familles (légumes, fruits, frites, puis le reste).
  * Un rayon encore vide reste affiché, avec un message, pour que la famille soit annoncée.
@@ -65,12 +63,10 @@ export default async function ProductsPage({ params }: LocaleParams) {
 
       <Container className="space-y-(--section-space) pb-(--section-space)">
         {rayons.length === 0 ? <p className="text-lg text-muted">{t('empty')}</p> : null}
-        {rayons.map(({ category, anchor, items }, i) => (
+        {rayons.map(({ category, anchor, items }) => (
           <section key={category.id} id={anchor} aria-labelledby={`${anchor}-title`} className={s.section}>
             <div className="section-head mb-(--space-head)">
-              <p className="type-eyebrow tabular-nums">
-                {pad(i + 1)} · {t('count', { count: items.length })}
-              </p>
+              <p className="type-eyebrow tabular-nums">{t('count', { count: items.length })}</p>
               <h2 id={`${anchor}-title`} className="type-h2 section-title text-brand">
                 <Link
                   href={`/categories/${category.slug}`}

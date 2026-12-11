@@ -14,7 +14,7 @@ export type CatalogIndexItem = {
 }
 
 /**
- * Sommaire numéroté des rayons, collé sous l'en-tête du site pendant le défilement.
+ * Sommaire des rayons, collé sous l'en-tête du site pendant le défilement.
  * Ce sont de vrais liens d'ancre (retour arrière, lien partageable) ; le rayon lu est signalé
  * par aria-current et par un trait sous son nom (pas par la couleur seule).
  * Sur téléphone, la liste défile horizontalement et garde le rayon lu en vue.
@@ -57,7 +57,7 @@ export function CatalogIndexNav({ items, label }: { items: CatalogIndexItem[]; l
   return (
     <nav aria-label={label} className={s.nav}>
       <ol ref={listRef} className={`page-container ${s.list}`}>
-        {items.map((item, i) => {
+        {items.map((item) => {
           const on = active === item.id
           return (
             <li key={item.id} className={s.item}>
@@ -75,9 +75,6 @@ export function CatalogIndexNav({ items, label }: { items: CatalogIndexItem[]; l
                 }}
                 className={s.link}
               >
-                <span aria-hidden="true" className={s.num}>
-                  {String(i + 1).padStart(2, '0')}
-                </span>
                 <span className={s.name}>{item.label}</span>
                 <span aria-hidden="true" className={s.count}>
                   ({item.count})
