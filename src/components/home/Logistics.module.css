@@ -1,5 +1,5 @@
 /* « Une logistique au service de nos clients » : texte et atouts à gauche, photo à droite
-   (empilés jusqu'à 760 px). Mêmes pictogrammes et filets que « LaBaya en bref ». */
+   (empilés jusqu'à 760 px). Mêmes pictogrammes que « LaBaya en bref ». */
 .layout {
   align-items: stretch;
 }
@@ -10,7 +10,7 @@
 
 .intro {
   margin-block-start: var(--space-title-text);
-  max-inline-size: 52ch;
+  max-inline-size: 49ch;
   color: var(--color-muted);
   font-size: 1rem;
   line-height: 1.55;
@@ -76,6 +76,16 @@
   overflow: hidden;
   border-radius: var(--radius-lg);
   background: var(--color-sand);
+}
+
+/* Filet intérieur très léger : le ciel clair de la photo ne se fond pas dans la page blanche. */
+.photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(18 61 50 / 0.08);
+  pointer-events: none;
 }
 
 .img {

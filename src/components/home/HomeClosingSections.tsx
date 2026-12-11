@@ -91,7 +91,8 @@ export async function HomeClosingSections({
               src={photoSrc}
               alt={(photo ? photo.alt : null) || t('logistics.photoAlt')}
               fill
-              sizes="(min-width: 47.5625rem) 50vw, 100vw"
+              // Panorama (≈ 2,35:1) recadré en hauteur : l'image affichée est plus large que son cadre.
+              sizes="(min-width: 82rem) 860px, (min-width: 47.5625rem) 100vw, 150vw"
               className={lg.img}
               style={focal ? { objectPosition: focal } : undefined}
             />
