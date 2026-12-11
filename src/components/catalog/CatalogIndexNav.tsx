@@ -25,6 +25,19 @@ export function CatalogIndexNav({ items, label }: { items: CatalogIndexItem[]; l
   // Après un clic, la page défile vers le rayon choisi : on ignore les rayons traversés en chemin.
   const lock = useRef(false)
 
+  // Hauteur réelle du menu du site (texte agrandi, menu sur deux lignes) : le sommaire se colle juste dessous.
+  useEffect(() => {
+    const header = document.querySelector<HTMLElement>('.site-header')
+    if (!header) return
+    const root = document.documentElement
+    const ro = new ResizeObserver(() => root.style.setProperty('--catalog-sticky-top', `${header.offsetHeight - 1}px`))
+    ro.observe(header)
+    return () => {
+      ro.disconnect()
+      root.style.removeProperty('--catalog-sticky-top')
+    }
+  }, [])
+
   // Rayon lu : celui qui traverse la bande située vers le tiers haut de l'écran.
   useEffect(() => {
     const io = new IntersectionObserver(

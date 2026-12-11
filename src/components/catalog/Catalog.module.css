@@ -10,6 +10,17 @@
   }
 }
 
+/* Un élément atteint au clavier ne doit jamais finir caché sous le menu et le sommaire. */
+:global(html):has(.nav) {
+  scroll-padding-block-start: calc(var(--catalog-sticky-top, 4.5rem) + 5rem);
+}
+
+@media (max-height: 30rem), (max-width: 24rem) {
+  :global(html):has(.nav) {
+    scroll-padding-block-start: 5.5rem;
+  }
+}
+
 .head {
   display: grid;
   gap: 1.5rem;
@@ -89,7 +100,7 @@
   display: none;
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 64rem) {
   .list {
     display: grid;
     grid-auto-columns: minmax(0, 1fr);
@@ -120,7 +131,7 @@
   transition: color 150ms ease;
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 64rem) {
   .link {
     white-space: normal;
   }
