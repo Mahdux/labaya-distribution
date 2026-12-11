@@ -73,10 +73,10 @@
     "logistics": {
       "title": "Une logistique au service de nos clients",
       "intro": "LaBaya Distribution dispose de ses propres installations frigorifiques et d’une flotte de camions réfrigérés pour maintenir la chaîne du froid du stockage à la livraison.",
-      "photoPlaceholder": "Photo de la flotte et des chambres froides",
       "storage": "Stockage frigorifique",
       "transport": "Camions réfrigérés",
-      "distribution": "Distribution réactive"
+      "distribution": "Distribution réactive",
+      "photoAlt": "Camions frigorifiques LaBaya devant les quais de chargement de l’entrepôt"
     },
     "partners": {
       "title": "Ils nous font confiance",

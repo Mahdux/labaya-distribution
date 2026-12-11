@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
 
 import { Container } from '@/components/ui/Container'
@@ -6,11 +7,19 @@ import type { Locale } from '@/i18n/routing'
 import { jsonLd } from '@/lib/seo'
 
 import s from './HomeFaq.module.css'
+import lg from './Logistics.module.css'
 import { NewsletterForm } from './NewsletterForm'
 import { PartnersMarquee, type Partner } from './PartnersMarquee'
 import n from './Newsletter.module.css'
 
 const logisticsServices = ['storage', 'transport', 'distribution'] as const
+
+/** Pictogrammes au trait 1,75 px : entrepôt froid, camion, itinéraire. */
+const LOGISTICS_ICONS: Record<(typeof logisticsServices)[number], string> = {
+  storage: 'M3 21V9l9-5 9 5v12M7 21v-8h10v8M10 15.5h4M12 13.5v4',
+  transport: 'M2 6h11v10H2zM13 9h4l4 4v3h-8M6.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z',
+  distribution: 'M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM8 17h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7',
+}
 
 const faqTopics = [
   { id: 'supplier' },
@@ -20,8 +29,6 @@ const faqTopics = [
   { id: 'quote', href: '/espace-pro/devis', label: 'quoteLink' },
   { id: 'stores', href: '/contact', label: 'contactLink' },
 ] as const
-
-const assetPlaceholder = 'type-small mt-(--space-head) grid min-h-24 place-items-center rounded-lg border border-dashed border-control bg-cream px-4 py-5 text-center font-semibold text-muted'
 
 export async function HomeClosingSections({ locale, partners }: { locale: Locale; partners: Partner[] }) {
   const t = await getTranslations({ locale, namespace: 'homeClosing' })
@@ -35,17 +42,33 @@ export async function HomeClosingSections({ locale, partners }: { locale: Locale
   return (
     <>
       <section className="page-section is-plain" aria-labelledby="home-logistics">
-        <Container>
-          <h2 id="home-logistics" className="type-h2 text-brand">{t('logistics.title')}</h2>
-          <p className="type-body mt-(--space-title-text) max-w-[72ch] text-muted">{t('logistics.intro')}</p>
-          <p className={assetPlaceholder}>{t('logistics.photoPlaceholder')}</p>
-          <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
-            {logisticsServices.map((service) => (
-              <li key={service} className="type-card-title rounded-md border border-line p-4 text-brand sm:px-5">
-                {t(`logistics.${service}`)}
-              </li>
-            ))}
-          </ul>
+        <Container className={`split ${lg.layout}`}>
+          <div>
+            <h2 id="home-logistics" className="type-h2 text-brand">{t('logistics.title')}</h2>
+            <p className={lg.intro}>{t('logistics.intro')}</p>
+            {/* role="list" : Safari retire la sémantique de liste quand les puces sont masquées. */}
+            <ul role="list" className={lg.points}>
+              {logisticsServices.map((service) => (
+                <li key={service} className={lg.point}>
+                  <span className={`${lg.pointTitle} ${lg.iconBox}`}>
+                    <svg viewBox="0 0 24 24" className={lg.icon} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round">
+                      <path d={LOGISTICS_ICONS[service]} />
+                    </svg>
+                  </span>
+                  <span className={lg.pointTitle}>{t(`logistics.${service}`)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className={lg.photo}>
+            <Image
+              src="/home/logistique.webp"
+              alt={t('logistics.photoAlt')}
+              fill
+              sizes="(min-width: 47.5625rem) 50vw, 100vw"
+              className={lg.img}
+            />
+          </div>
         </Container>
       </section>
 
