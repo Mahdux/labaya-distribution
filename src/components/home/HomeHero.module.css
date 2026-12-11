@@ -16,3 +16,13 @@
     min-block-size: auto;
   }
 }
+
+/* Titre du hero : plus grand que le H1 standard (36→48 px), de 40 px en mobile à 72 px en grand écran. */
+.title {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.05;
+}
+
+:global(html[lang='ar']) .title {
+  line-height: 1.3;
+}

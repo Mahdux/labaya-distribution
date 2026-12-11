@@ -29,7 +29,7 @@ export async function WhyLabaya() {
   const t = await getTranslations('home')
 
   return (
-    <section className="page-section is-plain" aria-labelledby="home-why">
+    <section className={`page-section is-plain ${s.section}`} aria-labelledby="home-why">
       <Container className={`split ${s.layout}`}>
         <p className={`type-eyebrow ${s.eyebrow}`}>{t('whyEyebrow')}</p>
         <div className={s.lead}>
