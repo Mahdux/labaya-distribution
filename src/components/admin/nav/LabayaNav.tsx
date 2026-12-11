@@ -52,7 +52,7 @@ export async function LabayaNav({ payload, user, permissions }: ServerProps) {
     { title: 'Principal', items: main },
     {
       title: 'Catalogue',
-      items: [...col('products', 'Produits', 'products', undefined, seesContent), ...col('categories', 'Catégories', 'categories', undefined, seesContent)],
+      items: [...col('products', 'Produits', 'products', undefined, seesContent), ...col('categories', 'Catégories', 'categories', undefined, seesContent), ...col('brands', 'Marques', 'brands', undefined, seesContent)],
     },
     {
       title: 'Contenu',
