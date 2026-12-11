@@ -275,6 +275,43 @@ export const HomePage: GlobalConfig = {
           ],
         },
         {
+          label: 'Partenaires',
+          fields: [
+            {
+              name: 'partners',
+              type: 'array',
+              label: 'Logos des partenaires',
+              labels: { singular: 'partenaire', plural: 'partenaires' },
+              admin: {
+                description:
+                  "Logos qui défilent dans la section « Ils nous font confiance », dans cet ordre (8 au maximum). Liste vide : les logos d'exemple restent affichés.",
+                initCollapsed: true,
+              },
+              maxRows: 8,
+              fields: [
+                { name: 'name', type: 'text', label: 'Nom du partenaire', required: true, maxLength: 60 },
+                {
+                  name: 'logo',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Logo',
+                  required: true,
+                  admin: {
+                    description:
+                      'Logo sur fond transparent ou blanc (PNG, WebP ou SVG), recadré au plus près, 240 px de haut ou plus.',
+                  },
+                },
+                {
+                  name: 'url',
+                  type: 'text',
+                  label: 'Lien (facultatif)',
+                  admin: { description: 'Site du partenaire, par exemple https://www.carrefour.tn' },
+                },
+              ],
+            },
+          ],
+        },
+        {
           label: 'Carrousel The Nile',
           fields: [
             {

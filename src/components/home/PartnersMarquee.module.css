@@ -1,0 +1,85 @@
+/* Bande de logos : défilement lent et linéaire (≈ 6 s par logo), bords fondus. */
+.viewport {
+  margin-block-start: var(--space-head);
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.track {
+  display: flex;
+  inline-size: max-content;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  animation: partners-scroll calc(var(--count) * 6s) linear infinite;
+}
+
+/* Pause pour regarder ou cliquer un logo. */
+.viewport:hover .track,
+.viewport:focus-within .track {
+  animation-play-state: paused;
+}
+
+.item {
+  display: grid;
+  flex: none;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  inline-size: clamp(9rem, 14vw, 12rem);
+  block-size: clamp(5.5rem, 8vw, 7rem);
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.link {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  border-radius: 0.5rem;
+}
+
+.logo {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+/* La moitié de la piste = une liste complète + un écart : boucle sans saut. */
+@keyframes partners-scroll {
+  to {
+    transform: translateX(calc(-50% - clamp(1rem, 2vw, 1.5rem) / 2));
+  }
+}
+
+/* Arabe : la bande défile dans le sens de lecture. */
+:global(html[dir='rtl']) .track {
+  animation-name: partners-scroll-rtl;
+}
+
+@keyframes partners-scroll-rtl {
+  to {
+    transform: translateX(calc(50% + clamp(1rem, 2vw, 1.5rem) / 2));
+  }
+}
+
+/* Mouvement réduit : pas de défilement, les logos uniques en grille, sans copie. */
+@media (prefers-reduced-motion: reduce) {
+  .viewport {
+    mask-image: none;
+  }
+  .track {
+    flex-wrap: wrap;
+    inline-size: auto;
+    animation: none;
+  }
+  .item[aria-hidden='true'] {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .item {
+    border-color: CanvasText;
+  }
+}

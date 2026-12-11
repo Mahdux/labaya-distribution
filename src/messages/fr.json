@@ -81,7 +81,8 @@
     "partners": {
       "title": "Ils nous font confiance",
       "intro": "Nous développons des relations durables avec les enseignes de la grande distribution et nos partenaires commerciaux.",
-      "logoPlaceholder": "Logos des partenaires"
+      "logoPlaceholder": "Logos des partenaires",
+      "logosLabel": "Logos de nos partenaires"
     },
     "contact": {
       "title": "PARLONS de vos besoins",

@@ -862,6 +862,23 @@ export interface HomePage {
     };
   };
   /**
+   * Logos qui défilent dans la section « Ils nous font confiance », dans cet ordre (8 au maximum). Liste vide : les logos d'exemple restent affichés.
+   */
+  partners?:
+    | {
+        name: string;
+        /**
+         * Logo sur fond transparent ou blanc (PNG, WebP ou SVG), recadré au plus près, 240 px de haut ou plus.
+         */
+        logo: number | Media;
+        /**
+         * Site du partenaire, par exemple https://www.carrefour.tn
+         */
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * Produits affichés dans le carrousel « The Nile », dans cet ordre (6 conseillés). Seuls les produits publiés apparaissent sur le site.
    */
   nileCarousel?:
@@ -961,6 +978,14 @@ export interface HomePageSelect<T extends boolean = true> {
               cta?: T;
               link?: T;
             };
+      };
+  partners?:
+    | T
+    | {
+        name?: T;
+        logo?: T;
+        url?: T;
+        id?: T;
       };
   nileCarousel?:
     | T

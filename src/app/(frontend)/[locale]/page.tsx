@@ -6,6 +6,7 @@ import { ProductCard } from '@/components/catalog/ProductCard'
 import { RecipeCard } from '@/components/catalog/RecipeCard'
 import { AudienceCards, type AudienceContent } from '@/components/home/AudienceCards'
 import { HomeClosingSections } from '@/components/home/HomeClosingSections'
+import type { Partner } from '@/components/home/PartnersMarquee'
 import { HomeHero } from '@/components/home/HomeHero'
 import { NileCarousel, type NileItem } from '@/components/home/NileCarousel'
 import { RangeCatalogue, type RangeContent } from '@/components/home/RangeCatalogue'
@@ -53,6 +54,11 @@ function StepIcon({ step }: { step: 1 | 2 | 3 }) {
   )
 }
 
+const SAMPLE_PARTNERS: Partner[] = [
+  { id: 'geant', name: 'Géant', src: '/home/partners/geant.webp' },
+  { id: 'carrefour', name: 'Carrefour', src: '/home/partners/carrefour.webp' },
+]
+
 export default async function HomePage({ params }: LocaleParams) {
   const locale = await resolveLocale(params)
   const [t, products, recipes, home, editable] = await Promise.all([
@@ -62,6 +68,13 @@ export default async function HomePage({ params }: LocaleParams) {
     getHomePage(locale),
     getHomeEditable(locale),
   ])
+
+  // Logos « Ils nous font confiance » (back-office › Page d'accueil › Partenaires), sinon logos d'exemple.
+  const chosenPartners: Partner[] = (home.partners ?? []).flatMap((row, i) => {
+    const src = mediaUrl(asMedia(row.logo))
+    return src ? [{ id: `${row.id ?? i}`, name: row.name, src, url: row.url }] : []
+  })
+  const partners = chosenPartners.length ? chosenPartners : SAMPLE_PARTNERS
 
   // Carrousel The Nile (back-office › Page d'accueil) : visuel du sachet, sinon image principale du produit.
   const chosenItems: NileItem[] = (home.nileCarousel ?? []).flatMap((row, i) => {
@@ -208,7 +221,7 @@ export default async function HomePage({ params }: LocaleParams) {
         </section>
       ) : null}
 
-      <HomeClosingSections locale={locale} />
+      <HomeClosingSections locale={locale} partners={partners} />
     </div>
   )
 }

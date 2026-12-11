@@ -6,6 +6,7 @@ import type { Locale } from '@/i18n/routing'
 import { jsonLd } from '@/lib/seo'
 
 import s from './HomeFaq.module.css'
+import { PartnersMarquee, type Partner } from './PartnersMarquee'
 
 const logisticsServices = ['storage', 'transport', 'distribution'] as const
 
@@ -20,7 +21,7 @@ const faqTopics = [
 
 const assetPlaceholder = 'type-small mt-(--space-head) grid min-h-24 place-items-center rounded-lg border border-dashed border-control bg-cream px-4 py-5 text-center font-semibold text-muted'
 
-export async function HomeClosingSections({ locale }: { locale: Locale }) {
+export async function HomeClosingSections({ locale, partners }: { locale: Locale; partners: Partner[] }) {
   const t = await getTranslations({ locale, namespace: 'homeClosing' })
   const faq = faqTopics.map((topic) => ({
     ...topic,
@@ -49,7 +50,9 @@ export async function HomeClosingSections({ locale }: { locale: Locale }) {
         <Container>
           <h2 id="home-partners" className="type-h2 text-brand">{t('partners.title')}</h2>
           <p className="type-body mt-(--space-title-text) max-w-[72ch] text-muted">{t('partners.intro')}</p>
-          <p className={assetPlaceholder}>{t('partners.logoPlaceholder')}</p>
+        </Container>
+        <Container>
+          <PartnersMarquee partners={partners} label={t('partners.logosLabel')} />
         </Container>
       </section>
 
