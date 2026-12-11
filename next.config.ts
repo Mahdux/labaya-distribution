@@ -21,11 +21,6 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   output: 'standalone', // image Docker légère
   poweredByHeader: false,
-  experimental: {
-    // Le navigateur gardait 5 min les pages déjà vues : une modification du back-office (ex. nom arabe
-    // d'un produit) n'apparaissait pas sur les cartes tant que la page restait en mémoire. 30 s = minimum.
-    staleTimes: { static: 30 },
-  },
   images: {
     localPatterns: [
       {
