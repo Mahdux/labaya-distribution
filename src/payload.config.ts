@@ -10,6 +10,7 @@ import sharp from 'sharp'
 
 import { Categories } from './collections/Categories'
 import { Media } from './collections/Media'
+import { NewsletterSubscribers } from './collections/NewsletterSubscribers'
 import { PartnershipRequests } from './collections/PartnershipRequests'
 import { Products } from './collections/Products'
 import { QuoteRequests } from './collections/QuoteRequests'
@@ -74,7 +75,7 @@ export default buildConfig({
     defaultLocale: 'fr',
     fallback: true,
   },
-  collections: [Products, Categories, Recipes, QuoteRequests, PartnershipRequests, Media, Users],
+  collections: [Products, Categories, Recipes, QuoteRequests, PartnershipRequests, NewsletterSubscribers, Media, Users],
   globals: [HomePage, SiteSettings],
   editor: lexicalEditor(),
   email: emailAdapter,

@@ -6,7 +6,9 @@ import type { Locale } from '@/i18n/routing'
 import { jsonLd } from '@/lib/seo'
 
 import s from './HomeFaq.module.css'
+import { NewsletterForm } from './NewsletterForm'
 import { PartnersMarquee, type Partner } from './PartnersMarquee'
+import n from './Newsletter.module.css'
 
 const logisticsServices = ['storage', 'transport', 'distribution'] as const
 
@@ -23,6 +25,7 @@ const assetPlaceholder = 'type-small mt-(--space-head) grid min-h-24 place-items
 
 export async function HomeClosingSections({ locale, partners }: { locale: Locale; partners: Partner[] }) {
   const t = await getTranslations({ locale, namespace: 'homeClosing' })
+  const tn = await getTranslations({ locale, namespace: 'newsletter' })
   const faq = faqTopics.map((topic) => ({
     ...topic,
     question: t(`faq.${topic.id}.question`),
@@ -53,21 +56,6 @@ export async function HomeClosingSections({ locale, partners }: { locale: Locale
         </Container>
         <Container>
           <PartnersMarquee partners={partners} label={t('partners.logosLabel')} />
-        </Container>
-      </section>
-
-      <section className="page-section is-plain" aria-labelledby="home-close">
-        <Container>
-          <h2 id="home-close" className="type-h2 text-brand">{t('contact.title')}</h2>
-          <p className="type-body mt-(--space-title-text) max-w-[72ch] text-muted">{t('contact.intro')}</p>
-          <div className="mt-(--space-text-action) flex flex-wrap gap-3">
-            <Link href="/espace-pro/devis" className="btn inline-flex min-h-12 items-center justify-center rounded-md border border-brand bg-brand px-5 py-2 text-center font-semibold text-white hover:border-brand-700 hover:bg-brand-700">
-              {t('quoteLink')}
-            </Link>
-            <Link href="/contact" className="btn inline-flex min-h-12 items-center justify-center rounded-md border border-brand px-5 py-2 text-center font-semibold text-brand hover:bg-cream">
-              {t('contactLink')}
-            </Link>
-          </div>
         </Container>
       </section>
 
@@ -117,6 +105,16 @@ export async function HomeClosingSections({ locale, partners }: { locale: Locale
             })),
           })}
         />
+      </section>
+
+      <section className="page-section bg-brand text-white" aria-labelledby="home-newsletter">
+        <Container className={`split ${n.layout}`}>
+          <div>
+            <h2 id="home-newsletter" className="type-h2">{tn('title')}</h2>
+            <p className={`type-body ${n.intro}`}>{tn('intro')}</p>
+          </div>
+          <NewsletterForm locale={locale} />
+        </Container>
       </section>
     </>
   )

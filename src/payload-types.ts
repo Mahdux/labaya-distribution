@@ -72,6 +72,7 @@ export interface Config {
     recipes: Recipe;
     'quote-requests': QuoteRequest;
     'partnership-requests': PartnershipRequest;
+    'newsletter-subscribers': NewsletterSubscriber;
     media: Media;
     users: User;
     'payload-kv': PayloadKv;
@@ -90,6 +91,7 @@ export interface Config {
     recipes: RecipesSelect<false> | RecipesSelect<true>;
     'quote-requests': QuoteRequestsSelect<false> | QuoteRequestsSelect<true>;
     'partnership-requests': PartnershipRequestsSelect<false> | PartnershipRequestsSelect<true>;
+    'newsletter-subscribers': NewsletterSubscribersSelect<false> | NewsletterSubscribersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -374,6 +376,19 @@ export interface PartnershipRequest {
   createdAt: string;
 }
 /**
+ * Adresses inscrites depuis le formulaire « Newsletter » de l'accueil. Supprimer une ligne désinscrit l'adresse.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletter-subscribers".
+ */
+export interface NewsletterSubscriber {
+  id: number;
+  email: string;
+  locale?: ('fr' | 'ar') | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -444,6 +459,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'partnership-requests';
         value: number | PartnershipRequest;
+      } | null)
+    | ({
+        relationTo: 'newsletter-subscribers';
+        value: number | NewsletterSubscriber;
       } | null)
     | ({
         relationTo: 'media';
@@ -641,6 +660,16 @@ export interface PartnershipRequestsSelect<T extends boolean = true> {
   partnershipType?: T;
   message?: T;
   internalNotes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletter-subscribers_select".
+ */
+export interface NewsletterSubscribersSelect<T extends boolean = true> {
+  email?: T;
+  locale?: T;
   updatedAt?: T;
   createdAt?: T;
 }

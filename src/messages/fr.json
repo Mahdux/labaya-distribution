@@ -84,10 +84,6 @@
       "logoPlaceholder": "Logos des partenaires",
       "logosLabel": "Logos de nos partenaires"
     },
-    "contact": {
-      "title": "PARLONS de vos besoins",
-      "intro": "Vous êtes un professionnel ou un particulier ? Notre équipe est à votre écoute."
-    },
     "faq": {
       "title": "Questions fréquentes",
       "intro": "Nos produits, la livraison et les demandes de devis.",
@@ -282,5 +278,17 @@
       "aria": "Voir la gamme de légumes surgelés The Nile",
       "items": "Brocolis|Carottes|Petits pois|Haricots verts|Artichauts|Ail haché"
     }
+  },
+  "newsletter": {
+    "title": "Restez informé",
+    "intro": "Recevez par e-mail nos nouveautés produits, nos recettes et les actualités de LaBaya.",
+    "label": "Votre adresse e-mail",
+    "placeholder": "nom@exemple.com",
+    "submit": "S’inscrire",
+    "sending": "Inscription…",
+    "note": "Désinscription possible à tout moment.",
+    "success": "Merci, votre inscription est enregistrée.",
+    "invalid": "Saisissez une adresse e-mail valide, par exemple nom@exemple.com.",
+    "error": "L’inscription n’a pas abouti. Réessayez dans un instant."
   }
 }
