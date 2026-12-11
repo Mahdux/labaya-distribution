@@ -13,7 +13,7 @@ import { resolveLocale, type LocaleSlugParams } from '@/i18n/server'
 import { getProductBySlug, getRecipesForProduct, getSimilarProducts } from '@/lib/data'
 import { absoluteUrl, asMedia, mediaUrl } from '@/lib/media'
 import { jsonLd, pageMetadata } from '@/lib/seo'
-import type { Category } from '@/payload-types'
+import type { Brand, Category } from '@/payload-types'
 
 export const revalidate = 3600
 
@@ -49,6 +49,7 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
   if (!product) notFound()
 
   const category = typeof product.category === 'object' ? (product.category as Category) : null
+  const brand = product.brand && typeof product.brand === 'object' ? (product.brand as Brand) : null
   const [t, tNav, recipes, similar] = await Promise.all([
     getTranslations('products'),
     getTranslations('nav'),
@@ -106,7 +107,7 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
           description: product.shortDescription,
           image: gallery.map((g) => absoluteUrl(g.src)),
           category: category?.name,
-          brand: { '@type': 'Brand', name: 'Labaya Distribution' },
+          brand: { '@type': 'Brand', name: brand?.name ?? 'Labaya Distribution' },
         })}
       />
 
@@ -155,6 +156,12 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
           <h1 className="type-h2 section-title text-brand">
             {product.name}
           </h1>
+          {brand ? (
+            <p className="mt-2 text-sm text-ink/70">
+              {t('brand')}{' '}
+              <bdi dir={textDir(brand.name)} className="font-semibold text-ink">{brand.name}</bdi>
+            </p>
+          ) : null}
           <p className="section-intro">{product.shortDescription}</p>
 
           {hasSheet ? (

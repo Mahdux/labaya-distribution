@@ -8,6 +8,7 @@ import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 
+import { Brands } from './collections/Brands'
 import { Categories } from './collections/Categories'
 import { Media } from './collections/Media'
 import { ContactMessages } from './collections/ContactMessages'
@@ -76,7 +77,7 @@ export default buildConfig({
     defaultLocale: 'fr',
     fallback: true,
   },
-  collections: [Products, Categories, Recipes, QuoteRequests, PartnershipRequests, ContactMessages, NewsletterSubscribers, Media, Users],
+  collections: [Products, Categories, Brands, Recipes, QuoteRequests, PartnershipRequests, ContactMessages, NewsletterSubscribers, Media, Users],
   globals: [HomePage, SiteSettings],
   editor: lexicalEditor(),
   email: emailAdapter,

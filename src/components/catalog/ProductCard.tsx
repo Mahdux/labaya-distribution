@@ -24,6 +24,7 @@ export function ProductCard({ product, headingLevel = 3 }: { product: Product; h
   const src = mediaUrl(product.image, 'card')
   const media = asMedia(product.image)
   const sizes = productSizes(product)
+  const brand = product.brand && typeof product.brand === 'object' ? product.brand : null
   const shown = sizes.slice(0, MAX_SIZES)
   const more = sizes.length - shown.length
 
@@ -46,6 +47,13 @@ export function ProductCard({ product, headingLevel = 3 }: { product: Product; h
         )}
       </div>
       <div className="@container flex flex-1 flex-col pt-4">
+        {brand ? (
+          // Marque au-dessus du nom : petite, dorée, comme sur l'emballage.
+          <p className="mb-1 text-[0.8125rem] font-semibold text-gold-700">
+            <span className="sr-only">{t('brand')} </span>
+            <bdi>{brand.name}</bdi>
+          </p>
+        ) : null}
         <Heading className="type-card-title text-brand">
           <Link
             href={`/produits/${product.slug}`}

@@ -155,7 +155,8 @@
     "familiesNav": "أقسام الكتالوج",
     "sizes": "الأحجام المتوفرة",
     "moreSizes": "{count, plural, one {وحجم آخر} two {وحجمان آخران} few {و# أحجام أخرى} many {و# حجمًا آخر} other {و# حجم آخر}}",
-    "view": "عرض"
+    "view": "عرض",
+    "brand": "العلامة التجارية"
   },
   "recipes": {
     "title": "الوصفات",

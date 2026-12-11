@@ -155,7 +155,8 @@
     "familiesNav": "Rayons du catalogue",
     "sizes": "Tailles disponibles",
     "moreSizes": "{count, plural, one {et # autre taille} other {et # autres tailles}}",
-    "view": "Consulter"
+    "view": "Consulter",
+    "brand": "Marque"
   },
   "recipes": {
     "title": "Recettes",

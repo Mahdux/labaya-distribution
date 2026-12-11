@@ -9,7 +9,7 @@ export const Products: CollectionConfig = {
   labels: { singular: 'Produit', plural: 'Produits' },
   admin: {
     useAsTitle: 'name',
-    defaultColumns: ['name', 'category', 'featured', '_status', 'updatedAt'],
+    defaultColumns: ['name', 'brand', 'category', 'featured', '_status', 'updatedAt'],
     group: 'Catalogue',
   },
   versions: { drafts: true, maxPerDoc: 10 },
@@ -34,6 +34,17 @@ export const Products: CollectionConfig = {
       required: true,
       index: true,
       admin: { position: 'sidebar' },
+    },
+    {
+      name: 'brand',
+      type: 'relationship',
+      relationTo: 'brands',
+      label: 'Marque',
+      index: true,
+      admin: {
+        position: 'sidebar',
+        description: 'Marque inscrite sur l’emballage. Absente de la liste ? Créez-la dans Catalogue › Marques (ou avec le bouton +).',
+      },
     },
     {
       name: 'featured',

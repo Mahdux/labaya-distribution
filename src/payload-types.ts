@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     products: Product;
     categories: Category;
+    brands: Brand;
     recipes: Recipe;
     'quote-requests': QuoteRequest;
     'partnership-requests': PartnershipRequest;
@@ -89,6 +90,7 @@ export interface Config {
   collectionsSelect: {
     products: ProductsSelect<false> | ProductsSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
+    brands: BrandsSelect<false> | BrandsSelect<true>;
     recipes: RecipesSelect<false> | RecipesSelect<true>;
     'quote-requests': QuoteRequestsSelect<false> | QuoteRequestsSelect<true>;
     'partnership-requests': PartnershipRequestsSelect<false> | PartnershipRequestsSelect<true>;
@@ -153,6 +155,10 @@ export interface Product {
    */
   slug: string;
   category: number | Category;
+  /**
+   * Marque inscrite sur l’emballage. Absente de la liste ? Créez-la dans Catalogue › Marques (ou avec le bouton +).
+   */
+  brand?: (number | null) | Brand;
   featured?: boolean | null;
   shortDescription: string;
   description?: {
@@ -296,6 +302,22 @@ export interface Media {
       filename?: string | null;
     };
   };
+}
+/**
+ * Les marques des produits. Choisissez ensuite la marque dans chaque fiche produit.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "brands".
+ */
+export interface Brand {
+  id: number;
+  /**
+   * Tel qu’il est écrit sur l’emballage (ex. The Nile). En arabe, laissez vide pour garder le nom français.
+   */
+  name: string;
+  logo?: (number | null) | Media;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -484,6 +506,10 @@ export interface PayloadLockedDocument {
         value: number | Category;
       } | null)
     | ({
+        relationTo: 'brands';
+        value: number | Brand;
+      } | null)
+    | ({
         relationTo: 'recipes';
         value: number | Recipe;
       } | null)
@@ -561,6 +587,7 @@ export interface ProductsSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   category?: T;
+  brand?: T;
   featured?: T;
   shortDescription?: T;
   description?: T;
@@ -616,6 +643,16 @@ export interface CategoriesSelect<T extends boolean = true> {
   description?: T;
   image?: T;
   order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "brands_select".
+ */
+export interface BrandsSelect<T extends boolean = true> {
+  name?: T;
+  logo?: T;
   updatedAt?: T;
   createdAt?: T;
 }
