@@ -27,7 +27,7 @@ type Sample = { x: number; t: number }
  * - Défile seul, lentement ; ralentit puis s'arrête au survol (souris), au focus clavier et via le bouton.
  * - Balayage au doigt (et glisser à la souris) suivi 1:1, avec élan au lâcher.
  * - « Réduire les animations » : pas de défilement automatique, le balayage reste possible.
- * Les copies qui servent à boucler sont masquées aux lecteurs d'écran et au clavier.
+ * Les copies qui servent à boucler sont masquées aux lecteurs d’écran et sorties de la tabulation.
  */
 export function NileCarousel({ items, labels, header }: { items: NileItem[]; labels: Labels; header: ReactNode }) {
   const viewport = useRef<HTMLDivElement>(null)
@@ -291,9 +291,11 @@ export function NileCarousel({ items, labels, header }: { items: NileItem[]; lab
 
   const packs = (copy: number) =>
     items.map((item) => (
-      <li key={`${copy}-${item.id}`} className={s.item} aria-hidden={copy !== REAL || undefined} inert={copy !== REAL}>
+      // Copies : hors lecteurs d'écran et hors tabulation, mais survolables et cliquables comme le vrai jeu
+      // (« inert » bloquait aussi la souris : seuls les sachets de gauche réagissaient).
+      <li key={`${copy}-${item.id}`} className={s.item} aria-hidden={copy !== REAL || undefined}>
         {/* Le nom du produit est porté par le texte alternatif du sachet : le lien reste nommé. */}
-        <Link href={item.href} className={s.link} draggable={false}>
+        <Link href={item.href} className={s.link} draggable={false} tabIndex={copy !== REAL ? -1 : undefined}>
           <Image
             src={item.src}
             alt={item.alt}
