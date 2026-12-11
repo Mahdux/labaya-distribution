@@ -1,6 +1,14 @@
-/* Newsletter : fond vert de la marque, texte à gauche, formulaire à droite (empilés en mobile). */
-.layout {
+/* Newsletter : panneau vert dans la largeur de la page, mêmes marges intérieures et rayon que la FAQ.
+   Texte à gauche, formulaire à droite (empilés en mobile). */
+.section {
+  /* Même fond que la FAQ juste au-dessus : un seul intervalle entre les deux panneaux. */
+  padding-block-start: 0;
+}
+
+.panel {
   align-items: center;
+  padding: clamp(1.5rem, 4.15vw, 3.75rem);
+  border-radius: var(--radius-lg);
 }
 
 .intro {

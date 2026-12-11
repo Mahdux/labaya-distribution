@@ -107,13 +107,16 @@ export async function HomeClosingSections({ locale, partners }: { locale: Locale
         />
       </section>
 
-      <section className="page-section bg-brand text-white" aria-labelledby="home-newsletter">
-        <Container className={`split ${n.layout}`}>
-          <div>
-            <h2 id="home-newsletter" className="type-h2">{tn('title')}</h2>
-            <p className={`type-body ${n.intro}`}>{tn('intro')}</p>
+      {/* Suite du fond ivoire de la FAQ : un panneau vert, dans la largeur de la page. */}
+      <section className={`page-section bg-cream ${n.section}`} aria-labelledby="home-newsletter">
+        <Container>
+          <div className={`split bg-brand text-white ${n.panel}`}>
+            <div>
+              <h2 id="home-newsletter" className="type-h2">{tn('title')}</h2>
+              <p className={`type-body ${n.intro}`}>{tn('intro')}</p>
+            </div>
+            <NewsletterForm locale={locale} />
           </div>
-          <NewsletterForm locale={locale} />
         </Container>
       </section>
     </>

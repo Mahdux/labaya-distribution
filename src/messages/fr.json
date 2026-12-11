@@ -289,6 +289,11 @@
     "note": "Désinscription possible à tout moment.",
     "success": "Merci, votre inscription est enregistrée.",
     "invalid": "Saisissez une adresse e-mail valide, par exemple nom@exemple.com.",
-    "error": "L’inscription n’a pas abouti. Réessayez dans un instant."
+    "error": "L’inscription n’a pas abouti. Réessayez dans un instant.",
+    "unsubscribedTitle": "Vous êtes désinscrit",
+    "unsubscribedText": "Vous ne recevrez plus la newsletter de LaBaya. Vous pouvez vous réinscrire à tout moment depuis la page d’accueil.",
+    "unsubscribeInvalidTitle": "Lien de désinscription invalide",
+    "unsubscribeInvalidText": "Ce lien est incomplet ou a expiré. Écrivez-nous depuis la page Contact et nous vous désinscrirons.",
+    "backHome": "Retour à l’accueil"
   }
 }

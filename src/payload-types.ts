@@ -376,15 +376,16 @@ export interface PartnershipRequest {
   createdAt: string;
 }
 /**
- * Adresses inscrites depuis le formulaire « Newsletter » de l'accueil. Supprimer une ligne désinscrit l'adresse.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "newsletter-subscribers".
  */
 export interface NewsletterSubscriber {
   id: number;
   email: string;
+  status: 'subscribed' | 'unsubscribed';
   locale?: ('fr' | 'ar') | null;
+  unsubscribedAt?: string | null;
+  token?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -669,7 +670,10 @@ export interface PartnershipRequestsSelect<T extends boolean = true> {
  */
 export interface NewsletterSubscribersSelect<T extends boolean = true> {
   email?: T;
+  status?: T;
   locale?: T;
+  unsubscribedAt?: T;
+  token?: T;
   updatedAt?: T;
   createdAt?: T;
 }
