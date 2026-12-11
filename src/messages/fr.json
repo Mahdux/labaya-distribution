@@ -210,7 +210,10 @@
     "sending": "Envoi…",
     "successTitle": "Message envoyé",
     "successText": "Merci, nous revenons vers vous rapidement. Un email de confirmation vient de vous être adressé.",
-    "another": "Envoyer un autre message"
+    "another": "Envoyer un autre message",
+    "optional": "facultatif",
+    "errRequired": "Ce champ est obligatoire.",
+    "errEmail": "Saisissez une adresse email valide, par exemple nom@exemple.tn."
   },
   "form": {
     "company": "Société",

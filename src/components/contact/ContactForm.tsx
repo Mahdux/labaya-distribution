@@ -17,12 +17,24 @@ export function ContactForm({ locale }: { locale: string }) {
   const [status, setStatus] = useState<Status>('idle')
   const [fields, setFields] = useState<Record<string, string[]>>({})
   const firstField = useRef<HTMLInputElement>(null)
+  const successTitle = useRef<HTMLParagraphElement>(null)
+
+  // Erreurs affichées sous chaque champ (pas de bulles du navigateur), effacées dès la saisie.
+  const clearError = (e: React.FormEvent<HTMLFormElement>) => {
+    const name = (e.target as HTMLInputElement).name
+    if (fields[name]) setFields(({ [name]: _, ...rest }) => rest)
+  }
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = event.currentTarget
-    if (!form.checkValidity()) {
-      form.reportValidity()
+    const invalid = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[required], textarea[required], input[type=email]')].filter(
+      (el) => !el.checkValidity(),
+    )
+    if (invalid.length) {
+      setFields(Object.fromEntries(invalid.map((el) => [el.name, [el.validity.valueMissing ? 'required' : 'email']])))
+      setStatus('idle')
+      invalid[0].focus()
       return
     }
     const data = new FormData(form)
@@ -45,6 +57,7 @@ export function ContactForm({ locale }: { locale: string }) {
       if (result.ok) {
         setStatus('success')
         setFields({})
+        requestAnimationFrame(() => successTitle.current?.focus())
       } else {
         setFields(result.fields ?? {})
         setStatus(result.code === 'invalid' ? 'invalid' : 'error')
@@ -63,7 +76,9 @@ export function ContactForm({ locale }: { locale: string }) {
             <path d="M5 12l5 5 9-10" />
           </svg>
         </span>
-        <p className="mt-4 text-lg font-semibold text-brand">{t('successTitle')}</p>
+        <p ref={successTitle} tabIndex={-1} className="mt-4 text-lg font-semibold text-brand outline-none">
+          {t('successTitle')}
+        </p>
         <p className="mt-1 text-muted">{t('successText')}</p>
         <button
           type="button"
@@ -82,13 +97,13 @@ export function ContactForm({ locale }: { locale: string }) {
   const err = (name: string) => (fields[name] ? `${id}-${name}-err` : undefined)
   const errMsg = (name: string) =>
     fields[name] ? (
-      <p id={`${id}-${name}-err`} className="mt-1 text-sm text-error">
-        {tf('errors.field')}
+      <p id={`${id}-${name}-err`} className={s.error}>
+        {fields[name][0] === 'required' ? t('errRequired') : fields[name][0] === 'email' ? t('errEmail') : tf('errors.field')}
       </p>
     ) : null
 
   return (
-    <form onSubmit={onSubmit} noValidate className={`${s.panel} ${s.enter} ${s.form}`} aria-labelledby={`${id}-title`}>
+    <form onSubmit={onSubmit} onInput={clearError} noValidate aria-busy={status === 'sending'} className={`${s.panel} ${s.enter} ${s.form}`} aria-labelledby={`${id}-title`}>
       <h2 id={`${id}-title`} className="text-lg font-semibold text-brand">
         {t('formTitle')}
       </h2>
@@ -100,7 +115,7 @@ export function ContactForm({ locale }: { locale: string }) {
         </div>
         <div>
           <label htmlFor={`${id}-phone`} className={s.label}>
-            {tf('phone')}
+            {tf('phone')} <span className={s.optional}>({t('optional')})</span>
           </label>
           <input id={`${id}-phone`} name="phone" type="tel" maxLength={40} autoComplete="tel" dir="ltr" className={s.input} />
         </div>
@@ -123,7 +138,7 @@ export function ContactForm({ locale }: { locale: string }) {
         <button type="submit" disabled={status === 'sending'} className="btn inline-flex min-h-12 items-center justify-center rounded-md bg-brand px-6 font-semibold text-white hover:bg-brand-700 disabled:opacity-70">
           {status === 'sending' ? t('sending') : t('submit')}
         </button>
-        <p role="status" className="text-sm text-error">
+        <p role="alert" className="text-sm text-error">
           {status === 'invalid' ? tf('errors.invalid') : status === 'error' ? tf('errors.generic') : ''}
         </p>
       </div>
