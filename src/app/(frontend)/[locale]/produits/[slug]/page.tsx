@@ -60,7 +60,9 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
 
   // Image principale puis galerie ; images absentes (supprimées) et doublons ignorés.
   const gallery: GalleryImage[] = []
-  for (const value of [product.image, ...(product.gallery ?? []).map((g) => g.image)]) {
+  // Galerie choisie au back-office (3) ; vide : la photo de la carte (2).
+  const galleryImages = (product.gallery ?? []).map((g) => g.image)
+  for (const value of galleryImages.length > 0 ? galleryImages : [product.image]) {
     const media = asMedia(value)
     const src = mediaUrl(value, 'hero')
     if (media && src && !gallery.some((g) => g.src === src)) {

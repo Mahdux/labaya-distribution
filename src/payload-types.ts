@@ -176,7 +176,17 @@ export interface Product {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * Photo qui défile dans le carrousel The Nile de la page d’accueil (et dans les produits en vedette). Idéal : sachet détouré sur fond transparent. Vide = photo de la carte (2).
+   */
+  homeImage?: (number | null) | Media;
+  /**
+   * Carte du produit sur les pages Nos produits et Catégories (format carré). Sert aussi de photo de secours aux deux autres emplacements.
+   */
   image: number | Media;
+  /**
+   * Photos montrées sur la page détaillée du produit, dans cet ordre (la première est la grande). Vide = photo de la carte (2).
+   */
   gallery?:
     | {
         image: number | Media;
@@ -591,6 +601,7 @@ export interface ProductsSelect<T extends boolean = true> {
   featured?: T;
   shortDescription?: T;
   description?: T;
+  homeImage?: T;
   image?: T;
   gallery?:
     | T

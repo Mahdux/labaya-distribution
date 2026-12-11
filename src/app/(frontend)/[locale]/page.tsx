@@ -80,7 +80,7 @@ export default async function HomePage({ params }: LocaleParams) {
   const chosenItems: NileItem[] = (home.nileCarousel ?? []).flatMap((row, i) => {
     const product = row.product
     if (!product || typeof product !== 'object') return [] // produit non publié ou supprimé
-    const media = asMedia(row.image) ?? asMedia(product.image)
+    const media = asMedia(row.image) ?? asMedia(product.homeImage) ?? asMedia(product.image)
     const src = mediaUrl(media)
     if (!src) return []
     // Pas de texte affiché : le nom du produit (dans la langue de la page) nomme le lien du sachet.
@@ -92,7 +92,7 @@ export default async function HomePage({ params }: LocaleParams) {
     chosenItems.length > 0
       ? chosenItems
       : (await optionalItems('carrousel The Nile', getProducts(locale, { limit: 8 }))).flatMap((product) => {
-          const src = mediaUrl(product.image)
+          const src = mediaUrl(product.homeImage) ?? mediaUrl(product.image)
           if (!src) return []
           return [{ id: `p${product.id}`, name: product.name, href: `/produits/${product.slug}`, src, alt: product.name }]
         })
@@ -198,7 +198,7 @@ export default async function HomePage({ params }: LocaleParams) {
               <Link href="/produits" className="inline-flex min-h-11 items-center font-semibold text-brand transition-colors duration-150 ease-[ease] hover:text-gold-700 active:text-gold-700">{t('seeAll')}</Link>
             </div>
             <CardGrid variant="products">
-              {products.map((p) => <ProductCard key={p.id} product={p} />)}
+              {products.map((p) => <ProductCard key={p.id} product={p} photo="home" />)}
             </CardGrid>
           </Container>
         </section>

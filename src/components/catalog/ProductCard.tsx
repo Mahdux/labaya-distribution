@@ -18,11 +18,21 @@ const MAX_SIZES = 2
  * Le lien porte seulement le nom (annonce courte) et s'étend sur toute la carte ; le bouton
  * « Consulter » (en bas à gauche, à droite en arabe) montre où mener, il n'est pas un second lien.
  */
-export function ProductCard({ product, headingLevel = 3 }: { product: Product; headingLevel?: 2 | 3 }) {
+export function ProductCard({
+  product,
+  headingLevel = 3,
+  photo = 'card',
+}: {
+  product: Product
+  headingLevel?: 2 | 3
+  /** « home » : photo choisie pour l'accueil, sinon photo de la carte. */
+  photo?: 'card' | 'home'
+}) {
   const t = useTranslations('products')
   const Heading = headingLevel === 2 ? 'h2' : 'h3'
-  const src = mediaUrl(product.image, 'card')
-  const media = asMedia(product.image)
+  const chosen = photo === 'home' && asMedia(product.homeImage) ? product.homeImage : product.image
+  const src = mediaUrl(chosen, 'card')
+  const media = asMedia(chosen)
   const sizes = productSizes(product)
   const brand = product.brand && typeof product.brand === 'object' ? product.brand : null
   const shown = sizes.slice(0, MAX_SIZES)

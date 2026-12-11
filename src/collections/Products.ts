@@ -75,12 +75,37 @@ export const Products: CollectionConfig = {
               // Plus affichée sur le site : masquée dans l'admin, les textes déjà saisis sont conservés.
               admin: { hidden: true },
             },
-            { name: 'image', type: 'upload', relationTo: 'media', label: 'Image principale', required: true },
+            // Trois photos, trois emplacements du site : chacune se choisit séparément.
+            {
+              name: 'homeImage',
+              type: 'upload',
+              relationTo: 'media',
+              label: '1. Photo du carrousel de l’accueil',
+              admin: {
+                description:
+                  'Photo qui défile dans le carrousel The Nile de la page d’accueil (et dans les produits en vedette). Idéal : sachet détouré sur fond transparent. Vide = photo de la carte (2).',
+              },
+            },
+            {
+              name: 'image',
+              type: 'upload',
+              relationTo: 'media',
+              label: '2. Photo de la carte produit',
+              required: true,
+              admin: {
+                description:
+                  'Carte du produit sur les pages Nos produits et Catégories (format carré). Sert aussi de photo de secours aux deux autres emplacements.',
+              },
+            },
             {
               name: 'gallery',
               type: 'array',
-              label: 'Galerie',
-              labels: { singular: 'image', plural: 'images' },
+              label: '3. Galerie de la fiche produit',
+              labels: { singular: 'photo', plural: 'photos' },
+              admin: {
+                description:
+                  'Photos montrées sur la page détaillée du produit, dans cet ordre (la première est la grande). Vide = photo de la carte (2).',
+              },
               fields: [{ name: 'image', type: 'upload', relationTo: 'media', required: true }],
             },
           ],
