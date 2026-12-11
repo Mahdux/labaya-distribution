@@ -861,6 +861,22 @@ export interface HomePage {
       link?: string | null;
     };
   };
+  why?: {
+    eyebrow?: string | null;
+    title?: string | null;
+    intro?: string | null;
+    /**
+     * Atouts affichés en liste à droite, dans cet ordre (3 conseillés, 6 au maximum). Liste vide : les trois atouts d'origine restent affichés.
+     */
+    points?:
+      | {
+          icon: 'calendar' | 'pot' | 'warehouse' | 'truck' | 'snowflake' | 'handshake';
+          title: string;
+          text?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
   /**
    * Logos qui défilent dans la section « Ils nous font confiance », dans cet ordre (8 au maximum). Liste vide : les logos d'exemple restent affichés.
    */
@@ -977,6 +993,21 @@ export interface HomePageSelect<T extends boolean = true> {
               text?: T;
               cta?: T;
               link?: T;
+            };
+      };
+  why?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        intro?: T;
+        points?:
+          | T
+          | {
+              icon?: T;
+              title?: T;
+              text?: T;
+              id?: T;
             };
       };
   partners?:

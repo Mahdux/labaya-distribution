@@ -275,6 +275,48 @@ export const HomePage: GlobalConfig = {
           ],
         },
         {
+          name: 'why',
+          label: 'LaBaya en bref',
+          description:
+            "Textes de la section « LaBaya en bref », juste après le hero. Champ vide : le texte d'origine du site est conservé. Les textes se saisissent en français et en arabe (sélecteur de langue en haut).",
+          fields: [
+            { name: 'eyebrow', type: 'text', label: 'Surtitre (petit texte doré)', localized: true, maxLength: 40 },
+            { name: 'title', type: 'text', label: 'Titre', localized: true, maxLength: 60 },
+            { name: 'intro', type: 'textarea', label: 'Introduction', localized: true, maxLength: 260 },
+            {
+              name: 'points',
+              type: 'array',
+              label: 'Atouts',
+              labels: { singular: 'atout', plural: 'atouts' },
+              admin: {
+                description:
+                  "Atouts affichés en liste à droite, dans cet ordre (3 conseillés, 6 au maximum). Liste vide : les trois atouts d'origine restent affichés.",
+                initCollapsed: true,
+              },
+              maxRows: 6,
+              fields: [
+                {
+                  name: 'icon',
+                  type: 'select',
+                  label: 'Pictogramme',
+                  required: true,
+                  defaultValue: 'calendar',
+                  options: [
+                    { label: 'Calendrier (ancienneté)', value: 'calendar' },
+                    { label: 'Marmite (offre, cuisine)', value: 'pot' },
+                    { label: 'Entrepôt (installations)', value: 'warehouse' },
+                    { label: 'Camion (livraison)', value: 'truck' },
+                    { label: 'Flocon (froid)', value: 'snowflake' },
+                    { label: 'Poignée de main (partenariat)', value: 'handshake' },
+                  ],
+                },
+                { name: 'title', type: 'text', label: 'Titre', localized: true, required: true, maxLength: 60 },
+                { name: 'text', type: 'textarea', label: 'Description', localized: true, maxLength: 160 },
+              ],
+            },
+          ],
+        },
+        {
           label: 'Partenaires',
           fields: [
             {

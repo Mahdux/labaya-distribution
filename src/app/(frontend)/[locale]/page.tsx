@@ -132,7 +132,7 @@ export default async function HomePage({ params }: LocaleParams) {
     <div className="home-page">
       <HomeHero title={t('title')} intro={t('intro')} cta={t('heroCta')} />
 
-      <WhyLabaya />
+      <WhyLabaya content={editable.why} />
 
       {SHOW_JOURNEY ? (
         <section className="page-section is-plain" aria-labelledby="home-journey">
