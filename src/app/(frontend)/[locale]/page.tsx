@@ -174,13 +174,13 @@ export default async function HomePage({ params }: LocaleParams) {
                 next: t('nileNext'),
               }}
               header={
-                <>
+                <div className="section-head">
                   <p className="type-eyebrow">{editable.nileIntro?.eyebrow?.trim() || t('nileEyebrow')}</p>
-                  <h2 id="home-nile" className="type-h2 mt-(--space-sub-text) text-brand">
+                  <h2 id="home-nile" className="type-h2 section-title text-brand">
                     {editable.nileIntro?.title?.trim() || t('nileTitle')}
                   </h2>
-                  <p className="type-body mt-(--space-title-text) max-w-[65ch] text-muted">{editable.nileIntro?.text?.trim() || t('nileText')}</p>
-                </>
+                  <p className="section-intro">{editable.nileIntro?.text?.trim() || t('nileText')}</p>
+                </div>
               }
             />
           </Container>
@@ -191,9 +191,9 @@ export default async function HomePage({ params }: LocaleParams) {
         <section className="page-section is-plain" aria-labelledby="home-products">
           <Container>
             <div className="mb-(--space-head) flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
-              <div>
-                <h2 id="home-products" className="type-h2 text-brand">{t('featuredProducts')}</h2>
-                <p className="type-body mt-(--space-title-text) text-muted">{t('rangeText')}</p>
+              <div className="section-head">
+                <h2 id="home-products" className="type-h2 section-title text-brand">{t('featuredProducts')}</h2>
+                <p className="section-intro">{t('rangeText')}</p>
               </div>
               <Link href="/produits" className="inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4 hover:decoration-2 hover:text-brand-700">{t('seeAll')}</Link>
             </div>
@@ -208,9 +208,9 @@ export default async function HomePage({ params }: LocaleParams) {
         <section className="page-section is-plain" aria-labelledby="home-recipes">
           <Container>
             <div className="mb-(--space-head) flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
-              <div>
-                <h2 id="home-recipes" className="type-h2 text-brand">{t('featuredRecipes')}</h2>
-                <p className="type-body mt-(--space-title-text) text-muted">{t('recipesText')}</p>
+              <div className="section-head">
+                <h2 id="home-recipes" className="type-h2 section-title text-brand">{t('featuredRecipes')}</h2>
+                <p className="section-intro">{t('recipesText')}</p>
               </div>
               <Link href="/recettes" className="inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4 hover:decoration-2 hover:text-brand-700">{t('seeAll')}</Link>
             </div>

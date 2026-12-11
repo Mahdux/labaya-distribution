@@ -473,3 +473,22 @@ main:has(> section:last-child.bg-brand) + footer { margin-top: 0; }
     border-color: rgb(0 0 0 / 0.45);
   }
 }
+
+/* ── Charte des en-têtes de section (accueil et pages) ─────────────────────
+   Surtitre doré → 8 px → titre H2 vert → 13 px → paragraphe 16 px gris.
+   Largeur : tout tient dans le conteneur (1312 px max, marges latérales du site) ;
+   l'en-tête ne dépasse jamais 47.5rem (la colonne gauche des sections en deux parties),
+   le paragraphe 49ch. Utiliser .section-head, .section-title, .section-intro. */
+.section-head { max-inline-size: 47.5rem; }
+.section-head > .type-eyebrow + .section-title { margin-block-start: var(--space-sub-text); }
+.section-title { max-inline-size: 47.5rem; text-wrap: balance; }
+.section-intro {
+  max-inline-size: 49ch;
+  margin-block-start: 0.8125rem;
+  color: var(--color-muted);
+  font-size: 1rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+html[lang='ar'] .section-intro { font-size: 1.0625rem; line-height: 1.75; }
+@media (prefers-contrast: more) { .section-intro { color: var(--color-ink); } }

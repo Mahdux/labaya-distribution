@@ -102,8 +102,8 @@ export async function HomeClosingSections({
 
       <section className="page-section is-plain" aria-labelledby="home-partners">
         <Container>
-          <h2 id="home-partners" className="type-h2 text-brand">{t('partners.title')}</h2>
-          <p className="type-body mt-(--space-title-text) max-w-[72ch] text-muted">{t('partners.intro')}</p>
+          <h2 id="home-partners" className="type-h2 section-title text-brand">{t('partners.title')}</h2>
+          <p className="section-intro">{t('partners.intro')}</p>
         </Container>
         <Container>
           <PartnersMarquee partners={partners} label={t('partners.logosLabel')} />
