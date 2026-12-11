@@ -352,7 +352,7 @@
     transform: scale(0.99);
   }
 
-  /* Bouton « Consulter » : pastille grise qui passe au vert au survol ou au toucher de la carte. */
+  /* Bouton « Consulter » : pastille vert clair qui passe au vert au survol ou au toucher de la carte. */
   .product-card-go {
     display: inline-flex;
     flex: none;
@@ -361,9 +361,10 @@
     min-height: 2.75rem;
     padding-inline: 1.125rem;
     border-radius: 9999px;
-    background: var(--color-cream);
-    box-shadow: inset 0 0 0 1px rgb(18 61 50 / 0.08);
-    color: var(--color-ink);
+    /* Vert très clair (teinte de la marque), texte vert : contraste 10:1. */
+    background: #e6efea;
+    box-shadow: inset 0 0 0 1px rgb(18 61 50 / 0.1);
+    color: var(--color-brand);
     font-size: 0.9375rem;
     font-weight: 700;
     transition:
@@ -489,7 +490,7 @@
   .text-white\/80, .text-white\/85 { color: #fff; }
   .border-line { border-color: var(--color-control); }
   .product-card { box-shadow: 0 0 0 1px var(--color-control); }
-  .product-card-go { box-shadow: inset 0 0 0 2px var(--color-ink); }
+  .product-card-go { box-shadow: inset 0 0 0 2px var(--color-brand); }
   .product-card:hover { box-shadow: 0 0 0 2px var(--color-brand); }
   .site-header { background: var(--color-brand) !important; }
   .site-header summary { border-color: #fff; }

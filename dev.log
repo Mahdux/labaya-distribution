@@ -30,3 +30,5 @@ Base de données à jour.
  GET /fr/produits 200 in 322ms (next.js: 25ms, proxy.ts: 14ms, application-code: 283ms)
  GET /ar/produits 200 in 186ms (next.js: 6ms, proxy.ts: 9ms, application-code: 171ms)
  GET /ar/produits 200 in 213ms (next.js: 5ms, proxy.ts: 5ms, application-code: 204ms)
+ GET /fr/produits 200 in 281ms (next.js: 76ms, proxy.ts: 9ms, application-code: 196ms)
+ GET /fr/produits 200 in 236ms (next.js: 6ms, proxy.ts: 11ms, application-code: 219ms)
