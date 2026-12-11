@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { isAdminOrEditor, publishedOrLoggedIn } from '../access'
+import { fillArabicTwins, withArabic } from '../fields/arabic'
 import { slugField } from '../fields/slug'
 import { revalidateAfterChange, revalidateAfterDelete } from '../hooks/revalidateSite'
 
@@ -20,11 +21,18 @@ export const Products: CollectionConfig = {
     delete: isAdminOrEditor,
   },
   hooks: {
+    // Back-office : chaque champ texte français est suivi de son champ arabe (voir fields/arabic.ts).
+    afterRead: [
+      fillArabicTwins('products', {
+        fields: ['name', 'shortDescription', 'origin', 'storage', 'shelfLife', 'ingredients', 'provenance', 'cooking', 'storageTips'],
+        arrays: { packaging: ['label', 'size'], nutrition: ['nutrient'] },
+      }),
+    ],
     afterChange: [revalidateAfterChange],
     afterDelete: [revalidateAfterDelete],
   },
   fields: [
-    { name: 'name', type: 'text', label: 'Nom du produit', localized: true, required: true, maxLength: 120 },
+    ...withArabic({ name: 'name', type: 'text', label: 'Nom du produit', localized: true, required: true, maxLength: 120 }, 'اسم المنتج'),
     slugField('name'),
     {
       name: 'category',
@@ -59,14 +67,17 @@ export const Products: CollectionConfig = {
         {
           label: 'Présentation',
           fields: [
-            {
-              name: 'shortDescription',
-              type: 'textarea',
-              label: 'Description produit',
-              localized: true,
-              required: true,
-              maxLength: 240,
-            },
+            ...withArabic(
+              {
+                name: 'shortDescription',
+                type: 'textarea',
+                label: 'Description produit',
+                localized: true,
+                required: true,
+                maxLength: 240,
+              },
+              'وصف المنتج',
+            ),
             {
               name: 'description',
               type: 'richText',
@@ -126,24 +137,34 @@ export const Products: CollectionConfig = {
                 {
                   type: 'row',
                   fields: [
-                    { name: 'label', type: 'text', label: 'Libellé (ex. Sachet 1 kg)', localized: true, required: true },
-                    {
-                      name: 'size',
-                      type: 'text',
-                      label: 'Taille (ex. 1 kg)',
-                      localized: true,
-                      maxLength: 20,
-                      admin: {
-                        description: 'Affichée sur la carte. Vide : le poids est repris du libellé quand il y figure.',
+                    withArabic({ name: 'label', type: 'text', label: 'Libellé (ex. Sachet 1 kg)', localized: true, required: true }, 'التسمية')[0],
+                    withArabic(
+                      {
+                        name: 'size',
+                        type: 'text',
+                        label: 'Taille (ex. 1 kg)',
+                        localized: true,
+                        maxLength: 20,
+                        admin: {
+                          description: 'Affichée sur la carte. Vide : le poids est repris du libellé quand il y figure.',
+                        },
                       },
-                    },
+                      'الحجم',
+                    )[0],
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    withArabic({ name: 'label', type: 'text', localized: true }, 'التسمية')[1],
+                    withArabic({ name: 'size', type: 'text', localized: true }, 'الحجم')[1],
                   ],
                 },
               ],
             },
-            { name: 'origin', type: 'text', label: 'Origine', localized: true },
-            { name: 'storage', type: 'text', label: 'Conservation', localized: true, defaultValue: '-18 °C' },
-            { name: 'shelfLife', type: 'text', label: 'Durée de conservation', localized: true },
+            ...withArabic({ name: 'origin', type: 'text', label: 'Origine', localized: true }, 'المنشأ'),
+            ...withArabic({ name: 'storage', type: 'text', label: 'Conservation', localized: true, defaultValue: '-18 °C' }, 'الحفظ'),
+            ...withArabic({ name: 'shelfLife', type: 'text', label: 'Durée de conservation', localized: true }, 'مدة الصلاحية'),
             {
               name: 'datasheet',
               type: 'upload',
@@ -157,21 +178,21 @@ export const Products: CollectionConfig = {
           description:
             'Section dépliante sur la fiche produit (fond beige). Une rubrique vide n’apparaît pas sur le site.',
           fields: [
-            { name: 'ingredients', type: 'textarea', label: 'Ingrédients', localized: true },
+            ...withArabic({ name: 'ingredients', type: 'textarea', label: 'Ingrédients', localized: true }, 'المكونات'),
             {
               name: 'nutrition',
               type: 'array',
               label: 'Valeurs nutritionnelles (pour 100 g)',
               labels: { singular: 'valeur', plural: 'valeurs' },
               fields: [
-                { name: 'nutrient', type: 'text', label: 'Élément (ex. Énergie)', localized: true },
+                ...withArabic({ name: 'nutrient', type: 'text', label: 'Élément (ex. Énergie)', localized: true }, 'العنصر'),
                 // Même chiffre dans les deux langues : saisi une seule fois.
                 { name: 'value', type: 'text', label: 'Valeur (ex. 32 kcal)' },
               ],
             },
-            { name: 'provenance', type: 'textarea', label: 'D’où vient ce produit ?', localized: true },
-            { name: 'cooking', type: 'textarea', label: 'Cuisson', localized: true },
-            { name: 'storageTips', type: 'textarea', label: 'Conservation (conseils)', localized: true },
+            ...withArabic({ name: 'provenance', type: 'textarea', label: 'D’où vient ce produit ?', localized: true }, 'من أين يأتي هذا المنتج؟'),
+            ...withArabic({ name: 'cooking', type: 'textarea', label: 'Cuisson', localized: true }, 'الطهي'),
+            ...withArabic({ name: 'storageTips', type: 'textarea', label: 'Conservation (conseils)', localized: true }, 'نصائح الحفظ'),
           ],
         },
         {

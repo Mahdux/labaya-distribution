@@ -150,6 +150,7 @@ export interface UserAuthOperations {
 export interface Product {
   id: number;
   name: string;
+  nameAr?: string | null;
   /**
    * Généré automatiquement depuis le titre en français : créez donc d'abord le contenu en français. Ne le changez pas après publication.
    */
@@ -161,6 +162,7 @@ export interface Product {
   brand?: (number | null) | Brand;
   featured?: boolean | null;
   shortDescription: string;
+  shortDescriptionAr?: string | null;
   description?: {
     root: {
       type: string;
@@ -203,24 +205,34 @@ export interface Product {
          * Affichée sur la carte. Vide : le poids est repris du libellé quand il y figure.
          */
         size?: string | null;
+        labelAr?: string | null;
+        sizeAr?: string | null;
         id?: string | null;
       }[]
     | null;
   origin?: string | null;
+  originAr?: string | null;
   storage?: string | null;
+  storageAr?: string | null;
   shelfLife?: string | null;
+  shelfLifeAr?: string | null;
   datasheet?: (number | null) | Media;
   ingredients?: string | null;
+  ingredientsAr?: string | null;
   nutrition?:
     | {
         nutrient?: string | null;
+        nutrientAr?: string | null;
         value?: string | null;
         id?: string | null;
       }[]
     | null;
   provenance?: string | null;
+  provenanceAr?: string | null;
   cooking?: string | null;
+  cookingAr?: string | null;
   storageTips?: string | null;
+  storageTipsAr?: string | null;
   /**
    * Rempli automatiquement depuis les recettes.
    */
@@ -595,11 +607,13 @@ export interface PayloadMigration {
  */
 export interface ProductsSelect<T extends boolean = true> {
   name?: T;
+  nameAr?: T;
   slug?: T;
   category?: T;
   brand?: T;
   featured?: T;
   shortDescription?: T;
+  shortDescriptionAr?: T;
   description?: T;
   homeImage?: T;
   image?: T;
@@ -614,23 +628,33 @@ export interface ProductsSelect<T extends boolean = true> {
     | {
         label?: T;
         size?: T;
+        labelAr?: T;
+        sizeAr?: T;
         id?: T;
       };
   origin?: T;
+  originAr?: T;
   storage?: T;
+  storageAr?: T;
   shelfLife?: T;
+  shelfLifeAr?: T;
   datasheet?: T;
   ingredients?: T;
+  ingredientsAr?: T;
   nutrition?:
     | T
     | {
         nutrient?: T;
+        nutrientAr?: T;
         value?: T;
         id?: T;
       };
   provenance?: T;
+  provenanceAr?: T;
   cooking?: T;
+  cookingAr?: T;
   storageTips?: T;
+  storageTipsAr?: T;
   recipes?: T;
   meta?:
     | T
