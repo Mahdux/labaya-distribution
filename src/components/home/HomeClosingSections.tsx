@@ -46,7 +46,7 @@ export async function HomeClosingSections({ locale, partners }: { locale: Locale
         </Container>
       </section>
 
-      <section className="page-section is-plain" aria-labelledby="home-partners">
+      <section className="page-section is-plain is-airy" aria-labelledby="home-partners">
         <Container>
           <h2 id="home-partners" className="type-h2 text-brand">{t('partners.title')}</h2>
           <p className="type-body mt-(--space-title-text) max-w-[72ch] text-muted">{t('partners.intro')}</p>
