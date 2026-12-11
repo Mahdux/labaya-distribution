@@ -1,6 +1,6 @@
-/* Plus d'air après le hero : 56 px en mobile, jusqu'à 96 px en grand écran. */
+/* Section aérée : 72 → 128 px après le hero, 64 → 112 px avant la section suivante. */
 .section {
-  padding-block-start: clamp(3.5rem, 6.65vw, 6rem);
+  padding-block: clamp(4.5rem, 8.9vw, 8rem) clamp(4rem, 7.8vw, 7rem);
 }
 
 /*
