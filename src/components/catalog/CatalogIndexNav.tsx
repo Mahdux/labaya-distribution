@@ -93,7 +93,6 @@ export function CatalogIndexNav({ items, label }: { items: CatalogIndexItem[]; l
                   ({item.count})
                 </span>
                 <span className="sr-only">({item.countLabel})</span>
-                <span aria-hidden="true" className={s.bar} />
               </a>
             </li>
           )

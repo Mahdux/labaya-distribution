@@ -86,7 +86,7 @@ export function ContactForm({ locale }: { locale: string }) {
             setStatus('idle')
             requestAnimationFrame(() => firstField.current?.focus())
           }}
-          className="mt-4 inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4 hover:decoration-2"
+          className="mt-4 inline-flex min-h-11 items-center font-semibold text-brand transition-colors duration-150 ease-[ease] hover:text-gold-700 active:text-gold-700"
         >
           {t('another')}
         </button>

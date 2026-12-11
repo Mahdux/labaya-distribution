@@ -26,7 +26,7 @@ export async function RecipeCard({ recipe }: { recipe: Recipe }) {
           ) : null}
         </div>
         <div className="p-4">
-          <h3 className="type-card-title text-brand group-hover:underline">{recipe.title}</h3>
+          <h3 className="type-card-title text-brand transition-colors duration-150 group-hover:text-gold-700">{recipe.title}</h3>
           <p className="type-small mt-(--space-sub-text) text-ink/70">
             {/* Temps absent : on n'affiche pas « 0 min ». */}
             {total > 0 ? `${t('minutes', { count: total })} · ` : null}

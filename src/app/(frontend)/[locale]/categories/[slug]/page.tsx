@@ -65,7 +65,7 @@ export default async function CategoryPage({ params }: LocaleSlugParams) {
             <li>
               <Link
                 href="/produits"
-                className="inline-flex min-h-11 items-center text-brand underline decoration-control underline-offset-4 transition-[color,text-decoration-color] duration-150 ease-[ease] hover:text-brand-700 hover:decoration-brand"
+                className="inline-flex min-h-11 items-center text-brand transition-colors duration-150 ease-[ease] hover:text-gold-700 active:text-gold-700"
               >
                 {tNav('products')}
               </Link>
@@ -94,7 +94,7 @@ export default async function CategoryPage({ params }: LocaleSlugParams) {
             <p className="text-lg text-ink">{t('emptyCategory')}</p>
             <Link
               href="/produits"
-              className="mt-2 inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4 transition-[color,text-decoration-color] duration-150 ease-[ease] hover:text-brand-700 hover:decoration-2"
+              className="mt-2 inline-flex min-h-11 items-center font-semibold text-brand transition-colors duration-150 ease-[ease] hover:text-gold-700 active:text-gold-700"
             >
               {t('backToAll')}
             </Link>

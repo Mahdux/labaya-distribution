@@ -108,7 +108,7 @@ export default async function ContactPage({ params }: LocaleParams) {
                   href={`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4 hover:decoration-2"
+                  className="inline-flex min-h-11 items-center font-semibold text-brand transition-colors duration-150 ease-[ease] hover:text-gold-700 active:text-gold-700"
                 >
                   {t('directions')}
                 </a>
@@ -116,7 +116,7 @@ export default async function ContactPage({ params }: LocaleParams) {
                   href={`https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=${zoom}/${lat}/${lng}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4 hover:decoration-2"
+                  className="inline-flex min-h-11 items-center font-semibold text-brand transition-colors duration-150 ease-[ease] hover:text-gold-700 active:text-gold-700"
                 >
                   {t('mapOpen')}
                 </a>
@@ -173,7 +173,7 @@ export default async function ContactPage({ params }: LocaleParams) {
                 <div className={s.answer}>
                   <p>{th(`faq.${topic.id}.answer`)}</p>
                   {'href' in topic ? (
-                    <Link href={topic.href} className="inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4 hover:decoration-2">
+                    <Link href={topic.href} className="inline-flex min-h-11 items-center font-semibold text-brand transition-colors duration-150 ease-[ease] hover:text-gold-700 active:text-gold-700">
                       {th(topic.label)}
                     </Link>
                   ) : null}

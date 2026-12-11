@@ -338,10 +338,6 @@
     .product-card:hover .product-card-img {
       scale: 1.03;
     }
-
-    .product-card:hover .product-card-link {
-      text-decoration-line: underline;
-    }
   }
 
   /* Le lien couvre la carte : l'anneau de focus entoure toute la carte, pas seulement le nom. */

@@ -93,7 +93,7 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
     { id: 'storage-tips', title: t('storageTips'), text: product.storageTips },
   ].filter((item) => item.text?.trim() || (item.rows && item.rows.length > 0))
   const crumbLink =
-    'inline-flex min-h-11 items-center underline decoration-ink/30 underline-offset-4 transition-colors duration-150 hover:text-brand hover:decoration-brand'
+    'inline-flex min-h-11 items-center transition-colors duration-150 hover:text-gold-700 active:text-gold-700'
 
   return (
     <article>
@@ -147,7 +147,7 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
           {category ? (
             <Link
               href={`/categories/${category.slug}`}
-              className="-mb-0.5 -mt-2.5 inline-flex min-h-11 items-center text-sm font-semibold text-gold-700 underline-offset-4 transition-colors duration-150 hover:text-brand hover:underline"
+              className="-mb-0.5 -mt-2.5 inline-flex min-h-11 items-center text-sm font-semibold text-gold-700 transition-colors duration-150 hover:text-brand active:text-brand"
             >
               {category.name}
             </Link>

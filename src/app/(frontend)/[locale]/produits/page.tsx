@@ -70,7 +70,7 @@ export default async function ProductsPage({ params }: LocaleParams) {
               <h2 id={`${anchor}-title`} className="type-h2 section-title text-brand">
                 <Link
                   href={`/categories/${category.slug}`}
-                  className="group -my-1.5 inline-block py-1.5 underline-offset-[6px] transition-[color,text-decoration-color] duration-150 ease-[ease] hover:underline hover:decoration-2 active:underline active:decoration-2"
+                  className="group -my-1.5 inline-block py-1.5 transition-colors duration-150 ease-[ease] hover:text-gold-700 active:text-gold-700"
                 >
                   {category.name}
                   <svg

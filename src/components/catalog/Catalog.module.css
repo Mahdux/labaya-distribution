@@ -148,12 +148,6 @@
   color: var(--color-brand);
 }
 
-/* Retour immédiat au toucher, avant que la page ne défile. */
-.link:active:not([aria-current='true']) .bar {
-  transform: scaleX(0.35);
-  transition-duration: 100ms;
-}
-
 /* La liste défile : le contour de focus reste à l'intérieur pour ne pas être coupé. */
 .link:focus-visible {
   outline-offset: -2px;
@@ -179,21 +173,6 @@
   font-size: 0.9375rem;
 }
 
-/* Trait du rayon lu : il se déploie depuis son centre. */
-.bar {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: -1px;
-  height: 2px;
-  background: var(--color-brand);
-  transform: scaleX(0);
-  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.link[aria-current='true'] .bar {
-  transform: scaleX(1);
-}
-
 /* ─── Rayons ─── */
 .section {
   /* En-tête du site + sommaire : l'ancre ne glisse pas dessous. */
@@ -214,8 +193,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .link,
-  .bar {
+  .link {
     transition: none;
   }
 }
@@ -224,16 +202,14 @@
   .nav {
     border-block-color: var(--color-ink);
   }
-  .link {
+  .link[aria-current='true'] {
     color: var(--color-ink);
-  }
-  .bar {
-    height: 3px;
   }
 }
 
+/* Couleurs forcées : le rayon lu prend la couleur de surlignage du système. */
 @media (forced-colors: active) {
-  .bar {
-    background: CanvasText;
+  .link[aria-current='true'] {
+    color: Highlight;
   }
 }

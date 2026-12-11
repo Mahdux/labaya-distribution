@@ -40,7 +40,7 @@ export async function Header() {
               <li key={item.href}>
                 <NavLink
                   href={item.href}
-                  className="flex min-h-11 items-center whitespace-nowrap rounded-md px-2.5 text-[15px] font-medium text-white/85 underline-offset-8 transition-colors duration-150 ease-[ease] hover:text-white lg:px-3 aria-[current=page]:text-white aria-[current=page]:underline aria-[current=page]:decoration-gold aria-[current=page]:decoration-2"
+                  className="flex min-h-11 items-center whitespace-nowrap rounded-md px-2.5 text-[15px] font-medium text-white/85 transition-colors duration-150 ease-[ease] hover:text-white lg:px-3 aria-[current=page]:text-gold aria-[current=page]:hover:text-gold-300"
                 >
                   {t(item.key)}
                 </NavLink>
@@ -58,7 +58,7 @@ export async function Header() {
           </Link>
           <NavLink
             href="/espace-pro"
-            className="hidden min-h-11 items-center whitespace-nowrap rounded-md px-2.5 text-[15px] font-semibold text-gold underline-offset-8 transition-colors duration-150 ease-[ease] hover:text-gold-300 md:flex lg:px-3 aria-[current=page]:underline aria-[current=page]:decoration-2"
+            className="hidden min-h-11 items-center whitespace-nowrap rounded-md px-2.5 text-[15px] font-semibold text-gold transition-colors duration-150 ease-[ease] hover:text-gold-300 md:flex lg:px-3 aria-[current=page]:text-gold-300"
           >
             {t('proSpace')}
           </NavLink>

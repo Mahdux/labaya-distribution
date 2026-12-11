@@ -30,7 +30,7 @@ export async function Footer({ locale }: { locale: Locale }) {
           <ul>
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="inline-flex min-h-11 items-center underline-offset-4 hover:text-gold hover:underline focus-visible:text-gold">
+                <Link href={item.href} className="inline-flex min-h-11 items-center transition-colors duration-150 hover:text-gold active:text-gold focus-visible:text-gold">
                   {tNav(item.key)}
                 </Link>
               </li>
@@ -41,14 +41,14 @@ export async function Footer({ locale }: { locale: Locale }) {
         <address className="not-italic text-white/90">
           {settings.phone ? (
             <p>
-              <a href={`tel:${settings.phone.replace(/\s+/g, '')}`} dir="ltr" className="inline-flex min-h-11 items-center underline-offset-4 hover:text-gold hover:underline focus-visible:text-gold">
+              <a href={`tel:${settings.phone.replace(/\s+/g, '')}`} dir="ltr" className="inline-flex min-h-11 items-center transition-colors duration-150 hover:text-gold active:text-gold focus-visible:text-gold">
                 {settings.phone}
               </a>
             </p>
           ) : null}
           {settings.email ? (
             <p>
-              <a href={`mailto:${settings.email}`} dir="ltr" className="inline-flex min-h-11 items-center underline-offset-4 hover:text-gold hover:underline focus-visible:text-gold break-all">
+              <a href={`mailto:${settings.email}`} dir="ltr" className="inline-flex min-h-11 items-center transition-colors duration-150 hover:text-gold active:text-gold focus-visible:text-gold break-all">
                 {settings.email}
               </a>
             </p>
@@ -62,7 +62,7 @@ export async function Footer({ locale }: { locale: Locale }) {
                     href={network === 'whatsapp' ? `https://wa.me/${url.replace(/\D/g, '')}` : url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center underline-offset-4 hover:text-gold hover:underline focus-visible:text-gold capitalize"
+                    className="inline-flex min-h-11 items-center transition-colors duration-150 hover:text-gold active:text-gold focus-visible:text-gold capitalize"
                   >
                     {network}
                     <span className="sr-only"> {t('newTab')}</span>

@@ -123,7 +123,7 @@ export function QuoteForm({ products, initialProduct }: { products: ProductOptio
               )}
             </Field>
             {fields.length > 1 ? (
-              <button type="button" onClick={() => remove(index)} className="py-2 text-sm text-red-700 underline">
+              <button type="button" onClick={() => remove(index)} className="py-2 text-sm text-red-700 transition-colors duration-150 hover:text-red-900">
                 {t('removeItem')}
               </button>
             ) : null}
@@ -133,7 +133,7 @@ export function QuoteForm({ products, initialProduct }: { products: ProductOptio
           <button
             type="button"
             onClick={() => append({ productName: '', quantity: '' })}
-            className="text-sm font-semibold text-brand underline"
+            className="text-sm font-semibold text-brand transition-colors duration-150 hover:text-gold-700"
           >
             + {t('addItem')}
           </button>

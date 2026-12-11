@@ -49,7 +49,7 @@ export function ProductCard({ product, headingLevel = 3 }: { product: Product; h
         <Heading className="type-card-title text-brand">
           <Link
             href={`/produits/${product.slug}`}
-            className="product-card-link underline-offset-4 after:absolute after:inset-0 after:rounded-[1.375rem] after:content-['']"
+            className="product-card-link after:absolute after:inset-0 after:rounded-[1.375rem] after:content-['']"
           >
             {product.name}
           </Link>
