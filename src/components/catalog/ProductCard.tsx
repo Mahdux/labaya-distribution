@@ -13,7 +13,8 @@ const keepUnits = (value: string) => value.replace(/(\d) (?=\S)/g, '$1 ')
 const MAX_SIZES = 2
 
 /**
- * Carte produit : photo encadrée, nom, deux lignes de description, tailles avec pictogramme de sachet, bouton « Consulter ».
+ * Carte produit au style des cartes « gammes » de l'accueil : photo encadrée, nom, deux lignes de
+ * description, bouton « Consulter », deux formats de sachet séparés par un filet doré.
  * Le lien porte seulement le nom (annonce courte) et s'étend sur toute la carte ; le bouton
  * « Consulter » (en bas à gauche, à droite en arabe) montre où mener, il n'est pas un second lien.
  */
@@ -27,8 +28,8 @@ export function ProductCard({ product, headingLevel = 3 }: { product: Product; h
   const more = sizes.length - shown.length
 
   return (
-    <article className="product-card relative flex h-full flex-col rounded-[1.75rem] bg-white p-2 forced-colors:outline forced-colors:outline-1 forced-colors:outline-[CanvasText]">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-sand">
+    <article className="product-card relative flex h-full flex-col rounded-[1.375rem] p-5 forced-colors:outline forced-colors:outline-1 forced-colors:outline-[CanvasText]">
+      <div className="relative aspect-square overflow-hidden rounded-2xl bg-sand">
         {src ? (
           <Image
             src={src}
@@ -44,28 +45,30 @@ export function ProductCard({ product, headingLevel = 3 }: { product: Product; h
           </svg>
         )}
       </div>
-      <div className="flex flex-1 flex-col px-4 pb-3 pt-5">
-        <Heading className="type-card-title text-ink">
+      <div className="flex flex-1 flex-col pt-5">
+        <Heading className="type-card-title text-brand">
           <Link
             href={`/produits/${product.slug}`}
-            className="product-card-link underline-offset-4 after:absolute after:inset-0 after:rounded-[1.75rem] after:content-['']"
+            className="product-card-link underline-offset-4 after:absolute after:inset-0 after:rounded-[1.375rem] after:content-['']"
           >
             {product.name}
           </Link>
         </Heading>
         {product.shortDescription ? (
-          <p className="type-small mt-(--space-sub-text) line-clamp-2 text-muted">{product.shortDescription}</p>
+          <p className="type-small mt-(--space-sub-text) line-clamp-2 text-[#40544c]">{product.shortDescription}</p>
         ) : null}
         {/* Bouton « Consulter » au début de la ligne, tailles (sachets) à la fin. */}
         <div className="mt-auto flex items-center justify-between gap-3 pt-5">
           <span aria-hidden="true" className="product-card-go">
             {t('view')}
-            <svg viewBox="0 0 24 24" className="size-[1.125rem] rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
+            <span className="product-card-go-icon">
+              <svg viewBox="0 0 24 24" className="size-[1.125rem] rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M7 17 17 7M8 7h9v9" />
+              </svg>
+            </span>
           </span>
           {shown.length > 0 ? (
-            <ul aria-label={t('sizes')} className="flex min-w-0 flex-wrap items-center justify-end gap-x-4 gap-y-1">
+            <ul aria-label={t('sizes')} className="product-card-sizes flex min-w-0 flex-wrap items-center justify-end gap-x-3 gap-y-1">
               {shown.map((size) => (
                 <li key={size} className="inline-flex items-center gap-1.5 text-[0.9375rem] font-bold text-ink">
                   <svg aria-hidden="true" viewBox="0 0 24 24" className="size-[1.125rem] shrink-0 text-control" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
