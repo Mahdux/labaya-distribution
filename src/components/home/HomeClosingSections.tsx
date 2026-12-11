@@ -69,6 +69,7 @@ export async function HomeClosingSections({
       <section className="page-section is-plain" aria-labelledby="home-logistics">
         <Container className={`split ${lg.layout}`}>
           <div>
+            <p className={`type-eyebrow ${lg.eyebrow}`}>{logistics?.eyebrow?.trim() || t('logistics.eyebrow')}</p>
             <h2 id="home-logistics" className="type-h2 text-brand">{logistics?.title?.trim() || t('logistics.title')}</h2>
             <p className={lg.intro}>{logistics?.intro?.trim() || t('logistics.intro')}</p>
             {/* role="list" : Safari retire la sémantique de liste quand les puces sont masquées. */}

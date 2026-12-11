@@ -71,6 +71,7 @@
     "quoteLink": "Demander un devis",
     "contactLink": "Nous contacter",
     "logistics": {
+      "eyebrow": "Chaîne du froid",
       "title": "Une logistique au service de nos clients",
       "intro": "LaBaya Distribution dispose de ses propres installations frigorifiques et d’une flotte de camions réfrigérés pour maintenir la chaîne du froid du stockage à la livraison.",
       "storage": "Stockage frigorifique",

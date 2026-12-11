@@ -911,6 +911,7 @@ export interface HomePage {
       | null;
   };
   logistics?: {
+    eyebrow?: string | null;
     title?: string | null;
     intro?: string | null;
     /**
@@ -1064,6 +1065,7 @@ export interface HomePageSelect<T extends boolean = true> {
   logistics?:
     | T
     | {
+        eyebrow?: T;
         title?: T;
         intro?: T;
         photo?: T;

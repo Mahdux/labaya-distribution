@@ -322,6 +322,7 @@ export const HomePage: GlobalConfig = {
           description:
             "Section « Une logistique au service de nos clients » : texte et atouts à gauche, photo à droite. Champ vide : le contenu d'origine du site est conservé. Les textes se saisissent en français et en arabe (sélecteur de langue en haut).",
           fields: [
+            { name: 'eyebrow', type: 'text', label: 'Surtitre (petit texte doré)', localized: true, maxLength: 40 },
             { name: 'title', type: 'text', label: 'Titre', localized: true, maxLength: 70 },
             { name: 'intro', type: 'textarea', label: 'Description', localized: true, maxLength: 300 },
             {
