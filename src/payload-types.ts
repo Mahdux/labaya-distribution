@@ -72,6 +72,7 @@ export interface Config {
     recipes: Recipe;
     'quote-requests': QuoteRequest;
     'partnership-requests': PartnershipRequest;
+    'contact-messages': ContactMessage;
     'newsletter-subscribers': NewsletterSubscriber;
     media: Media;
     users: User;
@@ -91,6 +92,7 @@ export interface Config {
     recipes: RecipesSelect<false> | RecipesSelect<true>;
     'quote-requests': QuoteRequestsSelect<false> | QuoteRequestsSelect<true>;
     'partnership-requests': PartnershipRequestsSelect<false> | PartnershipRequestsSelect<true>;
+    'contact-messages': ContactMessagesSelect<false> | ContactMessagesSelect<true>;
     'newsletter-subscribers': NewsletterSubscribersSelect<false> | NewsletterSubscribersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -377,6 +379,25 @@ export interface PartnershipRequest {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-messages".
+ */
+export interface ContactMessage {
+  id: number;
+  status: 'new' | 'in_progress' | 'done';
+  locale?: ('fr' | 'ar') | null;
+  contactName: string;
+  email: string;
+  phone?: string | null;
+  message: string;
+  /**
+   * Visibles uniquement par l’équipe.
+   */
+  internalNotes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "newsletter-subscribers".
  */
 export interface NewsletterSubscriber {
@@ -460,6 +481,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'partnership-requests';
         value: number | PartnershipRequest;
+      } | null)
+    | ({
+        relationTo: 'contact-messages';
+        value: number | ContactMessage;
       } | null)
     | ({
         relationTo: 'newsletter-subscribers';
@@ -659,6 +684,21 @@ export interface PartnershipRequestsSelect<T extends boolean = true> {
   phone?: T;
   website?: T;
   partnershipType?: T;
+  message?: T;
+  internalNotes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-messages_select".
+ */
+export interface ContactMessagesSelect<T extends boolean = true> {
+  status?: T;
+  locale?: T;
+  contactName?: T;
+  email?: T;
+  phone?: T;
   message?: T;
   internalNotes?: T;
   updatedAt?: T;
@@ -981,6 +1021,25 @@ export interface SiteSetting {
   phone?: string | null;
   email?: string | null;
   address?: string | null;
+  /**
+   * Affichés sous le téléphone, page Contact. Ex. : « Lundi – samedi, 8 h – 17 h ». Vide : rien n’est affiché.
+   */
+  openingHours?: string | null;
+  /**
+   * Carte OpenStreetMap en haut de la page Contact. Pour trouver les coordonnées : sur openstreetmap.org ou Google Maps, clic droit sur l’emplacement, puis copier les deux nombres (latitude, longitude). Sans coordonnées, la carte n’est pas affichée.
+   */
+  map?: {
+    latitude?: number | null;
+    longitude?: number | null;
+    /**
+     * 5 : pays · 12 : ville · 15 : quartier · 18 : rue
+     */
+    zoom?: number | null;
+    /**
+     * Ex. : « Dépôt LaBaya Distribution ». Vide : nom de l’entreprise.
+     */
+    label?: string | null;
+  };
   social?: {
     facebook?: string | null;
     instagram?: string | null;
@@ -1121,6 +1180,15 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   phone?: T;
   email?: T;
   address?: T;
+  openingHours?: T;
+  map?:
+    | T
+    | {
+        latitude?: T;
+        longitude?: T;
+        zoom?: T;
+        label?: T;
+      };
   social?:
     | T
     | {

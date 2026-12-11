@@ -45,5 +45,15 @@ export const newsletterSchema = z.object({
   turnstileToken: common.turnstileToken,
 })
 
+export const contactSchema = z.object({
+  locale: common.locale,
+  contactName: common.contactName,
+  email: common.email,
+  phone: common.phone,
+  message: required(3000),
+  hp: common.hp,
+  turnstileToken: common.turnstileToken,
+})
+
 export type QuoteInput = z.infer<typeof quoteSchema>
 export type PartnershipInput = z.infer<typeof partnershipSchema>

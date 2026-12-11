@@ -15,7 +15,7 @@ const row = (label: string, value: unknown) =>
     : ''
 
 type LeadEmail = {
-  kind: 'quote' | 'partnership'
+  kind: 'quote' | 'partnership' | 'contact'
   id: number | string
   locale: Locale
   contactName: string
@@ -28,6 +28,7 @@ const TEXT = {
     subject: {
       quote: 'Votre demande de devis a bien été reçue',
       partnership: 'Votre demande de partenariat a bien été reçue',
+      contact: 'Votre message a bien été reçu',
     },
     body: (name: string) =>
       `Bonjour ${name},<br><br>Merci pour votre demande. Notre équipe l'étudie et vous répond dans les meilleurs délais.<br><br>Cordialement,<br>Labaya Distribution`,
@@ -37,6 +38,7 @@ const TEXT = {
     subject: {
       quote: 'تم استلام طلب عرض السعر الخاص بكم',
       partnership: 'تم استلام طلب الشراكة الخاص بكم',
+      contact: 'تم استلام رسالتكم',
     },
     body: (name: string) =>
       `مرحباً ${name}،<br><br>شكراً لطلبكم. يقوم فريقنا بدراسته وسيتواصل معكم في أقرب الآجال.<br><br>مع أطيب التحيات،<br>لبايا للتوزيع`,
@@ -51,10 +53,13 @@ const TEXT = {
  */
 export async function notifyLead(payload: Payload, lead: LeadEmail): Promise<void> {
   const teamAddress = process.env.NOTIFY_EMAIL
-  const title = lead.kind === 'quote' ? 'Nouvelle demande de devis' : 'Nouvelle demande de partenariat'
-  const adminUrl = `${process.env.NEXT_PUBLIC_SITE_URL ?? ''}/admin/collections/${
-    lead.kind === 'quote' ? 'quote-requests' : 'partnership-requests'
-  }/${lead.id}`
+  const title = {
+    quote: 'Nouvelle demande de devis',
+    partnership: 'Nouvelle demande de partenariat',
+    contact: 'Nouveau message de contact',
+  }[lead.kind]
+  const collection = { quote: 'quote-requests', partnership: 'partnership-requests', contact: 'contact-messages' }[lead.kind]
+  const adminUrl = `${process.env.NEXT_PUBLIC_SITE_URL ?? ''}/admin/collections/${collection}/${lead.id}`
 
   if (teamAddress) {
     try {

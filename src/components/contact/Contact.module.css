@@ -1,0 +1,368 @@
+/* ── Hero : carte + carte d'adresse ───────────────────────────────────────── */
+.hero {
+  position: relative;
+  display: grid;
+}
+
+.map {
+  position: relative;
+  block-size: clamp(18rem, 42vw, 32rem);
+  border-radius: var(--radius-lg, 16px);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 50%, rgb(18 61 50 / 0.06), transparent 60%),
+    var(--color-cream);
+  box-shadow: inset 0 0 0 1px rgb(18 61 50 / 0.08);
+}
+
+/* Le fond apparaît en fondu une fois chargé (pas de flash de tuiles). */
+.map :global(.maplibregl-canvas) {
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.map[data-ready] :global(.maplibregl-canvas) {
+  opacity: 1;
+}
+.map :global(.maplibregl-ctrl-group) {
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px rgb(18 61 50 / 0.12);
+}
+.map :global(.maplibregl-ctrl-group button) {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+}
+.map :global(.maplibregl-cooperative-gesture-screen) {
+  font-family: inherit;
+  font-size: 1rem;
+  background: rgb(18 61 50 / 0.72);
+}
+
+.pin {
+  inline-size: 2.5rem;
+  block-size: 3.25rem;
+  display: grid;
+  justify-items: center;
+}
+
+.pinShape {
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--color-brand);
+  box-shadow: 0 0 0 3px #fff, 0 6px 16px rgb(18 61 50 / 0.3);
+}
+
+.pinShape::after {
+  content: '';
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  border-radius: 50%;
+  background: var(--color-gold);
+}
+
+/* Carte d'adresse : posée sur la carte en grand écran, sous la carte sur mobile. */
+.card {
+  position: relative;
+  margin-block-start: -2.5rem;
+  margin-inline: 0.75rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--radius-lg, 16px);
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(18 61 50 / 0.08), 0 12px 32px rgb(18 61 50 / 0.12);
+}
+
+@media (min-width: 60rem) {
+  .card {
+    position: absolute;
+    inset-block-end: 2rem;
+    inset-inline-start: 2rem;
+    inline-size: min(28rem, 42%);
+    margin: 0;
+  }
+}
+
+.address {
+  display: flex;
+  gap: 0.75rem;
+  margin-block-start: 1.25rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--color-line);
+  color: var(--color-ink);
+  white-space: pre-line;
+}
+
+.address svg {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin-block-start: 0.125rem;
+  color: var(--color-gold-700);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-block-start: 0.5rem;
+}
+
+/* ── Canaux ──────────────────────────────────────────────────────────────── */
+.channels {
+  display: grid;
+  gap: 1rem;
+  margin-block-start: var(--space-head);
+}
+
+@media (min-width: 47.5625rem) {
+  .channels {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  }
+}
+
+.channel {
+  display: flex;
+  block-size: 100%;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.75rem 1.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg, 16px);
+  background: #fff;
+  text-align: center;
+  transition:
+    border-color 150ms ease,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.channel:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .channel:hover {
+    border-color: var(--color-control);
+  }
+}
+
+.channelIcon {
+  display: grid;
+  place-items: center;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  border-radius: 50%;
+  background: var(--color-brand);
+  color: var(--color-gold);
+}
+
+.channelIcon svg {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.channelKind {
+  margin-block-start: 1rem;
+  color: var(--color-gold-700);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.channelValue {
+  margin-block-start: 0.25rem;
+  color: var(--color-brand);
+  font-size: 1.125rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.channelNote {
+  margin-block-start: 0.25rem;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  white-space: pre-line;
+}
+
+/* ── FAQ + formulaire ────────────────────────────────────────────────────── */
+.lower {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  margin-block-start: clamp(3rem, 6vw, 5rem);
+}
+
+@media (min-width: 60rem) {
+  .lower {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.faq {
+  border-block: 1px solid var(--color-line);
+}
+
+.faq details + details {
+  border-block-start: 1px solid var(--color-line);
+}
+
+.faq summary {
+  display: flex;
+  min-block-size: 3.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  color: var(--color-ink);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.plus {
+  flex: none;
+  color: var(--color-gold-700);
+  font-size: 1.25rem;
+  line-height: 1;
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.faq details[open] .plus {
+  transform: rotate(45deg);
+}
+
+.answer {
+  padding-block-end: 1rem;
+  color: var(--color-muted);
+}
+
+.panel {
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border-radius: var(--radius-lg, 16px);
+  background: var(--color-cream);
+}
+
+.prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 36rem) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .full {
+    grid-column: 1 / -1;
+  }
+}
+
+.label {
+  display: block;
+  margin-block-end: 0.375rem;
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.input {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 3rem;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--color-control);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hp {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  inset-inline-start: -9999px;
+}
+
+.check {
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 50%;
+  background: var(--color-brand);
+  color: #fff;
+}
+
+.check svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.enter {
+  animation: contact-in 260ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes contact-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter {
+    animation: contact-fade 200ms ease both;
+  }
+  .channel:active {
+    transform: none;
+  }
+  .plus,
+  .map :global(.maplibregl-canvas) {
+    transition: none;
+  }
+}
+
+@keyframes contact-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .channel,
+  .faq,
+  .faq details + details {
+    border-color: var(--color-control);
+  }
+}
