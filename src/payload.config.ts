@@ -89,6 +89,10 @@ export default buildConfig({
     client: {
       url: process.env.DATABASE_URL || '',
     },
+    // Le site ne modifie jamais le schéma lui-même : la mise à jour automatique de Payload recrée
+    // parfois deux fois le même index (« products_slug_idx already exists ») et casse la page.
+    // C'est `pnpm db:sync` qui s'en charge (lancé automatiquement avant `pnpm dev`).
+    push: false,
   }),
   sharp,
   plugins: [
