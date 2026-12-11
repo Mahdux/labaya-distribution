@@ -72,196 +72,218 @@ function Empty({ c }: { c: ProtoCategory }) {
   )
 }
 
-function Header() {
+const ARROW = 'M5 12h14M13 6l6 6-6 6'
+const FAMILY_ICON: Record<string, string> = {
+  legumes: 'M12 21c-4-3-7-7-7-11a7 7 0 0 1 14 0c0 4-3 8-7 11zM12 21V9M12 13l-3-3M12 11l3-3',
+  fruits: 'M12 7c-4-1-7 2-7 6s3 8 7 8 7-4 7-8-3-7-7-6zM12 7c0-2 1-4 3-4',
+  frites: 'M7 21l-1-11h12l-1 11zM8 10V4M11 10V3M14 10V4M17 10V6',
+}
+
+function Arrow({ className = 'size-4' }: { className?: string }) {
   return (
-    <div className="section-head">
-      <p className="type-eyebrow">Catalogue</p>
-      <h1 className="type-h2 section-title text-brand">Nos produits</h1>
-      <p className="section-intro">{INTRO}</p>
-    </div>
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={`${className} rtl:-scale-x-100`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d={ARROW} />
+    </svg>
   )
 }
 
-/* ─── 1. Rayons : une section par famille, cartes riches empilées ─── */
-function Aisles({ categories }: { categories: ProtoCategory[] }) {
+const count = (n: number) => `${n} produit${n > 1 ? 's' : ''}`
+
+/* Les rayons (choisis au tour précédent) : identiques sous les trois en-têtes. */
+function Sections({ categories }: { categories: ProtoCategory[] }) {
   return (
-    <div className="page-container py-(--section-space)">
-      <Header />
-      <nav aria-label="Familles" className="mt-8 flex flex-wrap gap-2">
-        {categories.map((c) => (
-          <a key={c.key} href={`#rayon-${c.key}`} className="proto-chip inline-flex min-h-11 items-center gap-2 rounded-full border border-(--color-control) bg-white px-4 font-semibold text-brand">
-            {c.name}
-            <span className="text-sm font-normal text-muted">{c.products.length}</span>
-          </a>
-        ))}
-      </nav>
-      <div className="mt-(--section-space) space-y-(--section-space)">
-        {categories.map((c) => (
-          <section key={c.key} id={`rayon-${c.key}`} aria-labelledby={`h-${c.key}`} className="scroll-mt-24">
-            <div className="section-head mb-(--space-head)">
-              <h2 id={`h-${c.key}`} className="type-h2 section-title text-brand">{c.name}</h2>
-              {c.description ? <p className="section-intro">{c.description}</p> : null}
-            </div>
-            {c.products.length ? (
-              <ul role="list" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {c.products.map((p) => (
-                  <li key={p.id}>
-                    <article className="proto-card relative flex h-full flex-col overflow-hidden rounded-lg border border-(--color-line) bg-white">
-                      <Photo p={p} className="aspect-[4/3]" sizes="(min-width:1024px) 400px, (min-width:640px) 50vw, 100vw" />
-                      <div className="flex flex-1 flex-col gap-3 p-5">
-                        <h3 className="type-card-title text-brand">
-                          <a href={`/fr/produits/${p.slug}`} className="after:absolute after:inset-0">{p.name}</a>
-                        </h3>
-                        {p.short ? <p className="text-[0.9375rem] text-muted">{p.short}</p> : null}
-                        <div className="mt-auto space-y-3 border-t border-(--color-line) pt-3">
-                          <Specs p={p} compact />
-                          <Packs p={p} />
-                        </div>
+    <div className="page-container space-y-(--section-space) pb-(--section-space)">
+      {categories.map((c) => (
+        <section key={c.key} id={`rayon-${c.key}`} aria-labelledby={`h-${c.key}`} className="scroll-mt-40">
+          <div className="section-head mb-(--space-head)">
+            <h2 id={`h-${c.key}`} className="type-h2 section-title text-brand">{c.name}</h2>
+            {c.description ? <p className="section-intro">{c.description}</p> : null}
+          </div>
+          {c.products.length ? (
+            <ul role="list" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {c.products.map((p) => (
+                <li key={p.id}>
+                  <article className="proto-card relative flex h-full flex-col overflow-hidden rounded-lg border border-(--color-line) bg-white">
+                    <Photo p={p} className="aspect-[4/3]" sizes="(min-width:1024px) 400px, (min-width:640px) 50vw, 100vw" />
+                    <div className="flex flex-1 flex-col gap-3 p-5">
+                      <h3 className="type-card-title text-brand">
+                        <a href={`/fr/produits/${p.slug}`} className="after:absolute after:inset-0">{p.name}</a>
+                      </h3>
+                      {p.short ? <p className="text-[0.9375rem] text-muted">{p.short}</p> : null}
+                      <div className="mt-auto space-y-3 border-t border-(--color-line) pt-3">
+                        <Specs p={p} compact />
+                        <Packs p={p} />
                       </div>
-                    </article>
+                    </div>
+                  </article>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <Empty c={c} />
+          )}
+        </section>
+      ))}
+    </div>
+  )
+}
+
+/* ─── 1. Vitrine : texte à gauche, les trois familles en tuiles photo à droite ─── */
+function Showcase({ categories }: { categories: ProtoCategory[] }) {
+  return (
+    <>
+      <div className="page-container py-(--section-space)">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
+          <div className="section-head">
+            <p className="type-eyebrow">Catalogue</p>
+            <h1 className="type-h2 section-title text-brand">Nos produits</h1>
+            <p className="section-intro">{INTRO}</p>
+          </div>
+          <nav aria-label="Familles de produits">
+            <ul role="list" className="grid gap-3 sm:grid-cols-3">
+              {categories.map((c) => {
+                const pics = c.products.filter((p) => p.image).slice(0, 1)
+                return (
+                  <li key={c.key}>
+                    <a href={`#rayon-${c.key}`} className="proto-tile group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-lg bg-brand p-4 text-white sm:aspect-[3/4]">
+                      {pics[0] ? (
+                        <Image src={pics[0].image!} alt="" fill sizes="(min-width:1024px) 240px, 33vw" className="proto-tile-img object-cover" />
+                      ) : null}
+                      <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[rgb(13_46_37/0.92)] via-[rgb(13_46_37/0.35)] to-transparent" />
+                      <span className="relative grid size-10 place-items-center rounded-full bg-white/15 text-gold backdrop-blur-sm">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d={FAMILY_ICON[c.key]} /></svg>
+                      </span>
+                      <span className="relative mt-3 text-lg font-bold leading-tight">{c.name}</span>
+                      <span className="relative mt-1 flex items-center justify-between text-sm text-white/80">
+                        {count(c.products.length)}
+                        <Arrow className="proto-arrow size-4 text-gold" />
+                      </span>
+                    </a>
                   </li>
-                ))}
-              </ul>
-            ) : (
-              <Empty c={c} />
-            )}
-          </section>
-        ))}
+                )
+              })}
+            </ul>
+          </nav>
+        </div>
       </div>
-    </div>
+      <Sections categories={categories} />
+    </>
   )
 }
 
-/* ─── 2. Onglets : une famille à la fois, lignes comparables (fiche à côté de la photo) ─── */
-function Tabs({ categories }: { categories: ProtoCategory[] }) {
-  const [active, setActive] = useState(0)
-  const tabs = useRef<(HTMLButtonElement | null)[]>([])
-  const c = categories[active]
-  const onKey = (e: React.KeyboardEvent) => {
-    const dir = (e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0) * (document.dir === 'rtl' ? -1 : 1)
-    if (!dir) return
-    e.preventDefault()
-    e.stopPropagation()
-    const n = (active + dir + categories.length) % categories.length
-    setActive(n)
-    tabs.current[n]?.focus()
-  }
+/* ─── 2. Bandeau : en-tête vert plein, mosaïque produits, barre de familles à cheval ─── */
+function Band({ categories }: { categories: ProtoCategory[] }) {
+  const pics = categories.flatMap((c) => c.products).filter((p) => p.image).slice(0, 3)
+  const total = categories.reduce((n, c) => n + c.products.length, 0)
   return (
-    <div className="page-container py-(--section-space)">
-      <Header />
-      <div role="tablist" aria-label="Familles" onKeyDown={onKey} className="mt-8 flex gap-1 overflow-x-auto border-b border-(--color-line)">
-        {categories.map((cat, i) => (
-          <button
-            key={cat.key}
-            ref={(el) => { tabs.current[i] = el }}
-            role="tab"
-            id={`tab-${cat.key}`}
-            aria-selected={i === active}
-            aria-controls={`panel-${cat.key}`}
-            tabIndex={i === active ? 0 : -1}
-            onClick={() => setActive(i)}
-            className={`proto-tab relative -mb-px inline-flex min-h-12 shrink-0 items-center gap-2 border-b-2 px-4 font-semibold ${i === active ? 'border-brand text-brand' : 'border-transparent text-muted hover:text-brand'}`}
-          >
-            {cat.name}
-            <span className={`rounded-full px-2 text-xs ${i === active ? 'bg-brand text-white' : 'bg-sand text-muted'}`}>{cat.products.length}</span>
-          </button>
-        ))}
-      </div>
-      <div role="tabpanel" id={`panel-${c.key}`} aria-labelledby={`tab-${c.key}`} key={c.key} className="proto-enter pt-8">
-        {c.description ? <p className="section-intro mt-0! mb-8">{c.description}</p> : null}
-        {c.products.length ? (
-          <ul role="list" className="divide-y divide-(--color-line) border-y border-(--color-line)">
-            {c.products.map((p) => (
-              <li key={p.id} className="proto-row relative grid gap-5 py-5 sm:grid-cols-[12rem_1fr] lg:grid-cols-[14rem_1fr_18rem] lg:items-center">
-                <Photo p={p} className="aspect-[4/3] rounded-lg" sizes="(min-width:1024px) 224px, (min-width:640px) 192px, 100vw" />
-                <div>
-                  <h2 className="text-xl font-bold text-brand">
-                    <a href={`/fr/produits/${p.slug}`} className="after:absolute after:inset-0">{p.name}</a>
-                  </h2>
-                  {p.short ? <p className="mt-1 max-w-[52ch] text-muted">{p.short}</p> : null}
-                  <div className="mt-3"><Packs p={p} /></div>
+    <>
+      <div className="bg-brand text-white">
+        <div className="page-container grid gap-10 pb-24 pt-(--section-space) lg:grid-cols-2 lg:items-center lg:pb-28">
+          <div className="section-head">
+            <p className="type-eyebrow text-gold!">Catalogue · {count(total)}</p>
+            <h1 className="type-h2 section-title text-white">Nos produits</h1>
+            <p className="section-intro is-on-dark">{INTRO}</p>
+            <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-sm">
+              <span aria-hidden="true" className="text-gold">❄</span> Conservés à −18 °C, de l’entrepôt à la livraison
+            </p>
+          </div>
+          {pics.length ? (
+            <div aria-hidden="true" className="relative hidden h-72 lg:block">
+              {pics.map((p, i) => (
+                <div
+                  key={p.id}
+                  className="proto-float absolute overflow-hidden rounded-lg shadow-[0_18px_40px_rgb(0_0_0/0.25)] ring-4 ring-white/10"
+                  style={{
+                    insetInlineStart: ['8%', '38%', '64%'][i],
+                    top: ['18%', '0%', '26%'][i],
+                    width: ['34%', '36%', '30%'][i],
+                    aspectRatio: '4/5',
+                    rotate: ['-4deg', '2deg', '5deg'][i],
+                    zIndex: [1, 3, 2][i],
+                  }}
+                >
+                  <Image src={p.image!} alt="" fill sizes="240px" className="object-cover" />
                 </div>
-                <div className="rounded-lg bg-cream p-4 sm:col-start-2 lg:col-start-auto">
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gold-700">Fiche technique</p>
-                  <Specs p={p} compact />
-                </div>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <Empty c={c} />
-        )}
-      </div>
-    </div>
-  )
-}
-
-/* ─── 3. Fiche dépliable : grille d'images, la fiche technique s'ouvre sur la carte ─── */
-function Expand({ categories }: { categories: ProtoCategory[] }) {
-  const [open, setOpen] = useState<number | null>(null)
-  return (
-    <div className="page-container py-(--section-space)">
-      <Header />
-      <div className="mt-(--section-space) space-y-(--section-space)">
-        {categories.map((c) => (
-          <section key={c.key} aria-labelledby={`x-${c.key}`}>
-            <div className="mb-(--space-head) flex flex-wrap items-end justify-between gap-4">
-              <div className="section-head">
-                <h2 id={`x-${c.key}`} className="type-h2 section-title text-brand">{c.name}</h2>
-                {c.description ? <p className="section-intro">{c.description}</p> : null}
-              </div>
-              <span className="text-sm text-muted">{c.products.length} produit{c.products.length > 1 ? 's' : ''}</span>
+              ))}
             </div>
-            {c.products.length ? (
-              <ul role="list" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                {c.products.map((p) => {
-                  const isOpen = open === p.id
-                  return (
-                    <li key={p.id} className="relative">
-                      <article className="proto-card flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-[0_0_0_1px_var(--color-line)]">
-                        <Photo p={p} className="aspect-square" sizes="(min-width:1024px) 300px, 50vw" />
-                        <div className="flex flex-1 flex-col p-4">
-                          <h3 className="font-bold text-brand"><a href={`/fr/produits/${p.slug}`}>{p.name}</a></h3>
-                          {p.short ? <p className="mt-1 line-clamp-2 text-sm text-muted">{p.short}</p> : null}
-                          <button
-                            type="button"
-                            aria-expanded={isOpen}
-                            aria-controls={`spec-${p.id}`}
-                            onClick={() => setOpen(isOpen ? null : p.id)}
-                            className="mt-auto inline-flex min-h-11 items-center gap-1.5 pt-3 text-start text-sm font-semibold text-gold-700"
-                          >
-                            <span className="proto-plus" data-open={isOpen ? '' : undefined} aria-hidden="true">+</span>
-                            {isOpen ? 'Masquer la fiche technique' : 'Fiche technique et emballages'}
-                          </button>
-                        </div>
-                        <div id={`spec-${p.id}`} className="proto-collapse" data-open={isOpen ? '' : undefined}>
-                          <div className="overflow-hidden">
-                            <div className="space-y-3 border-t border-(--color-line) bg-cream p-4">
-                              <Specs p={p} compact />
-                              <Packs p={p} />
-                            </div>
-                          </div>
-                        </div>
-                      </article>
-                    </li>
-                  )
-                })}
-              </ul>
-            ) : (
-              <Empty c={c} />
-            )}
-          </section>
-        ))}
+          ) : null}
+        </div>
       </div>
-    </div>
+      <div className="page-container relative z-10 -mt-12 mb-(--section-space)">
+        <nav aria-label="Familles de produits" className="grid overflow-hidden rounded-lg bg-white shadow-[0_0_0_1px_rgb(18_61_50/0.08),0_14px_36px_rgb(18_61_50/0.14)] sm:grid-cols-3">
+          {categories.map((c, i) => (
+            <a key={c.key} href={`#rayon-${c.key}`} className={`proto-seg group flex min-h-24 items-center gap-4 px-6 py-5 ${i ? 'border-t border-(--color-line) sm:border-s sm:border-t-0' : ''}`}>
+              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-cream text-gold-700">
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d={FAMILY_ICON[c.key]} /></svg>
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-bold text-brand">{c.name}</span>
+                <span className="block text-sm text-muted">{count(c.products.length)}</span>
+              </span>
+              <Arrow className="proto-arrow size-5 text-gold-700" />
+            </a>
+          ))}
+        </nav>
+      </div>
+      <Sections categories={categories} />
+    </>
+  )
+}
+
+/* ─── 3. Index : typographie seule, titre et texte équilibrés, sommaire numéroté collant ─── */
+function Index({ categories }: { categories: ProtoCategory[] }) {
+  const [active, setActive] = useState(categories[0]?.key)
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id.replace('rayon-', ''))),
+      { rootMargin: '-30% 0px -60% 0px' },
+    )
+    categories.forEach((c) => {
+      const el = document.getElementById(`rayon-${c.key}`)
+      if (el) io.observe(el)
+    })
+    return () => io.disconnect()
+  }, [categories])
+  return (
+    <>
+      <div className="page-container pt-(--section-space)">
+        <div className="grid gap-6 border-b border-(--color-line) pb-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
+          <div>
+            <p className="type-eyebrow">Catalogue</p>
+            <h1 className="mt-(--space-sub-text) font-bold leading-[0.95] tracking-[-0.03em] text-brand text-[clamp(3rem,8vw,6.5rem)] rtl:tracking-normal rtl:leading-[1.2]">
+              Nos produits
+            </h1>
+          </div>
+          <p className="section-intro mt-0! lg:pb-3">{INTRO}</p>
+        </div>
+      </div>
+      <nav aria-label="Familles de produits" className="sticky top-[4.5rem] z-20 mb-(--section-space) border-b border-(--color-line) bg-white/90 backdrop-blur-md">
+        <ol className="page-container grid grid-cols-3">
+          {categories.map((c, i) => {
+            const on = active === c.key
+            return (
+              <li key={c.key}>
+                <a href={`#rayon-${c.key}`} aria-current={on ? 'true' : undefined} className={`proto-index relative flex min-h-16 items-baseline gap-3 py-4 ${on ? 'text-brand' : 'text-muted hover:text-brand'}`}>
+                  <span className="font-mono text-sm text-gold-700">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="font-bold sm:text-lg">{c.name}</span>
+                  <span className="hidden text-sm sm:inline">({c.products.length})</span>
+                  <span aria-hidden="true" className="proto-bar absolute inset-x-0 -bottom-px h-0.5 bg-brand" data-on={on ? '' : undefined} />
+                </a>
+              </li>
+            )
+          })}
+        </ol>
+      </nav>
+      <Sections categories={categories} />
+    </>
   )
 }
 
 /* ─── Harnais + sélecteur (spécification PICKER.md, verbatim) ─── */
 const VARIANTS = [
-  { name: 'Rayons', C: Aisles },
-  { name: 'Onglets', C: Tabs },
-  { name: 'Fiche dépliable', C: Expand },
+  { name: 'Vitrine', C: Showcase },
+  { name: 'Bandeau', C: Band },
+  { name: 'Index', C: Index },
 ]
 
 export function CatalogPrototypes({ categories }: { categories: ProtoCategory[] }) {
@@ -340,11 +362,18 @@ const CSS = `
 .proto-card:active{transform:scale(0.985)}
 .proto-chip,.proto-tab{transition:color 150ms ease,border-color 150ms ease,background-color 150ms ease}
 @media (hover:hover) and (pointer:fine){.proto-card:hover{border-color:var(--color-control);box-shadow:0 0 0 1px var(--color-control)}.proto-chip:hover{border-color:var(--color-brand)}.proto-row:hover h2{text-decoration:underline;text-underline-offset:4px}}
-.proto-collapse{display:grid;grid-template-rows:0fr;transition:grid-template-rows 240ms cubic-bezier(0.23,1,0.32,1)}
-.proto-collapse[data-open]{grid-template-rows:1fr}
 .proto-plus{display:inline-block;transition:transform 200ms cubic-bezier(0.23,1,0.32,1)}
 .proto-plus[data-open]{transform:rotate(45deg)}
-@media (prefers-reduced-motion:reduce){.proto-enter{animation:proto-fade 200ms ease both}.proto-card:active{transform:none}.proto-collapse,.proto-plus{transition:none}}
+.proto-tile-img{transition:transform 400ms cubic-bezier(0.23,1,0.32,1)}
+.proto-arrow{transition:transform 200ms cubic-bezier(0.23,1,0.32,1)}
+.proto-tile,.proto-seg{transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 150ms ease}
+.proto-tile:active,.proto-seg:active{transform:scale(0.985)}
+@media (hover:hover) and (pointer:fine){.proto-tile:hover .proto-tile-img{transform:scale(1.04)}.group:hover .proto-arrow{transform:translateX(3px)}[dir=rtl] .group:hover .proto-arrow{transform:translateX(-3px) scaleX(-1)}.proto-seg:hover{background:var(--color-cream)}}
+.proto-bar{transform:scaleX(0);transition:transform 220ms cubic-bezier(0.23,1,0.32,1)}
+.proto-bar[data-on]{transform:scaleX(1)}
+.proto-index{transition:color 150ms ease}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.proto-enter{animation:proto-fade 200ms ease both}.proto-card:active,.proto-tile:active,.proto-seg:active{transform:none}.proto-plus,.proto-tile-img,.proto-arrow,.proto-bar{transition:none}.proto-tile:hover .proto-tile-img{transform:none}}
 @keyframes proto-fade{from{opacity:0}}
 .proto-picker{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:2147483647;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(10,10,10,0.82);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 0 0 1px rgba(255,255,255,0.08) inset,0 8px 24px rgba(0,0,0,0.24),0 2px 6px rgba(0,0,0,0.12);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:13px;line-height:1;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;direction:ltr}
 .proto-picker-highlight{position:absolute;top:4px;left:0;height:28px;border-radius:999px;background:rgba(255,255,255,0.12)}
