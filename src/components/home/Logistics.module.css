@@ -9,7 +9,8 @@
 }
 
 .intro {
-  margin-block-start: var(--space-title-text);
+  /* Titre → description : 13 px, comme « LaBaya en bref » (titre et texte forment un seul groupe). */
+  margin-block-start: 0.8125rem;
   max-inline-size: 49ch;
   color: var(--color-muted);
   font-size: 1rem;
@@ -34,6 +35,11 @@
   column-gap: 1rem;
   align-items: start;
   padding-block: 0.4375rem;
+}
+
+/* Description → atouts : exactement --space-head (24 → 34 px), sans le retrait du premier atout. */
+.point:first-child {
+  padding-block-start: 0;
 }
 
 /* Le dernier atout ferme le bloc : le bas du texte et le bas de la photo s'alignent. */
