@@ -331,8 +331,12 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
+    /* Survol sans ombre ni élévation : le liseré se renforce et la photo s'approche à peine. */
     .product-card:hover {
-      box-shadow: inset 0 0 0 1px #ded7cd, var(--shadow-card-hover);
+      box-shadow: inset 0 0 0 1px rgb(18 61 50 / 0.24);
+    }
+    .product-card:hover .product-card-img {
+      scale: 1.03;
     }
 
     .product-card:hover .product-card-link {
@@ -354,19 +358,23 @@
     transform: scale(0.99);
   }
 
+  .product-card-img {
+    transition: scale 400ms var(--ease-out);
+  }
+
   /* Bouton « Consulter » (comme l'accueil) : pilule verte, flèche dans un rond ivoire qui passe à l'or au survol. */
   .product-card-go {
     display: inline-flex;
     flex: none;
     align-items: center;
     gap: 0.5rem;
-    min-height: 2.875rem;
-    padding-block: 0.3125rem;
-    padding-inline: 0.9375rem 0.3125rem;
+    min-height: 2.75rem;
+    padding-block: 0.25rem;
+    padding-inline: 0.875rem 0.25rem;
     border-radius: 2rem;
     background: var(--color-brand);
     color: #fff;
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
     font-weight: 600;
     white-space: nowrap;
     transition: background-color var(--duration-hover) ease;
@@ -375,8 +383,8 @@
   .product-card-go-icon {
     display: grid;
     place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 2.125rem;
+    height: 2.125rem;
     border-radius: 50%;
     background: #f9f5f0;
     color: var(--color-brand);
@@ -398,13 +406,19 @@
 
   /* Deux formats côte à côte, séparés par un filet doré vertical. */
   .product-card-sizes > li + li {
-    padding-inline-start: 0.75rem;
+    padding-inline-start: 0.625rem;
     border-inline-start: 1px solid var(--color-gold);
   }
 
   @media (prefers-reduced-motion: reduce) {
     .product-card:active {
       transform: none;
+    }
+    .product-card-img {
+      transition: none;
+    }
+    .product-card:hover .product-card-img {
+      scale: none;
     }
   }
 
@@ -491,6 +505,7 @@
   .text-white\/80, .text-white\/85 { color: #fff; }
   .border-line { border-color: var(--color-control); }
   .product-card { box-shadow: 0 0 0 1px var(--color-control); }
+  .product-card { background: #fff; }
   .product-card:hover { box-shadow: 0 0 0 2px var(--color-brand); }
   .site-header { background: var(--color-brand) !important; }
   .site-header summary { border-color: #fff; }
