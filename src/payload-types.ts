@@ -947,6 +947,14 @@ export interface HomePage {
       }[]
     | null;
   /**
+   * Textes au-dessus du carrousel. Champ vide : le texte d'origine du site est conservé. Les textes se saisissent en français et en arabe (sélecteur de langue en haut).
+   */
+  nileIntro?: {
+    eyebrow?: string | null;
+    title?: string | null;
+    text?: string | null;
+  };
+  /**
    * Produits affichés dans le carrousel « The Nile », dans cet ordre (6 conseillés). Seuls les produits publiés apparaissent sur le site.
    */
   nileCarousel?:
@@ -1084,6 +1092,13 @@ export interface HomePageSelect<T extends boolean = true> {
         logo?: T;
         url?: T;
         id?: T;
+      };
+  nileIntro?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        text?: T;
       };
   nileCarousel?:
     | T

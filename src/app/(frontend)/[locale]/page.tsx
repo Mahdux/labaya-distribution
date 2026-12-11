@@ -175,11 +175,11 @@ export default async function HomePage({ params }: LocaleParams) {
               }}
               header={
                 <>
-                  <p className="type-eyebrow">{t('nileEyebrow')}</p>
+                  <p className="type-eyebrow">{editable.nileIntro?.eyebrow?.trim() || t('nileEyebrow')}</p>
                   <h2 id="home-nile" className="type-h2 mt-(--space-sub-text) text-brand">
-                    {t('nileTitle')}
+                    {editable.nileIntro?.title?.trim() || t('nileTitle')}
                   </h2>
-                  <p className="type-body mt-(--space-title-text) max-w-[65ch] text-muted">{t('nileText')}</p>
+                  <p className="type-body mt-(--space-title-text) max-w-[65ch] text-muted">{editable.nileIntro?.text?.trim() || t('nileText')}</p>
                 </>
               }
             />

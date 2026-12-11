@@ -406,6 +406,20 @@ export const HomePage: GlobalConfig = {
           label: 'Carrousel The Nile',
           fields: [
             {
+              name: 'nileIntro',
+              type: 'group',
+              label: 'Textes de la section',
+              admin: {
+                description:
+                  "Textes au-dessus du carrousel. Champ vide : le texte d'origine du site est conservé. Les textes se saisissent en français et en arabe (sélecteur de langue en haut).",
+              },
+              fields: [
+                { name: 'eyebrow', type: 'text', label: 'Surtitre (petit texte doré)', localized: true, maxLength: 40 },
+                { name: 'title', type: 'text', label: 'Titre (vert)', localized: true, maxLength: 80 },
+                { name: 'text', type: 'textarea', label: 'Paragraphe', localized: true, maxLength: 320 },
+              ],
+            },
+            {
               name: 'nileCarousel',
               type: 'array',
               label: 'Carrousel The Nile',
