@@ -1,7 +1,7 @@
 /* Newsletter : panneau vert dans la largeur de la page, mêmes marges intérieures et rayon que la FAQ.
    Texte à gauche, formulaire à droite (empilés en mobile). */
 .section {
-  /* Même fond que la FAQ juste au-dessus : un seul intervalle entre les deux panneaux. */
+  /* Un seul intervalle entre la carte de la FAQ et ce panneau. */
   padding-block-start: 0;
 }
 

@@ -59,7 +59,7 @@ export async function HomeClosingSections({ locale, partners }: { locale: Locale
         </Container>
       </section>
 
-      <section className="page-section border-t border-line bg-cream" aria-labelledby="home-faq">
+      <section className="page-section is-plain" aria-labelledby="home-faq">
         <Container>
           <div className={s.panel}>
             <div className={s.lead}>
@@ -107,8 +107,8 @@ export async function HomeClosingSections({ locale, partners }: { locale: Locale
         />
       </section>
 
-      {/* Suite du fond ivoire de la FAQ : un panneau vert, dans la largeur de la page. */}
-      <section className={`page-section bg-cream ${n.section}`} aria-labelledby="home-newsletter">
+      {/* Panneau vert dans la largeur de la page, juste sous la carte de la FAQ. */}
+      <section className={`page-section ${n.section}`} aria-labelledby="home-newsletter">
         <Container>
           <div className={`split bg-brand text-white ${n.panel}`}>
             <div>
