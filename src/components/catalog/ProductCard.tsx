@@ -13,9 +13,9 @@ const keepUnits = (value: string) => value.replace(/(\d) (?=\S)/g, '$1 ')
 const MAX_SIZES = 2
 
 /**
- * Carte produit : photo encadrée, nom, deux lignes de description, tailles avec pictogramme, bouton « Consulter ».
+ * Carte produit : photo encadrée, nom, deux lignes de description, tailles avec pictogramme de sachet, bouton « Consulter ».
  * Le lien porte seulement le nom (annonce courte) et s'étend sur toute la carte ; le bouton
- * « Consulter » (en bas à droite, à gauche en arabe) montre où mener, il n'est pas un second lien.
+ * « Consulter » (en bas à gauche, à droite en arabe) montre où mener, il n'est pas un second lien.
  */
 export function ProductCard({ product, headingLevel = 3 }: { product: Product; headingLevel?: 2 | 3 }) {
   const t = useTranslations('products')
@@ -56,13 +56,20 @@ export function ProductCard({ product, headingLevel = 3 }: { product: Product; h
         {product.shortDescription ? (
           <p className="type-small mt-(--space-sub-text) line-clamp-2 text-muted">{product.shortDescription}</p>
         ) : null}
+        {/* Bouton « Consulter » au début de la ligne, tailles (sachets) à la fin. */}
         <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+          <span aria-hidden="true" className="product-card-go">
+            {t('view')}
+            <svg viewBox="0 0 24 24" className="size-[1.125rem] rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
           {shown.length > 0 ? (
-            <ul aria-label={t('sizes')} className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1">
+            <ul aria-label={t('sizes')} className="flex min-w-0 flex-wrap items-center justify-end gap-x-4 gap-y-1">
               {shown.map((size) => (
                 <li key={size} className="inline-flex items-center gap-1.5 text-[0.9375rem] font-bold text-ink">
                   <svg aria-hidden="true" viewBox="0 0 24 24" className="size-[1.125rem] shrink-0 text-control" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5zM4 7.5l8 4.5 8-4.5M12 12v9" />
+                    <path d="M6 3.5l1.5 1.5L9 3.5l1.5 1.5L12 3.5l1.5 1.5L15 3.5l1.5 1.5L18 3.5M6 6.5h12M6 6.5c-.6 4.5-.6 9 0 12.7a1.5 1.5 0 0 0 1.5 1.3h9a1.5 1.5 0 0 0 1.5-1.3c.6-3.7.6-8.2 0-12.7M9.5 13.5h5" />
                   </svg>
                   <bdi>{keepUnits(size)}</bdi>
                 </li>
@@ -74,15 +81,7 @@ export function ProductCard({ product, headingLevel = 3 }: { product: Product; h
                 </li>
               ) : null}
             </ul>
-          ) : (
-            <span />
-          )}
-          <span aria-hidden="true" className="product-card-go">
-            {t('view')}
-            <svg viewBox="0 0 24 24" className="size-[1.125rem] rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </span>
+          ) : null}
         </div>
       </div>
     </article>
