@@ -109,29 +109,34 @@
   margin-block-start: 0.5rem;
 }
 
-/* ── Canaux ──────────────────────────────────────────────────────────────── */
+/* ── Canaux directs + formulaire, côte à côte ───────────────────────────── */
+.direct {
+  display: grid;
+  gap: 1.5rem;
+  margin-block-start: clamp(2.5rem, 5vw, 4rem);
+}
+
+@media (min-width: 60rem) {
+  .withChannels {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+}
+
 .channels {
   display: grid;
   gap: 1rem;
-  margin-block-start: var(--space-head);
-}
-
-@media (min-width: 47.5625rem) {
-  .channels {
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  }
 }
 
 .channel {
   display: flex;
-  block-size: 100%;
-  flex-direction: column;
   align-items: center;
-  padding: 1.75rem 1.5rem;
+  gap: 1rem;
+  min-block-size: 5.5rem;
+  padding: 1.25rem 1.5rem;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-lg, 16px);
   background: #fff;
-  text-align: center;
   transition:
     border-color 150ms ease,
     transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
@@ -147,32 +152,37 @@
   }
 }
 
+.channelText {
+  display: grid;
+  min-inline-size: 0;
+}
+
 .channelIcon {
   display: grid;
   place-items: center;
-  inline-size: 3.5rem;
-  block-size: 3.5rem;
+  flex: none;
+  inline-size: 3rem;
+  block-size: 3rem;
   border-radius: 50%;
   background: var(--color-brand);
   color: var(--color-gold);
 }
 
 .channelIcon svg {
-  inline-size: 1.5rem;
-  block-size: 1.5rem;
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
 }
 
 .channelKind {
-  margin-block-start: 1rem;
   color: var(--color-gold-700);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .channelValue {
-  margin-block-start: 0.25rem;
+  margin-block-start: 0.125rem;
   color: var(--color-brand);
   font-size: 1.125rem;
   font-weight: 600;
@@ -180,24 +190,16 @@
 }
 
 .channelNote {
-  margin-block-start: 0.25rem;
+  margin-block-start: 0.125rem;
   color: var(--color-muted);
   font-size: 0.9375rem;
   white-space: pre-line;
 }
 
-/* ── FAQ + formulaire ────────────────────────────────────────────────────── */
-.lower {
-  display: grid;
-  gap: clamp(2.5rem, 5vw, 4rem);
+/* ── FAQ ─────────────────────────────────────────────────────────────────── */
+.faqSection {
+  max-inline-size: 47.5rem;
   margin-block-start: clamp(3rem, 6vw, 5rem);
-}
-
-@media (min-width: 60rem) {
-  .lower {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: start;
-  }
 }
 
 .faq {
@@ -246,14 +248,6 @@
   padding: clamp(1.5rem, 3vw, 2rem);
   border-radius: var(--radius-lg, 16px);
   background: var(--color-cream);
-}
-
-.prompt {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
 }
 
 .form {

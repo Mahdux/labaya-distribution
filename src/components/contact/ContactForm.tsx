@@ -9,12 +9,11 @@ import s from './Contact.module.css'
 
 type Status = 'idle' | 'sending' | 'success' | 'invalid' | 'error'
 
-/** Formulaire replié par défaut : le téléphone et WhatsApp restent les canaux mis en avant. */
+/** Formulaire de contact, ouvert à côté des canaux directs (téléphone, WhatsApp, email). */
 export function ContactForm({ locale }: { locale: string }) {
   const t = useTranslations('contact')
   const tf = useTranslations('form')
   const id = useId()
-  const [open, setOpen] = useState(false)
   const [status, setStatus] = useState<Status>('idle')
   const [fields, setFields] = useState<Record<string, string[]>>({})
   const firstField = useRef<HTMLInputElement>(null)
@@ -80,26 +79,6 @@ export function ContactForm({ locale }: { locale: string }) {
     )
   }
 
-  if (!open) {
-    return (
-      <div className={`${s.panel} ${s.prompt}`}>
-        <p className="text-ink">{t('formPrompt')}</p>
-        <button
-          type="button"
-          aria-expanded="false"
-          aria-controls={`${id}-form`}
-          onClick={() => {
-            setOpen(true)
-            requestAnimationFrame(() => firstField.current?.focus())
-          }}
-          className="btn inline-flex min-h-12 items-center justify-center rounded-md border border-brand bg-white px-5 font-semibold text-brand hover:bg-cream"
-        >
-          {t('formOpen')}
-        </button>
-      </div>
-    )
-  }
-
   const err = (name: string) => (fields[name] ? `${id}-${name}-err` : undefined)
   const errMsg = (name: string) =>
     fields[name] ? (
@@ -109,7 +88,7 @@ export function ContactForm({ locale }: { locale: string }) {
     ) : null
 
   return (
-    <form id={`${id}-form`} onSubmit={onSubmit} noValidate className={`${s.panel} ${s.enter} ${s.form}`} aria-labelledby={`${id}-title`}>
+    <form onSubmit={onSubmit} noValidate className={`${s.panel} ${s.enter} ${s.form}`} aria-labelledby={`${id}-title`}>
       <h2 id={`${id}-title`} className="text-lg font-semibold text-brand">
         {t('formTitle')}
       </h2>

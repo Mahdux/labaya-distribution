@@ -134,51 +134,53 @@ export default async function ContactPage({ params }: LocaleParams) {
           </div>
         )}
 
-        {channels.length > 0 ? (
-          <ul role="list" aria-label={t('channelsLabel')} className={s.channels}>
-            {channels.map((c) => (
-              <li key={c.key}>
-                <a href={c.href} className={s.channel} {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-                  <span className={s.channelIcon}>
-                    <Icon d={c.icon} />
-                  </span>
-                  <span className={s.channelKind}>{c.kind}</span>
-                  <span className={s.channelValue} dir={c.ltr ? 'ltr' : undefined}>
-                    {c.value}
-                  </span>
-                  {c.note ? <span className={s.channelNote}>{c.note}</span> : null}
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-
-        <div className={s.lower}>
-          <section aria-labelledby="contact-faq">
-            <h2 id="contact-faq" className="text-lg font-semibold text-brand">
-              {t('faqTitle')}
-            </h2>
-            <div className={`mt-4 ${s.faq}`}>
-              {FAQ_TOPICS.map((topic) => (
-                <details key={topic.id} name="contact-faq">
-                  <summary>
-                    {th(`faq.${topic.id}.question`)}
-                    <span aria-hidden="true" className={s.plus}>+</span>
-                  </summary>
-                  <div className={s.answer}>
-                    <p>{th(`faq.${topic.id}.answer`)}</p>
-                    {'href' in topic ? (
-                      <Link href={topic.href} className="inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4 hover:decoration-2">
-                        {th(topic.label)}
-                      </Link>
-                    ) : null}
-                  </div>
-                </details>
+        <div className={`${s.direct} ${channels.length > 0 ? s.withChannels : ''}`}>
+          {channels.length > 0 ? (
+            <ul role="list" aria-label={t('channelsLabel')} className={s.channels}>
+              {channels.map((c) => (
+                <li key={c.key}>
+                  <a href={c.href} className={s.channel} {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                    <span className={s.channelIcon}>
+                      <Icon d={c.icon} />
+                    </span>
+                    <span className={s.channelText}>
+                      <span className={s.channelKind}>{c.kind}</span>
+                      <span className={s.channelValue} dir={c.ltr ? 'ltr' : undefined}>
+                        {c.value}
+                      </span>
+                      {c.note ? <span className={s.channelNote}>{c.note}</span> : null}
+                    </span>
+                  </a>
+                </li>
               ))}
-            </div>
-          </section>
+            </ul>
+          ) : null}
           <ContactForm locale={locale} />
         </div>
+
+        <section aria-labelledby="contact-faq" className={s.faqSection}>
+          <h2 id="contact-faq" className="text-lg font-semibold text-brand">
+            {t('faqTitle')}
+          </h2>
+          <div className={`mt-4 ${s.faq}`}>
+            {FAQ_TOPICS.map((topic) => (
+              <details key={topic.id} name="contact-faq">
+                <summary>
+                  {th(`faq.${topic.id}.question`)}
+                  <span aria-hidden="true" className={s.plus}>+</span>
+                </summary>
+                <div className={s.answer}>
+                  <p>{th(`faq.${topic.id}.answer`)}</p>
+                  {'href' in topic ? (
+                    <Link href={topic.href} className="inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4 hover:decoration-2">
+                      {th(topic.label)}
+                    </Link>
+                  ) : null}
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
       </Container>
     </div>
   )
