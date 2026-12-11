@@ -79,9 +79,9 @@ export default async function CategoryPage({ params }: LocaleSlugParams) {
       </Container>
 
       <Container className="pt-4 lg:pt-8">
-        <h1 className="text-[32px] font-bold text-brand lg:text-5xl lg:leading-[1.1]">{category.name}</h1>
+        <h1 className="type-h2 section-title text-brand">{category.name}</h1>
         {category.description ? (
-          <p className="mt-3 max-w-2xl text-lg text-muted [html[lang=ar]_&]:leading-[1.75]">{category.description}</p>
+          <p className="section-intro">{category.description}</p>
         ) : null}
         <div className="mt-8">
           <CategoryNav categories={categories} counts={counts} total={all.length} current={category.slug} />

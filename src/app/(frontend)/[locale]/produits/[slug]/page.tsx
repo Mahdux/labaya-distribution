@@ -152,10 +152,10 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
               {category.name}
             </Link>
           ) : null}
-          <h1 className="text-balance text-3xl font-bold leading-[1.1] text-brand md:text-4xl ltr:tracking-[-0.01em] rtl:leading-tight">
+          <h1 className="type-h2 section-title text-brand">
             {product.name}
           </h1>
-          <p className="mt-4 max-w-prose text-lg text-ink/80">{product.shortDescription}</p>
+          <p className="section-intro">{product.shortDescription}</p>
 
           {hasSheet ? (
             <section aria-labelledby="sheet" className="mt-8">
@@ -307,7 +307,7 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
           >
             {recipes.length > 0 ? (
               <section aria-labelledby="recipes">
-                <h2 id="recipes" className="mb-6 text-2xl font-bold text-brand">
+                <h2 id="recipes" className="type-h2 section-title mb-(--space-head) text-brand">
                   {t('relatedRecipes')}
                 </h2>
                 <Cards wide={similar.length === 0}>
@@ -319,7 +319,7 @@ export default async function ProductPage({ params }: LocaleSlugParams) {
             ) : null}
             {similar.length > 0 ? (
               <section aria-labelledby="similar">
-                <h2 id="similar" className="mb-6 text-2xl font-bold text-brand">
+                <h2 id="similar" className="type-h2 section-title mb-(--space-head) text-brand">
                   {t('similar')}
                 </h2>
                 <Cards wide={recipes.length === 0}>

@@ -11,10 +11,10 @@ export async function QuoteBand() {
     <section className="mt-16 bg-brand text-white lg:mt-24" aria-labelledby="quote-band">
       <Container className="flex flex-col items-start gap-6 py-14 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h2 id="quote-band" className="text-[26px] font-bold lg:text-4xl">
+          <h2 id="quote-band" className="type-h2 section-title">
             {t('quoteBandTitle')}
           </h2>
-          <p className="mt-2 max-w-xl text-white/85">{t('quoteBandText')}</p>
+          <p className="section-intro is-on-dark">{t('quoteBandText')}</p>
         </div>
         <Link
           href="/espace-pro/devis"

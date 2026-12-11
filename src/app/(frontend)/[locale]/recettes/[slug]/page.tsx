@@ -71,8 +71,8 @@ export default async function RecipePage({ params }: LocaleSlugParams) {
       />
 
       <Container className="py-10">
-        <h1 className="text-3xl font-bold text-brand">{recipe.title}</h1>
-        <p className="mt-3 max-w-2xl text-lg text-ink/80">{recipe.intro}</p>
+        <h1 className="type-h2 section-title text-brand">{recipe.title}</h1>
+        <p className="section-intro">{recipe.intro}</p>
 
         <ul className="mt-4 flex flex-wrap gap-4 text-sm text-ink/70">
           <li>
@@ -129,7 +129,7 @@ export default async function RecipePage({ params }: LocaleSlugParams) {
 
       {products.length > 0 ? (
         <Container className="pb-10">
-          <h2 className="mb-4 text-2xl font-bold text-brand">{t('products')}</h2>
+          <h2 className="type-h2 section-title mb-(--space-head) text-brand">{t('products')}</h2>
           <CardGrid>
             {products.map((p) => (
               <ProductCard key={p.id} product={p} />

@@ -39,8 +39,8 @@ export default async function UnsubscribePage({
   return (
     <section className="page-section">
       <Container>
-        <h1 className="type-h2 text-brand">{t(done ? 'unsubscribedTitle' : 'unsubscribeInvalidTitle')}</h1>
-        <p className="type-body mt-(--space-title-text) max-w-[60ch] text-muted">
+        <h1 className="type-h2 section-title text-brand">{t(done ? 'unsubscribedTitle' : 'unsubscribeInvalidTitle')}</h1>
+        <p className="section-intro">
           {t(done ? 'unsubscribedText' : 'unsubscribeInvalidText')}
         </p>
         <Link href="/" className="btn mt-(--space-text-action) inline-flex min-h-12 items-center rounded-md bg-brand px-6 py-2 font-semibold text-white hover:bg-brand-700">

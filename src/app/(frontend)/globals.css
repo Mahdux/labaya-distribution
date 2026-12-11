@@ -492,3 +492,5 @@ main:has(> section:last-child.bg-brand) + footer { margin-top: 0; }
 }
 html[lang='ar'] .section-intro { font-size: 1.0625rem; line-height: 1.75; }
 @media (prefers-contrast: more) { .section-intro { color: var(--color-ink); } }
+.section-intro.is-on-dark { color: rgb(255 255 255 / 0.85); }
+.text-center > .section-title, .text-center > .section-intro { margin-inline: auto; }

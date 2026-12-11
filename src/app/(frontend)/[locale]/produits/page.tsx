@@ -40,8 +40,8 @@ export default async function ProductsPage({ params }: LocaleParams) {
   return (
     <>
       <Container className="pt-10 lg:pt-16">
-        <h1 className="text-[32px] font-bold text-brand lg:text-5xl lg:leading-[1.1]">{t('title')}</h1>
-        <p className="mt-3 max-w-2xl text-lg text-muted [html[lang=ar]_&]:leading-[1.75]">{t('intro')}</p>
+        <h1 className="type-h2 section-title text-brand">{t('title')}</h1>
+        <p className="section-intro">{t('intro')}</p>
         <div className="mt-8">
           <CategoryNav categories={categories} counts={counts} total={products.length} current={null} />
         </div>
@@ -52,7 +52,7 @@ export default async function ProductsPage({ params }: LocaleParams) {
         {groups.map(({ category, items }) => (
           <section key={category.id} aria-labelledby={`cat-${category.id}`}>
             <div className="mb-5 sm:mb-6">
-              <h2 id={`cat-${category.id}`} className="text-[26px] font-bold text-brand lg:text-[32px]">
+              <h2 id={`cat-${category.id}`} className="type-h2 section-title text-brand">
                 <Link
                   href={`/categories/${category.slug}`}
                   className="group inline-flex items-center gap-2 underline-offset-[6px] transition-[color,text-decoration-color] duration-150 ease-[ease] hover:underline hover:decoration-2"
