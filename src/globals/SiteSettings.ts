@@ -66,12 +66,25 @@ export const SiteSettings: GlobalConfig = {
     {
       name: 'social',
       type: 'group',
-      label: 'Réseaux sociaux',
+      label: 'Réseaux sociaux et WhatsApp',
       fields: [
         { name: 'facebook', type: 'text', label: 'Facebook (URL)' },
         { name: 'instagram', type: 'text', label: 'Instagram (URL)' },
         { name: 'linkedin', type: 'text', label: 'LinkedIn (URL)' },
-        { name: 'whatsapp', type: 'text', label: 'WhatsApp (numéro international)' },
+        {
+          name: 'whatsapp',
+          type: 'text',
+          label: 'Numéro WhatsApp',
+          admin: {
+            placeholder: '+216 20 123 456',
+            description:
+              'Avec l’indicatif du pays (+216 pour la Tunisie). Affiché sur la page Contact et dans le pied de page ; un clic ouvre la conversation WhatsApp. Vide : le bouton WhatsApp est masqué.',
+          },
+          validate: (value: unknown) =>
+            !value || (typeof value === 'string' && /^\+?[\d\s().-]{8,20}$/.test(value) && value.replace(/\D/g, '').length >= 8)
+              ? true
+              : 'Numéro invalide : chiffres uniquement, avec l’indicatif (ex. +216 20 123 456).',
+        },
       ],
     },
     { name: 'defaultOgImage', type: 'upload', relationTo: 'media', label: 'Image de partage par défaut' },

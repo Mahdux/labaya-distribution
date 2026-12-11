@@ -1044,6 +1044,9 @@ export interface SiteSetting {
     facebook?: string | null;
     instagram?: string | null;
     linkedin?: string | null;
+    /**
+     * Avec l’indicatif du pays (+216 pour la Tunisie). Affiché sur la page Contact et dans le pied de page ; un clic ouvre la conversation WhatsApp. Vide : le bouton WhatsApp est masqué.
+     */
     whatsapp?: string | null;
   };
   defaultOgImage?: (number | null) | Media;

@@ -50,7 +50,8 @@ export default async function ContactPage({ params }: LocaleParams) {
 
   const phone = settings.phone?.trim()
   const email = settings.email?.trim()
-  const whatsapp = settings.social?.whatsapp?.replace(/\D/g, '')
+  const whatsappLabel = settings.social?.whatsapp?.trim()
+  const whatsapp = whatsappLabel?.replace(/\D/g, '')
   const address = settings.address?.trim()
   const hours = settings.openingHours?.trim()
   const name = settings.map?.label?.trim() || settings.companyName || 'LaBaya Distribution'
@@ -62,7 +63,7 @@ export default async function ContactPage({ params }: LocaleParams) {
 
   const channels = [
     phone && { key: 'phone', icon: ICONS.phone, kind: t('call'), value: phone, href: `tel:${phone.replace(/[^\d+]/g, '')}`, note: hours, ltr: true },
-    whatsapp && { key: 'whatsapp', icon: ICONS.chat, kind: t('whatsapp'), value: t('whatsappCta'), href: `https://wa.me/${whatsapp}`, external: true },
+    whatsapp && { key: 'whatsapp', icon: ICONS.chat, kind: t('whatsapp'), value: whatsappLabel!, href: `https://wa.me/${whatsapp}`, note: t('whatsappCta'), ltr: true, external: true },
     email && { key: 'email', icon: ICONS.mail, kind: t('emailLabel'), value: email, href: `mailto:${email}`, ltr: true },
   ].filter(Boolean) as Array<{ key: string; icon: string; kind: string; value: string; href: string; note?: string; ltr?: boolean; external?: boolean }>
 
