@@ -13,3 +13,18 @@ export const sortByFamily = (categories: Category[]) =>
     (a, b) =>
       FAMILY_ORDER.indexOf(a.type) - FAMILY_ORDER.indexOf(b.type) || (a.order ?? 100) - (b.order ?? 100),
   )
+
+/** Poids ou volume dans un libellé : « Sachet 1 kg » → « 1 kg », « Carton 6 × 2,5 kg » → « 6 × 2,5 kg ». */
+const SIZE_IN_LABEL = /(\d+\s?[×x]\s?)?\d+(?:[.,]\d+)?\s?(?:kg|g|l|cl|ml|كغ|غ|ل)(?![\p{L}])/iu
+
+/**
+ * Tailles d'un produit pour sa carte : champ « Taille » du back-office, sinon le poids lu dans
+ * le libellé, sinon le libellé entier. Sans doublon, dans l'ordre du back-office.
+ */
+export const productSizes = (product: Product) => [
+  ...new Set(
+    (product.packaging ?? [])
+      .map((p) => p.size?.trim() || p.label.match(SIZE_IN_LABEL)?.[0] || p.label)
+      .filter(Boolean),
+  ),
+]

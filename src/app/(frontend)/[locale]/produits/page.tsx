@@ -92,7 +92,7 @@ export default async function ProductsPage({ params }: LocaleParams) {
             {items.length > 0 ? (
               <CardGrid variant="products">
                 {items.map((p) => (
-                  <ProductCard key={p.id} product={p} details />
+                  <ProductCard key={p.id} product={p} />
                 ))}
               </CardGrid>
             ) : (

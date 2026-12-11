@@ -82,8 +82,27 @@ export const Products: CollectionConfig = {
               type: 'array',
               label: 'Conditionnements disponibles',
               labels: { singular: 'conditionnement', plural: 'conditionnements' },
+              admin: {
+                description:
+                  'Les 3 premières tailles apparaissent en capsules sur la carte produit (au-delà : « +2 »). Le libellé complet reste sur la fiche produit.',
+              },
               fields: [
-                { name: 'label', type: 'text', label: 'Libellé (ex. Sachet 1 kg)', localized: true, required: true },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'label', type: 'text', label: 'Libellé (ex. Sachet 1 kg)', localized: true, required: true },
+                    {
+                      name: 'size',
+                      type: 'text',
+                      label: 'Taille (ex. 1 kg)',
+                      localized: true,
+                      maxLength: 20,
+                      admin: {
+                        description: 'Affichée sur la carte. Vide : le poids est repris du libellé quand il y figure.',
+                      },
+                    },
+                  ],
+                },
               ],
             },
             { name: 'origin', type: 'text', label: 'Origine', localized: true },

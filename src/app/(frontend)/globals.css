@@ -352,9 +352,53 @@
     transform: scale(0.99);
   }
 
+  /* Flèche « voir » : pastille vide qui se remplit de vert au survol ou au toucher de la carte. */
+  .product-card-go {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1.5px solid var(--color-brand);
+    border-radius: 9999px;
+    color: var(--color-brand);
+    transition:
+      background-color var(--duration-hover) ease,
+      color var(--duration-hover) ease;
+  }
+
+  .product-card-go svg {
+    transition: translate 200ms var(--ease-out);
+  }
+
+  .product-card:active .product-card-go {
+    background-color: var(--color-brand);
+    color: #fff;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .product-card:hover .product-card-go {
+      background-color: var(--color-brand);
+      color: #fff;
+    }
+    .product-card:hover .product-card-go svg {
+      translate: 2px 0;
+    }
+    [dir='rtl'] .product-card:hover .product-card-go svg {
+      translate: -2px 0;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .product-card:active {
       transform: none;
+    }
+    .product-card-go svg {
+      transition: none;
+    }
+    .product-card:hover .product-card-go svg,
+    [dir='rtl'] .product-card:hover .product-card-go svg {
+      translate: none;
     }
   }
 
@@ -441,6 +485,7 @@
   .text-white\/80, .text-white\/85 { color: #fff; }
   .border-line { border-color: var(--color-control); }
   .product-card { box-shadow: 0 0 0 1px var(--color-control); }
+  .product-card-go { border-width: 2px; }
   .product-card:hover { box-shadow: 0 0 0 2px var(--color-brand); }
   .site-header { background: var(--color-brand) !important; }
   .site-header summary { border-color: #fff; }

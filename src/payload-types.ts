@@ -177,9 +177,16 @@ export interface Product {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Les 3 premières tailles apparaissent en capsules sur la carte produit (au-delà : « +2 »). Le libellé complet reste sur la fiche produit.
+   */
   packaging?:
     | {
         label: string;
+        /**
+         * Affichée sur la carte. Vide : le poids est repris du libellé quand il y figure.
+         */
+        size?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -568,6 +575,7 @@ export interface ProductsSelect<T extends boolean = true> {
     | T
     | {
         label?: T;
+        size?: T;
         id?: T;
       };
   origin?: T;

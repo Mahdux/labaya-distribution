@@ -153,7 +153,8 @@
     "quoteBandText": "Restaurants, hôtels, traiteurs, commerces : indiquez les produits et les quantités, nous vous répondons avec un devis.",
     "eyebrow": "Catalogue",
     "familiesNav": "Rayons du catalogue",
-    "shelfLifeShort": "Durée"
+    "sizes": "Tailles disponibles",
+    "moreSizes": "{count, plural, one {et # autre taille} other {et # autres tailles}}"
   },
   "recipes": {
     "title": "Recettes",
