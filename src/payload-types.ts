@@ -229,9 +229,15 @@ export interface Category {
    * Généré automatiquement depuis le titre en français : créez donc d'abord le contenu en français. Ne le changez pas après publication.
    */
   slug: string;
-  type: 'fruits' | 'legumes' | 'autres';
+  /**
+   * Range la catégorie dans son rayon : Légumes, Fruits, Frites, puis Mélanges.
+   */
+  type: 'legumes' | 'fruits' | 'frites' | 'autres';
   description?: string | null;
   image?: (number | null) | Media;
+  /**
+   * Ordre à l’intérieur d’un même rayon (le plus petit en premier).
+   */
   order?: number | null;
   updatedAt: string;
   createdAt: string;

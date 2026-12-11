@@ -1,0 +1,237 @@
+/*
+ * Page Nos produits, version « Index » : grand titre typographique, texte en regard,
+ * sommaire numéroté collé sous l'en-tête du site.
+ */
+
+/* Ancres du sommaire : défilement doux, sauf réglage « réduire les animations ». */
+@media (prefers-reduced-motion: no-preference) {
+  :global(html):has(.nav) {
+    scroll-behavior: smooth;
+  }
+}
+
+.head {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: var(--section-space) 2.5rem;
+}
+
+@media (min-width: 64rem) {
+  .head {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+    gap: 3rem;
+  }
+  /* Le texte s'aligne sur la ligne de base du titre, pas sur le bas de ses jambages. */
+  .head > .intro {
+    padding-block-end: 0.75rem;
+  }
+}
+
+/* Titre d'affiche : seul titre de cette taille sur le site, il porte toute la page. */
+.title {
+  margin-block-start: var(--space-sub-text);
+  color: var(--color-brand);
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  /* Interlettrage selon la taille : plus serré à mesure que le titre grandit. */
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+@media (min-width: 64rem) {
+  .title {
+    letter-spacing: -0.035em;
+  }
+}
+
+:global(html[lang='ar']) .title {
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+.head > .intro {
+  margin-block-start: 0;
+}
+
+/* ─── Sommaire collant ─── */
+.nav {
+  position: sticky;
+  top: var(--catalog-sticky-top, 4.5rem);
+  z-index: 20;
+  margin-block-end: var(--section-space);
+  /* Le filet du haut sépare l'en-tête du sommaire ; une fois collé, il le détache du menu vert. */
+  border-block: 1px solid var(--color-line);
+  /* Opaque : un flou sous 92 % de blanc ne se verrait pas et coûterait à chaque image du défilement. */
+  background: #fff;
+}
+
+/* Écran très bas ou texte très agrandi : le menu du site n'est plus collé, le sommaire prend le haut. */
+@media (max-height: 30rem), (max-width: 24rem) {
+  .nav {
+    top: 0;
+  }
+}
+
+.list {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  /* Un rayon coupé au bord indique qu'il en reste d'autres à faire défiler. */
+  mask-image: linear-gradient(to right, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent);
+}
+
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .list {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    overflow: visible;
+    mask-image: none;
+  }
+  /* Le trait épouse le nom du rayon, pas toute la colonne. */
+  .item {
+    justify-self: start;
+  }
+}
+
+.item {
+  flex: none;
+  scroll-snap-align: center;
+}
+
+.link {
+  position: relative;
+  display: flex;
+  min-height: 4rem;
+  align-items: baseline;
+  gap: 0.625rem;
+  padding-block: 1.25rem 1rem;
+  color: var(--color-muted);
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+
+@media (min-width: 48rem) {
+  .link {
+    white-space: normal;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    color: var(--color-brand);
+  }
+}
+
+.link[aria-current='true'],
+.link:active {
+  color: var(--color-brand);
+}
+
+/* Retour immédiat au toucher, avant que la page ne défile. */
+.link:active:not([aria-current='true']) .bar {
+  transform: scaleX(0.35);
+  transition-duration: 100ms;
+}
+
+/* La liste défile : le contour de focus reste à l'intérieur pour ne pas être coupé. */
+.link:focus-visible {
+  outline-offset: -2px;
+}
+
+.num {
+  color: var(--color-gold-700);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.name {
+  font-weight: 700;
+}
+
+@media (min-width: 40rem) {
+  .name {
+    font-size: 1.125rem;
+  }
+}
+
+.count {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cairo paraît plus petite qu'Inter : un cran au-dessus, comme le reste du texte arabe. */
+:global(html[lang='ar']) :is(.num, .count) {
+  font-size: 0.9375rem;
+  letter-spacing: 0;
+}
+
+/* Trait du rayon lu : il se déploie depuis son centre. */
+.bar {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  height: 2px;
+  background: var(--color-brand);
+  transform: scaleX(0);
+  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.link[aria-current='true'] .bar {
+  transform: scaleX(1);
+}
+
+/* ─── Rayons ─── */
+.section {
+  /* En-tête du site + sommaire : l'ancre ne glisse pas dessous. */
+  scroll-margin-block-start: calc(var(--catalog-sticky-top, 4.5rem) + 6.5rem);
+}
+
+@media (max-height: 30rem), (max-width: 24rem) {
+  .section {
+    scroll-margin-block-start: 7rem;
+  }
+}
+
+.empty {
+  padding: 1.5rem;
+  border: 1px dashed var(--color-line);
+  border-radius: var(--radius-lg);
+  color: var(--color-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .bar {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .nav {
+    border-block-color: var(--color-ink);
+  }
+  .link {
+    color: var(--color-ink);
+  }
+  .bar {
+    height: 3px;
+  }
+}
+
+@media (forced-colors: active) {
+  .bar {
+    background: CanvasText;
+  }
+}

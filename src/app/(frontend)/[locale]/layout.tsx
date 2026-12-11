@@ -53,7 +53,7 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
   const t = await getTranslations({ locale, namespace: 'nav' })
 
   return (
-    <html lang={locale} dir={localeDir(locale)} className={`${inter.variable} ${cairo.variable}`}>
+    <html lang={locale} dir={localeDir(locale)} data-scroll-behavior="smooth" className={`${inter.variable} ${cairo.variable}`}>
       <body className={`flex min-h-screen flex-col antialiased ${locale === 'ar' ? 'font-arabic' : 'font-sans'}`}>
         <a
           href="#contenu"

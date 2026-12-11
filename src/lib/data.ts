@@ -4,6 +4,7 @@ import config from '@payload-config'
 import { getPayload } from 'payload'
 import { cache } from 'react'
 
+import { sortByFamily } from '@/lib/catalog'
 import type { Locale } from '@/i18n/routing'
 import type { HomePage as HomePageGlobal } from '@/payload-types'
 
@@ -60,7 +61,7 @@ export const getCategories = cache(async (locale: Locale) => {
     sort: 'order',
     ...publicQuery,
   })
-  return res.docs
+  return sortByFamily(res.docs)
 })
 
 export const getCategoryBySlug = cache(async (slug: string, locale: Locale) => {

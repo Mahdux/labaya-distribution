@@ -1,15 +1,16 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 
+import s from '@/components/catalog/Catalog.module.css'
 import { CardGrid } from '@/components/catalog/CardGrid'
-import { CategoryNav } from '@/components/catalog/CategoryNav'
+import { CatalogIndexNav } from '@/components/catalog/CatalogIndexNav'
 import { ProductCard } from '@/components/catalog/ProductCard'
 import { QuoteBand } from '@/components/catalog/QuoteBand'
 import { Container } from '@/components/ui/Container'
 import { Link } from '@/i18n/navigation'
 import { resolveLocale, type LocaleParams } from '@/i18n/server'
-import { getCategories, getProducts } from '@/lib/data'
 import { categoryId } from '@/lib/catalog'
+import { getCategories, getProducts } from '@/lib/data'
 import { pageMetadata } from '@/lib/seo'
 
 export const revalidate = 3600
@@ -20,6 +21,12 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
   return pageMetadata({ locale, path: '/produits', title: t('title'), description: t('intro') })
 }
 
+const pad = (n: number) => String(n).padStart(2, '0')
+
+/**
+ * Nos produits : un rayon par catégorie, dans l'ordre des familles (légumes, fruits, frites, puis le reste).
+ * Un rayon encore vide reste affiché, avec un message, pour que la famille soit annoncée.
+ */
 export default async function ProductsPage({ params }: LocaleParams) {
   const locale = await resolveLocale(params)
   const [t, categories, products] = await Promise.all([
@@ -28,40 +35,52 @@ export default async function ProductsPage({ params }: LocaleParams) {
     getProducts(locale),
   ])
 
-  // Produits regroupés par catégorie, dans l'ordre défini dans le back-office.
-  const groups = categories
-    .map((category) => ({
-      category,
-      items: products.filter((p) => categoryId(p) === category.id),
-    }))
-    .filter((g) => g.items.length > 0)
-  const counts = new Map(groups.map((g) => [g.category.id, g.items.length]))
+  const rayons = categories.map((category) => ({
+    category,
+    anchor: `rayon-${category.slug ?? category.id}`,
+    items: products.filter((p) => categoryId(p) === category.id),
+  }))
 
   return (
     <>
-      <Container className="pt-10 lg:pt-16">
-        <h1 className="type-h2 section-title text-brand">{t('title')}</h1>
-        <p className="section-intro">{t('intro')}</p>
-        <div className="mt-8">
-          <CategoryNav categories={categories} counts={counts} total={products.length} current={null} />
-        </div>
+      <Container>
+        <header className={s.head}>
+          <div>
+            <p className="type-eyebrow">{t('eyebrow')}</p>
+            <h1 className={s.title}>{t('title')}</h1>
+          </div>
+          <p className={`section-intro ${s.intro}`}>{t('intro')}</p>
+        </header>
       </Container>
 
-      <Container className="mt-12 space-y-16 lg:mt-16 lg:space-y-24">
-        {groups.length === 0 ? <p className="text-lg text-muted">{t('empty')}</p> : null}
-        {groups.map(({ category, items }) => (
-          <section key={category.id} aria-labelledby={`cat-${category.id}`}>
-            <div className="mb-5 sm:mb-6">
-              <h2 id={`cat-${category.id}`} className="type-h2 section-title text-brand">
+      <CatalogIndexNav
+        label={t('familiesNav')}
+        items={rayons.map(({ category, anchor, items }) => ({
+          id: anchor,
+          label: category.name,
+          count: items.length,
+          countLabel: t('count', { count: items.length }),
+        }))}
+      />
+
+      <Container className="space-y-(--section-space) pb-(--section-space)">
+        {rayons.length === 0 ? <p className="text-lg text-muted">{t('empty')}</p> : null}
+        {rayons.map(({ category, anchor, items }, i) => (
+          <section key={category.id} id={anchor} aria-labelledby={`${anchor}-title`} className={s.section}>
+            <div className="section-head mb-(--space-head)">
+              <p className="type-eyebrow tabular-nums">
+                {pad(i + 1)} · {t('count', { count: items.length })}
+              </p>
+              <h2 id={`${anchor}-title`} className="type-h2 section-title text-brand">
                 <Link
                   href={`/categories/${category.slug}`}
-                  className="group inline-flex items-center gap-2 underline-offset-[6px] transition-[color,text-decoration-color] duration-150 ease-[ease] hover:underline hover:decoration-2"
+                  className="group underline-offset-[6px] transition-[color,text-decoration-color] duration-150 ease-[ease] hover:underline hover:decoration-2 active:underline active:decoration-2"
                 >
                   {category.name}
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 24 24"
-                    className="size-6 shrink-0 text-gold-700 transition-transform duration-150 ease-[ease] group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                    className="ms-1.5 inline-block size-6 align-middle text-gold-700 transition-transform duration-150 ease-[ease] group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2"
@@ -72,13 +91,17 @@ export default async function ProductsPage({ params }: LocaleParams) {
                   </svg>
                 </Link>
               </h2>
-              {category.description ? <p className="mt-1 max-w-prose text-muted">{category.description}</p> : null}
+              {category.description ? <p className="section-intro">{category.description}</p> : null}
             </div>
-            <CardGrid variant="products">
-              {items.map((p) => (
-                <ProductCard key={p.id} product={p} />
-              ))}
-            </CardGrid>
+            {items.length > 0 ? (
+              <CardGrid variant="products">
+                {items.map((p) => (
+                  <ProductCard key={p.id} product={p} details />
+                ))}
+              </CardGrid>
+            ) : (
+              <p className={s.empty}>{t('emptyCategory')}</p>
+            )}
           </section>
         ))}
       </Container>

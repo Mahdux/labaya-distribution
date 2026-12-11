@@ -32,12 +32,17 @@ export const Categories: CollectionConfig = {
       label: 'Famille',
       required: true,
       defaultValue: 'fruits',
+      // L'ordre de cette liste est celui des rayons sur la page Nos produits.
       options: [
-        { label: 'Fruits surgelés', value: 'fruits' },
         { label: 'Légumes surgelés', value: 'legumes' },
+        { label: 'Fruits surgelés', value: 'fruits' },
+        { label: 'Frites surgelées', value: 'frites' },
         { label: 'Mélanges et autres', value: 'autres' },
       ],
-      admin: { position: 'sidebar' },
+      admin: {
+        position: 'sidebar',
+        description: 'Range la catégorie dans son rayon : Légumes, Fruits, Frites, puis Mélanges.',
+      },
     },
     { name: 'description', type: 'textarea', label: 'Description', localized: true },
     { name: 'image', type: 'upload', relationTo: 'media', label: 'Image' },
@@ -46,7 +51,7 @@ export const Categories: CollectionConfig = {
       type: 'number',
       label: "Ordre d'affichage",
       defaultValue: 100,
-      admin: { position: 'sidebar' },
+      admin: { position: 'sidebar', description: 'Ordre à l’intérieur d’un même rayon (le plus petit en premier).' },
     },
   ],
 }

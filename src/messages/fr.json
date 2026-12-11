@@ -117,7 +117,7 @@
   },
   "products": {
     "title": "Nos produits",
-    "intro": "Découvrez notre gamme de fruits et légumes surgelés.",
+    "intro": "Fruits, légumes et frites surgelés, conditionnés pour les professionnels comme pour la maison. Chaque produit indique ses emballages et ses caractéristiques de conservation.",
     "empty": "Aucun produit pour le moment.",
     "category": "Catégorie",
     "packaging": "Conditionnements",
@@ -150,7 +150,10 @@
     "emptyCategory": "Aucun produit dans cette catégorie pour le moment.",
     "backToAll": "Voir toute la gamme",
     "quoteBandTitle": "Vous achetez pour un établissement ?",
-    "quoteBandText": "Restaurants, hôtels, traiteurs, commerces : indiquez les produits et les quantités, nous vous répondons avec un devis."
+    "quoteBandText": "Restaurants, hôtels, traiteurs, commerces : indiquez les produits et les quantités, nous vous répondons avec un devis.",
+    "eyebrow": "Catalogue",
+    "familiesNav": "Rayons du catalogue",
+    "shelfLifeShort": "Durée"
   },
   "recipes": {
     "title": "Recettes",
