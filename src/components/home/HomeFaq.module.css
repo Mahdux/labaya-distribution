@@ -31,14 +31,15 @@
 }
 
 .card {
-  border: 1px solid transparent;
+  /* Fermée : fond de la carte (beige), un filet seul délimite la question. Ouverte : ivoire clair. */
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
-  background: #fff;
-  transition: border-color 150ms ease;
+  background: transparent;
+  transition: border-color 150ms ease, background-color 150ms ease;
 }
 
 .card[open] {
-  border-color: var(--color-line);
+  background: #fffdf8;
 }
 
 .summary {
@@ -60,7 +61,7 @@
 @media (hover: hover) and (pointer: fine) {
   /* Survol : un filet autour de la question (un fond plus foncé se confondrait avec la carte). */
   .card:hover {
-    border-color: var(--color-line);
+    border-color: var(--color-control);
   }
 }
 
