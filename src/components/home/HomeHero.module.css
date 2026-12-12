@@ -181,3 +181,7 @@
 .hero[data-variant='2'] .visual [data-scene] {
   scale: 0.96;
 }
+/* En arabe la scène est aussi retournée en miroir : on garde la réduction sur le retournement. */
+:global([dir='rtl']) .hero[data-variant='2'] .visual [data-scene] {
+  scale: -0.96 0.96;
+}

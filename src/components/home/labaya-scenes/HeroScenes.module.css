@@ -262,9 +262,23 @@
   color: var(--gold);
   margin-bottom: 0.62cqw;
 }
+/*
+ * Arabe : la scène entière (photo, cercles, emplacement des cartes) est retournée en miroir sur l'axe
+ * vertical, pour que le sujet regarde vers le texte comme en français. Le contenu des cartes (paquet,
+ * texte) est retourné une seconde fois pour rester lisible : le paquet passe en tête, à droite.
+ */
+.root[dir='rtl'] .scene {
+  scale: -1 1;
+}
 .root[dir='rtl'] .chip {
-  justify-content: flex-end;
-  text-align: center;
+  direction: ltr;
+}
+.root[dir='rtl'] .chip img,
+.root[dir='rtl'] .chip span {
+  scale: -1 1;
+}
+.root[dir='rtl'] .chip span {
+  text-align: right;
 }
 .root[dir='rtl'] .chip span {
   font-size: clamp(12px, 2cqw, 19px);

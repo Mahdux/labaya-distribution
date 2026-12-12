@@ -12,6 +12,11 @@
   object-fit: contain;
 }
 
+/* Arabe : les bols sont retournés en miroir, comme les scènes d'Accueil 2 et 3. */
+:global([dir='rtl']) .bowl {
+  scale: -1 1;
+}
+
 /*
  * Cycle de 12 s : chaque bol reste ~5 s, fondu croisé de ~1 s. Les images sont détourées : les deux bols
  * se croisent en même temps (l'un apparaît pendant que l'autre s'efface), sinon l'un se verrait à travers l'autre.
