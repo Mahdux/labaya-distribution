@@ -70,6 +70,7 @@ export const SiteSettings: GlobalConfig = {
       fields: [
         { name: 'facebook', type: 'text', label: 'Facebook (URL)' },
         { name: 'instagram', type: 'text', label: 'Instagram (URL)' },
+        { name: 'tiktok', type: 'text', label: 'TikTok (URL)' },
         { name: 'linkedin', type: 'text', label: 'LinkedIn (URL)' },
         {
           name: 'whatsapp',

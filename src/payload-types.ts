@@ -1192,6 +1192,7 @@ export interface SiteSetting {
   social?: {
     facebook?: string | null;
     instagram?: string | null;
+    tiktok?: string | null;
     linkedin?: string | null;
     /**
      * Avec l’indicatif du pays (+216 pour la Tunisie). Affiché sur la page Contact et dans le pied de page ; un clic ouvre la conversation WhatsApp. Vide : le bouton WhatsApp est masqué.
@@ -1383,6 +1384,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | {
         facebook?: T;
         instagram?: T;
+        tiktok?: T;
         linkedin?: T;
         whatsapp?: T;
       };

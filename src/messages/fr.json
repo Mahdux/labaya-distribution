@@ -269,7 +269,12 @@
     "follow": "Suivez-nous",
     "legal": "Mentions légales",
     "nav": "Liens du site",
-    "newTab": "(nouvel onglet)"
+    "newTab": "(nouvel onglet)",
+    "social": "Réseaux sociaux",
+    "contact": "Contact",
+    "madeWith": "Conçu avec",
+    "love": "amour",
+    "by": "par"
   },
   "notFound": {
     "title": "Page introuvable",
