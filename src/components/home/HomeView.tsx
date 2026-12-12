@@ -193,7 +193,7 @@ export async function HomeView({ params, variant = 1 }: LocaleParams & { variant
                 <h2 id="home-products" className="type-h2 section-title text-brand">{t('featuredProducts')}</h2>
                 <p className="section-intro">{t('rangeText')}</p>
               </div>
-              <Link href="/produits" className="inline-flex min-h-11 items-center font-semibold text-brand transition-colors duration-150 ease-[ease] hover:text-gold-700 active:text-gold-700">{t('seeAll')}</Link>
+              <Link href="/produits" className="inline-flex min-h-11 items-center font-semibold text-brand transition-colors duration-150 ease-[ease] hover:text-gold-700 active:text-gold-700">{t('seeAllProducts')}</Link>
             </div>
             <CardGrid variant="products">
               {products.map((p) => <ProductCard key={p.id} product={p} photo="home" />)}
@@ -210,7 +210,7 @@ export async function HomeView({ params, variant = 1 }: LocaleParams & { variant
                 <h2 id="home-recipes" className="type-h2 section-title text-brand">{t('featuredRecipes')}</h2>
                 <p className="section-intro">{t('recipesText')}</p>
               </div>
-              <Link href="/recettes" className="inline-flex min-h-11 items-center font-semibold text-brand transition-colors duration-150 ease-[ease] hover:text-gold-700 active:text-gold-700">{t('seeAll')}</Link>
+              <Link href="/recettes" className="inline-flex min-h-11 items-center font-semibold text-brand transition-colors duration-150 ease-[ease] hover:text-gold-700 active:text-gold-700">{t('seeAllRecipes')}</Link>
             </div>
             <CardGrid>
               {recipes.map((r) => <RecipeCard key={r.id} recipe={r} />)}

@@ -49,6 +49,8 @@
     "featuredRecipes": "Idées recettes",
     "recipesText": "Des plats simples avec les produits LaBaya.",
     "seeAll": "Tout voir",
+    "seeAllProducts": "Tous les produits",
+    "seeAllRecipes": "Toutes les recettes",
     "ctaProducts": "Voir les produits",
     "ctaPro": "Espace professionnel",
     "heroCta": "Découvrir nos produits",
@@ -79,7 +81,7 @@
       "back": "Visuel précédent",
       "next": "Visuel suivant",
       "open": "Voir le sachet",
-      "close": "Fermer",
+      "close": "Fermer la fiche produit",
       "error": "Le visuel est indisponible.",
       "titles": {
         "legumes": "Bol de légumes",
@@ -255,7 +257,7 @@
     "submit": "Envoyer",
     "sending": "Envoi…",
     "successTitle": "Message envoyé",
-    "successText": "Merci, nous revenons vers vous rapidement. Un email de confirmation vient de vous être adressé.",
+    "successText": "Merci, nous revenons vers vous rapidement. Un e-mail de confirmation vient de vous être adressé.",
     "another": "Envoyer un autre message",
     "optional": "facultatif",
     "errRequired": "Ce champ est obligatoire.",
@@ -280,7 +282,7 @@
     "required": "obligatoire",
     "submit": "Envoyer la demande",
     "submitting": "Envoi en cours…",
-    "success": "Merci ! Votre demande a bien été envoyée. Un email de confirmation vient de vous être adressé.",
+    "success": "Merci ! Votre demande a bien été envoyée. Un e-mail de confirmation vient de vous être adressé.",
     "activity": {
       "foodservice": "Restauration / traiteur",
       "retail": "Grande distribution / supermarché",
@@ -325,14 +327,14 @@
     "retry": "Réessayer"
   },
   "ranges": {
-    "eyebrow": "Nos trois marques distribuées",
+    "eyebrow": "Nos marques distribuées",
     "title": "Quatre gammes, un même niveau d’exigence.",
     "intro": "Chaque marque couvre un usage précis en cuisine, du légume prêt à mijoter aux fruits surgelés et pommes de terre calibrées.",
     "seeRange": "Voir la gamme",
     "seeProduct": "Voir le produit",
-    "close": "Fermer",
+    "close": "Fermer la gamme",
     "crown": {
-      "title": "Potatos",
+      "title": "Pommes de terre",
       "text": "Potato Wedges et frites classiques",
       "aria": "Voir la gamme The Crown",
       "items": "Potato Wedges|Frites classiques"
