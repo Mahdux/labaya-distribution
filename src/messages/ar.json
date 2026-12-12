@@ -64,7 +64,9 @@
     "nilePlay": "استئناف التمرير",
     "nileRoledescription": "عرض دوّار",
     "nilePrev": "المنتج السابق",
-    "nileNext": "المنتج التالي"
+    "nileNext": "المنتج التالي",
+    "heroPause": "إيقاف الحركة مؤقتًا",
+    "heroPlay": "استئناف الحركة"
   },
   "homeClosing": {
     "catalogLink": "تصفّح الكتالوج",

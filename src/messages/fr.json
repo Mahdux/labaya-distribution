@@ -64,7 +64,9 @@
     "nilePlay": "Relancer le défilement",
     "nileRoledescription": "carrousel",
     "nilePrev": "Produit précédent",
-    "nileNext": "Produit suivant"
+    "nileNext": "Produit suivant",
+    "heroPause": "Mettre l’animation en pause",
+    "heroPlay": "Reprendre l’animation"
   },
   "homeClosing": {
     "catalogLink": "Voir le catalogue",
