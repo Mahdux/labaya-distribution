@@ -23,7 +23,7 @@
   },
   "home": {
     "title": "<l>Fruits et légumes</l> <l><accent>surgelés</accent> en</l> <l>Tunisie.</l>",
-    "intro": "Pour votre cuisine à la maison ou votre établissement,\nLaBaya Distribution livre des produits de qualité constante,\nen toute saison.",
+    "intro": "À la maison comme en cuisine professionnelle, LaBaya Distribution vous garantit des produits d’une qualité constante, toute l’année.",
     "journeyLabel": "Le trajet d'un produit LaBaya",
     "step1Title": "Récolte",
     "step1Text": "Fruits et légumes récoltés en saison.",
@@ -68,8 +68,7 @@
     "nilePrev": "Produit précédent",
     "nileNext": "Produit suivant",
     "heroPause": "Mettre l’animation en pause",
-    "heroPlay": "Reprendre l’animation",
-    "intro2": "À la maison comme en cuisine professionnelle, LaBaya Distribution vous garantit des produits d’une qualité constante, toute l’année."
+    "heroPlay": "Reprendre l’animation"
   },
   "homeClosing": {
     "catalogLink": "Voir le catalogue",
