@@ -62,9 +62,16 @@
 .scene[data-portrait] .orbits {
   top: 52%;
 }
+/*
+ * Ancrage explicite au centre (left/top 0 puis translate −50 %) : sans lui, en arabe (dir="rtl") le
+ * navigateur accroche ces cercles au bord droit de leur point d'origine et ils se décalent d'un diamètre.
+ * Coordonnées physiques : les images ne sont pas retournées en arabe, les cercles non plus.
+ */
 .halo,
 .ring {
   position: absolute;
+  left: 0;
+  top: 0;
   translate: -50% -50%;
   aspect-ratio: 1;
   border-radius: 50%;
