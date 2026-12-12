@@ -261,4 +261,45 @@ export const scenes: Scene[] = [
       },
     ],
   },
+  {
+    id: 'restaurateur',
+    title: {
+      fr: 'Le restaurateur',
+      ar: 'صاحب المطعم',
+    },
+    main: {
+      src: '/images/hero/labaya-scenes/restaurateur-vert.webp',
+      width: 1254,
+      height: 1254,
+    },
+    duration: 7000,
+    products: [
+      {
+        slot: 'nw',
+        brand: 'Hot & Crispy',
+        label: {
+          fr: 'Frites',
+          ar: 'بطاطس مقلية',
+        },
+        image: {
+          src: '/images/hero/labaya-scenes/hot-crispy-pommes-frites-450g.webp',
+          width: 1254,
+          height: 1254,
+        },
+      },
+      {
+        slot: 'ne',
+        brand: 'Crown',
+        label: {
+          fr: 'Wedges',
+          ar: 'بطاطس ودجز',
+        },
+        image: {
+          src: '/images/hero/labaya-scenes/crown-pommes-frites-wedges.webp',
+          width: 1254,
+          height: 1254,
+        },
+      },
+    ],
+  },
 ]

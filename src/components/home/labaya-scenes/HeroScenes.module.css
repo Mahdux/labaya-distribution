@@ -175,6 +175,11 @@
   width: auto;
   height: 97.4%;
 }
+/* Le restaurateur : portrait fixe, ancré en bas, centré, 97,8 % du plan de travail. */
+.scene[data-scene='restaurateur'] .subject {
+  left: 50%;
+  height: 97.8%;
+}
 .scene[data-scene='chef'] .subject {
   left: 53%;
   height: 98.2%;

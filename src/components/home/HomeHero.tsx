@@ -9,7 +9,7 @@ import s from './HomeHero.module.css'
 
 /** Accueil 2 : les deux bols seulement ; Accueil 3 : cuisine de Mamie et chef. */
 const BOWL_SCENES: ('legumes' | 'fruits' | 'frites')[] = ['legumes', 'fruits', 'frites']
-const KITCHEN_SCENES: ('mamie' | 'chef')[] = ['mamie', 'chef']
+const KITCHEN_SCENES: ('mamie' | 'chef' | 'restaurateur')[] = ['mamie', 'chef', 'restaurateur']
 
 type HomeHeroProps = {
   /** Proposition d'accueil (1 : actuelle, 2 : les bols, 3 : cuisines). */

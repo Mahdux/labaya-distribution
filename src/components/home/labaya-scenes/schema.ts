@@ -9,7 +9,7 @@ export type Product = {
   brand?: string
 }
 export type Scene = {
-  id: 'legumes' | 'fruits' | 'frites' | 'mamie' | 'chef'
+  id: 'legumes' | 'fruits' | 'frites' | 'mamie' | 'chef' | 'restaurateur'
   title: Label
   main: Picture
   duration: number

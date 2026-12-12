@@ -187,7 +187,7 @@ export function HeroScenes({ labels, only }: Props) {
       }}
     >
       {scenes.map((scene, i) => {
-        const portrait = scene.id === 'mamie' || scene.id === 'chef'
+        const portrait = scene.id === 'mamie' || scene.id === 'chef' || scene.id === 'restaurateur'
         return (
           <div
             key={scene.id}
