@@ -70,14 +70,37 @@
     "nileNext": "Produit suivant",
     "heroPause": "Mettre l’animation en pause",
     "heroPlay": "Reprendre l’animation",
-    "sceneCarousel": "Nos produits en cuisine",
-    "sceneCarouselRole": "carrousel",
-    "sceneSlideRole": "visuel",
-    "sceneBack": "Visuel précédent",
-    "sceneNext": "Visuel suivant",
-    "sceneOpen": "Voir le sachet",
-    "sceneClose": "Fermer",
-    "sceneError": "Le visuel est indisponible."
+    "scenes": {
+      "carousel": "Nos produits en cuisine",
+      "carouselRole": "carrousel",
+      "slideRole": "visuel",
+      "back": "Visuel précédent",
+      "next": "Visuel suivant",
+      "open": "Voir le sachet",
+      "close": "Fermer",
+      "error": "Le visuel est indisponible.",
+      "titles": {
+        "legumes": "Bol de légumes",
+        "fruits": "Bol de fruits",
+        "frites": "Frites et wedges",
+        "mamie": "La cuisine de Mamie",
+        "chef": "Le chef",
+        "restaurateur": "Le restaurateur"
+      },
+      "products": {
+        "mais": "Maïs doux",
+        "brocoli": "Brocoli",
+        "carottes": "Carottes",
+        "petitsPois": "Petits pois",
+        "fraise": "Fraise",
+        "myrtille": "Myrtille",
+        "mure": "Mûre",
+        "framboise": "Framboise",
+        "mangue": "Mangue",
+        "frites": "Frites",
+        "wedges": "Wedges"
+      }
+    }
   },
   "homeClosing": {
     "catalogLink": "Voir le catalogue",
@@ -285,7 +308,8 @@
     "contact": "Contact",
     "madeWith": "Conçu avec",
     "love": "amour",
-    "by": "par"
+    "by": "par",
+    "contactCta": "Écrivez-nous"
   },
   "notFound": {
     "title": "Page introuvable",

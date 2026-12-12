@@ -70,10 +70,13 @@ export async function Footer({ locale }: { locale: Locale }) {
     .filter((entry): entry is [(typeof entry)[0], string] => typeof entry[1] === 'string' && entry[1].length > 0)
   const whatsapp = s.whatsapp
   const names: Record<string, string> = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', linkedin: 'LinkedIn' }
+  const hasContact = Boolean(settings.address || settings.phone || settings.email || whatsapp)
+  /* Colonnes vides masquées : sans réseaux, la grille passe à 3 colonnes. */
+  const columns = social.length > 0 ? 'lg:grid-cols-[1.4fr_1fr_1fr_1.4fr]' : 'lg:grid-cols-[1.4fr_1fr_1.4fr]'
 
   return (
     <footer className="mt-(--section-space) border-t border-white/10 bg-brand text-white">
-      <Container className="grid gap-10 py-(--section-space) sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.4fr] lg:gap-8">
+      <Container className={`grid gap-10 py-(--section-space) sm:grid-cols-2 lg:gap-8 ${columns}`}>
         <div>
           <Logo variant="white" className="h-16" />
           {settings.tagline ? <p className="mt-4 max-w-xs text-white/80">{settings.tagline}</p> : null}
@@ -107,13 +110,16 @@ export async function Footer({ locale }: { locale: Locale }) {
               ))}
             </ul>
           </div>
-        ) : (
-          <div aria-hidden="true" className="hidden lg:block" />
-        )}
+        ) : null}
 
         <div>
           <h2 className={HEADING}>{t('contact')}</h2>
-          <address className="not-italic text-white/90">
+          {hasContact ? null : (
+            <Link href="/contact" className={LINK}>
+              {t('contactCta')}
+            </Link>
+          )}
+          <address className="not-italic text-white/90" hidden={!hasContact}>
             <ul>
               {settings.address ? (
                 <li className="flex gap-3 py-2.5">

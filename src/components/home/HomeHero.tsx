@@ -5,7 +5,6 @@ import { Link } from '@/i18n/navigation'
 
 import { HeroBowls } from './HeroBowls'
 import { HeroScenes } from './labaya-scenes/HeroScenes'
-import type { SceneLabels } from './labaya-scenes/HeroScenes'
 import s from './HomeHero.module.css'
 
 /** Accueil 2 : les deux bols seulement ; Accueil 3 : cuisine de Mamie et chef. */
@@ -20,11 +19,9 @@ type HomeHeroProps = {
   cta: string
   /** Libellés du bouton pause / reprise du visuel (FR ou AR). */
   motion: { pause: string; play: string }
-  /** Textes du carrousel (Accueil 2 et 3), depuis fr.json / ar.json. */
-  scenes: Omit<SceneLabels, 'pause' | 'play'>
 }
 
-export function HomeHero({ variant = 1, title, intro, cta, motion, scenes }: HomeHeroProps) {
+export function HomeHero({ variant = 1, title, intro, cta, motion }: HomeHeroProps) {
   return (
     <section className={`${s.hero} bg-brand text-white`} aria-labelledby="home-title" data-variant={variant}>
       <Container>
@@ -45,7 +42,7 @@ export function HomeHero({ variant = 1, title, intro, cta, motion, scenes }: Hom
           {variant === 1 ? (
             <HeroBowls labels={motion} />
           ) : (
-            <HeroScenes labels={{ ...motion, ...scenes }} only={variant === 2 ? BOWL_SCENES : KITCHEN_SCENES} />
+            <HeroScenes labels={motion} only={variant === 2 ? BOWL_SCENES : KITCHEN_SCENES} />
           )}
         </div>
       </Container>

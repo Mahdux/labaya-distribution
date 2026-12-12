@@ -123,7 +123,7 @@ export async function HomeView({ params, variant = 1 }: LocaleParams & { variant
 
   return (
     <div className="home-page">
-      <HomeHero variant={variant} title={t.rich('title', { accent: (chunks) => <span className={heroStyles.accent}>{chunks}</span>, l: (chunks) => <span className={heroStyles.line}>{chunks}</span> })} intro={t('intro')} cta={t('heroCta')} motion={{ pause: t('heroPause'), play: t('heroPlay') }} scenes={{ carousel: t('sceneCarousel'), carouselRole: t('sceneCarouselRole'), slideRole: t('sceneSlideRole'), back: t('sceneBack'), next: t('sceneNext'), open: t('sceneOpen'), close: t('sceneClose'), error: t('sceneError') }} />
+      <HomeHero variant={variant} title={t.rich('title', { accent: (chunks) => <span className={heroStyles.accent}>{chunks}</span>, l: (chunks) => <span className={heroStyles.line}>{chunks}</span> })} intro={t('intro')} cta={t('heroCta')} motion={{ pause: t('heroPause'), play: t('heroPlay') }} />
 
       <WhyLabaya content={editable.why} />
 

@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 
@@ -10,19 +10,8 @@ import { scenes as allScenes } from './scenes'
 import type { Language, Product, Scene } from './schema'
 
 /** `only` : restreint la liste des scènes (ex. les deux bols pour l'Accueil 2). */
-export type SceneLabels = {
-  pause: string
-  play: string
-  carousel: string
-  carouselRole: string
-  slideRole: string
-  back: string
-  next: string
-  open: string
-  close: string
-  error: string
-}
-type Props = { labels: SceneLabels; only?: Scene['id'][] }
+/** Textes : src/messages/{fr,ar}.json, clés home.scenes.* (pause / lecture fournis par le hero). */
+type Props = { labels: { pause: string; play: string }; only?: Scene['id'][] }
 type Variables = CSSProperties & { [name: `--${string}`]: string | number }
 
 function Orbits({ portrait }: { portrait: boolean }) {
@@ -80,7 +69,7 @@ export function HeroScenes({ labels, only }: Props) {
     [filter],
   )
   const language: Language = useLocale().startsWith('ar') ? 'ar' : 'fr'
-  const text = labels
+  const t = useTranslations('home.scenes')
   const titleId = useId()
   const root = useRef<HTMLDivElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -136,14 +125,14 @@ export function HeroScenes({ labels, only }: Props) {
         if (byUser) {
           setManual(true)
           setHovered(false)
-          setAnnouncement(scene.title[language])
+          setAnnouncement(t(`titles.${scene.id}`))
         }
         setIndex(n)
         return
       }
-      if (byUser) setAnnouncement(text.error)
+      if (byUser) setAnnouncement(t('error'))
     },
-    [count, failed, index, language, scenes, text.error],
+    [count, failed, index, scenes, t],
   )
 
   useEffect(() => {
@@ -167,8 +156,8 @@ export function HeroScenes({ labels, only }: Props) {
       data-single={count === 1 ? '' : undefined}
       dir={language === 'ar' ? 'rtl' : 'ltr'}
       role="group"
-      aria-label={text.carousel}
-      aria-roledescription={text.carouselRole}
+      aria-label={t('carousel')}
+      aria-roledescription={t('carouselRole')}
       data-paused={paused ? '' : undefined}
       data-manual={manual ? '' : undefined}
       onKeyDown={(event) => {
@@ -187,14 +176,14 @@ export function HeroScenes({ labels, only }: Props) {
           <div
             key={scene.id}
             data-scene={scene.id}
-            aria-roledescription={text.slideRole}
+            aria-roledescription={t('slideRole')}
             className={s.scene}
             data-portrait={portrait ? '' : undefined}
             data-active={index === i ? '' : undefined}
             aria-hidden={index !== i}
             inert={index !== i}
             role="group"
-            aria-label={scene.title[language]}
+            aria-label={t(`titles.${scene.id}`)}
           >
             <Orbits portrait={portrait} />
             {!failed.includes(scene.main.src) && (
@@ -238,10 +227,10 @@ export function HeroScenes({ labels, only }: Props) {
                     draggable={false}
                     onError={() => unavailable(product.image.src)}
                   />
-                  <span className={s.sr}>{text.open} </span>
+                  <span className={s.sr}>{t('open')} </span>
                   <span>
                     <b dir="ltr">{(product.brand ?? 'The Nile').toUpperCase()}</b>{' '}
-                    {product.label[language]}
+                    {t(`products.${product.name}`)}
                   </span>
                 </button>
               ),
@@ -251,7 +240,7 @@ export function HeroScenes({ labels, only }: Props) {
       })}
       <div className={s.controls}>
         {count > 1 && (
-          <button type="button" data-back="" aria-label={text.back} onClick={() => move(-1)}>
+          <button type="button" data-back="" aria-label={t('back')} onClick={() => move(-1)}>
             <Arrow forward={false} />
           </button>
         )}
@@ -269,7 +258,7 @@ export function HeroScenes({ labels, only }: Props) {
           </svg>
         </button>
         {count > 1 && (
-          <button type="button" data-next="" aria-label={text.next} onClick={() => move(1)}>
+          <button type="button" data-next="" aria-label={t('next')} onClick={() => move(1)}>
             <Arrow forward />
           </button>
         )}
@@ -292,12 +281,12 @@ export function HeroScenes({ labels, only }: Props) {
       >
         {selected && (
           <div className={s.detail}>
-            <button type="button" aria-label={text.close} onClick={() => dialog.current?.close()}>
+            <button type="button" aria-label={t('close')} onClick={() => dialog.current?.close()}>
               ×
             </button>
             <Image {...selected.image} alt="" unoptimized loading="eager" />
             <small dir="ltr">{(selected.brand ?? 'The Nile').toUpperCase()}</small>
-            <h2 id={titleId}>{selected.label[language]}</h2>
+            <h2 id={titleId}>{t(`products.${selected.name}`)}</h2>
           </div>
         )}
       </dialog>

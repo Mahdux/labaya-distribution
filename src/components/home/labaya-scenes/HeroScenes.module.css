@@ -143,9 +143,10 @@
   display: block;
 }
 .scene:not([data-portrait]) .subject {
-  animation: lift 3.5s ease-in-out infinite alternate;
+  /* Deux allers-retours puis le bol se pose (pas d'oscillation lente sans fin). */
+  animation: lift 3.5s ease-in-out 4 alternate both;
 }
-/* Flottement continu : vitesse maximale au centre, ralenti seulement en haut et en bas. */
+/* Flottement : vitesse maximale au centre, ralenti seulement en haut et en bas. */
 @keyframes lift {
   from {
     transform: translateY(-0.42cqw);

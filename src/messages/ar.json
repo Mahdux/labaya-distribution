@@ -70,14 +70,37 @@
     "nileNext": "المنتج التالي",
     "heroPause": "إيقاف الحركة مؤقتًا",
     "heroPlay": "استئناف الحركة",
-    "sceneCarousel": "منتجاتنا في المطبخ",
-    "sceneCarouselRole": "عرض متتابع",
-    "sceneSlideRole": "صورة",
-    "sceneBack": "الصورة السابقة",
-    "sceneNext": "الصورة التالية",
-    "sceneOpen": "عرض العبوة",
-    "sceneClose": "إغلاق",
-    "sceneError": "الصورة غير متاحة."
+    "scenes": {
+      "carousel": "منتجاتنا في المطبخ",
+      "carouselRole": "عرض متتابع",
+      "slideRole": "صورة",
+      "back": "الصورة السابقة",
+      "next": "الصورة التالية",
+      "open": "عرض العبوة",
+      "close": "إغلاق",
+      "error": "الصورة غير متاحة.",
+      "titles": {
+        "legumes": "طبق الخضروات",
+        "fruits": "طبق الفواكه",
+        "frites": "بطاطس مقلية وودجز",
+        "mamie": "مطبخ جدّتي",
+        "chef": "مطبخ الشيف",
+        "restaurateur": "صاحب المطعم"
+      },
+      "products": {
+        "mais": "ذرة حلوة",
+        "brocoli": "بروكلي",
+        "carottes": "جزر",
+        "petitsPois": "بازلاء",
+        "fraise": "فراولة",
+        "myrtille": "توت أزرق",
+        "mure": "توت أسود",
+        "framboise": "توت أحمر",
+        "mangue": "مانجو",
+        "frites": "بطاطس مقلية",
+        "wedges": "بطاطس ودجز"
+      }
+    }
   },
   "homeClosing": {
     "catalogLink": "تصفّح الكتالوج",
@@ -285,7 +308,8 @@
     "contact": "اتصل بنا",
     "madeWith": "صُمّم بـ",
     "love": "حب",
-    "by": "من طرف"
+    "by": "من طرف",
+    "contactCta": "راسلونا"
   },
   "notFound": {
     "title": "الصفحة غير موجودة",

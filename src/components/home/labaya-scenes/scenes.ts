@@ -1,13 +1,10 @@
 import type { Scene } from './schema'
 
+// Textes (titres, noms de produits) : src/messages/fr.json et ar.json, clés home.scenes.*
 // Durées en millisecondes, fondu compris. L’ordre du tableau détermine la lecture.
 export const scenes: Scene[] = [
   {
     id: 'legumes',
-    title: {
-      fr: 'Bol de légumes',
-      ar: 'طبق الخضروات',
-    },
     main: {
       src: '/images/hero/labaya-scenes/bol-legumes.webp',
       width: 1774,
@@ -17,10 +14,7 @@ export const scenes: Scene[] = [
     products: [
       {
         slot: 'nw',
-        label: {
-          fr: 'Maïs doux',
-          ar: 'ذرة حلوة',
-        },
+        name: 'mais',
         image: {
           src: '/images/hero/labaya-scenes/mais.webp',
           width: 530,
@@ -29,10 +23,7 @@ export const scenes: Scene[] = [
       },
       {
         slot: 'ne',
-        label: {
-          fr: 'Brocoli',
-          ar: 'بروكلي',
-        },
+        name: 'brocoli',
         image: {
           src: '/images/hero/labaya-scenes/brocoli.webp',
           width: 530,
@@ -41,10 +32,7 @@ export const scenes: Scene[] = [
       },
       {
         slot: 'sw',
-        label: {
-          fr: 'Carottes',
-          ar: 'جزر',
-        },
+        name: 'carottes',
         image: {
           src: '/images/hero/labaya-scenes/carottes.webp',
           width: 530,
@@ -53,10 +41,7 @@ export const scenes: Scene[] = [
       },
       {
         slot: 'se',
-        label: {
-          fr: 'Petits pois',
-          ar: 'بازلاء',
-        },
+        name: 'petitsPois',
         image: {
           src: '/images/hero/labaya-scenes/petits-pois.webp',
           width: 530,
@@ -67,10 +52,6 @@ export const scenes: Scene[] = [
   },
   {
     id: 'fruits',
-    title: {
-      fr: 'Bol de fruits',
-      ar: 'طبق الفواكه',
-    },
     main: {
       src: '/images/hero/labaya-scenes/bol-fruits.webp',
       width: 961,
@@ -80,10 +61,7 @@ export const scenes: Scene[] = [
     products: [
       {
         slot: 'nw',
-        label: {
-          fr: 'Fraise',
-          ar: 'فراولة',
-        },
+        name: 'fraise',
         image: {
           src: '/images/hero/labaya-scenes/fraise.webp',
           width: 530,
@@ -92,10 +70,7 @@ export const scenes: Scene[] = [
       },
       {
         slot: 'ne',
-        label: {
-          fr: 'Myrtille',
-          ar: 'توت أزرق',
-        },
+        name: 'myrtille',
         image: {
           src: '/images/hero/labaya-scenes/myrtille.webp',
           width: 530,
@@ -104,10 +79,7 @@ export const scenes: Scene[] = [
       },
       {
         slot: 'sw',
-        label: {
-          fr: 'Mûre',
-          ar: 'توت أسود',
-        },
+        name: 'mure',
         image: {
           src: '/images/hero/labaya-scenes/mure.webp',
           width: 530,
@@ -116,10 +88,7 @@ export const scenes: Scene[] = [
       },
       {
         slot: 'south',
-        label: {
-          fr: 'Framboise',
-          ar: 'توت أحمر',
-        },
+        name: 'framboise',
         image: {
           src: '/images/hero/labaya-scenes/framboise.webp',
           width: 530,
@@ -128,10 +97,7 @@ export const scenes: Scene[] = [
       },
       {
         slot: 'se',
-        label: {
-          fr: 'Mangue',
-          ar: 'مانجو',
-        },
+        name: 'mangue',
         image: {
           src: '/images/hero/labaya-scenes/mangue.webp',
           width: 530,
@@ -142,10 +108,6 @@ export const scenes: Scene[] = [
   },
   {
     id: 'frites',
-    title: {
-      fr: 'Frites et wedges',
-      ar: 'بطاطس مقلية وودجز',
-    },
     main: {
       src: '/images/hero/labaya-scenes/bol-frites-wedges.webp',
       width: 1402,
@@ -157,10 +119,7 @@ export const scenes: Scene[] = [
         // En haut à gauche, du côté des frites fines.
         slot: 'nw',
         brand: 'Hot & Crispy',
-        label: {
-          fr: 'Frites',
-          ar: 'بطاطس مقلية',
-        },
+        name: 'frites',
         image: {
           src: '/images/hero/labaya-scenes/hot-crispy-pommes-frites-450g.webp',
           width: 880,
@@ -171,10 +130,7 @@ export const scenes: Scene[] = [
         // En bas à droite, du côté des quartiers.
         slot: 'se',
         brand: 'Crown',
-        label: {
-          fr: 'Wedges',
-          ar: 'بطاطس ودجز',
-        },
+        name: 'wedges',
         image: {
           src: '/images/hero/labaya-scenes/crown-pommes-frites-wedges.webp',
           width: 988,
@@ -185,10 +141,6 @@ export const scenes: Scene[] = [
   },
   {
     id: 'mamie',
-    title: {
-      fr: 'La cuisine de Mamie',
-      ar: 'مطبخ جدّتي',
-    },
     main: {
       src: '/images/hero/labaya-scenes/mamie.webp',
       width: 1289,
@@ -198,10 +150,7 @@ export const scenes: Scene[] = [
     products: [
       {
         slot: 'nw',
-        label: {
-          fr: 'Carottes',
-          ar: 'جزر',
-        },
+        name: 'carottes',
         image: {
           src: '/images/hero/labaya-scenes/carottes.webp',
           width: 530,
@@ -210,10 +159,7 @@ export const scenes: Scene[] = [
       },
       {
         slot: 'ne',
-        label: {
-          fr: 'Petits pois',
-          ar: 'بازلاء',
-        },
+        name: 'petitsPois',
         image: {
           src: '/images/hero/labaya-scenes/petits-pois.webp',
           width: 530,
@@ -224,10 +170,6 @@ export const scenes: Scene[] = [
   },
   {
     id: 'chef',
-    title: {
-      fr: 'Le chef',
-      ar: 'مطبخ الشيف',
-    },
     main: {
       src: '/images/hero/labaya-scenes/chef.webp',
       width: 1266,
@@ -237,10 +179,7 @@ export const scenes: Scene[] = [
     products: [
       {
         slot: 'nw',
-        label: {
-          fr: 'Maïs doux',
-          ar: 'ذرة حلوة',
-        },
+        name: 'mais',
         image: {
           src: '/images/hero/labaya-scenes/mais.webp',
           width: 530,
@@ -249,10 +188,7 @@ export const scenes: Scene[] = [
       },
       {
         slot: 'ne',
-        label: {
-          fr: 'Brocoli',
-          ar: 'بروكلي',
-        },
+        name: 'brocoli',
         image: {
           src: '/images/hero/labaya-scenes/brocoli.webp',
           width: 530,
@@ -263,10 +199,6 @@ export const scenes: Scene[] = [
   },
   {
     id: 'restaurateur',
-    title: {
-      fr: 'Le restaurateur',
-      ar: 'صاحب المطعم',
-    },
     main: {
       src: '/images/hero/labaya-scenes/restaurateur-vert.webp',
       width: 1254,
@@ -277,10 +209,7 @@ export const scenes: Scene[] = [
       {
         slot: 'nw',
         brand: 'Hot & Crispy',
-        label: {
-          fr: 'Frites',
-          ar: 'بطاطس مقلية',
-        },
+        name: 'frites',
         image: {
           src: '/images/hero/labaya-scenes/hot-crispy-pommes-frites-450g.webp',
           width: 880,
@@ -290,10 +219,7 @@ export const scenes: Scene[] = [
       {
         slot: 'ne',
         brand: 'Crown',
-        label: {
-          fr: 'Wedges',
-          ar: 'بطاطس ودجز',
-        },
+        name: 'wedges',
         image: {
           src: '/images/hero/labaya-scenes/crown-pommes-frites-wedges.webp',
           width: 988,
