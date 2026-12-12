@@ -9,7 +9,7 @@
     "products": "Produits",
     "recipes": "Recettes",
     "pro": "Professionnels",
-    "about": "À propos",
+    "about": "La société",
     "contact": "Contact",
     "menu": "Menu",
     "switchLocale": "العربية",
@@ -20,10 +20,12 @@
     "proSpace": "Espace pro",
     "home1": "Accueil 1",
     "home2": "Accueil 2",
-    "home3": "Accueil 3"
+    "home3": "Accueil 3",
+    "allProducts": "Tous les produits",
+    "followUs": "Suivez-nous"
   },
   "home": {
-    "title": "<l>Fruits et légumes</l> <l><accent>surgelés</accent> en</l> <l>Tunisie.</l>",
+    "title": "<l>Fruits et légumes</l> <l><accent>surgelés</accent> en Tunisie.</l>",
     "intro": "À la maison comme en cuisine professionnelle, LaBaya Distribution vous garantit des produits d’une qualité constante, toute l’année.",
     "journeyLabel": "Le trajet d'un produit LaBaya",
     "step1Title": "Récolte",

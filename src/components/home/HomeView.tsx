@@ -14,7 +14,8 @@ import { WhyLabaya } from '@/components/home/WhyLabaya'
 import { Container } from '@/components/ui/Container'
 import { Link } from '@/i18n/navigation'
 import { resolveLocale, type LocaleParams } from '@/i18n/server'
-import { getHomePage, getHomeEditable, getProducts, getRecipes } from '@/lib/data'
+import { socialLinks } from '@/components/layout/social'
+import { getHomePage, getHomeEditable, getProducts, getRecipes, getSiteSettings } from '@/lib/data'
 import { asMedia, mediaUrl } from '@/lib/media'
 
 // Section « trajet » (Récolte → Surgélation → Votre cuisine) masquée à la demande du client ; passer à true pour la réafficher.
@@ -54,12 +55,16 @@ const SAMPLE_PARTNERS: Partner[] = [
 /** Accueil complet ; `variant` choisit la proposition de hero (1 : actuel, 2 et 3 : propositions pour le client). */
 export async function HomeView({ params, variant = 1 }: LocaleParams & { variant?: 1 | 2 | 3 }) {
   const locale = await resolveLocale(params)
-  const [t, products, recipes, home, editable] = await Promise.all([
+  const [t, tNav, tFooter, products, recipes, home, editable, settings] = await Promise.all([
     getTranslations('home'),
+    getTranslations('nav'),
+    getTranslations('footer'),
     optionalItems('produits en vedette', getProducts(locale, { featured: true, limit: 6 })),
     optionalItems('recettes en vedette', getRecipes(locale, { featured: true, limit: 3 })),
     getHomePage(locale),
     getHomeEditable(locale),
+    // Réseaux sociaux du hero (accueil 3) : facultatifs, le hero s'affiche sans eux en cas d'erreur.
+    variant === 3 ? getSiteSettings(locale).catch(() => null) : null,
   ])
 
   // Logos « Ils nous font confiance » (back-office › Page d'accueil › Partenaires), sinon logos d'exemple.
@@ -123,7 +128,7 @@ export async function HomeView({ params, variant = 1 }: LocaleParams & { variant
 
   return (
     <div className="home-page">
-      <HomeHero variant={variant} title={t.rich('title', { accent: (chunks) => <span className={heroStyles.accent}>{chunks}</span>, l: (chunks) => <span className={heroStyles.line}>{chunks}</span> })} intro={t('intro')} cta={t('heroCta')} motion={{ pause: t('heroPause'), play: t('heroPlay') }} />
+      <HomeHero variant={variant} title={t.rich('title', { accent: (chunks) => <span className={heroStyles.accent}>{chunks}</span>, l: (chunks) => <span className={heroStyles.line}>{chunks}</span> })} intro={t('intro')} cta={t('heroCta')} motion={{ pause: t('heroPause'), play: t('heroPlay') }} social={{ links: socialLinks(settings?.social, ['instagram', 'facebook', 'tiktok']), label: tNav('followUs'), newTab: tFooter('newTab') }} />
 
       <WhyLabaya content={editable.why} />
 

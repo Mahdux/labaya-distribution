@@ -9,7 +9,7 @@
     "products": "المنتجات",
     "recipes": "الوصفات",
     "pro": "المهنيون",
-    "about": "من نحن",
+    "about": "الشركة",
     "contact": "اتصل بنا",
     "menu": "القائمة",
     "switchLocale": "Français",
@@ -20,7 +20,9 @@
     "proSpace": "فضاء المهنيين",
     "home1": "الرئيسية 1",
     "home2": "الرئيسية 2",
-    "home3": "الرئيسية 3"
+    "home3": "الرئيسية 3",
+    "allProducts": "جميع المنتجات",
+    "followUs": "تابعونا"
   },
   "home": {
     "title": "<l>فواكه وخضروات</l> <l><accent>مجمدة</accent> في تونس.</l>",
