@@ -192,6 +192,13 @@
   left: 53%;
   height: 98.2%;
 }
+/* Photos principales réduites de 10 % (demande client) : les bols autour de leur centre, les portraits posés en bas. */
+.subject {
+  scale: 0.9;
+}
+.scene[data-portrait] .subject {
+  transform-origin: 50% 100%;
+}
 .root .chip {
   position: absolute;
   /* Largeur de base, élargie si une marque longue (« HOT & CRISPY ») le demande. */
