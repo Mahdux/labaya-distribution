@@ -35,7 +35,7 @@ const QUOTE_HREF = '/espace-pro/devis'
 
 /* Lien de la barre verte : blanc atténué, doré sur la page courante. */
 const BAR_LINK =
-  'flex min-h-11 items-center whitespace-nowrap rounded-md px-2 text-[15px] font-medium text-white/85 transition-[color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:text-white active:scale-[0.97] motion-reduce:active:scale-100 xl:px-3 decoration-gold decoration-2 underline-offset-[6px] aria-[current=page]:text-gold aria-[current=page]:underline aria-[current=page]:hover:text-gold-300'
+  'flex min-h-11 items-center whitespace-nowrap rounded-md px-2 text-[15px] font-medium text-white/85 transition-[color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:text-white active:scale-[0.96] motion-reduce:active:scale-100 xl:px-3 decoration-gold decoration-2 underline-offset-[6px] aria-[current=page]:text-gold aria-[current=page]:underline aria-[current=page]:hover:text-gold-300'
 
 /* Lignes du menu mobile (fond crème) : page courante en gras, teintée et cerclée d'or foncé. */
 const MOBILE_CURRENT =
@@ -58,7 +58,7 @@ function BarDropdown({ id, label, items }: { id: string; label: string; items: {
   return (
     <details id={id} className="group relative">
       <MenuCloser id={id} />
-      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1 whitespace-nowrap rounded-md px-2 text-[15px] font-medium text-white/85 transition-[color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:text-white group-open:text-white decoration-gold decoration-2 underline-offset-[6px] group-has-[[aria-current=page]]:text-gold! group-has-[[aria-current=page]]:underline active:scale-[0.97] motion-reduce:active:scale-100 xl:px-3 [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1 whitespace-nowrap rounded-md px-2 text-[15px] font-medium text-white/85 transition-[color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:text-white group-open:text-white decoration-gold decoration-2 underline-offset-[6px] group-has-[[aria-current=page]]:text-gold! group-has-[[aria-current=page]]:underline active:scale-[0.96] motion-reduce:active:scale-100 xl:px-3 [&::-webkit-details-marker]:hidden">
         {label}
         <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5 transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-open:rotate-180 motion-reduce:transition-none" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
           <path d="m4 6 4 4 4-4" />

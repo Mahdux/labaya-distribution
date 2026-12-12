@@ -295,7 +295,7 @@
 }
 
 .close:active {
-  scale: 0.97;
+  scale: 0.96;
 }
 
 /* Quatre cartes au-dessus de 1 080 px, deux de 621 à 1 080 px, une jusqu'à 620 px. */

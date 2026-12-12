@@ -292,7 +292,7 @@
   }
 
   .btn:active:not(:disabled) {
-    transform: scale(0.97);
+    transform: scale(0.96);
   }
 
   /* Mouvement réduit : la couleur change toujours, le bouton ne bouge plus. */
@@ -311,7 +311,7 @@
 
     @starting-style {
       opacity: 0;
-      transform: scale(0.95);
+      transform: scale(0.98);
     }
   }
 

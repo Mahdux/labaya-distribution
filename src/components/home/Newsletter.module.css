@@ -73,6 +73,20 @@
   background: var(--color-gold);
   color: var(--color-brand);
   font-weight: 700;
+  transition:
+    background-color 150ms ease,
+    scale 150ms var(--ease-out);
+}
+
+/* Appui : légère réduction, jamais sur le bouton désactivé pendant l'envoi. */
+.button:not(:disabled):active {
+  scale: 0.96;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:not(:disabled):active {
+    scale: none;
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {

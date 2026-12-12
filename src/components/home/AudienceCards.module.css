@@ -181,7 +181,7 @@
 
 /* Appui : réponse immédiate (couleur sans délai) et légère réduction. */
 .button:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
   transition-duration: 0s, 0s, var(--duration-press);
 }
 

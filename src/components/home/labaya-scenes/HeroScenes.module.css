@@ -401,7 +401,7 @@
 }
 .root .controls button:active,
 .root .chip:active {
-  scale: 0.97;
+  scale: 0.96;
 }
 .root[dir='rtl'] .controls button:not([data-motion]) svg {
   transform: scaleX(-1);
