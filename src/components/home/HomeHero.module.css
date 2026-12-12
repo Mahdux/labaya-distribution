@@ -23,9 +23,9 @@
   }
 }
 
-/* Titre du hero : de 44 px en mobile à 80 px en grand écran. Interlettrage resserré selon la taille. */
+/* Titre du hero : 44 px en mobile, 55 px à 1024 px, 78 px à partir de 1440 px. Interlettrage resserré selon la taille. */
 .title {
-  font-size: clamp(2.75rem, 5.6vw, 5rem);
+  font-size: clamp(2.75rem, 5.529vw - 0.101rem, 4.875rem);
   font-weight: 800;
   line-height: 1.04;
   letter-spacing: -0.03em;
