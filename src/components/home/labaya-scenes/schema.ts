@@ -3,7 +3,7 @@ export type Picture = { src: string; width: number; height: number }
 export type Product = {
   image: Picture
   /** Clé de traduction : home.scenes.products.<name> */
-  name: 'mais' | 'brocoli' | 'carottes' | 'petitsPois' | 'fraise' | 'myrtille' | 'mure' | 'framboise' | 'mangue' | 'frites' | 'wedges'
+  name: 'mais' | 'brocoli' | 'carottes' | 'petitsPois' | 'fraise' | 'myrtille' | 'mure' | 'framboise' | 'mangue' | 'frites' | 'wedges' | 'ailHache'
   slot: 'nw' | 'ne' | 'sw' | 'se' | 'south' | 'front' | 'back'
   /** Marque affichée sur la carte, dans le nom accessible et la fenêtre. Par défaut : The Nile. */
   brand?: string

@@ -166,6 +166,15 @@ export const scenes: Scene[] = [
           height: 697,
         },
       },
+      {
+        slot: 'sw',
+        name: 'ailHache',
+        image: {
+          src: '/images/hero/labaya-scenes/ail-hache.webp',
+          width: 530,
+          height: 737,
+        },
+      },
     ],
   },
   {
