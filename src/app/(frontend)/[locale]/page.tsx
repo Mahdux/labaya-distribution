@@ -1,3 +1,4 @@
+import heroStyles from '@/components/home/HomeHero.module.css'
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 
@@ -130,7 +131,7 @@ export default async function HomePage({ params }: LocaleParams) {
 
   return (
     <div className="home-page">
-      <HomeHero title={t('title')} intro={t('intro')} cta={t('heroCta')} motion={{ pause: t('heroPause'), play: t('heroPlay') }} />
+      <HomeHero title={t.rich('title', { accent: (chunks) => <span className={heroStyles.accent}>{chunks}</span> })} intro={t('intro')} cta={t('heroCta')} motion={{ pause: t('heroPause'), play: t('heroPlay') }} />
 
       <WhyLabaya content={editable.why} />
 

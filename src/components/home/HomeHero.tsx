@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 import { Container } from '@/components/ui/Container'
 import { Link } from '@/i18n/navigation'
 
@@ -5,7 +7,7 @@ import { HeroArc } from './HeroArc'
 import s from './HomeHero.module.css'
 
 type HomeHeroProps = {
-  title: string
+  title: ReactNode
   intro: string
   cta: string
   /** Libellés du bouton pause / reprise du visuel (FR ou AR). */

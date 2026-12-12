@@ -29,6 +29,15 @@
   line-height: 1.05;
 }
 
+.accent {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+/* Georgia n'a pas de lettres arabes : en arabe, le mot garde la police du titre. */
+:global(html[lang='ar']) .accent {
+  font-family: inherit;
+}
+
 :global(html[lang='ar']) .title {
   line-height: 1.3;
 }
