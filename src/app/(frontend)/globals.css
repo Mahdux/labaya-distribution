@@ -517,7 +517,10 @@
   /* Barre verte (tablette, bureau) : liens en blanc plein, fond vert opaque. */
   @media (min-width: 48rem) {
     .site-header { background: var(--color-brand) !important; }
-    .site-header .text-white\/85 { color: #fff; }
+    .site-header .text-white\/85:not([aria-current=page], details:has([aria-current=page]) > summary) { color: #fff; }
+    /* Page courante de la barre : reste dorée (et soulignée). */
+    .site-header nav:not(.menu-pop) > ul > li > a[aria-current=page],
+    .site-header nav:not(.menu-pop) > ul > li > details:has([aria-current=page]) > summary { color: var(--color-gold); }
   }
 }
 @media (prefers-reduced-transparency: reduce) {

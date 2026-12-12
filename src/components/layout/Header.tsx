@@ -35,7 +35,7 @@ const QUOTE_HREF = '/espace-pro/devis'
 
 /* Lien de la barre verte : blanc atténué, doré sur la page courante. */
 const BAR_LINK =
-  'flex min-h-11 items-center whitespace-nowrap rounded-md px-2 text-[15px] font-medium text-white/85 transition-colors duration-150 ease-[ease] hover:text-white xl:px-3 aria-[current=page]:text-gold aria-[current=page]:hover:text-gold-300'
+  'flex min-h-11 items-center whitespace-nowrap rounded-md px-2 text-[15px] font-medium text-white/85 transition-[color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:text-white active:scale-[0.97] motion-reduce:active:scale-100 xl:px-3 decoration-gold decoration-2 underline-offset-[6px] aria-[current=page]:text-gold aria-[current=page]:underline aria-[current=page]:hover:text-gold-300'
 
 /** Les contenus du back-office sont facultatifs pour l'en-tête : en cas d'erreur, la barre s'affiche sans eux. */
 async function optional<T>(request: Promise<T>, fallback: T): Promise<T> {
@@ -52,7 +52,7 @@ function BarDropdown({ id, label, items }: { id: string; label: string; items: {
   return (
     <details id={id} className="group relative">
       <MenuCloser id={id} />
-      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1 whitespace-nowrap rounded-md px-2 text-[15px] font-medium text-white/85 transition-[color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:text-white group-open:text-white group-has-[[aria-current=page]]:text-gold active:scale-[0.97] motion-reduce:active:scale-100 xl:px-3 [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1 whitespace-nowrap rounded-md px-2 text-[15px] font-medium text-white/85 transition-[color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:text-white group-open:text-white decoration-gold decoration-2 underline-offset-[6px] group-has-[[aria-current=page]]:text-gold! group-has-[[aria-current=page]]:underline active:scale-[0.97] motion-reduce:active:scale-100 xl:px-3 [&::-webkit-details-marker]:hidden">
         {label}
         <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5 transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-open:rotate-180 motion-reduce:transition-none" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
           <path d="m4 6 4 4 4-4" />
@@ -64,7 +64,7 @@ function BarDropdown({ id, label, items }: { id: string; label: string; items: {
             <NavLink
               href={item.href}
               exact={item.exact}
-              className="flex min-h-11 items-center whitespace-nowrap rounded-md px-3 text-[15px] font-medium text-ink hover:bg-brand/5 active:bg-brand/10 aria-[current=page]:font-bold aria-[current=page]:text-brand"
+              className="flex min-h-11 items-center whitespace-nowrap rounded-md px-3 text-[15px] font-medium text-ink hover:bg-brand/5 active:bg-brand/10 border-s-[3px] border-transparent aria-[current=page]:border-gold-700 aria-[current=page]:bg-brand/8 aria-[current=page]:font-bold aria-[current=page]:text-brand"
             >
               {item.label}
             </NavLink>
@@ -147,7 +147,7 @@ export async function Header() {
                   <li key={item.href}>
                     <NavLink
                       href={item.href}
-                      className="flex min-h-12 items-center py-3 text-lg font-medium text-ink aria-[current=page]:font-bold aria-[current=page]:text-brand"
+                      className="-mx-3 flex min-h-12 items-center rounded-md px-3 py-3 text-lg font-medium text-ink hover:bg-brand/5 active:bg-brand/10 border-s-[3px] border-transparent aria-[current=page]:border-gold-700 aria-[current=page]:bg-brand/8 aria-[current=page]:font-bold aria-[current=page]:text-brand"
                     >
                       {t(item.key)}
                     </NavLink>
@@ -163,7 +163,7 @@ export async function Header() {
                 </Link>
                 {social.length > 0 ? (
                   <div className="mt-4 flex items-center gap-3">
-                    <p className="text-[13px] font-medium text-ink">{t('followUs')}</p>
+                    <p className="text-[13px] font-medium text-ink rtl:text-sm">{t('followUs')}</p>
                     <span aria-hidden="true" className="h-px w-6 bg-gold-700" />
                     <SocialIconLinks links={social} newTab={tFooter('newTab')} tone="onLight" />
                   </div>

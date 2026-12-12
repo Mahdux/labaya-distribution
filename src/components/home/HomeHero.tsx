@@ -44,7 +44,7 @@ export function HomeHero({ variant = 1, title, intro, cta, motion, social }: Hom
           </Link>
           {variant === 3 && social && social.links.length > 0 ? (
             <div className={s.social}>
-              <p className="text-[13px] font-medium text-white/85">{social.label}</p>
+              <p className="text-[13px] font-medium text-white/85 rtl:text-sm">{social.label}</p>
               <span aria-hidden="true" className="h-px w-6 bg-gold" />
               <SocialIconLinks links={social.links} newTab={social.newTab} className="-ms-2" />
             </div>
