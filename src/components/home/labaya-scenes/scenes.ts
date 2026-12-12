@@ -204,6 +204,15 @@ export const scenes: Scene[] = [
           height: 680,
         },
       },
+      {
+        slot: 'sw',
+        name: 'macedoine',
+        image: {
+          src: '/images/hero/labaya-scenes/macedoine.webp',
+          width: 530,
+          height: 739,
+        },
+      },
     ],
   },
   {
