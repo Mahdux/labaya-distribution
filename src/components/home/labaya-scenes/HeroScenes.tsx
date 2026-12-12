@@ -11,7 +11,7 @@ import type { Language, Product, Scene } from './schema'
 
 const dictionary = {
   fr: {
-    carousel: 'Les produits The Nile en cuisine',
+    carousel: 'Nos produits en cuisine',
     back: 'Visuel précédent',
     next: 'Visuel suivant',
     open: 'Voir le sachet',
@@ -19,7 +19,7 @@ const dictionary = {
     error: 'Le visuel est indisponible.',
   },
   ar: {
-    carousel: 'منتجات النيل في المطبخ',
+    carousel: 'منتجاتنا في المطبخ',
     back: 'الصورة السابقة',
     next: 'الصورة التالية',
     open: 'عرض العبوة',
@@ -221,7 +221,7 @@ export function HeroScenes({ labels, only }: Props) {
                   data-slot={product.slot}
                   type="button"
                   className={s.chip}
-                  aria-label={text.open + ' · ' + product.label[language] + ' · The Nile'}
+                  aria-label={text.open + ' · ' + product.label[language] + ' · ' + (product.brand ?? 'The Nile')}
                   aria-haspopup="dialog"
                   onPointerEnter={(event) => {
                     if (event.pointerType === 'mouse') setHovered(true)
@@ -244,7 +244,7 @@ export function HeroScenes({ labels, only }: Props) {
                     onError={() => unavailable(product.image.src)}
                   />
                   <span>
-                    <b dir="ltr">THE NILE</b>
+                    <b dir="ltr">{(product.brand ?? 'The Nile').toUpperCase()}</b>
                     {product.label[language]}
                   </span>
                 </button>
@@ -300,7 +300,7 @@ export function HeroScenes({ labels, only }: Props) {
               ×
             </button>
             <Image {...selected.image} alt={selected.label[language]} unoptimized loading="eager" />
-            <small dir="ltr">THE NILE</small>
+            <small dir="ltr">{(selected.brand ?? 'The Nile').toUpperCase()}</small>
             <h2 id={titleId}>{selected.label[language]}</h2>
           </div>
         )}

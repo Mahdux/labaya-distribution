@@ -8,7 +8,7 @@ import { HeroScenes } from './labaya-scenes/HeroScenes'
 import s from './HomeHero.module.css'
 
 /** Accueil 2 : les deux bols seulement ; Accueil 3 : cuisine de Mamie et chef. */
-const BOWL_SCENES: ('legumes' | 'fruits')[] = ['legumes', 'fruits']
+const BOWL_SCENES: ('legumes' | 'fruits' | 'frites')[] = ['legumes', 'fruits', 'frites']
 const KITCHEN_SCENES: ('mamie' | 'chef')[] = ['mamie', 'chef']
 
 type HomeHeroProps = {

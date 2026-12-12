@@ -162,6 +162,12 @@
   top: 1.9%;
   clip-path: inset(0 0 14.2% 0);
 }
+/* Frites et wedges : bol déjà détouré sans ombre au sol, donc sans découpe (repère 800 × 546). */
+.scene[data-scene='frites'] .subject {
+  width: 71.5%;
+  left: 15.375%;
+  top: 3.2%;
+}
 .scene[data-portrait] .subject {
   bottom: 0;
   left: 52%;

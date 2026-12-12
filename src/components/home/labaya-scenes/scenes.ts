@@ -141,6 +141,49 @@ export const scenes: Scene[] = [
     ],
   },
   {
+    id: 'frites',
+    title: {
+      fr: 'Frites et wedges',
+      ar: 'بطاطس مقلية وودجز',
+    },
+    main: {
+      src: '/images/hero/labaya-scenes/bol-frites-wedges.webp',
+      width: 1402,
+      height: 1122,
+    },
+    duration: 7000,
+    products: [
+      {
+        // En haut à gauche, du côté des frites fines.
+        slot: 'nw',
+        brand: 'Hot & Crispy',
+        label: {
+          fr: 'Frites',
+          ar: 'بطاطس مقلية',
+        },
+        image: {
+          src: '/images/hero/labaya-scenes/hot-crispy-pommes-frites-450g.webp',
+          width: 1254,
+          height: 1254,
+        },
+      },
+      {
+        // En bas à droite, du côté des quartiers.
+        slot: 'se',
+        brand: 'Crown',
+        label: {
+          fr: 'Wedges',
+          ar: 'بطاطس ودجز',
+        },
+        image: {
+          src: '/images/hero/labaya-scenes/crown-pommes-frites-wedges.webp',
+          width: 1254,
+          height: 1254,
+        },
+      },
+    ],
+  },
+  {
     id: 'mamie',
     title: {
       fr: 'La cuisine de Mamie',
