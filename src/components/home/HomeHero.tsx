@@ -4,11 +4,15 @@ import { Container } from '@/components/ui/Container'
 import { Link } from '@/i18n/navigation'
 
 import { HeroBowls } from './HeroBowls'
+import { HeroScenes } from './labaya-scenes/HeroScenes'
 import s from './HomeHero.module.css'
 
+/** Accueil 2 : les deux bols seulement ; Accueil 3 : bols, cuisine de Mamie et chef. */
+const BOWL_SCENES: ('legumes' | 'fruits')[] = ['legumes', 'fruits']
+
 type HomeHeroProps = {
-  /** Proposition d'accueil (1 : actuelle, 2 : proposition client). */
-  variant?: 1 | 2
+  /** Proposition d'accueil (1 : actuelle, 2 : les bols, 3 : bols + cuisines). */
+  variant?: 1 | 2 | 3
   title: ReactNode
   intro: string
   cta: string
@@ -34,7 +38,11 @@ export function HomeHero({ variant = 1, title, intro, cta, motion }: HomeHeroPro
         </div>
         {/* Visuel décoratif : sous le bouton sur mobile, dans la zone droite (gauche en arabe) sur ordinateur. */}
         <div className={s.visual}>
-          <HeroBowls labels={motion} />
+          {variant === 1 ? (
+            <HeroBowls labels={motion} />
+          ) : (
+            <HeroScenes labels={motion} only={variant === 2 ? BOWL_SCENES : undefined} />
+          )}
         </div>
       </Container>
     </section>

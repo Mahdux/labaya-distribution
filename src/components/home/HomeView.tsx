@@ -51,8 +51,8 @@ const SAMPLE_PARTNERS: Partner[] = [
   { id: 'carrefour', name: 'Carrefour', src: '/home/partners/carrefour.webp' },
 ]
 
-/** Accueil complet ; `variant` choisit la proposition de hero (1 : actuel, 2 : proposition pour le client). */
-export async function HomeView({ params, variant = 1 }: LocaleParams & { variant?: 1 | 2 }) {
+/** Accueil complet ; `variant` choisit la proposition de hero (1 : actuel, 2 et 3 : propositions pour le client). */
+export async function HomeView({ params, variant = 1 }: LocaleParams & { variant?: 1 | 2 | 3 }) {
   const locale = await resolveLocale(params)
   const [t, products, recipes, home, editable] = await Promise.all([
     getTranslations('home'),

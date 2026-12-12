@@ -17,10 +17,11 @@ export const NAV_ITEMS = [
   { href: '/contact', key: 'contact' },
 ] as const
 
-/** Les deux propositions d'accueil, présentées au client sous l'onglet « Accueil ». */
+/** Les propositions d'accueil, présentées au client sous l'onglet « Accueil ». */
 const HOME_VARIANTS = [
   { href: '/', key: 'home1' },
   { href: '/accueil-2', key: 'home2' },
+  { href: '/accueil-3', key: 'home3' },
 ] as const
 
 /** Liens du centre de la barre (tablette et bureau). */

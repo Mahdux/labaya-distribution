@@ -1,0 +1,565 @@
+/* Plan de travail de 800 × 546. Le parent est la colonne visuelle du hero. */
+.root {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  color: #fff;
+  --gold: #efd49b;
+}
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+.root button {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  margin: 0;
+  touch-action: manipulation;
+}
+.root button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+.scene {
+  --unit: 0.125cqw;
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 800/546;
+  bottom: 50%;
+  left: 0;
+  translate: 0 50%;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.86s ease-in-out,
+    visibility 0s linear 0.86s;
+}
+.scene[data-active] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+.scene[data-portrait] {
+  bottom: 0;
+  translate: none;
+}
+.orbits {
+  position: absolute;
+  left: 51.125%;
+  top: 44.5%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.scene[data-portrait] .orbits {
+  top: 52%;
+}
+.halo,
+.ring {
+  position: absolute;
+  translate: -50% -50%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.halo {
+  width: 80cqw;
+  background: radial-gradient(circle, rgba(173, 214, 154, 0.14), transparent 70%);
+}
+.scene[data-portrait] .halo {
+  width: 95cqw;
+  background: radial-gradient(circle, rgba(208, 194, 111, 0.195), transparent 69%);
+}
+.ring {
+  width: calc(var(--diameter) * var(--unit));
+  animation: orbit var(--period) linear var(--shift) infinite;
+}
+.ring:nth-child(3) {
+  animation-direction: reverse;
+}
+.ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(241, 234, 201, 0.145);
+  mask-image: linear-gradient(116deg, transparent 0%, #000 25%, #0004 55%, #000 83%, transparent);
+}
+.point {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 50%;
+  width: clamp(2px, 0.61cqw, 6px);
+  aspect-ratio: 1;
+  background: #ffeab5;
+  box-shadow: 0 0 6px #ffe9b571;
+  opacity: 0.22;
+  animation: pulse var(--pulse) ease-in-out var(--lag) infinite;
+}
+.point:first-child {
+  width: clamp(3px, 0.79cqw, 8px);
+}
+@keyframes orbit {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.05;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+.subject {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  display: block;
+}
+.scene:not([data-portrait]) .subject {
+  animation: lift 7s ease-in-out infinite;
+}
+@keyframes lift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(-0.42cqw);
+  }
+  75% {
+    transform: translateY(0.42cqw);
+  }
+}
+/* L'original légumes contient une grande zone transparente à gauche. Le conteneur reste identique. */
+.scene[data-scene='legumes'] .subject {
+  width: 125.3%;
+  left: -38.77%;
+  top: 3.35%;
+  clip-path: inset(0 0 0 35%);
+}
+.scene[data-scene='fruits'] .subject {
+  width: 65.6%;
+  left: 18.8%;
+  top: 1.9%;
+}
+.scene[data-portrait] .subject {
+  bottom: 0;
+  left: 52%;
+  translate: -50% 0;
+  width: auto;
+  height: 97.4%;
+}
+.scene[data-scene='chef'] .subject {
+  left: 53%;
+  height: 98.2%;
+}
+.root .chip {
+  position: absolute;
+  width: 20.6%;
+  height: 11.1%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 8.65cqw;
+  border-radius: clamp(9px, 1.7cqw, 17px);
+  background: linear-gradient(115deg, #48685cdd, #213f35d4);
+  border: 1px solid #fffff533;
+  border-top-color: #fffff569;
+  border-left-color: #fffff554;
+  box-shadow:
+    inset 0 1px 1px #ffffff15,
+    0 0.55cqw 2.2cqw #081c1833;
+  transition:
+    transform 0.28s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+  text-align: left;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .root .chip {
+    background: linear-gradient(115deg, #fafcef35, #f3fcef15 60%, #ceebd411);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    backdrop-filter: blur(14px) saturate(130%);
+  }
+}
+.chip[data-slot='nw'] {
+  left: 8.5%;
+  top: 11.8%;
+  --turn: -6deg;
+}
+.chip[data-slot='ne'] {
+  right: 3.25%;
+  top: 17%;
+  --turn: 5deg;
+}
+.chip[data-slot='sw'] {
+  left: 2.1%;
+  top: 66.6%;
+  --turn: -5deg;
+}
+.chip[data-slot='se'] {
+  right: 4%;
+  top: 64.7%;
+  --turn: 5deg;
+}
+.scene[data-scene='fruits'] .chip[data-slot='nw'] {
+  left: 2.3%;
+  top: 12%;
+}
+.scene[data-scene='fruits'] .chip[data-slot='ne'] {
+  right: 2.2%;
+  top: 12%;
+}
+.scene[data-scene='fruits'] .chip[data-slot='se'] {
+  right: 5.6%;
+  top: 64.7%;
+}
+.chip img {
+  position: absolute;
+  left: 4.25cqw;
+  bottom: 0.36cqw;
+  height: 9.15cqw;
+  width: auto;
+  max-width: none;
+  translate: -50% 0;
+  transform: rotate(var(--turn));
+  transition: transform 0.32s ease;
+  filter: drop-shadow(0 0.4cqw 0.55cqw #030d0a66);
+}
+.chip span {
+  display: block;
+  white-space: nowrap;
+  font-size: clamp(11px, 1.82cqw, 18px);
+  line-height: 1.2;
+  font-weight: 620;
+}
+.chip b {
+  display: block;
+  font-size: clamp(7px, 1.05cqw, 11px);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  margin-bottom: 0.62cqw;
+}
+.root[dir='rtl'] .chip {
+  justify-content: flex-end;
+  text-align: center;
+}
+.root[dir='rtl'] .chip span {
+  font-size: clamp(12px, 2cqw, 19px);
+}
+.root .pouch {
+  position: absolute;
+  background: none;
+  border: 0;
+  height: 28.75%;
+  width: auto;
+  bottom: 2.85%;
+  left: 16.9%;
+  translate: -50% 0;
+  filter: drop-shadow(0.1cqw 0.9cqw 0.94cqw #03140dc9);
+  --turn: 2.5deg;
+  transform: rotate(var(--turn));
+  transition: transform 0.32s ease;
+}
+.pouch img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+}
+.root .pouch[data-slot='back'] {
+  left: 8.65%;
+  height: 25.45%;
+  --turn: -6.6deg;
+}
+@media (hover: hover) and (pointer: fine) {
+  .root .chip:hover {
+    border-color: #efd49ba6;
+    background-color: #ffffff10;
+    transform: translateY(-0.3cqw) scale(1.045);
+    z-index: 2;
+  }
+  .chip:hover img {
+    transform: translateY(-6%) scale(1.1);
+  }
+  .root .pouch:hover {
+    transform: translateY(-5%) scale(1.075);
+    z-index: 3;
+  }
+}
+.root .pouch:focus-visible {
+  z-index: 4;
+}
+.controls {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  right: 0.7%;
+  bottom: 1.6%;
+  gap: 0;
+  z-index: 5;
+}
+.root .controls button {
+  border: 0;
+  background: none;
+  display: grid;
+  place-items: center;
+  height: 44px;
+  width: 44px;
+  position: relative;
+  border-radius: 50%;
+  isolation: isolate;
+}
+.controls button::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  z-index: -1;
+  border: 1px solid #ffffff70;
+  background: #092d25bf;
+  transition: background-color 0.2s ease;
+}
+.controls button:hover::before {
+  background: #405d50;
+}
+.root[dir='rtl'] .controls button:not([data-motion]) svg {
+  transform: scaleX(-1);
+}
+.root[data-paused] .subject,
+.root[data-paused] .ring,
+.root[data-paused] .point {
+  animation-play-state: paused;
+}
+.dialog {
+  margin: auto;
+  width: min(92vw, 425px);
+  max-width: 92vw;
+  max-height: 92dvh;
+  border: 1px solid #ecf8e52e;
+  color: #fff;
+  overflow: auto;
+  padding: 0;
+  border-radius: 22px;
+  background: linear-gradient(#102a22, #144537);
+}
+.dialog::backdrop {
+  background: #061c18c7;
+  backdrop-filter: blur(7px);
+}
+.detail {
+  text-align: center;
+  padding: 38px 22px 27px;
+  position: relative;
+}
+.detail button {
+  background: #fff2;
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  border: 1px solid #fff4;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  z-index: 1;
+}
+.root .detail button {
+  font-size: 1.5rem;
+}
+.detail img {
+  display: block;
+  margin: 14px auto 23px;
+  width: 90%;
+  height: min(52dvh, 430px);
+  object-fit: contain;
+  filter: drop-shadow(0 15px 18px #0006);
+}
+.detail small {
+  color: var(--gold);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  font-weight: 650;
+}
+.detail h2 {
+  font-size: 1.8rem;
+  line-height: 1.25;
+  font-weight: 600;
+  margin: 8px 0;
+}
+.sr {
+  position: absolute;
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+@container (max-width: 570px) {
+  .root .chip {
+    width: 23%;
+    height: 13%;
+    padding-left: 9.1cqw;
+  }
+  .chip img {
+    height: 10.5cqw;
+  }
+  .chip[data-slot='nw'] {
+    left: 3%;
+    top: 11%;
+  }
+  .chip[data-slot='ne'] {
+    right: 1%;
+    top: 12%;
+  }
+  .chip[data-slot='sw'] {
+    left: 1%;
+    top: 67%;
+  }
+  .chip[data-slot='se'] {
+    right: 1%;
+    top: 66%;
+  }
+  .chip b {
+    font-size: 6.75px;
+    letter-spacing: 0.09em;
+  }
+  .root .pouch[data-slot='back'] {
+    left: 9.5%;
+  }
+  .controls {
+    bottom: 0;
+    right: 0;
+  }
+}
+@container (max-width: 470px) {
+  .root .scene .chip {
+    width: max(14.5cqw, 44px);
+    height: max(15cqw, 44px);
+    padding: 0;
+  }
+  .root .scene .chip[data-slot='nw'] {
+    left: 6%;
+  }
+  .root .scene .chip[data-slot='ne'] {
+    right: 4%;
+  }
+  .root .scene .chip[data-slot='sw'] {
+    left: 3%;
+  }
+  .root .scene .chip[data-slot='se'] {
+    right: 5%;
+  }
+  .chip img {
+    left: 50%;
+    height: max(16.8cqw, 48px);
+    bottom: 0.8cqw;
+  }
+  .chip span {
+    display: none;
+  }
+  .controls {
+    bottom: auto;
+    top: 100%;
+    right: 50%;
+    translate: 50% 0;
+  }
+  .root .pouch {
+    min-width: 44px;
+  }
+  .root .pouch img {
+    margin: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root .scene,
+  .root .chip,
+  .root .chip img,
+  .root .pouch {
+    transition: none;
+  }
+  .root .scene .subject,
+  .root .ring,
+  .root .point {
+    animation: none;
+  }
+  .root .controls [data-motion] {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .root .chip,
+  .root .pouch,
+  .root .controls button {
+    border: 1px solid ButtonText;
+  }
+}
+
+/* Les deux sachets prennent place l'un après l'autre. Le portrait reste immobile. */
+@media (prefers-reduced-motion: no-preference) {
+  .scene[data-active] .pouch img {
+    animation: appear 0.76s cubic-bezier(0.22, 0.68, 0.32, 1) 0.07s backwards;
+  }
+  .scene[data-active] .pouch[data-slot='front'] img {
+    animation-delay: 0.19s;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(6%);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+.scene:not([data-active]) .ring,
+.scene:not([data-active]) .point,
+.scene:not([data-active]) .subject {
+  animation-play-state: paused;
+}
+.root[data-paused] .scene[data-active] .pouch img {
+  animation: none;
+}
+@container (max-width: 470px) {
+  .scene[data-portrait] .subject {
+    mask-image: linear-gradient(to bottom, #000 92%, transparent 100%);
+  }
+}
+
+/* Deux cartes supplémentaires, uniquement dans la scène fruits. */
+.scene[data-scene='fruits'] .chip[data-slot='sw'] {
+  left: 2.3%;
+  top: 64.7%;
+}
+.scene[data-scene='fruits'] .chip[data-slot='south'] {
+  left: 50%;
+  bottom: 3.7%;
+  translate: -50% 0;
+  --turn: -2.5deg;
+}
+@container (max-width: 570px) {
+  .scene[data-scene='fruits'] .chip[data-slot='south'] {
+    bottom: 2%;
+  }
+}
+@container (max-width: 470px) {
+  .root .scene[data-scene='fruits'] .chip[data-slot='south'] {
+    bottom: 1.4%;
+  }
+}
