@@ -48,12 +48,15 @@ export function SocialIconLinks({
   links,
   newTab,
   tone = 'onDark',
+  labelledBy,
   className = '',
 }: {
   links: [string, string][]
   newTab: string
   /** onDark : blanc puis doré (fond vert) ; onLight : vert puis or foncé (fond crème, contraste AA). */
   tone?: 'onDark' | 'onLight'
+  /** id du libellé « Suivez-nous » qui nomme la liste. */
+  labelledBy?: string
   className?: string
 }) {
   const colors =
@@ -62,7 +65,7 @@ export function SocialIconLinks({
       : 'text-brand hover:text-gold-700 active:text-gold-700 focus-visible:text-gold-700'
 
   return (
-    <ul className={`flex items-center ${className}`}>
+    <ul aria-labelledby={labelledBy} className={`flex items-center ${className}`}>
       {links.map(([network, url]) => (
         <li key={network}>
           <a

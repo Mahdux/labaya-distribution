@@ -37,6 +37,12 @@ const QUOTE_HREF = '/espace-pro/devis'
 const BAR_LINK =
   'flex min-h-11 items-center whitespace-nowrap rounded-md px-2 text-[15px] font-medium text-white/85 transition-[color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:text-white active:scale-[0.97] motion-reduce:active:scale-100 xl:px-3 decoration-gold decoration-2 underline-offset-[6px] aria-[current=page]:text-gold aria-[current=page]:underline aria-[current=page]:hover:text-gold-300'
 
+/* Lignes du menu mobile (fond crème) : page courante en gras, teintée et cerclée d'or foncé. */
+const MOBILE_CURRENT =
+  'aria-[current=page]:bg-brand/8 aria-[current=page]:font-bold aria-[current=page]:text-brand aria-[current=page]:ring-1 aria-[current=page]:ring-inset aria-[current=page]:ring-gold-700'
+const MOBILE_ROW = `-mx-3 flex min-h-12 items-center rounded-md px-3 py-3 text-lg font-medium text-ink hover:bg-brand/5 active:bg-brand/10 ${MOBILE_CURRENT}`
+const MOBILE_SUBROW = `-mx-3 flex min-h-11 items-center rounded-md pe-3 text-base text-ink/85 hover:bg-brand/5 active:bg-brand/10 ${MOBILE_CURRENT}`
+
 /** Les contenus du back-office sont facultatifs pour l'en-tête : en cas d'erreur, la barre s'affiche sans eux. */
 async function optional<T>(request: Promise<T>, fallback: T): Promise<T> {
   try {
@@ -64,7 +70,7 @@ function BarDropdown({ id, label, items }: { id: string; label: string; items: {
             <NavLink
               href={item.href}
               exact={item.exact}
-              className="flex min-h-11 items-center whitespace-nowrap rounded-md px-3 text-[15px] font-medium text-ink hover:bg-brand/5 active:bg-brand/10 border-s-[3px] border-transparent aria-[current=page]:border-gold-700 aria-[current=page]:bg-brand/8 aria-[current=page]:font-bold aria-[current=page]:text-brand"
+              className="flex min-h-11 items-center whitespace-nowrap rounded-md px-3 text-[15px] font-medium text-ink hover:bg-brand/5 active:bg-brand/10 aria-[current=page]:bg-brand/8 aria-[current=page]:ring-1 aria-[current=page]:ring-inset aria-[current=page]:ring-gold-700 aria-[current=page]:font-bold aria-[current=page]:text-brand"
             >
               {item.label}
             </NavLink>
@@ -92,7 +98,7 @@ export async function Header() {
   return (
     // Barre verte, logo blanc. Bureau (lg+) : liens au centre, devis et langue à droite ; en dessous, menu « Menu ».
     <header className="site-header sticky top-0 z-40 border-b border-brand bg-brand">
-      <Container className="flex min-h-18 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2 lg:h-18 lg:flex-nowrap lg:gap-3 lg:py-0">
+      <Container className="flex min-h-18 flex-wrap items-center justify-between gap-x-2 gap-y-2 sm:gap-x-4 py-2 lg:h-18 lg:flex-nowrap lg:gap-3 lg:py-0">
         <Link href="/" aria-label={t('home')} className="shrink-0">
           {/* Couleurs forcées (contraste élevé Windows) : fond imposé clair, on garde le logo couleur. */}
           <Logo className="hidden !h-13 forced-colors:block" />
@@ -140,17 +146,26 @@ export async function Header() {
             </summary>
             <nav
               aria-label={t('mainNav')}
-              className="menu-pop absolute inset-x-0 top-full max-h-[calc(100svh-4.5rem)] overflow-y-auto border-b border-line bg-cream pb-6 pt-2 shadow-[0_16px_32px_rgb(18_61_50/0.12)]"
+              className="menu-pop absolute inset-x-0 top-full h-[calc(100svh-100%)] overflow-y-auto overscroll-contain border-b border-line bg-cream pb-6 pt-2 shadow-[0_16px_32px_rgb(18_61_50/0.12)]"
             >
               <ul className="page-container divide-y divide-line">
                 {[...HOME_VARIANTS, ...NAV_ITEMS.filter((item) => item.key !== 'home')].map((item) => (
                   <li key={item.href}>
-                    <NavLink
-                      href={item.href}
-                      className="-mx-3 flex min-h-12 items-center rounded-md px-3 py-3 text-lg font-medium text-ink hover:bg-brand/5 active:bg-brand/10 border-s-[3px] border-transparent aria-[current=page]:border-gold-700 aria-[current=page]:bg-brand/8 aria-[current=page]:font-bold aria-[current=page]:text-brand"
-                    >
+                    <NavLink href={item.href} exact={item.key === 'products'} className={MOBILE_ROW}>
                       {t(item.key)}
                     </NavLink>
+                    {/* Sous Produits : « Tous les produits » est la ligne elle-même, puis les catégories en retrait. */}
+                    {item.key === 'products' && productItems.length > 1 ? (
+                      <ul className="pb-2">
+                        {productItems.slice(1).map((sub) => (
+                          <li key={sub.href}>
+                            <NavLink href={sub.href} className={`${MOBILE_SUBROW} ps-6`}>
+                              {sub.label}
+                            </NavLink>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
                   </li>
                 ))}
               </ul>
@@ -163,9 +178,9 @@ export async function Header() {
                 </Link>
                 {social.length > 0 ? (
                   <div className="mt-4 flex items-center gap-3">
-                    <p className="text-[13px] font-medium text-ink rtl:text-sm">{t('followUs')}</p>
+                    <p id="menu-follow" className="text-[13px] font-medium text-ink rtl:text-sm">{t('followUs')}</p>
                     <span aria-hidden="true" className="h-px w-6 bg-gold-700" />
-                    <SocialIconLinks links={social} newTab={tFooter('newTab')} tone="onLight" />
+                    <SocialIconLinks links={social} newTab={tFooter('newTab')} tone="onLight" labelledBy="menu-follow" />
                   </div>
                 ) : null}
               </div>

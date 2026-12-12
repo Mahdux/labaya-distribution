@@ -531,6 +531,8 @@
 .bg-brand :focus-visible { outline-color: var(--color-gold); }
 .site-header > div :focus-visible { outline-color: var(--color-gold); }
 .site-header nav.menu-pop :focus-visible { outline-color: var(--color-focus); }
+/* Menus déroulants de la barre (fond crème) : anneau foncé, le doré n'y contraste pas assez. */
+.site-header details ul :focus-visible { outline-color: var(--color-focus); }
 
 /* Quand la page finit sur un bandeau vert, il rejoint le pied de page sans bande ivoire. */
 main:has(> section:last-child.bg-brand) + footer { margin-top: 0; }
