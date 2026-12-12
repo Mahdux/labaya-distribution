@@ -131,7 +131,7 @@ export default async function HomePage({ params }: LocaleParams) {
 
   return (
     <div className="home-page">
-      <HomeHero title={t.rich('title', { accent: (chunks) => <span className={heroStyles.accent}>{chunks}</span>, l: (chunks) => <span className={heroStyles.line}>{chunks}</span> })} intro={t('intro')} cta={t('heroCta')} motion={{ pause: t('heroPause'), play: t('heroPlay') }} />
+      <HomeHero title={t.rich('title', { accent: (chunks) => <span className={heroStyles.accent}>{chunks}</span>, l: (chunks) => <span className={heroStyles.line}>{chunks}</span> })} intro={t('intro')} cta={t('heroCta')} />
 
       <WhyLabaya content={editable.why} />
 

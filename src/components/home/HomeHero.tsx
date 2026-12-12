@@ -1,20 +1,18 @@
 import type { ReactNode } from 'react'
+import Image from 'next/image'
 
 import { Container } from '@/components/ui/Container'
 import { Link } from '@/i18n/navigation'
 
-import { HeroArc } from './HeroArc'
 import s from './HomeHero.module.css'
 
 type HomeHeroProps = {
   title: ReactNode
   intro: string
   cta: string
-  /** Libellés du bouton pause / reprise du visuel (FR ou AR). */
-  motion: { pause: string; play: string }
 }
 
-export function HomeHero({ title, intro, cta, motion }: HomeHeroProps) {
+export function HomeHero({ title, intro, cta }: HomeHeroProps) {
   return (
     <section className={`${s.hero} bg-brand text-white`} aria-labelledby="home-title">
       <Container>
@@ -32,7 +30,16 @@ export function HomeHero({ title, intro, cta, motion }: HomeHeroProps) {
         </div>
         {/* Visuel décoratif : sous le bouton sur mobile, dans la zone droite (gauche en arabe) sur ordinateur. */}
         <div className={s.visual}>
-          <HeroArc labels={motion} />
+          <Image
+            src="/images/hero/bol-legumes.webp"
+            alt=""
+            width={961}
+            height={887}
+            priority
+            fetchPriority="high"
+            sizes="(min-width: 64rem) 46vw, min(92vw, 34rem)"
+            className="block h-auto w-full"
+          />
         </div>
       </Container>
     </section>

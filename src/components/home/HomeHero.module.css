@@ -61,7 +61,7 @@
 .visual {
   margin-block-start: clamp(1.5rem, 5vw, 2.5rem);
   margin-inline: auto;
-  inline-size: min(100%, 36rem);
+  inline-size: min(100%, 34rem);
 }
 
 /*
@@ -76,8 +76,8 @@
   .visual {
     position: absolute;
     inset-block-start: 50%;
-    inset-inline-start: calc(74% - min(22.5%, 25rem));
-    inline-size: min(45%, 50rem);
+    inset-inline-start: calc(74% - min(23%, 21rem));
+    inline-size: min(46%, 42rem);
     margin: 0;
     translate: 0 -50%;
   }
