@@ -19,7 +19,7 @@ export function HomeHero({ title, intro, cta, motion }: HomeHeroProps) {
     <section className={`${s.hero} bg-brand text-white`} aria-labelledby="home-title">
       <Container>
         <div className={s.copy}>
-          <h1 id="home-title" className={`type-h1 max-w-4xl ${s.title}`}>
+          <h1 id="home-title" className={`type-h1 ${s.title}`}>
             {title}
           </h1>
           <p className="type-body mt-(--space-title-text) max-w-[65ch] text-white/85">{intro}</p>

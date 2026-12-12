@@ -25,20 +25,35 @@
 
 /* Titre du hero : plus grand que le H1 standard (36→48 px), de 40 px en mobile à 72 px en grand écran. */
 .title {
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  line-height: 1.05;
+  font-size: clamp(2.75rem, 5.6vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+/* Une ligne du titre par segment, comme la maquette (« Fruits et légumes / surgelés en / Tunisie. »). */
+.line {
+  display: block;
 }
 
 .accent {
   font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
 }
 
 /* Georgia n'a pas de lettres arabes : en arabe, le mot garde la police du titre. */
 :global(html[lang='ar']) .accent {
   font-family: inherit;
+  font-style: normal;
+  font-weight: inherit;
+  letter-spacing: inherit;
 }
 
 :global(html[lang='ar']) .title {
+  letter-spacing: 0;
+  font-size: clamp(2.5rem, 4.6vw, 4.25rem);
   line-height: 1.3;
 }
 
