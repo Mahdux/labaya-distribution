@@ -493,7 +493,7 @@
 
 /* Écran très bas ou texte très agrandi : le menu ne reste plus collé en haut (il cacherait le contenu). */
 @media (max-height: 30rem), (max-width: 24rem) {
-  .site-header { position: static; }
+  .site-header { position: relative; }
 }
 
 /* Contraste renforcé / transparence réduite. */

@@ -7,6 +7,8 @@ import { HeroBowls } from './HeroBowls'
 import s from './HomeHero.module.css'
 
 type HomeHeroProps = {
+  /** Proposition d'accueil (1 : actuelle, 2 : proposition client). */
+  variant?: 1 | 2
   title: ReactNode
   intro: string
   cta: string
@@ -14,9 +16,9 @@ type HomeHeroProps = {
   motion: { pause: string; play: string }
 }
 
-export function HomeHero({ title, intro, cta, motion }: HomeHeroProps) {
+export function HomeHero({ variant = 1, title, intro, cta, motion }: HomeHeroProps) {
   return (
-    <section className={`${s.hero} bg-brand text-white`} aria-labelledby="home-title">
+    <section className={`${s.hero} bg-brand text-white`} aria-labelledby="home-title" data-variant={variant}>
       <Container>
         <div className={s.copy}>
           <h1 id="home-title" className={`type-h1 ${s.title}`}>

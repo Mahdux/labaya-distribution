@@ -17,6 +17,12 @@ export const NAV_ITEMS = [
   { href: '/contact', key: 'contact' },
 ] as const
 
+/** Les deux propositions d'accueil, présentées au client sous l'onglet « Accueil ». */
+const HOME_VARIANTS = [
+  { href: '/', key: 'home1' },
+  { href: '/accueil-2', key: 'home2' },
+] as const
+
 /** Liens du centre de la barre (tablette et bureau). */
 const DESKTOP_NAV = NAV_ITEMS.filter((item) => item.key !== 'home' && item.key !== 'pro')
 
@@ -36,6 +42,31 @@ export async function Header() {
         {/* Navigation tablette et bureau : l'accueil passe par le logo, les pros par « Espace pro ». */}
         <nav aria-label={t('mainNav')} className="hidden md:block">
           <ul className="flex items-center lg:gap-2">
+            <li>
+              <details id="home-menu" className="group relative">
+                <MenuCloser id="home-menu" />
+                <summary
+                  className="flex min-h-11 cursor-pointer list-none items-center gap-1 whitespace-nowrap rounded-md px-2.5 text-[15px] font-medium text-white/85 transition-colors duration-150 ease-[ease] hover:text-white group-open:text-white lg:px-3 [&::-webkit-details-marker]:hidden"
+                >
+                  {t('home')}
+                  <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5 transition-transform duration-150 group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="m4 6 4 4 4-4" />
+                  </svg>
+                </summary>
+                <ul className="menu-pop absolute start-0 top-full mt-2 min-w-44 rounded-lg border border-line bg-cream p-1.5 shadow-[0_16px_32px_rgb(18_61_50/0.16)]">
+                  {HOME_VARIANTS.map((item) => (
+                    <li key={item.href}>
+                      <NavLink
+                        href={item.href}
+                        className="flex min-h-11 items-center rounded-md px-3 text-[15px] font-medium text-ink hover:bg-brand/5 aria-[current=page]:font-bold aria-[current=page]:text-brand"
+                      >
+                        {t(item.key)}
+                      </NavLink>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </li>
             {DESKTOP_NAV.map((item) => (
               <li key={item.href}>
                 <NavLink
@@ -79,7 +110,7 @@ export async function Header() {
               className="menu-pop absolute inset-x-0 top-full border-b border-line bg-cream pb-6 pt-2 shadow-[0_16px_32px_rgb(18_61_50/0.12)]"
             >
               <ul className="page-container divide-y divide-line">
-                {NAV_ITEMS.map((item) => (
+                {[...HOME_VARIANTS, ...NAV_ITEMS.filter((item) => item.key !== 'home')].map((item) => (
                   <li key={item.href}>
                     <NavLink
                       href={item.href}
