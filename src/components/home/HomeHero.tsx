@@ -7,11 +7,12 @@ import { HeroBowls } from './HeroBowls'
 import { HeroScenes } from './labaya-scenes/HeroScenes'
 import s from './HomeHero.module.css'
 
-/** Accueil 2 : les deux bols seulement ; Accueil 3 : bols, cuisine de Mamie et chef. */
+/** Accueil 2 : les deux bols seulement ; Accueil 3 : cuisine de Mamie et chef. */
 const BOWL_SCENES: ('legumes' | 'fruits')[] = ['legumes', 'fruits']
+const KITCHEN_SCENES: ('mamie' | 'chef')[] = ['mamie', 'chef']
 
 type HomeHeroProps = {
-  /** Proposition d'accueil (1 : actuelle, 2 : les bols, 3 : bols + cuisines). */
+  /** Proposition d'accueil (1 : actuelle, 2 : les bols, 3 : cuisines). */
   variant?: 1 | 2 | 3
   title: ReactNode
   intro: string
@@ -41,7 +42,7 @@ export function HomeHero({ variant = 1, title, intro, cta, motion }: HomeHeroPro
           {variant === 1 ? (
             <HeroBowls labels={motion} />
           ) : (
-            <HeroScenes labels={motion} only={variant === 2 ? BOWL_SCENES : undefined} />
+            <HeroScenes labels={motion} only={variant === 2 ? BOWL_SCENES : KITCHEN_SCENES} />
           )}
         </div>
       </Container>

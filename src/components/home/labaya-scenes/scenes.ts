@@ -154,7 +154,7 @@ export const scenes: Scene[] = [
     duration: 6500,
     products: [
       {
-        slot: 'back',
+        slot: 'nw',
         label: {
           fr: 'Carottes',
           ar: 'جزر',
@@ -166,7 +166,7 @@ export const scenes: Scene[] = [
         },
       },
       {
-        slot: 'front',
+        slot: 'ne',
         label: {
           fr: 'Petits pois',
           ar: 'بازلاء',
@@ -193,7 +193,7 @@ export const scenes: Scene[] = [
     duration: 6500,
     products: [
       {
-        slot: 'back',
+        slot: 'nw',
         label: {
           fr: 'Maïs doux',
           ar: 'ذرة حلوة',
@@ -205,7 +205,7 @@ export const scenes: Scene[] = [
         },
       },
       {
-        slot: 'front',
+        slot: 'ne',
         label: {
           fr: 'Brocoli',
           ar: 'بروكلي',

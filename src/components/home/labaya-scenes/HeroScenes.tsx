@@ -220,7 +220,7 @@ export function HeroScenes({ labels, only }: Props) {
                   key={product.slot}
                   data-slot={product.slot}
                   type="button"
-                  className={portrait ? s.pouch : s.chip}
+                  className={s.chip}
                   aria-label={text.open + ' · ' + product.label[language] + ' · The Nile'}
                   aria-haspopup="dialog"
                   onPointerEnter={(event) => {
@@ -243,12 +243,10 @@ export function HeroScenes({ labels, only }: Props) {
                     draggable={false}
                     onError={() => unavailable(product.image.src)}
                   />
-                  {!portrait && (
-                    <span>
-                      <b dir="ltr">THE NILE</b>
-                      {product.label[language]}
-                    </span>
-                  )}
+                  <span>
+                    <b dir="ltr">THE NILE</b>
+                    {product.label[language]}
+                  </span>
                 </button>
               ),
             )}
