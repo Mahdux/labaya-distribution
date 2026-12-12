@@ -8,12 +8,12 @@
   background-color: #113d33;
   align-items: center;
   min-block-size: clamp(23rem, 54svh, 34rem);
-  padding-block: clamp(2.75rem, 6vw, 5.25rem);
+  padding-block: clamp(3rem, 7vw, 6rem);
 }
 
 @media (min-width: 64rem) {
   .hero {
-    min-block-size: clamp(27rem, 58svh, 37rem);
+    min-block-size: clamp(31rem, 68svh, 43rem);
   }
 }
 
