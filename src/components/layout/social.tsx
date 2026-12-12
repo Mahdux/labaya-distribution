@@ -69,7 +69,7 @@ export function SocialIconLinks({
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className={`grid size-11 place-items-center rounded-md transition-colors duration-150 ease-[ease] ${colors}`}
+            className={`grid size-11 place-items-center rounded-md transition-[color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-95 motion-reduce:active:scale-100 ${colors}`}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true" className="size-[19px]" fill="currentColor">
               {ICONS[network]}

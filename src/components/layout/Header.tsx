@@ -52,7 +52,7 @@ function BarDropdown({ id, label, items }: { id: string; label: string; items: {
   return (
     <details id={id} className="group relative">
       <MenuCloser id={id} />
-      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1 whitespace-nowrap rounded-md px-2 text-[15px] font-medium text-white/85 transition-colors duration-150 ease-[ease] hover:text-white group-open:text-white group-has-[[aria-current=page]]:text-gold active:scale-[0.97] motion-reduce:active:scale-100 xl:px-3 [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1 whitespace-nowrap rounded-md px-2 text-[15px] font-medium text-white/85 transition-[color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:text-white group-open:text-white group-has-[[aria-current=page]]:text-gold active:scale-[0.97] motion-reduce:active:scale-100 xl:px-3 [&::-webkit-details-marker]:hidden">
         {label}
         <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5 transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-open:rotate-180 motion-reduce:transition-none" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
           <path d="m4 6 4 4 4-4" />
@@ -64,7 +64,7 @@ function BarDropdown({ id, label, items }: { id: string; label: string; items: {
             <NavLink
               href={item.href}
               exact={item.exact}
-              className="flex min-h-11 items-center whitespace-nowrap rounded-md px-3 text-[15px] font-medium text-ink hover:bg-brand/5 aria-[current=page]:font-bold aria-[current=page]:text-brand"
+              className="flex min-h-11 items-center whitespace-nowrap rounded-md px-3 text-[15px] font-medium text-ink hover:bg-brand/5 active:bg-brand/10 aria-[current=page]:font-bold aria-[current=page]:text-brand"
             >
               {item.label}
             </NavLink>
@@ -122,7 +122,7 @@ export async function Header() {
           {/* Demande de devis : bouton contour doré, rempli au survol. */}
           <Link
             href={QUOTE_HREF}
-            className="btn hidden h-11 items-center whitespace-nowrap rounded-md border border-gold px-4 text-[15px] font-semibold text-gold transition-colors duration-150 ease-[ease] hover:bg-gold hover:text-brand active:bg-gold active:text-brand sm:inline-flex xl:px-5"
+            className="btn hidden h-11 items-center whitespace-nowrap rounded-md border border-gold px-4 text-[15px] font-semibold text-gold hover:bg-gold hover:text-brand active:bg-gold active:text-brand sm:inline-flex xl:px-5"
           >
             {t('quote')}
           </Link>
