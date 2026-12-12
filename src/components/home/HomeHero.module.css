@@ -176,3 +176,8 @@
 .hero:is([data-variant='2'], [data-variant='3']) {
   overflow: clip;
 }
+
+/* Accueil 2 : visuel des bols un peu plus petit (−8 %), centré au même endroit. */
+.hero[data-variant='2'] .visual [data-scene] {
+  scale: 0.92;
+}
