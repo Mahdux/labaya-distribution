@@ -101,8 +101,10 @@
   }
 
   /* Le visuel reste centré sur la zone visible du hero, sous la barre. */
+  /* Visuel un peu rapproché du texte (centre à 69 % au lieu de 74 %). */
   .hero[data-variant='2'] .visual {
     inset-block-start: calc(50% + var(--header-h) / 2);
+    inset-inline-start: calc(69% - min(23%, 21rem));
   }
 }
 
