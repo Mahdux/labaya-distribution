@@ -263,3 +263,14 @@
     inset-block-end: 0;
   }
 }
+
+/* Accueil 3 : visuel un peu décalé vers le texte (à gauche, à droite en arabe). */
+@media (min-width: 64rem) {
+  .hero[data-variant='3'] .visual {
+    translate: -5% 0;
+  }
+
+  :global([dir='rtl']) .hero[data-variant='3'] .visual {
+    translate: 5% 0;
+  }
+}
