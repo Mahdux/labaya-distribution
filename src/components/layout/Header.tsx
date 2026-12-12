@@ -29,8 +29,8 @@ export async function Header() {
       <Container className="flex min-h-18 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2 md:grid md:h-18 md:flex-nowrap md:py-0 md:grid-cols-[1fr_auto_1fr] md:gap-4">
         <Link href="/" aria-label={t('home')} className="shrink-0 justify-self-start">
           {/* Couleurs forcées (contraste élevé Windows) : fond imposé clair, on garde le logo couleur. */}
-          <Logo className="hidden !h-11 forced-colors:block" />
-          <Logo variant="white" className="!h-11 forced-colors:hidden" />
+          <Logo className="hidden !h-13 forced-colors:block" />
+          <Logo variant="white" className="!h-13 forced-colors:hidden" />
         </Link>
 
         {/* Navigation tablette et bureau : l'accueil passe par le logo, les pros par « Espace pro ». */}
