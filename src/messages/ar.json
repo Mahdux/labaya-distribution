@@ -69,7 +69,15 @@
     "nilePrev": "المنتج السابق",
     "nileNext": "المنتج التالي",
     "heroPause": "إيقاف الحركة مؤقتًا",
-    "heroPlay": "استئناف الحركة"
+    "heroPlay": "استئناف الحركة",
+    "sceneCarousel": "منتجاتنا في المطبخ",
+    "sceneCarouselRole": "عرض متتابع",
+    "sceneSlideRole": "صورة",
+    "sceneBack": "الصورة السابقة",
+    "sceneNext": "الصورة التالية",
+    "sceneOpen": "عرض العبوة",
+    "sceneClose": "إغلاق",
+    "sceneError": "الصورة غير متاحة."
   },
   "homeClosing": {
     "catalogLink": "تصفّح الكتالوج",

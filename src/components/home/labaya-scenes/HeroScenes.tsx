@@ -9,27 +9,20 @@ import s from './HeroScenes.module.css'
 import { scenes as allScenes } from './scenes'
 import type { Language, Product, Scene } from './schema'
 
-const dictionary = {
-  fr: {
-    carousel: 'Nos produits en cuisine',
-    back: 'Visuel précédent',
-    next: 'Visuel suivant',
-    open: 'Voir le sachet',
-    close: 'Fermer',
-    error: 'Le visuel est indisponible.',
-  },
-  ar: {
-    carousel: 'منتجاتنا في المطبخ',
-    back: 'الصورة السابقة',
-    next: 'الصورة التالية',
-    open: 'عرض العبوة',
-    close: 'إغلاق',
-    error: 'الصورة غير متاحة.',
-  },
-}
-
 /** `only` : restreint la liste des scènes (ex. les deux bols pour l'Accueil 2). */
-type Props = { labels: { pause: string; play: string }; only?: Scene['id'][] }
+export type SceneLabels = {
+  pause: string
+  play: string
+  carousel: string
+  carouselRole: string
+  slideRole: string
+  back: string
+  next: string
+  open: string
+  close: string
+  error: string
+}
+type Props = { labels: SceneLabels; only?: Scene['id'][] }
 type Variables = CSSProperties & { [name: `--${string}`]: string | number }
 
 function Orbits({ portrait }: { portrait: boolean }) {
@@ -87,7 +80,7 @@ export function HeroScenes({ labels, only }: Props) {
     [filter],
   )
   const language: Language = useLocale().startsWith('ar') ? 'ar' : 'fr'
-  const text = dictionary[language]
+  const text = labels
   const titleId = useId()
   const root = useRef<HTMLDivElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -175,6 +168,7 @@ export function HeroScenes({ labels, only }: Props) {
       dir={language === 'ar' ? 'rtl' : 'ltr'}
       role="group"
       aria-label={text.carousel}
+      aria-roledescription={text.carouselRole}
       data-paused={paused ? '' : undefined}
       data-manual={manual ? '' : undefined}
       onKeyDown={(event) => {
@@ -193,6 +187,7 @@ export function HeroScenes({ labels, only }: Props) {
           <div
             key={scene.id}
             data-scene={scene.id}
+            aria-roledescription={text.slideRole}
             className={s.scene}
             data-portrait={portrait ? '' : undefined}
             data-active={index === i ? '' : undefined}
@@ -222,7 +217,6 @@ export function HeroScenes({ labels, only }: Props) {
                   data-slot={product.slot}
                   type="button"
                   className={s.chip}
-                  aria-label={text.open + ' · ' + product.label[language] + ' · ' + (product.brand ?? 'The Nile')}
                   aria-haspopup="dialog"
                   onPointerEnter={(event) => {
                     if (event.pointerType === 'mouse') setHovered(true)
@@ -244,8 +238,9 @@ export function HeroScenes({ labels, only }: Props) {
                     draggable={false}
                     onError={() => unavailable(product.image.src)}
                   />
+                  <span className={s.sr}>{text.open} </span>
                   <span>
-                    <b dir="ltr">{(product.brand ?? 'The Nile').toUpperCase()}</b>
+                    <b dir="ltr">{(product.brand ?? 'The Nile').toUpperCase()}</b>{' '}
                     {product.label[language]}
                   </span>
                 </button>
@@ -300,7 +295,7 @@ export function HeroScenes({ labels, only }: Props) {
             <button type="button" aria-label={text.close} onClick={() => dialog.current?.close()}>
               ×
             </button>
-            <Image {...selected.image} alt={selected.label[language]} unoptimized loading="eager" />
+            <Image {...selected.image} alt="" unoptimized loading="eager" />
             <small dir="ltr">{(selected.brand ?? 'The Nile').toUpperCase()}</small>
             <h2 id={titleId}>{selected.label[language]}</h2>
           </div>

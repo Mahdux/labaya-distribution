@@ -69,7 +69,15 @@
     "nilePrev": "Produit précédent",
     "nileNext": "Produit suivant",
     "heroPause": "Mettre l’animation en pause",
-    "heroPlay": "Reprendre l’animation"
+    "heroPlay": "Reprendre l’animation",
+    "sceneCarousel": "Nos produits en cuisine",
+    "sceneCarouselRole": "carrousel",
+    "sceneSlideRole": "visuel",
+    "sceneBack": "Visuel précédent",
+    "sceneNext": "Visuel suivant",
+    "sceneOpen": "Voir le sachet",
+    "sceneClose": "Fermer",
+    "sceneError": "Le visuel est indisponible."
   },
   "homeClosing": {
     "catalogLink": "Voir le catalogue",

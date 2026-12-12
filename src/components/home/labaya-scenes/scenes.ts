@@ -163,8 +163,8 @@ export const scenes: Scene[] = [
         },
         image: {
           src: '/images/hero/labaya-scenes/hot-crispy-pommes-frites-450g.webp',
-          width: 1254,
-          height: 1254,
+          width: 880,
+          height: 1196,
         },
       },
       {
@@ -177,8 +177,8 @@ export const scenes: Scene[] = [
         },
         image: {
           src: '/images/hero/labaya-scenes/crown-pommes-frites-wedges.webp',
-          width: 1254,
-          height: 1254,
+          width: 988,
+          height: 1241,
         },
       },
     ],
@@ -283,8 +283,8 @@ export const scenes: Scene[] = [
         },
         image: {
           src: '/images/hero/labaya-scenes/hot-crispy-pommes-frites-450g.webp',
-          width: 1254,
-          height: 1254,
+          width: 880,
+          height: 1196,
         },
       },
       {
@@ -296,8 +296,8 @@ export const scenes: Scene[] = [
         },
         image: {
           src: '/images/hero/labaya-scenes/crown-pommes-frites-wedges.webp',
-          width: 1254,
-          height: 1254,
+          width: 988,
+          height: 1241,
         },
       },
     ],
