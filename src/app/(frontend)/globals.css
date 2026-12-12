@@ -569,3 +569,6 @@ html[lang='ar'] .section-intro { font-size: 1.0625rem; line-height: 1.75; }
 @media (prefers-contrast: more) { .section-intro { color: var(--color-ink); } }
 .section-intro.is-on-dark { color: rgb(255 255 255 / 0.85); }
 .text-center > .section-title, .text-center > .section-intro { margin-inline: auto; }
+
+/* En-tête collant : les ancres et le focus ne passent pas dessous. */
+html { scroll-padding-block-start: calc(4.5rem + 1px + 1rem); }
