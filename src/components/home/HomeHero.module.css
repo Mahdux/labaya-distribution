@@ -82,3 +82,61 @@
     translate: 0 -50%;
   }
 }
+
+/*
+ * Accueil 2 : un seul dégradé qui part du bas du hero et remonte jusque derrière la barre de navigation.
+ * Le hero glisse sous l'en-tête (hauteur 4.5rem + 1px de bordure) ; l'en-tête devient transparent.
+ */
+.hero[data-variant='2'] {
+  --header-h: calc(4.5rem + 1px);
+  background: linear-gradient(360deg, #103c32, #0f2720);
+  margin-block-start: calc(-1 * var(--header-h));
+  padding-block-start: calc(clamp(3rem, 7vw, 6rem) + var(--header-h));
+  min-block-size: calc(clamp(23rem, 54svh, 34rem) + var(--header-h));
+}
+
+@media (min-width: 64rem) {
+  .hero[data-variant='2'] {
+    min-block-size: calc(clamp(31rem, 68svh, 43rem) + var(--header-h));
+  }
+
+  /* Le visuel reste centré sur la zone visible du hero, sous la barre. */
+  .hero[data-variant='2'] .visual {
+    inset-block-start: calc(50% + var(--header-h) / 2);
+  }
+}
+
+@media (max-height: 30rem) {
+  .hero[data-variant='2'] {
+    min-block-size: auto;
+  }
+}
+
+/* En-tête de l'accueil 2 : transparent au-dessus du dégradé, puis plein (couleur du haut du dégradé) dès qu'on défile. */
+:global(html:has([data-variant='2'])) :global(.site-header) {
+  background: transparent;
+  border-color: transparent;
+}
+
+@supports (animation-timeline: scroll()) {
+  :global(html:has([data-variant='2'])) :global(.site-header) {
+    animation: headerSolid linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 6rem;
+  }
+}
+
+@supports not (animation-timeline: scroll()) {
+  :global(html:has([data-variant='2'])) :global(.site-header) {
+    background: #0f2720;
+  }
+}
+
+@keyframes headerSolid {
+  from {
+    background-color: transparent;
+  }
+  to {
+    background-color: #0f2720;
+  }
+}
