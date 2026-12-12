@@ -1,5 +1,11 @@
+/*
+ * Vert du hero calé sur le fond des visuels « Arc » (#103D33) à une nuance près : #113D33 (brief),
+ * pour que le bord des images ne se voie pas ; l'écart avec l'en-tête (#123D32) reste imperceptible.
+ */
 .hero {
+  position: relative;
   display: grid;
+  background-color: #113d33;
   align-items: center;
   min-block-size: clamp(23rem, 54svh, 34rem);
   padding-block: clamp(2.75rem, 6vw, 5.25rem);
@@ -25,4 +31,30 @@
 
 :global(html[lang='ar']) .title {
   line-height: 1.3;
+}
+
+/* Mobile : le visuel sous le bouton, sa place réservée dès le premier rendu (ratio 20/11). */
+.visual {
+  margin-block-start: clamp(1.5rem, 5vw, 2.5rem);
+  margin-inline: auto;
+  inline-size: min(100%, 36rem);
+}
+
+/*
+ * Ordinateur : groupe à droite (à gauche en arabe), ~45 % du hero, centré à 74 % de la largeur et sur
+ * le centre vertical du bloc texte (l'en-tête est séparé). Le texte garde sa marge avec l'arc.
+ */
+@media (min-width: 64rem) {
+  .copy {
+    max-inline-size: 48%;
+  }
+
+  .visual {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: calc(74% - min(22.5%, 25rem));
+    inline-size: min(45%, 50rem);
+    margin: 0;
+    translate: 0 -50%;
+  }
 }

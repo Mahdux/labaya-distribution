@@ -28,6 +28,8 @@ const nextConfig: NextConfig = {
       },
       // Photos par défaut de l'accueil (remplaçables dans le back-office).
       { pathname: '/home/**' },
+      // Visuels « Arc » du hero (fruits, légumes, frites).
+      { pathname: '/images/hero/**' },
     ],
   },
   async headers() {

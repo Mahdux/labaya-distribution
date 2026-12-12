@@ -130,7 +130,7 @@ export default async function HomePage({ params }: LocaleParams) {
 
   return (
     <div className="home-page">
-      <HomeHero title={t('title')} intro={t('intro')} cta={t('heroCta')} />
+      <HomeHero title={t('title')} intro={t('intro')} cta={t('heroCta')} motion={{ pause: t('heroPause'), play: t('heroPlay') }} />
 
       <WhyLabaya content={editable.why} />
 
