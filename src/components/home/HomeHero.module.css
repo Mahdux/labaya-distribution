@@ -233,7 +233,7 @@
 }
 
 /*
- * Accueil 3 · « Suivez-nous » : en bas à gauche du hero (à droite en arabe), sur l'axe des commandes du carrousel.
+ * Accueils 2 et 3 · « Suivez-nous » : en bas à gauche du hero (à droite en arabe), sur l'axe des commandes du carrousel.
  * Même hauteur (44 px) et même retrait du bas : 1,6 % du visuel, qui occupe le hero sous l'en-tête.
  * Sans inset horizontal, le bloc garde sa position de départ, alignée sur le texte. Mobile et tablette : menu et pied de page.
  */
@@ -252,7 +252,7 @@
   }
 
   /* Le hero sert de repère : son visuel fait 48 % de sa largeur. */
-  .hero[data-variant='3'] {
+  .hero:is([data-variant='2'], [data-variant='3']) {
     container: hero / inline-size;
   }
 }

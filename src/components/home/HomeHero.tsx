@@ -20,7 +20,7 @@ type HomeHeroProps = {
   cta: string
   /** Libellés du bouton pause / reprise du visuel (FR ou AR). */
   motion: { pause: string; play: string }
-  /** Accueil 3 : réseaux du back-office, en bas du hero sur ordinateur (dans le menu et le pied de page sinon). */
+  /** Accueils 2 et 3 : réseaux du back-office, en bas du hero sur ordinateur (dans le menu et le pied de page sinon). */
   social?: { links: [string, string][]; label: string; newTab: string }
 }
 
@@ -42,7 +42,7 @@ export function HomeHero({ variant = 1, title, intro, cta, motion, social }: Hom
               <path d="M4 10h12m-5-5 5 5-5 5" />
             </svg>
           </Link>
-          {variant === 3 && social && social.links.length > 0 ? (
+          {variant !== 1 && social && social.links.length > 0 ? (
             <div className={s.social}>
               <p id="hero-follow" className="text-[13px] font-medium text-white/85 rtl:text-sm">{social.label}</p>
               <span aria-hidden="true" className="h-px w-6 bg-gold" />

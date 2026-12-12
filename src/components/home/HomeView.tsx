@@ -64,7 +64,7 @@ export async function HomeView({ params, variant = 1 }: LocaleParams & { variant
     getHomePage(locale),
     getHomeEditable(locale),
     // Réseaux sociaux du hero (accueil 3) : facultatifs, le hero s'affiche sans eux en cas d'erreur.
-    variant === 3 ? getSiteSettings(locale).catch(() => null) : null,
+    variant !== 1 ? getSiteSettings(locale).catch(() => null) : null,
   ])
 
   // Logos « Ils nous font confiance » (back-office › Page d'accueil › Partenaires), sinon logos d'exemple.
