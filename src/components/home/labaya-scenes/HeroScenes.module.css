@@ -8,6 +8,7 @@
   min-width: 0;
   color: #fff;
   --gold: #efd49b;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 .root *,
 .root *::before,
@@ -45,6 +46,15 @@
   visibility: visible;
   opacity: 1;
   pointer-events: auto;
+  transition-delay: 0s;
+}
+/* Navigation choisie par le visiteur (flèches, clavier) : fondu court, la réponse doit être immédiate. */
+.root[data-manual] .scene {
+  transition:
+    opacity 0.35s var(--ease-out),
+    visibility 0s linear 0.35s;
+}
+.root[data-manual] .scene[data-active] {
   transition-delay: 0s;
 }
 .scene[data-portrait] {
@@ -133,17 +143,14 @@
   display: block;
 }
 .scene:not([data-portrait]) .subject {
-  animation: lift 7s ease-in-out infinite;
+  animation: lift 3.5s ease-in-out infinite alternate;
 }
+/* Flottement continu : vitesse maximale au centre, ralenti seulement en haut et en bas. */
 @keyframes lift {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  25% {
+  from {
     transform: translateY(-0.42cqw);
   }
-  75% {
+  to {
     transform: translateY(0.42cqw);
   }
 }
@@ -186,7 +193,10 @@
 }
 .root .chip {
   position: absolute;
-  width: 20.6%;
+  /* Largeur de base, élargie si une marque longue (« HOT & CRISPY ») le demande. */
+  min-width: 20.6%;
+  width: max-content;
+  padding-right: 1.6cqw;
   height: 11.1%;
   display: flex;
   align-items: center;
@@ -201,7 +211,8 @@
     inset 0 1px 1px #ffffff15,
     0 0.55cqw 2.2cqw #081c1833;
   transition:
-    transform 0.28s ease,
+    transform 0.24s var(--ease-out),
+    scale 0.16s var(--ease-out),
     border-color 0.25s ease,
     background-color 0.25s ease;
   text-align: left;
@@ -254,22 +265,23 @@
   max-width: none;
   translate: -50% 0;
   transform: rotate(var(--turn));
-  transition: transform 0.32s ease;
+  transition: transform 0.24s var(--ease-out);
   filter: drop-shadow(0 0.4cqw 0.55cqw #030d0a66);
 }
 .chip span {
   display: block;
+  flex: none;
   white-space: nowrap;
-  font-size: clamp(11px, 1.82cqw, 18px);
+  font-size: clamp(13px, 1.9cqw, 18px);
   line-height: 1.2;
   font-weight: 620;
 }
 .chip b {
   display: block;
-  font-size: clamp(7px, 1.05cqw, 11px);
-  font-weight: 650;
+  font-size: clamp(9px, 1.15cqw, 11px);
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.08em;
   color: var(--gold);
   margin-bottom: 0.62cqw;
 }
@@ -323,8 +335,15 @@
   .root .chip:hover {
     border-color: #efd49ba6;
     background-color: #ffffff10;
-    transform: translateY(-0.3cqw) scale(1.045);
     z-index: 2;
+  }
+  .root .controls button:hover::before {
+    background: #405d50;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .root .chip:hover {
+    transform: translateY(-0.3cqw) scale(1.03);
   }
   .chip:hover img {
     transform: translateY(-6%) scale(1.1);
@@ -363,12 +382,17 @@
   inset: 7px;
   border-radius: 50%;
   z-index: -1;
-  border: 1px solid #ffffff70;
+  border: 1px solid #ffffffa6;
   background: #092d25bf;
   transition: background-color 0.2s ease;
 }
-.controls button:hover::before {
-  background: #405d50;
+/* Retour immédiat à l'appui (souris, toucher, clavier). */
+.root .controls button {
+  transition: scale 0.16s var(--ease-out);
+}
+.root .controls button:active,
+.root .chip:active {
+  scale: 0.97;
 }
 .root[dir='rtl'] .controls button:not([data-motion]) svg {
   transform: scaleX(-1);
@@ -393,6 +417,36 @@
 .dialog::backdrop {
   background: #061c18c7;
   backdrop-filter: blur(7px);
+}
+/* Fenêtre du sachet : courte entrée (fondu et léger agrandissement depuis le centre). */
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] {
+    transition:
+      opacity 0.2s ease,
+      scale 0.2s var(--ease-out);
+  }
+  .dialog[open]::backdrop {
+    transition: opacity 0.2s ease;
+  }
+  @starting-style {
+    .dialog[open] {
+      opacity: 0;
+      scale: 0.96;
+    }
+    .dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open] {
+    transition: opacity 0.15s ease;
+  }
+  @starting-style {
+    .dialog[open] {
+      opacity: 0;
+    }
+  }
 }
 .detail {
   text-align: center;
@@ -443,7 +497,7 @@
 }
 @container (max-width: 570px) {
   .root .chip {
-    width: 23%;
+    min-width: 23%;
     height: 13%;
     padding-left: 9.1cqw;
   }
@@ -466,10 +520,7 @@
     right: 1%;
     top: 66%;
   }
-  .chip b {
-    font-size: 6.75px;
-    letter-spacing: 0.09em;
-  }
+
   .root .pouch[data-slot='back'] {
     left: 9.5%;
   }
@@ -480,8 +531,8 @@
 }
 @container (max-width: 470px) {
   .root .scene .chip {
-    width: max(14.5cqw, 44px);
-    height: max(15cqw, 44px);
+    width: max(14.5cqw, 46px);
+    height: max(15cqw, 46px);
     padding: 0;
   }
   .root .scene .chip[data-slot='nw'] {
@@ -518,11 +569,24 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .root .scene,
   .root .chip,
   .root .chip img,
-  .root .pouch {
+  .root .pouch,
+  .root .controls button {
     transition: none;
+  }
+  .root .scene,
+  .root[data-manual] .scene {
+    transition:
+      opacity 0.2s ease,
+      visibility 0s linear 0.2s;
+  }
+  .root .scene[data-active] {
+    transition-delay: 0s;
+  }
+  .root .controls button:active,
+  .root .chip:active {
+    scale: none;
   }
   .root .scene .subject,
   .root .ring,
@@ -593,5 +657,26 @@
 @container (max-width: 470px) {
   .root .scene[data-scene='fruits'] .chip[data-slot='south'] {
     bottom: 1.4%;
+  }
+}
+
+/* Transparence réduite ou contraste renforcé : cartes et commandes opaques, bords nets. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .root .chip {
+    background: #1d3b31;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-color: #fff;
+  }
+  .chip b {
+    color: #f5dfae;
+  }
+  .controls button::before {
+    background: #092d25;
+    border-color: #fff;
+  }
+  .dialog::backdrop {
+    backdrop-filter: none;
+    background: #061c18f2;
   }
 }

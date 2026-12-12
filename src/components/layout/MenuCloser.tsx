@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 
 import { usePathname } from '@/i18n/navigation'
 
-/** Ferme le menu mobile (<details id>) sur Échap et après navigation. */
+/** Ferme un menu (<details id>) sur Échap, après navigation et sur un clic en dehors. */
 export function MenuCloser({ id }: { id: string }) {
   const pathname = usePathname()
 
@@ -23,7 +23,7 @@ export function MenuCloser({ id }: { id: string }) {
     }
     const onClick = (e: MouseEvent) => {
       const el = document.getElementById(id) as HTMLDetailsElement | null
-      if (el?.open && (e.target as Element).closest('a')) el.open = false
+      if (el?.open && ((e.target as Element).closest('a') || !el.contains(e.target as Node))) el.open = false
     }
     document.addEventListener('keydown', onKey)
     document.addEventListener('click', onClick)

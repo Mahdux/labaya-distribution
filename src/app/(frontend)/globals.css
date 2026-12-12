@@ -437,6 +437,15 @@
     transform-origin: top center;
   }
 
+  /* Menu « Accueil » : ancré au début de son bouton, il grandit depuis ce coin. */
+  .menu-pop-start {
+    transform-origin: top left;
+  }
+
+  [dir='rtl'] .menu-pop-start {
+    transform-origin: top right;
+  }
+
   /* Mouvement réduit : fondu seul. */
   @media (prefers-reduced-motion: reduce) {
     .menu-pop {

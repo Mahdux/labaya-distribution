@@ -47,14 +47,14 @@ export async function Header() {
               <details id="home-menu" className="group relative">
                 <MenuCloser id="home-menu" />
                 <summary
-                  className="flex min-h-11 cursor-pointer list-none items-center gap-1 whitespace-nowrap rounded-md px-2.5 text-[15px] font-medium text-white/85 transition-colors duration-150 ease-[ease] hover:text-white group-open:text-white lg:px-3 [&::-webkit-details-marker]:hidden"
+                  className="flex min-h-11 cursor-pointer list-none items-center gap-1 whitespace-nowrap rounded-md px-2.5 text-[15px] font-medium text-white/85 transition-colors duration-150 ease-[ease] hover:text-white group-open:text-white group-has-[[aria-current=page]]:text-gold active:scale-[0.97] motion-reduce:active:scale-100 lg:px-3 [&::-webkit-details-marker]:hidden"
                 >
                   {t('home')}
-                  <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5 transition-transform duration-150 group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                  <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5 transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-open:rotate-180 motion-reduce:transition-none" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                     <path d="m4 6 4 4 4-4" />
                   </svg>
                 </summary>
-                <ul className="menu-pop absolute start-0 top-full mt-2 min-w-44 rounded-lg border border-line bg-cream p-1.5 shadow-[0_16px_32px_rgb(18_61_50/0.16)]">
+                <ul className="menu-pop menu-pop-start absolute start-0 top-full mt-2 min-w-44 rounded-lg border border-line bg-cream p-1.5 shadow-[0_16px_32px_rgb(18_61_50/0.16)]">
                   {HOME_VARIANTS.map((item) => (
                     <li key={item.href}>
                       <NavLink

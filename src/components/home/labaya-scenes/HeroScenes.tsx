@@ -176,6 +176,7 @@ export function HeroScenes({ labels, only }: Props) {
       role="group"
       aria-label={text.carousel}
       data-paused={paused ? '' : undefined}
+      data-manual={manual ? '' : undefined}
       onKeyDown={(event) => {
         if (selected || count < 2 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return
         event.preventDefault()

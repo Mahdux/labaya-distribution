@@ -185,3 +185,11 @@
 :global([dir='rtl']) .hero[data-variant='2'] .visual [data-scene] {
   scale: -0.96 0.96;
 }
+
+/* Écran très étroit ou très bas : la barre passe sur plusieurs lignes ; elle reste pleine (jamais de logo blanc sur blanc). */
+@media (max-height: 30rem), (max-width: 24rem) {
+  :global(html:has([data-variant='2'], [data-variant='3'])) :global(.site-header) {
+    background: #0f2720;
+    animation: none;
+  }
+}
