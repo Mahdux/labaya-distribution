@@ -76,11 +76,8 @@
   aspect-ratio: 1;
   border-radius: 50%;
 }
+/* Même lueur diffuse derrière les bols et les deux portraits. */
 .halo {
-  width: 80cqw;
-  background: radial-gradient(circle, rgba(173, 214, 154, 0.14), transparent 70%);
-}
-.scene[data-portrait] .halo {
   width: 95cqw;
   background: radial-gradient(circle, rgba(208, 194, 111, 0.195), transparent 69%);
 }
@@ -150,17 +147,20 @@
     transform: translateY(0.42cqw);
   }
 }
-/* L'original légumes contient une grande zone transparente à gauche. Le conteneur reste identique. */
+/* Les ombres sont intégrées aux WebP de 887 px de haut.
+   La coupe à y = 761 passe après les aliments, dans la bande transparente.
+   Le bol de légumes conserve aussi son recadrage horizontal. */
 .scene[data-scene='legumes'] .subject {
   width: 125.3%;
   left: -38.77%;
   top: 3.35%;
-  clip-path: inset(0 0 0 35%);
+  clip-path: inset(0 0 14.2% 35%);
 }
 .scene[data-scene='fruits'] .subject {
   width: 65.6%;
   left: 18.8%;
   top: 1.9%;
+  clip-path: inset(0 0 14.2% 0);
 }
 .scene[data-portrait] .subject {
   bottom: 0;
