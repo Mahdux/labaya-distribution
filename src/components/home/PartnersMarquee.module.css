@@ -16,9 +16,14 @@
 }
 
 /* Pause pour regarder ou cliquer un logo. */
-.viewport:hover .track,
 .viewport:focus-within .track {
   animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .viewport:hover .track {
+    animation-play-state: paused;
+  }
 }
 
 .item {

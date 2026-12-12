@@ -419,6 +419,7 @@
   border: 1px solid #ecf8e52e;
   color: #fff;
   overflow: auto;
+  overscroll-behavior: contain;
   padding: 0;
   border-radius: 22px;
   background: linear-gradient(#102a22, #144537);
