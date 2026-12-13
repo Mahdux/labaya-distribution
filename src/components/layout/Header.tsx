@@ -29,9 +29,9 @@ const HOME_VARIANTS = [
 ] as const
 
 /** Liens simples de la barre (Accueil et Produits ont leur menu déroulant). */
-const BAR_LINKS = NAV_ITEMS.filter((item) => item.key !== 'home' && item.key !== 'products')
+const BAR_LINKS = NAV_ITEMS.filter((item) => !['home', 'products', 'pro'].includes(item.key))
 
-const QUOTE_HREF = '/espace-pro/devis'
+const PRO_HREF = '/espace-pro'
 
 /* Lien de la barre verte : blanc atténué, doré sur la page courante. */
 const BAR_LINK =
@@ -105,7 +105,7 @@ export async function Header() {
           <Logo variant="white" className="!h-13 forced-colors:hidden" />
         </Link>
 
-        {/* Navigation bureau : Accueil, Produits, Recettes, La société, Contact, Professionnels. */}
+        {/* Navigation bureau : Accueil, Produits, Recettes, La société, Contact ; Professionnels est le bouton doré. */}
         <nav aria-label={t('mainNav')} className="hidden lg:block">
           <ul className="flex items-center xl:gap-1">
             <li>
@@ -125,13 +125,13 @@ export async function Header() {
         </nav>
 
         <div className="flex flex-wrap items-center justify-end gap-2 lg:flex-nowrap">
-          {/* Demande de devis : bouton contour doré, rempli au survol. */}
-          <Link
-            href={QUOTE_HREF}
-            className="btn hidden h-11 items-center whitespace-nowrap rounded-md border border-gold px-4 text-[15px] font-semibold text-gold hover:bg-gold hover:text-brand active:bg-gold active:text-brand sm:inline-flex xl:px-5"
+          {/* Espace professionnels : bouton contour doré, rempli au survol et sur sa page. */}
+          <NavLink
+            href={PRO_HREF}
+            className="btn hidden h-11 items-center whitespace-nowrap rounded-md border border-gold px-4 text-[15px] font-semibold text-gold hover:bg-gold hover:text-brand active:bg-gold active:text-brand aria-[current=page]:bg-gold aria-[current=page]:text-brand sm:inline-flex xl:px-5"
           >
-            {t('quote')}
-          </Link>
+            {t('pro')}
+          </NavLink>
           <LocaleSwitcher />
 
           {/* Menu mobile et tablette sans JavaScript : <details> natif, panneau sous l'en-tête */}
@@ -170,14 +170,8 @@ export async function Header() {
                 ))}
               </ul>
               <div className="page-container mt-(--space-title-text)">
-                <Link
-                  href={QUOTE_HREF}
-                  className="btn flex min-h-12 items-center justify-center rounded-md bg-brand py-2 text-center text-base font-bold text-white hover:bg-brand-700"
-                >
-                  {t('quote')}
-                </Link>
                 {social.length > 0 ? (
-                  <div className="mt-4 flex items-center gap-3">
+                  <div className="flex items-center gap-3">
                     <p id="menu-follow" className="text-[13px] font-medium text-ink rtl:text-sm">{t('followUs')}</p>
                     <span aria-hidden="true" className="h-px w-6 bg-gold-700" />
                     <SocialIconLinks links={social} newTab={tFooter('newTab')} tone="onLight" labelledBy="menu-follow" />
