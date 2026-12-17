@@ -543,13 +543,13 @@ const spots = [
   ],
   [
     { left: '26%', top: '35%', name: 'Brocolis', href: P + '/brocolis' },
-    { left: '62%', top: '33.8%', name: 'Petits pois', href: P + '#legumes' },
+    { left: '61%', top: '61%', name: 'Petits pois', href: P + '#legumes' },
     { left: '50%', top: '76%', name: 'Haricots verts', href: P + '#legumes' },
   ],
   [
-    { left: '37%', top: '27%', name: 'Framboises', href: P + '#fruits' },
-    { left: '80%', top: '45%', name: 'Fraises', href: P + '#fruits' },
-    { left: '47%', top: '80%', name: 'Myrtilles', href: P + '#fruits' },
+    { left: '37%', top: '27%', name: 'Fraises', href: P + '#fruits' },
+    { left: '80%', top: '45%', name: 'Framboises', href: P + '#fruits' },
+    { left: '55%', top: '57%', name: 'Myrtilles', href: P + '#fruits' },
   ],
 ]
 function Banner({ plate }: { plate: 0 | 1 | 2 }) {
