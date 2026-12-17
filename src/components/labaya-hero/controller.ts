@@ -313,7 +313,12 @@ export function mountHero(root: HTMLElement, initial: number, base: string) {
     const id = origin.dataset.product as keyof typeof products
     const p = products[id]
     previous = origin
-    one('.lbh-link-product').hidden = id !== 'brocolis'
+    const link = one('.lbh-link-product') as HTMLAnchorElement
+    const linkBase = link.dataset.base
+    if (linkBase) {
+      link.href = linkBase + '/' + p.slug
+      link.hidden = false
+    } else link.hidden = id !== 'brocolis'
     one('.lbh-title').textContent = p.title
     one('.lbh-intro').textContent = p.intro
     one('.lbh-idea').textContent = p.idea

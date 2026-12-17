@@ -13,6 +13,7 @@ export function Accueil({ plate = 0 }: { plate?: 0 | 1 | 2 }) {
           initialPlate={plate}
           productsHref="/labaya-v2.preview/produits"
           broccoliHref="/labaya-v2.preview/produits/brocolis"
+          productBaseHref="/labaya-v2.preview/produits"
           contactHref="/labaya-v2.preview#contact"
         />
       }

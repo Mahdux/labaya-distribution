@@ -1,5 +1,6 @@
 export const products = {
   wedges: {
+    slug: 'wedges',
     brand: 'Crown',
     title: 'Potato Wedges',
     image: 'wedges-800.webp',
@@ -8,6 +9,7 @@ export const products = {
     idea: 'Servez-les avec une sauce au yaourt, au citron et à la harissa.',
   },
   frites: {
+    slug: 'allumettes',
     brand: 'Crispy',
     title: 'Frites allumettes',
     image: 'allumettes-736.webp',
@@ -16,6 +18,7 @@ export const products = {
     idea: 'Ajoutez une pincée de paprika fumé et servez avec une mayonnaise au citron confit.',
   },
   brocolis: {
+    slug: 'brocolis',
     brand: 'The Nile',
     title: 'Brocolis',
     image: 'brocolis-800.webp',
@@ -24,6 +27,7 @@ export const products = {
     idea: 'Préparez un gratin de brocolis et de pommes de terre, relevé d’une pointe de muscade.',
   },
   fraises: {
+    slug: 'fraises',
     brand: 'The Nile',
     title: 'Fraises',
     image: 'fraises-800.webp',
@@ -32,6 +36,7 @@ export const products = {
     idea: 'Préparez un coulis de fraises à la fleur d’oranger pour napper une panna cotta.',
   },
   pois: {
+    slug: 'petits-pois',
     brand: 'The Nile',
     title: 'Petits pois',
     image: 'petits-pois-800.webp',
@@ -40,6 +45,7 @@ export const products = {
     idea: 'Faites mijoter un ragoût de petits pois et de fonds d’artichauts aux épices.',
   },
   framboises: {
+    slug: 'framboises',
     brand: 'The Nile',
     title: 'Framboises',
     image: 'framboises-800.webp',
@@ -48,6 +54,7 @@ export const products = {
     idea: 'Tamisez une compotée de framboises pour réaliser un cœur fruité dans un gâteau au chocolat.',
   },
   haricots: {
+    slug: 'haricots',
     brand: 'The Nile',
     title: 'Haricots verts',
     image: 'haricots-2800.webp',
@@ -56,6 +63,7 @@ export const products = {
     idea: 'Après cuisson, faites revenir les haricots avec de l’ail et quelques amandes effilées.',
   },
   myrtilles: {
+    slug: 'myrtilles',
     brand: 'The Nile',
     title: 'Myrtilles',
     image: 'myrtilles-800.webp',
