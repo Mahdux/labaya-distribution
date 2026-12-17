@@ -1,0 +1,464 @@
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .cookbook main {
+  --pad: clamp(50px, 5vw, 86px);
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .special {
+  display: grid;
+  grid-template-columns: 43% 51%;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--pad);
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .special img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.16;
+  object-fit: cover;
+  border-radius: var(--corners);
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .special h1 {
+  white-space: normal;
+  font-size: clamp(2.6rem, 4.85vw, 5.1rem);
+  line-height: 1.045;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .special h1 em {
+  display: block;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .dish-meta,
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .dish-meta span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .dish-meta {
+  gap: 22px;
+  color: var(--ink);
+  font:
+    450 0.96rem/1.45 LBV2Outfit,
+    sans-serif;
+  letter-spacing: normal;
+  margin-top: 19px;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .dish-meta .ico {
+  color: var(--bronze);
+  width: 19px;
+  height: 19px;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .special .dish-meta {
+  margin-block: 24px 18px;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .special p {
+  max-width: 43ch;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .cookbook main .btn {
+  background: var(--green);
+  color: white;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .special .btn {
+  margin-top: 26px;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .cookbook main .btn:hover {
+  color: var(--green);
+  background: var(--gold);
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .collection {
+  background: var(--ivory);
+  padding-block: var(--pad);
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .dish-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .dish-filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .dish-filters button {
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  min-height: 44px;
+  font-weight: 500;
+  padding-inline: 18px;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .dish-filters button:hover {
+  border-color: var(--green);
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook))
+  .dish-filters
+  [aria-pressed='true'] {
+  background: var(--green);
+  color: white;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .dish-status {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .dishes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px var(--gap);
+  margin-top: clamp(26px, 3vw, 46px);
+  align-items: start;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .dish-card {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  display: block;
+  border-radius: var(--corners) var(--corners) 0 0;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .dish-photo {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--corners);
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .dish-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.45;
+  object-fit: cover;
+  transition: transform 0.35s ease-out;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .dish-name {
+  display: block;
+  font:
+    400 clamp(1.55rem, 2.08vw, 2.1rem)/1.12 LBV2Spectral,
+    serif;
+  letter-spacing: -0.04em;
+  margin-top: 10px;
+  padding-right: 26px;
+  text-wrap: balance;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .dish-card:hover img {
+    transform: scale(1.035);
+  }
+}
+@media (max-width: 1000px) {
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .special {
+    grid-template-columns: 47% 48%;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .special img {
+    height: 100%;
+    min-height: 0;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .dishes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .dish-filters button {
+    padding-inline: 13px;
+  }
+}
+@media (max-width: 760px) {
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .special {
+    grid-template-columns: 100%;
+    gap: 28px;
+    padding-block: 38px;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .special img {
+    height: auto;
+    aspect-ratio: 1.42;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .special h1 {
+    font-size: clamp(2.45rem, 9.8vw, 3.9rem);
+  }
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .special .dish-meta {
+    margin-block: 18px 14px;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .dish-bar {
+    flex-direction: column;
+    align-items: start;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .dish-filters {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1fr 1fr;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .dish-filters button {
+    font-size: 0.94rem;
+    padding-inline: 2px;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .dishes {
+    row-gap: 32px;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .dish-name {
+    font-size: 1.65rem;
+  }
+}
+@media (max-width: 599px) {
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .dishes {
+    grid-template-columns: 100%;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .dish-photo img {
+    aspect-ratio: 1.55;
+  }
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .dish-card > .ico {
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  width: 23px;
+  height: 23px;
+  transform: rotate(-45deg);
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-kitchen {
+  display: grid;
+  grid-template-columns: 45% 48%;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--pad);
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-kitchen img {
+  width: 100%;
+  aspect-ratio: 1.32;
+  object-fit: cover;
+  object-position: 50% 44%;
+  border-radius: var(--corners);
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-kitchen p {
+  margin: 20px 0 26px;
+  max-width: 46ch;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .kitchen-links,
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .kitchen-links a + a,
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .method a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .kitchen-links {
+  gap: 12px 24px;
+  flex-wrap: wrap;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .kitchen-links a + a,
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .method a {
+  min-height: 44px;
+  width: fit-content;
+  font-weight: 500;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .kitchen-links a + a:hover,
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .method a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)):has(.recipe-window[open]) {
+  scrollbar-gutter: stable;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-window[open] {
+  width: min(920px, 93vw);
+  max-height: 90dvh;
+  margin: auto;
+  display: block;
+  overflow: hidden;
+  animation: none;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-scroll {
+  max-height: 90dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .dismiss {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  z-index: 1;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .dismiss:hover {
+  background: var(--mist);
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-layout {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  grid-template-areas: 'photo title' 'photo method' 'ingredients method';
+  grid-template-rows: auto auto 1fr;
+  align-items: start;
+  gap: 22px 38px;
+  padding: 44px 42px 36px;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-layout > img {
+  grid-area: photo;
+  width: 100%;
+  aspect-ratio: 1.48;
+  object-fit: cover;
+  border-radius: 16px;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-head {
+  grid-area: title;
+  padding-right: 28px;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-head h2 {
+  font-size: clamp(2rem, 3vw, 2.65rem);
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-head .dish-meta {
+  margin-top: 16px;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .shopping {
+  grid-area: ingredients;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .method {
+  grid-area: method;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-layout h3 {
+  font-size: 1.2rem;
+  font-weight: 550;
+  margin-bottom: 9px;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-layout :is(ol, ul) {
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  list-style: none;
+  font-size: 1.025rem;
+  line-height: 1.52;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .shopping li,
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .method li {
+  position: relative;
+  padding-left: 1em;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .shopping li + li {
+  margin-top: 5px;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .shopping li:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.63em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--bronze);
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .method li {
+  counter-increment: step;
+  padding-left: 2.35em;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .method li + li {
+  margin-top: 15px;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .method li:before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ivory);
+  color: var(--bronze);
+  font-size: 0.94rem;
+  font-weight: 550;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .method a {
+  margin-top: 18px;
+}
+@media (max-width: 760px) {
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-kitchen {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .kitchen-links {
+    gap: 10px 18px;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-kitchen p {
+    margin: 14px 0 20px;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-window[open] {
+    margin: auto 0 0;
+    max-width: 100%;
+    width: 100%;
+    border-radius: 24px 24px 0 0;
+    max-height: 94dvh;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-scroll {
+    max-height: 94dvh;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 28px 6vw calc(22px + env(safe-area-inset-bottom));
+  }
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-layout > img {
+    aspect-ratio: 2.1;
+    max-height: 240px;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-head {
+    padding-right: 44px;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-head h2 {
+    font-size: clamp(1.8rem, 7.6vw, 2.3rem);
+    text-wrap: pretty;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-head .dish-meta {
+    font-size: 0.88rem;
+    gap: 8px 14px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .dismiss {
+    right: 17px;
+    top: 10px;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .method,
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .shopping {
+    width: 100%;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .method a {
+    margin-bottom: 6px;
+  }
+}
+@media (max-width: 490px) {
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .kitchen-links {
+    flex-direction: column;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .kitchen-links .btn {
+    width: 100%;
+    padding-inline: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-window[open] {
+    animation: lbv2-recipe-in 0.2s ease-out;
+  }
+  @keyframes lbv2-recipe-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+}
+
+:where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-window[open] {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  box-shadow: 0 0 0 110vmax #021c16ae;
+}
+:where(html.labaya-v2-root:has(.lbv2.cookbook))
+  .lbv2:has(.recipe-window[open])
+  > :is(.mast, main, footer) {
+  filter: blur(4px);
+}

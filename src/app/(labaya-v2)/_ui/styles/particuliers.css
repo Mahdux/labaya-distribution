@@ -1,0 +1,230 @@
+:where(html.labaya-v2-root:has(.lbv2.families)) .families main {
+  --pad: clamp(48px, 6vw, 96px);
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .families h1 {
+  font-size: clamp(3rem, 5.35vw, 5.6rem);
+  white-space: normal;
+  line-height: 1.045;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .family-intro,
+:where(html.labaya-v2-root:has(.lbv2.families)) .retail .wrap,
+:where(html.labaya-v2-root:has(.lbv2.families)) .home-range .wrap,
+:where(html.labaya-v2-root:has(.lbv2.families)) .updates {
+  display: grid;
+  grid-template-columns: 47% 47%;
+  align-items: center;
+  justify-content: space-between;
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .family-intro {
+  padding-block: clamp(42px, 4.8vw, 86px);
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .family-intro img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.08;
+  object-fit: cover;
+  border-radius: var(--corners);
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .families h1 + p,
+:where(html.labaya-v2-root:has(.lbv2.families)) .families h2 + p {
+  margin-top: 19px;
+  max-width: 49ch;
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .families main .btn {
+  margin-top: 28px;
+  background: var(--green);
+  color: white;
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .families main .btn:hover {
+  color: var(--green);
+  background: var(--gold);
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .home-range {
+  background: var(--ivory);
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .home-range .wrap {
+  padding-block: clamp(34px, 3.4vw, 58px);
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .home-range em,
+:where(html.labaya-v2-root:has(.lbv2.families)) .family-intro em {
+  display: block;
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .food-links,
+:where(html.labaya-v2-root:has(.lbv2.families)) .retail ul,
+:where(html.labaya-v2-root:has(.lbv2.families)) .social-icons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .food-links a {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: 31%;
+  font-weight: 500;
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .food-links img {
+  width: 90%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  transition: transform 0.25s ease-out;
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .food-links a:hover img {
+  transform: translateY(-4px);
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .ideas {
+  padding-block: var(--pad);
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .idea-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  margin-top: 32px;
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .idea-grid article {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(400px, 35vw, 565px);
+  padding: clamp(24px, 2.6vw, 46px);
+  border-radius: var(--corners);
+  color: white;
+  background: var(--green);
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .idea-grid img,
+:where(html.labaya-v2-root:has(.lbv2.families)) .idea-grid article:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .idea-grid article:before {
+  content: '';
+  background: linear-gradient(0deg, #061e18fc, #051c18bf 40%, transparent 85%);
+  z-index: -1;
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .idea-grid span {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 550;
+  color: #f6dca8;
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .families .idea-grid h3 {
+  font: 400 clamp(1.95rem, 2.75vw, 3rem)/1.06 var(--serif);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  margin: 12px 0;
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .families .idea-grid p {
+  color: white;
+  font-size: clamp(1rem, 1.12vw, 1.15rem);
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .retail {
+  background: var(--mist);
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .retail .wrap {
+  padding-block: clamp(42px, 5vw, 84px);
+  grid-template-columns: 56% 39%;
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .retail ul {
+  list-style: none;
+  max-width: 470px;
+  padding: 0;
+  margin-top: 22px;
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .retail img {
+  width: clamp(52px, 5vw, 76px);
+  mix-blend-mode: multiply;
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .retail .geant {
+  width: clamp(78px, 8vw, 115px);
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .retail .cash-carry {
+  width: clamp(42px, 4vw, 62px);
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .tunisia {
+  width: 100%;
+  max-width: 425px;
+  justify-self: center;
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .updates {
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  padding-block: var(--pad);
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .social-icons {
+  gap: 15px;
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .social-icons a {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--green);
+  border: 1px solid var(--line);
+  width: 54px;
+  height: 54px;
+  cursor: default;
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .social-icons svg {
+  width: 24px;
+  fill: currentColor;
+}
+
+@media (max-width: 760px) {
+  :where(html.labaya-v2-root:has(.lbv2.families)) .family-intro,
+  :where(html.labaya-v2-root:has(.lbv2.families)) .retail .wrap,
+  :where(html.labaya-v2-root:has(.lbv2.families)) .home-range .wrap,
+  :where(html.labaya-v2-root:has(.lbv2.families)) .updates,
+  :where(html.labaya-v2-root:has(.lbv2.families)) .idea-grid {
+    grid-template-columns: 100%;
+    gap: 26px;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.families)) .families h1 {
+    font-size: clamp(2.7rem, 10vw, 4rem);
+  }
+  :where(html.labaya-v2-root:has(.lbv2.families)) .family-intro img {
+    aspect-ratio: 1.24;
+    object-position: center 35%;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.families)) .family-intro em {
+    display: inline;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.families)) .retail .wrap {
+    position: relative;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.families)) .retail h2 {
+    max-width: 65%;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.families)) .tunisia {
+    position: absolute;
+    right: 0;
+    top: 30px;
+    width: 28%;
+    max-height: 112px;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.families)) .social-icons {
+    justify-content: flex-start;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.families)) .home-range {
+    text-align: center;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.families)) .families main .btn {
+    margin-top: 20px;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.families)) .families .retail h2 + p {
+    margin-top: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(html.labaya-v2-root:has(.lbv2.families)) .food-links a:hover img {
+    transform: none;
+  }
+}

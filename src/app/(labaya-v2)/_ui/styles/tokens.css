@@ -1,0 +1,36 @@
+@font-face {
+  font-family: LBV2Outfit;
+  src: url('/labaya-v2/assets/outfit.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: LBV2Spectral;
+  src: url('/labaya-v2/assets/spectral.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: LBV2Spectral;
+  src: url('/labaya-v2/assets/spectral-italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+:where(html.labaya-v2-root) {
+  --bronze: #855f22;
+  --ink: #40584f;
+  --section-title: clamp(2.25rem, 3.6vw, 3.8rem);
+  --section-tracking: -0.047em;
+}
+:where(html.labaya-v2-root) {
+  --green: #113d32;
+  --mist: #edf2f0;
+  --gold: #ccb075;
+  --ivory: #f9f5f0;
+  --serif: LBV2Spectral, Georgia, serif;
+  --gutter: max(6.5vw, calc((100vw - 1420px) / 2));
+  --line: rgb(17 61 50/0.18);
+  --space: clamp(78px, 7.4vw, 134px);
+  --gap: clamp(16px, 1.9vw, 36px);
+}
