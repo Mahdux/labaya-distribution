@@ -45,7 +45,6 @@ function CatalogueProduits() {
               <use href="#loupe" />
             </svg>
             <input
-              inert
               type="search"
               placeholder="Rechercher un produit"
               id="recherche"
@@ -55,7 +54,6 @@ function CatalogueProduits() {
               maxLength={80}
             />
             <button
-              inert
               type="button"
               aria-label="Effacer la recherche"
               id="effacer"
@@ -67,7 +65,6 @@ function CatalogueProduits() {
             </button>
           </div>
           <button
-            inert
             id="voir-selection"
             className="selection-btn"
             type="button"
@@ -83,7 +80,7 @@ function CatalogueProduits() {
       <div className="wrap results-zone">
         <div className="result-meta" hidden>
           <p id="total" role="status" aria-live="polite" />
-          <button inert className="unfilter" type="button">
+          <button className="unfilter" type="button">
             Tout afficher{' '}
             <svg className="ico" aria-hidden="true">
               <use href="#cross" />
@@ -158,7 +155,7 @@ function CatalogueProduits() {
         <div className="nothing" hidden>
           <h2>Aucun produit trouvé</h2>
           <p>Essayez un autre nom de produit ou de marque.</p>
-          <button inert className="btn unfilter" type="button">
+          <button className="btn unfilter" type="button">
             Voir tous les produits{' '}
             <svg className="ico" aria-hidden="true">
               <use href="#go" />
@@ -195,15 +192,15 @@ function Contact() {
             formats et les disponibilités.
           </p>
         </div>
-        <a className="btn" id="contact-open" inert>
+        <button type="button" className="btn" id="contact-open">
           <svg className="ico" aria-hidden="true">
             <use href="#mail" />
           </svg>
           Nous contacter
-        </a>
+        </button>
       </div>
       <dialog id="contact-dialog" aria-labelledby="contact-dialog-title">
-        <button inert className="dismiss" type="button" aria-label="Fermer">
+        <button className="dismiss" type="button" aria-label="Fermer" data-close>
           <svg className="ico" aria-hidden="true">
             <use href="#cross" />
           </svg>
@@ -211,15 +208,14 @@ function Contact() {
         <h2 id="contact-dialog-title">
           Nous <em>contacter</em>
         </h2>
-        <a inert className="mail">
+        <a className="mail" href="mailto:contact@labaya.tn">
           contact@labaya.tn
         </a>
-        <form inert id="request">
+        <form id="request">
           <div className="pair">
             <label>
               Nom ou société
               <input
-                inert
                 required
                 name="nom"
                 maxLength={80}
@@ -230,7 +226,6 @@ function Contact() {
             <label>
               Adresse e-mail
               <input
-                inert
                 type="email"
                 required
                 name="email"
@@ -243,7 +238,7 @@ function Contact() {
           <label>
             Objet de la demande
             <span className="select">
-              <select inert name="sujet">
+              <select name="sujet">
                 <option>Renseignement produit</option>
                 <option>Devis professionnel</option>
                 <option>Point de vente</option>
@@ -258,7 +253,6 @@ function Contact() {
             <label>
               <span className="city-label">Votre ville</span>
               <input
-                inert
                 name="ville"
                 autoComplete="address-level2"
                 maxLength={80}
@@ -268,7 +262,6 @@ function Contact() {
             <label className="quantities">
               Quantités souhaitées
               <input
-                inert
                 maxLength={140}
                 name="volumes"
                 placeholder="Ex. 5 cartons de chaque"
@@ -278,7 +271,6 @@ function Contact() {
           <label>
             Message
             <textarea
-              inert
               required
               rows={3}
               name="message"
@@ -286,7 +278,7 @@ function Contact() {
               placeholder="Quels produits vous intéressent ?"
             />
           </label>
-          <button inert type="button" className="btn primary">
+          <button type="button" className="btn primary">
             <svg className="ico">
               <use href="#mail" />
             </svg>
@@ -300,14 +292,13 @@ function Contact() {
               Votre e-mail est prêt. Si votre messagerie ne s’ouvre pas, copiez
               la demande et envoyez-la à contact@labaya.tn.
             </p>
-            <button inert className="copy" type="button">
+            <button className="copy" type="button">
               <svg className="ico">
                 <use href="#copy" />
               </svg>
               <span>Copier la demande</span>
             </button>
             <textarea
-              inert
               hidden
               readOnly
               id="copy-field"

@@ -1,0 +1,17 @@
+import { notFound } from 'next/navigation'
+import { ProductDetail } from '../../../_ui/produit/ProductDetail'
+import { ficheById, fiches } from '../../../_ui/produit/fiches'
+
+export const dynamicParams = false
+export function generateStaticParams() {
+  return fiches.map((f) => ({ slug: f.id }))
+}
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const fiche = ficheById((await params).slug)
+  return { title: `LaBaya V2 · ${fiche?.name ?? 'Produit'}` }
+}
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const fiche = ficheById((await params).slug)
+  if (!fiche) notFound()
+  return <ProductDetail fiche={fiche} />
+}

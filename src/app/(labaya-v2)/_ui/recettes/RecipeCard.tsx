@@ -1,7 +1,13 @@
 import type { RecipeSample } from './recipes'
 export function RecipeCard({ recipe }: { recipe: RecipeSample }) {
   return (
-    <button inert type="button" className="dish-card">
+    <button
+      type="button"
+      className="dish-card"
+      data-recipe={recipe.id}
+      data-cat={recipe.category}
+      aria-haspopup="dialog"
+    >
       <span className="dish-photo">
         <img
           src={recipe.image}
@@ -32,3 +38,4 @@ export function RecipeCard({ recipe }: { recipe: RecipeSample }) {
     </button>
   )
 }
+

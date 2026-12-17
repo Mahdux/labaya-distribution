@@ -9,7 +9,7 @@ export function ProductCard({
   const { src, srcSet, sizes, width, height, alt, name, brand, format } =
     product
   return (
-    <article className={'reference ' + family}>
+    <article className={'reference ' + family} data-name={(name + ' ' + brand).toLowerCase()}>
       <div className="packshot">
         <img
           className="pack-img"
@@ -24,8 +24,8 @@ export function ProductCard({
       </div>
       <button
         type="button"
-        inert
         className="save-ref"
+        aria-pressed="false"
         aria-label={'Sélectionner ' + name}
       >
         <svg className="ico" aria-hidden="true">
@@ -40,9 +40,9 @@ export function ProductCard({
           </svg>
         </p>
         <h3>
-          <button type="button" inert className="open-ref">
+          <a className="open-ref" href={'/labaya-v2.preview/produits/' + product.id}>
             <span>{name}</span>
-          </button>
+          </a>
         </h3>
         <p className="format">{format}</p>
       </div>

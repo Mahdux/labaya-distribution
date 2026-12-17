@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 import { Frame } from '../shared/Frame'
 export function Professionnels() {
   return (
@@ -154,23 +155,22 @@ function Devis() {
             réseau de distribution ? Précisez les produits, les quantités et la
             ville de livraison souhaités.
           </p>
-          <a className="mail" inert>
+          <a className="mail" href="mailto:contact@labaya.tn">
             <svg className="ico" aria-hidden="true">
               <use href="#mail" />
             </svg>
             contact@labaya.tn
           </a>
         </div>
-        <form inert id="pro-form">
+        <form id="pro-form">
           <div className="pair">
             <label>
               Nom et prénom
-              <input inert name="Nom" autoComplete="name" required />
+              <input name="Nom" autoComplete="name" required />
             </label>
             <label>
               Nom de l’entreprise
               <input
-                inert
                 name="Entreprise"
                 autoComplete="organization"
                 required
@@ -180,7 +180,7 @@ function Devis() {
           <label>
             Secteur d’activité
             <span className="select">
-              <select inert name="Secteur" required>
+              <select name="Secteur" required>
                 <option value="">Choisir un secteur</option>
                 <option>Hôtellerie</option>
                 <option>Restaurants</option>
@@ -197,12 +197,11 @@ function Devis() {
           <div className="pair">
             <label>
               Téléphone (facultatif)
-              <input inert type="tel" name="Téléphone" autoComplete="tel" />
+              <input type="tel" name="Téléphone" autoComplete="tel" />
             </label>
             <label>
               Adresse e-mail
               <input
-                inert
                 type="email"
                 name="E-mail"
                 autoComplete="email"
@@ -213,7 +212,6 @@ function Devis() {
           <label>
             Message
             <textarea
-              inert
               name="Message"
               rows={4}
               required
@@ -221,7 +219,7 @@ function Devis() {
             />
           </label>
           <div>
-            <button inert className="btn" type="button">
+            <button className="btn" type="button">
               Préparer ma demande{' '}
               <svg className="ico" aria-hidden="true">
                 <use href="#go" />
@@ -234,7 +232,7 @@ function Devis() {
           <label hidden id="pro-copy">
             Si votre messagerie ne s’ouvre pas, copiez ce texte et envoyez-le à
             contact@labaya.tn.
-            <textarea inert rows={7} readOnly />
+            <textarea rows={7} readOnly />
           </label>
         </form>
       </div>
