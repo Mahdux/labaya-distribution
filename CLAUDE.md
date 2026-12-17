@@ -44,6 +44,16 @@ La référence est l'artifact « Labaya — Design System »
 échelle typographique, espacements base 8, rayons 4/8/16, composants. Les éléments marqués [P]
 sont des propositions non validées par le client.
 
+## V1 ou V2 : toujours demander
+
+Deux versions du site coexistent :
+- **V1** : le site actuel (`src/app/(frontend)/…`), branche `claude/amazing-curie-y142bj`, PR #24.
+- **V2** : la maquette (`src/app/(labaya-v2)` et `public/labaya-v2`, adresses `/labaya-v2.preview/...`),
+  branche `claude/labaya-v2-preview`.
+
+Avant toute correction ou modification, **toujours demander au client « V1 ou V2 ? »**, même si la
+réponse paraît évidente. Ne rien modifier avant sa réponse.
+
 ## Git
 
 Branche officielle du site public (front-end) : `claude/amazing-curie-y142bj`.
