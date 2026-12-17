@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 import type { ReactNode } from 'react'
 import { Symbols } from './Symbols'
 type FrameProps = {
@@ -5,7 +6,6 @@ type FrameProps = {
     | 'Accueil'
     | 'Societe'
     | 'Catalogue'
-    | 'Brocolis'
     | 'Particuliers'
     | 'Professionnels'
     | 'Recettes'

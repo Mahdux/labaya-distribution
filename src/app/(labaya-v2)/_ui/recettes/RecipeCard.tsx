@@ -5,7 +5,7 @@ export function RecipeCard({ recipe }: { recipe: RecipeSample }) {
       type="button"
       className="dish-card"
       data-recipe={recipe.id}
-      data-cat={category(recipe.link)}
+      data-cat={recipe.category}
       aria-haspopup="dialog"
     >
       <span className="dish-photo">
@@ -39,8 +39,3 @@ export function RecipeCard({ recipe }: { recipe: RecipeSample }) {
   )
 }
 
-export function category(link: string) {
-  if (link.includes('fruits')) return 'Fruits'
-  if (link.includes('frites')) return 'Frites'
-  return 'Légumes'
-}

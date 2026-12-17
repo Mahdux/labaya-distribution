@@ -40,15 +40,7 @@ export function ProductCard({
           </svg>
         </p>
         <h3>
-          <a
-            className="open-ref"
-            href={
-              product.id === 'brocolis'
-                ? '/labaya-v2.preview/produits/brocolis'
-                : '#contact'
-            }
-            data-contact={product.id === 'brocolis' ? undefined : name}
-          >
+          <a className="open-ref" href={'/labaya-v2.preview/produits/' + product.id}>
             <span>{name}</span>
           </a>
         </h3>

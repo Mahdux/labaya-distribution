@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 import { Frame } from '../shared/Frame'
 export function Professionnels() {
   return (

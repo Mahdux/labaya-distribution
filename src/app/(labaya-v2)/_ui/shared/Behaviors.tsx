@@ -52,20 +52,22 @@ export function Behaviors() {
           .animate(
             [
               { opacity: startOpacity, transform: 'none' },
-              { opacity: 0, transform: 'rotate(-6deg) scale(.96)' },
+              { opacity: 0, transform: 'rotate(-3deg) scale(.97)' },
             ],
-            { duration: 300, easing: 'cubic-bezier(.4,0,1,1)' },
+            { duration: 250, easing: 'cubic-bezier(.23,1,.32,1)' },
           )
           .finished.then(done(from), () => {})
         to.animate(
           [
-            { opacity: 0, transform: 'rotate(8deg) scale(.96)' },
+            { opacity: 0, transform: 'rotate(4deg) scale(.97)' },
             { opacity: 1, transform: 'none' },
           ],
           { duration: 500, easing: 'cubic-bezier(.23,1,.32,1)' },
         ).finished.then(done(to), () => {})
       } else {
         to.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease' })
+          .finished.catch(() => {})
+        from.animate([{ opacity: startOpacity }, { opacity: 0 }], { duration: 200, easing: 'ease' })
           .finished.catch(() => {})
       }
       all.forEach((p, i) => {
@@ -85,15 +87,21 @@ export function Behaviors() {
       if (status && fromUser) status.textContent = (tab?.textContent ?? '').trim()
       plate = next
     }
+    const heroBtn = document.querySelector<HTMLElement>('.hero-play')
+    const setHeroBtn = (playing: boolean) => {
+      heroBtn?.classList.toggle('stopped', !playing)
+      heroBtn?.setAttribute(
+        'aria-label',
+        playing ? 'Suspendre la rotation des photos' : 'Relancer la rotation des photos',
+      )
+    }
     const stopAutoplay = () => {
       window.clearInterval(autoplay)
       autoplay = undefined
-      const btn = document.querySelector('.hero-play')
-      btn?.classList.add('stopped')
-      btn?.setAttribute('hidden', '')
+      setHeroBtn(false)
     }
-    if (showcase && !reduce()) {
-      let turns = 0
+    const startAutoplay = () => {
+      window.clearInterval(autoplay)
       autoplay = window.setInterval(() => {
         if (
           document.hidden ||
@@ -103,10 +111,23 @@ export function Behaviors() {
         )
           return
         showPlate((plate + 1) % plates().length)
-        if (++turns >= plates().length) stopAutoplay()
-      }, 6000)
-      showcase.addEventListener('pointerdown', stopAutoplay, { once: true })
-      cleanups.push(stopAutoplay)
+      }, 5000)
+      setHeroBtn(true)
+    }
+    if (showcase) {
+      // Rotation lente : avec « réduire les animations », le changement se fait en fondu.
+      startAutoplay()
+      // En quittant le hero, on repart pour 5 s pleines (sans relancer une pause choisie).
+      const resume = () => {
+        if (autoplay) startAutoplay()
+      }
+      showcase.addEventListener('pointerleave', resume)
+      showcase.addEventListener('focusout', resume)
+      cleanups.push(() => {
+        window.clearInterval(autoplay)
+        showcase.removeEventListener('pointerleave', resume)
+        showcase.removeEventListener('focusout', resume)
+      })
     }
 
     /* ---------- Carrousel The Nile ---------- */
@@ -313,8 +334,31 @@ export function Behaviors() {
         return
       }
 
+      // Bouton « Demander un devis » : choisit l’objet du formulaire
+      const subject = el('[data-subject]')
+      if (subject) {
+        const select = document.querySelector<HTMLSelectElement>('#request select[name="sujet"]')
+        if (select) select.value = subject.dataset.subject!
+      }
+
+      // Certificats (page société)
+      const cert = el('a.certificate')
+      if (cert) {
+        const view = document.getElementById('certificate-view') as HTMLDialogElement | null
+        if (view) {
+          e.preventDefault()
+          const img = view.querySelector('img')!
+          img.src = cert.getAttribute('href')!
+          img.alt = cert.querySelector('strong')?.textContent ?? ''
+          const title = view.querySelector('.doc-bar strong')
+          if (title) title.textContent = cert.querySelector('strong')?.textContent ?? ''
+          view.querySelector('.doc-bar a')?.setAttribute('href', cert.getAttribute('href')!)
+          return openDialog(view)
+        }
+      }
+
       // Hero
-      if (el('.hero-play')) return stopAutoplay()
+      if (el('.hero-play')) return autoplay ? stopAutoplay() : startAutoplay()
       const tab = el('.tabs [data-plate]')
       if (tab) {
         stopAutoplay()

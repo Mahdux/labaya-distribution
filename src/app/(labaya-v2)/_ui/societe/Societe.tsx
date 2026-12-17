@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 import { Frame } from '../shared/Frame'
 export function Societe() {
   return (
@@ -324,6 +325,24 @@ function Certifications() {
           </svg>
         </a>
       </div>
+      <dialog id="certificate-view" aria-labelledby="certificate-title">
+        <div className="doc-bar">
+          <strong id="certificate-title">Certificat</strong>
+          <a href="/labaya-v2/assets/89ISO22E.webp" download aria-label="Télécharger le certificat">
+            <svg className="ico" aria-hidden="true">
+              <use href="#dl" />
+            </svg>
+          </a>
+          <button type="button" data-close aria-label="Fermer">
+            <svg className="ico" aria-hidden="true">
+              <use href="#cross" />
+            </svg>
+          </button>
+        </div>
+        <div className="doc-scroll">
+          <img src="/labaya-v2/assets/89ISO22E.webp" alt="" />
+        </div>
+      </dialog>
     </section>
   )
 }

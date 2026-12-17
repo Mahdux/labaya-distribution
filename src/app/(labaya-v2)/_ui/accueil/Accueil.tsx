@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 import { packs } from './packs'
 import { Frame } from '../shared/Frame'
 export function Accueil({ plate = 0 }: { plate?: 0 | 1 | 2 }) {
@@ -71,7 +72,7 @@ function Gammes() {
         </p>
       </div>
       <div className="product-grid">
-        <a className="tile" href="/labaya-v2.preview/produits#frites">
+        <a className="tile" href="/labaya-v2.preview/produits/wedges">
           <span className="crop">
             <img
               src="/labaya-v2/assets/details/wedges-800.webp"
@@ -91,7 +92,7 @@ function Gammes() {
             </span>
           </span>
         </a>
-        <a className="tile" href="/labaya-v2.preview/produits#frites">
+        <a className="tile" href="/labaya-v2.preview/produits/allumettes">
           <span className="crop">
             <img
               src="/labaya-v2/assets/details/allumettes-736.webp"
@@ -131,7 +132,7 @@ function Gammes() {
             </span>
           </span>
         </a>
-        <a className="tile" href="/labaya-v2.preview/produits#legumes">
+        <a className="tile" href="/labaya-v2.preview/produits/macedoine">
           <span className="crop">
             <img
               src="/labaya-v2/assets/details/macedoine-800.webp"
@@ -276,9 +277,10 @@ function CollectionNile() {
             key={image}
             className="pack"
             href={
-              name === 'Brocolis'
-                ? '/labaya-v2.preview/produits/brocolis'
-                : '/labaya-v2.preview/produits'
+              '/labaya-v2.preview/produits/' +
+              (image.endsWith('/pois.webp')
+                ? 'petits-pois'
+                : image.split('/').pop()!.replace('.webp', ''))
             }
           >
             <span className="pack-art">
@@ -538,18 +540,18 @@ function Contact() {
 const P = '/labaya-v2.preview/produits'
 const spots = [
   [
-    { left: '34%', top: '36%', name: 'Frites allumettes', href: P + '#frites' },
-    { left: '72%', top: '60%', name: 'Potato Wedges', href: P + '#frites' },
+    { left: '34%', top: '36%', name: 'Frites allumettes', href: P + '/allumettes' },
+    { left: '72%', top: '60%', name: 'Potato Wedges', href: P + '/wedges' },
   ],
   [
     { left: '26%', top: '35%', name: 'Brocolis', href: P + '/brocolis' },
-    { left: '61%', top: '61%', name: 'Petits pois', href: P + '#legumes' },
-    { left: '50%', top: '76%', name: 'Haricots verts', href: P + '#legumes' },
+    { left: '61%', top: '61%', name: 'Petits pois', href: P + '/petits-pois' },
+    { left: '50%', top: '76%', name: 'Haricots verts', href: P + '/haricots' },
   ],
   [
-    { left: '37%', top: '27%', name: 'Fraises', href: P + '#fruits' },
-    { left: '80%', top: '45%', name: 'Framboises', href: P + '#fruits' },
-    { left: '55%', top: '57%', name: 'Myrtilles', href: P + '#fruits' },
+    { left: '37%', top: '27%', name: 'Fraises', href: P + '/fraises' },
+    { left: '80%', top: '45%', name: 'Framboises', href: P + '/framboises' },
+    { left: '55%', top: '57%', name: 'Myrtilles', href: P + '/myrtilles' },
   ],
 ]
 function Banner({ plate }: { plate: 0 | 1 | 2 }) {
@@ -688,9 +690,10 @@ function Banner({ plate }: { plate: 0 | 1 | 2 }) {
             Fruits
           </button>
         </div>
-        <button type="button" className="hero-play" aria-label="Arrêter la rotation des photos">
+        <button type="button" className="hero-play" aria-label="Suspendre la rotation des photos">
           <svg className="ico" aria-hidden="true" viewBox="0 0 24 24">
             <path d="M9 6v12m6-12v12" />
+            <path d="M8 5l11 7-11 7Z" />
           </svg>
         </button>
       </section>
