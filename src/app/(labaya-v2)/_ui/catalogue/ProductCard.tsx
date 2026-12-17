@@ -1,0 +1,51 @@
+import type { ProductSample } from './products'
+export function ProductCard({
+  product,
+  family,
+}: {
+  product: ProductSample
+  family: 'legumes' | 'fruits' | 'frites'
+}) {
+  const { src, srcSet, sizes, width, height, alt, name, brand, format } =
+    product
+  return (
+    <article className={'reference ' + family}>
+      <div className="packshot">
+        <img
+          className="pack-img"
+          src={src}
+          srcSet={srcSet}
+          sizes={sizes}
+          width={width}
+          height={height}
+          alt={alt}
+          decoding="async"
+        />
+      </div>
+      <button
+        type="button"
+        inert
+        className="save-ref"
+        aria-label={'Sélectionner ' + name}
+      >
+        <svg className="ico" aria-hidden="true">
+          <use href="#favori" />
+        </svg>
+      </button>
+      <div className="legend">
+        <p className="maker">
+          {brand}
+          <svg className="ico" aria-hidden="true">
+            <use href="#go" />
+          </svg>
+        </p>
+        <h3>
+          <button type="button" inert className="open-ref">
+            <span>{name}</span>
+          </button>
+        </h3>
+        <p className="format">{format}</p>
+      </div>
+    </article>
+  )
+}
