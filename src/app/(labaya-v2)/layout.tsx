@@ -8,6 +8,8 @@ import './_ui/styles/produit.css'
 import './_ui/styles/particuliers.css'
 import './_ui/styles/professionnels.css'
 import './_ui/styles/recettes.css'
+import './_ui/styles/interactions.css'
+import { Behaviors } from './_ui/shared/Behaviors'
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
   icons: { icon: '/labaya-v2/assets/icone.svg' },
@@ -15,7 +17,10 @@ export const metadata: Metadata = {
 export default function PreviewLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="fr" className="labaya-v2-root">
-      <body>{children}</body>
+      <body>
+        {children}
+        <Behaviors />
+      </body>
     </html>
   )
 }

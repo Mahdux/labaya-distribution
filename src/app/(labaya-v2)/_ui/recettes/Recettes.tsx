@@ -10,7 +10,10 @@ export function Recettes({ preview = false }: { preview?: boolean }) {
         <Carnet />
         <Cuisine />
       </main>
-      {preview && <RecipeWindow recipe={recipes[0]} />}
+      {recipes.map((recipe) => (
+        <RecipeWindow key={recipe.id} recipe={recipe} />
+      ))}
+      {preview && <span hidden data-open-on-load={recipes[0].id} />}
     </Frame>
   )
 }
@@ -40,7 +43,12 @@ function AlaUne() {
           Un filet d’huile d’olive, du zeste de citron et des amandes effilées
           pour donner du croquant aux fleurettes dorées à la poêle.
         </p>
-        <button inert type="button" className="btn">
+        <button
+          type="button"
+          className="btn"
+          data-recipe="recipe-brocolis"
+          aria-haspopup="dialog"
+        >
           Voir la recette{' '}
           <svg className="ico" aria-hidden="true">
             <use href="#go" />
@@ -70,16 +78,16 @@ function Carnet() {
             role="group"
             aria-label="Filtrer par produit"
           >
-            <button inert aria-pressed="true" type="button">
+            <button aria-pressed="true" type="button" data-filter="Toutes">
               Toutes
             </button>
-            <button inert aria-pressed="false" type="button">
+            <button aria-pressed="false" type="button" data-filter="Légumes">
               Légumes
             </button>
-            <button inert aria-pressed="false" type="button">
+            <button aria-pressed="false" type="button" data-filter="Fruits">
               Fruits
             </button>
-            <button inert aria-pressed="false" type="button">
+            <button aria-pressed="false" type="button" data-filter="Frites">
               Frites
             </button>
           </div>

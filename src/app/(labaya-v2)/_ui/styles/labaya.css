@@ -2934,9 +2934,6 @@
   }
 }
 
-:where(html.labaya-v2-root) #logo-track ul {
-  animation: none !important;
-}
 :where(html.labaya-v2-root) .meter span {
   width: 50%;
 }

@@ -33,7 +33,8 @@ function Presentation() {
         </ol>
         <a
           className="pdf-link product-pdf"
-          inert
+          aria-disabled="true"
+          title="Fiche PDF bientôt disponible"
           aria-label="Consulter la fiche produit PDF"
         >
           <svg className="ico" aria-hidden="true">
@@ -50,9 +51,9 @@ function Presentation() {
           aria-label="Photos des brocolis The Nile"
         >
           <button
-            inert
             className="photo"
             type="button"
+            aria-haspopup="dialog"
             aria-label="Agrandir la photo"
           >
             <img
@@ -72,9 +73,10 @@ function Presentation() {
           <div className="gallery-bar">
             <div className="thumbs" role="group" aria-label="Choisir une vue">
               <button
-                inert
                 type="button"
                 aria-label="Fleurettes surgelées"
+                data-src="/labaya-v2/assets/details/brocolis-1024.webp"
+                data-alt="Les fleurettes de brocoli surgelées en gros plan"
                 aria-pressed="true"
               >
                 <img
@@ -85,9 +87,10 @@ function Presentation() {
                 />
               </button>
               <button
-                inert
                 type="button"
                 aria-label="Sachet The Nile"
+                data-src="/labaya-v2/assets/brocolis.webp"
+                data-alt="Le sachet de brocolis The Nile"
                 aria-pressed="false"
               >
                 <img
@@ -98,9 +101,10 @@ function Presentation() {
                 />
               </button>
               <button
-                inert
                 type="button"
                 aria-label="Suggestion de présentation"
+                data-src="/labaya-v2/assets/brocolis-citron.webp"
+                data-alt="Brocolis poêlés au citron et aux amandes"
                 aria-pressed="false"
               >
                 <img
@@ -113,7 +117,6 @@ function Presentation() {
             </div>
             <div className="gallery-nav">
               <button
-                inert
                 type="button"
                 className="circle back-photo"
                 aria-label="Photo précédente"
@@ -123,7 +126,6 @@ function Presentation() {
                 </svg>
               </button>
               <button
-                inert
                 type="button"
                 className="circle next-photo"
                 aria-label="Photo suivante"
@@ -135,6 +137,25 @@ function Presentation() {
             </div>
             <span className="sr" id="photo-status" aria-live="polite" />
           </div>
+          <dialog id="viewer" aria-labelledby="viewer-title">
+            <img id="zoomed" src="/labaya-v2/assets/details/brocolis-1024.webp" alt="" />
+            <p id="viewer-title">Fleurettes surgelées</p>
+            <button type="button" className="circle back-photo" aria-label="Photo précédente">
+              <svg className="ico" aria-hidden="true">
+                <use href="#go" />
+              </svg>
+            </button>
+            <button type="button" className="circle next-photo" aria-label="Photo suivante">
+              <svg className="ico" aria-hidden="true">
+                <use href="#go" />
+              </svg>
+            </button>
+            <button type="button" className="circle exit-photo" aria-label="Fermer" data-close>
+              <svg className="ico" aria-hidden="true">
+                <use href="#cross" />
+              </svg>
+            </button>
+          </dialog>
         </div>
         <div className="sheet-info">
           <div className="overview">
@@ -396,7 +417,7 @@ function Nutrition() {
           </table>
           <p className="nutrition-source">
             Moyennes pour le brocoli surgelé cru, d’après la{' '}
-            <a inert rel="noopener">
+            <a href="https://ciqual.anses.fr/" target="_blank" rel="noopener">
               table Ciqual
             </a>
             . Consultez l’étiquette pour la composition et les valeurs propres à
@@ -502,7 +523,7 @@ function Questions() {
           </a>
         </div>
         <div className="folds">
-          <details inert open>
+          <details open>
             <summary>
               Faut-il décongeler les brocolis avant la cuisson ?
             </summary>
@@ -513,7 +534,7 @@ function Questions() {
               </p>
             </div>
           </details>
-          <details inert>
+          <details>
             <summary>Quel est le poids d’un sachet ?</summary>
             <div>
               <p>
@@ -523,7 +544,7 @@ function Questions() {
               </p>
             </div>
           </details>
-          <details inert>
+          <details>
             <summary>Comment conserver le sachet après ouverture ?</summary>
             <div>
               <p>
@@ -532,7 +553,7 @@ function Questions() {
               </p>
             </div>
           </details>
-          <details inert>
+          <details>
             <summary>Où acheter les brocolis The Nile en Tunisie ?</summary>
             <div>
               <p>
@@ -547,7 +568,7 @@ function Questions() {
               </a>
             </div>
           </details>
-          <details inert>
+          <details>
             <summary>Comment obtenir un devis professionnel ?</summary>
             <div>
               <p>
@@ -591,19 +612,18 @@ function Contact() {
               </svg>
               <span id="contact-item">Brocolis The Nile · Sachet 400 g</span>
             </div>
-            <a inert className="mail">
+            <a className="mail" href="mailto:contact@labaya.tn">
               <svg className="ico">
                 <use href="#mail" />
               </svg>
               contact@labaya.tn
             </a>
           </div>
-          <form inert id="request">
+          <form id="request">
             <div className="pair">
               <label>
                 Nom ou société
                 <input
-                  inert
                   required
                   name="nom"
                   maxLength={80}
@@ -614,7 +634,6 @@ function Contact() {
               <label>
                 Adresse e-mail
                 <input
-                  inert
                   type="email"
                   required
                   name="email"
@@ -627,7 +646,7 @@ function Contact() {
             <label>
               Objet de la demande
               <span className="select">
-                <select inert name="sujet">
+                <select name="sujet">
                   <option>Renseignement produit</option>
                   <option>Devis professionnel</option>
                   <option>Point de vente</option>
@@ -642,7 +661,6 @@ function Contact() {
             <label>
               Message
               <textarea
-                inert
                 required
                 rows={3}
                 name="message"
@@ -650,7 +668,7 @@ function Contact() {
                 placeholder="Quels produits vous intéressent ?"
               />
             </label>
-            <button inert type="button" className="btn primary">
+            <button type="button" className="btn primary">
               <svg className="ico">
                 <use href="#mail" />
               </svg>
@@ -664,14 +682,13 @@ function Contact() {
                 Votre e-mail est prêt. Si votre messagerie ne s’ouvre pas,
                 copiez la demande et envoyez-la à contact@labaya.tn.
               </p>
-              <button inert className="copy" type="button">
+              <button className="copy" type="button">
                 <svg className="ico">
                   <use href="#copy" />
                 </svg>
                 <span>Copier la demande</span>
               </button>
               <textarea
-                inert
                 hidden
                 readOnly
                 id="copy-field"
@@ -707,7 +724,7 @@ function ProduitsAssocies() {
         </a>
       </div>
       <div className="more-products">
-        <button inert type="button">
+        <button type="button">
           <span className="pack-art">
             <img
               loading="lazy"
@@ -727,7 +744,7 @@ function ProduitsAssocies() {
           </span>
           <span className="pack-format">400 g</span>
         </button>
-        <button inert type="button">
+        <button type="button">
           <span className="pack-art">
             <img
               loading="lazy"
@@ -747,7 +764,7 @@ function ProduitsAssocies() {
           </span>
           <span className="pack-format">En sachet</span>
         </button>
-        <button inert type="button">
+        <button type="button">
           <span className="pack-art">
             <img
               loading="lazy"
@@ -767,7 +784,7 @@ function ProduitsAssocies() {
           </span>
           <span className="pack-format">400 g</span>
         </button>
-        <button inert type="button">
+        <button type="button">
           <span className="pack-art">
             <img
               loading="lazy"

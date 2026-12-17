@@ -1,7 +1,13 @@
 import type { RecipeSample } from './recipes'
 export function RecipeCard({ recipe }: { recipe: RecipeSample }) {
   return (
-    <button inert type="button" className="dish-card">
+    <button
+      type="button"
+      className="dish-card"
+      data-recipe={recipe.id}
+      data-cat={category(recipe.link)}
+      aria-haspopup="dialog"
+    >
       <span className="dish-photo">
         <img
           src={recipe.image}
@@ -31,4 +37,10 @@ export function RecipeCard({ recipe }: { recipe: RecipeSample }) {
       </svg>
     </button>
   )
+}
+
+export function category(link: string) {
+  if (link.includes('fruits')) return 'Fruits'
+  if (link.includes('frites')) return 'Frites'
+  return 'Légumes'
 }

@@ -68,7 +68,6 @@ function Header({ active }: Pick<FrameProps, 'active'>) {
               Nos produits
             </a>
             <button
-              inert
               type="button"
               className="nav-products"
               aria-label="Afficher les gammes"
@@ -109,7 +108,6 @@ function Header({ active }: Pick<FrameProps, 'active'>) {
         <div className="utilities">
           <div className="languages" role="group" aria-label="Langue du menu">
             <button
-              inert
               lang="fr"
               aria-label="Français"
               aria-pressed="true"
@@ -118,9 +116,10 @@ function Header({ active }: Pick<FrameProps, 'active'>) {
               FR
             </button>
             <button
-              inert
               lang="ar"
-              aria-label="العربية"
+              aria-label="العربية (bientôt disponible)"
+              aria-disabled="true"
+              title="Version arabe bientôt disponible"
               aria-pressed="false"
               type="button"
             >
@@ -150,7 +149,6 @@ function Header({ active }: Pick<FrameProps, 'active'>) {
           </div>
         </div>
         <button
-          inert
           className="menu-toggle"
           aria-controls="navigation"
           aria-expanded="false"

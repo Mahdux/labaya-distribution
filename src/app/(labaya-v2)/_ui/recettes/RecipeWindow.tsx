@@ -1,11 +1,15 @@
 import type { RecipeSample } from './recipes'
 export function RecipeWindow({ recipe }: { recipe: RecipeSample }) {
   return (
-    <dialog open aria-labelledby="recipe-title" className="recipe-window">
+    <dialog
+      id={recipe.id}
+      aria-labelledby={recipe.id + '-title'}
+      className="recipe-window"
+    >
       <button
-        inert
         type="button"
         className="dismiss"
+        data-close
         aria-label="Fermer la recette"
       >
         <svg className="ico" aria-hidden="true" viewBox="0 0 24 24">
@@ -15,7 +19,7 @@ export function RecipeWindow({ recipe }: { recipe: RecipeSample }) {
       <div className="recipe-scroll">
         <div className="recipe-layout">
           <div className="recipe-head">
-            <h2 id="recipe-title">
+            <h2 id={recipe.id + '-title'}>
               {recipe.id === 'recipe-brocolis' ? (
                 <>
                   Brocolis poêlés <em>au citron et aux amandes</em>
@@ -39,7 +43,7 @@ export function RecipeWindow({ recipe }: { recipe: RecipeSample }) {
               </span>
             </span>
           </div>
-          <img src={recipe.image} alt="" />
+          <img src={recipe.image} alt="" loading="lazy" />
           <div className="shopping">
             <h3>Ingrédients</h3>
             <ul>

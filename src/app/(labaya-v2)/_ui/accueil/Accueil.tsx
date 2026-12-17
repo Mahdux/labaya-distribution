@@ -71,7 +71,7 @@ function Gammes() {
         </p>
       </div>
       <div className="product-grid">
-        <button inert className="tile" type="button">
+        <a className="tile" href="/labaya-v2.preview/produits#frites">
           <span className="crop">
             <img
               src="/labaya-v2/assets/details/wedges-800.webp"
@@ -90,8 +90,8 @@ function Gammes() {
               </svg>
             </span>
           </span>
-        </button>
-        <button inert className="tile" type="button">
+        </a>
+        <a className="tile" href="/labaya-v2.preview/produits#frites">
           <span className="crop">
             <img
               src="/labaya-v2/assets/details/allumettes-736.webp"
@@ -110,8 +110,8 @@ function Gammes() {
               </svg>
             </span>
           </span>
-        </button>
-        <button inert className="tile" type="button">
+        </a>
+        <a className="tile" href="/labaya-v2.preview/produits#fruits">
           <span className="crop">
             <img
               src="/labaya-v2/assets/details/fruits-rouges-800.webp"
@@ -130,8 +130,8 @@ function Gammes() {
               </svg>
             </span>
           </span>
-        </button>
-        <button inert className="tile" type="button">
+        </a>
+        <a className="tile" href="/labaya-v2.preview/produits#legumes">
           <span className="crop">
             <img
               src="/labaya-v2/assets/details/macedoine-800.webp"
@@ -150,7 +150,7 @@ function Gammes() {
               </svg>
             </span>
           </span>
-        </button>
+        </a>
       </div>
       <a className="explore-all" href="/labaya-v2.preview/produits">
         Voir tous les produits{' '}
@@ -233,7 +233,6 @@ function CollectionNile() {
         </div>
         <div className="controls">
           <button
-            inert
             className="circle shelf-play"
             aria-label="Suspendre le défilement des sachets"
             aria-controls="catalogue"
@@ -245,7 +244,6 @@ function CollectionNile() {
             </svg>
           </button>
           <button
-            inert
             className="circle prev"
             aria-label="Sachets précédents"
             aria-controls="catalogue"
@@ -256,7 +254,6 @@ function CollectionNile() {
             </svg>
           </button>
           <button
-            inert
             className="circle next"
             aria-label="Sachets suivants"
             aria-controls="catalogue"
@@ -275,12 +272,20 @@ function CollectionNile() {
       </p>
       <div className="shelf" id="catalogue">
         {packs.map(({ image, name }) => (
-          <button key={image} inert type="button" className="pack">
+          <a
+            key={image}
+            className="pack"
+            href={
+              name === 'Brocolis'
+                ? '/labaya-v2.preview/produits/brocolis'
+                : '/labaya-v2.preview/produits'
+            }
+          >
             <span className="pack-art">
               <img width={500} height={500} src={image} alt="" />
             </span>
             <span>{name}</span>
-          </button>
+          </a>
         ))}
       </div>
       <div className="meter" aria-hidden="true">
@@ -341,7 +346,7 @@ function Logistique() {
 function Partenaires() {
   return (
     <section
-      className="trust wrap running paused"
+      className="trust wrap running"
       id="partenaires"
       aria-labelledby="trust-title"
     >
@@ -350,7 +355,6 @@ function Partenaires() {
           Ils nous font <em>confiance</em>
         </h2>
         <button
-          inert
           type="button"
           aria-label="Suspendre le défilement des logos"
           aria-controls="logo-track"
@@ -385,7 +389,7 @@ function Questions() {
         </h2>
       </div>
       <div className="questions">
-        <details inert>
+        <details>
           <summary>Quels produits distribue LaBaya ?</summary>
           <p>
             LaBaya distribue les fruits et légumes surgelés The Nile, les frites
@@ -395,7 +399,7 @@ function Questions() {
             découvrir leurs utilisations en cuisine.
           </p>
         </details>
-        <details inert>
+        <details>
           <summary>Où acheter vos surgelés en Tunisie ?</summary>
           <p>
             Indiquez votre ville ou votre quartier et le produit que vous
@@ -403,7 +407,7 @@ function Questions() {
             . Nous pourrons vous orienter vers un distributeur.
           </p>
         </details>
-        <details inert>
+        <details>
           <summary>Comment obtenir un devis professionnel ?</summary>
           <p>
             Précisez votre activité, les produits, les quantités et la ville de
@@ -411,7 +415,7 @@ function Questions() {
             L’équipe pourra vous proposer des formats et des conditions adaptés.
           </p>
         </details>
-        <details inert>
+        <details>
           <summary>Comment assurez-vous la chaîne du froid ?</summary>
           <p>
             Les produits séjournent dans nos chambres froides avant d’être
@@ -419,7 +423,7 @@ function Questions() {
             <a href="#logistique">notre logistique</a>.
           </p>
         </details>
-        <details inert>
+        <details>
           <summary>Quels formats sont disponibles ?</summary>
           <p>
             Les conditionnements varient selon la référence. Sélectionnez un
@@ -444,19 +448,18 @@ function Contact() {
             Une demande de devis, un produit à trouver ou une question sur nos
             gammes ?
           </p>
-          <a inert className="mail">
+          <a className="mail" href="mailto:contact@labaya.tn">
             <svg className="ico">
               <use href="#mail" />
             </svg>
             contact@labaya.tn
           </a>
         </div>
-        <form inert id="request">
+        <form id="request">
           <div className="pair">
             <label>
               Nom ou société
               <input
-                inert
                 required
                 name="nom"
                 maxLength={80}
@@ -467,7 +470,6 @@ function Contact() {
             <label>
               Adresse e-mail
               <input
-                inert
                 type="email"
                 required
                 name="email"
@@ -480,7 +482,7 @@ function Contact() {
           <label>
             Objet de la demande
             <span className="select">
-              <select inert name="sujet">
+              <select name="sujet">
                 <option>Renseignement produit</option>
                 <option>Devis professionnel</option>
                 <option>Point de vente</option>
@@ -494,7 +496,6 @@ function Contact() {
           <label>
             Message
             <textarea
-              inert
               required
               rows={3}
               name="message"
@@ -502,7 +503,7 @@ function Contact() {
               placeholder="Quels produits vous intéressent ?"
             />
           </label>
-          <button inert type="button" className="btn primary">
+          <button type="button" className="btn primary">
             <svg className="ico">
               <use href="#mail" />
             </svg>
@@ -516,14 +517,13 @@ function Contact() {
               Votre e-mail est prêt. Si votre messagerie ne s’ouvre pas, copiez
               la demande et envoyez-la à contact@labaya.tn.
             </p>
-            <button inert className="copy" type="button">
+            <button className="copy" type="button">
               <svg className="ico">
                 <use href="#copy" />
               </svg>
               <span>Copier la demande</span>
             </button>
             <textarea
-              inert
               hidden
               readOnly
               id="copy-field"
@@ -535,44 +535,21 @@ function Contact() {
     </section>
   )
 }
+const P = '/labaya-v2.preview/produits'
 const spots = [
   [
-    {
-      left: '34%',
-      top: '36%',
-    },
-    {
-      left: '72%',
-      top: '60%',
-    },
+    { left: '34%', top: '36%', name: 'Frites allumettes', href: P + '#frites' },
+    { left: '72%', top: '60%', name: 'Potato Wedges', href: P + '#frites' },
   ],
   [
-    {
-      left: '26%',
-      top: '35%',
-    },
-    {
-      left: '62%',
-      top: '33.8%',
-    },
-    {
-      left: '50%',
-      top: '76%',
-    },
+    { left: '26%', top: '35%', name: 'Brocolis', href: P + '/brocolis' },
+    { left: '62%', top: '33.8%', name: 'Petits pois', href: P + '#legumes' },
+    { left: '50%', top: '76%', name: 'Haricots verts', href: P + '#legumes' },
   ],
   [
-    {
-      left: '37%',
-      top: '27%',
-    },
-    {
-      left: '80%',
-      top: '45%',
-    },
-    {
-      left: '47%',
-      top: '80%',
-    },
+    { left: '37%', top: '27%', name: 'Framboises', href: P + '#fruits' },
+    { left: '80%', top: '45%', name: 'Fraises', href: P + '#fruits' },
+    { left: '47%', top: '80%', name: 'Myrtilles', href: P + '#fruits' },
   ],
 ]
 function Banner({ plate }: { plate: 0 | 1 | 2 }) {
@@ -594,7 +571,7 @@ function Banner({ plate }: { plate: 0 | 1 | 2 }) {
           </a>
         </div>
         <div
-          className="showcase"
+          className="showcase" data-plate-current={plate}
           role="group"
           aria-label="Explorer les produits sur la photo"
         >
@@ -649,18 +626,40 @@ function Banner({ plate }: { plate: 0 | 1 | 2 }) {
             </picture>
           </div>
           <div id="spots">
-            {spots[plate].map((pos) => (
-              <button
-                key={pos.left}
-                inert
-                type="button"
-                className="spot"
-                style={pos}
+            {spots.map((group, index) => (
+              <div
+                key={index}
+                className="spot-group"
+                data-plate={index}
+                hidden={index !== plate}
               >
-                <svg className="ico">
-                  <use href="#cross" />
-                </svg>
-              </button>
+                {group.map(({ name, href, ...pos }, i) => (
+                  <div key={name} className="spot" style={pos}>
+                    <button
+                      type="button"
+                      className="spot-btn"
+                      aria-expanded="false"
+                      aria-controls={`spot-${index}-${i}`}
+                      aria-label={'Voir ' + name}
+                    >
+                      <svg className="ico" aria-hidden="true">
+                        <use href="#cross" />
+                      </svg>
+                    </button>
+                    <a
+                      className="tooltip"
+                      id={`spot-${index}-${i}`}
+                      href={href}
+                      tabIndex={-1}
+                    >
+                      {name}
+                      <svg className="ico" aria-hidden="true">
+                        <use href="#go" />
+                      </svg>
+                    </a>
+                  </div>
+                ))}
+              </div>
             ))}
           </div>
           <div className="sr" id="selection" aria-live="polite" />
@@ -670,25 +669,30 @@ function Banner({ plate }: { plate: 0 | 1 | 2 }) {
           role="group"
           aria-label="Choisir une famille de produits"
         >
-          <button inert aria-pressed={plate === 0} type="button">
+          <button data-plate={0} aria-pressed={plate === 0} type="button">
             <span>
               <img src="/labaya-v2/assets/frites-mini.webp" alt="" />
             </span>
             Frites
           </button>
-          <button inert aria-pressed={plate === 1} type="button">
+          <button data-plate={1} aria-pressed={plate === 1} type="button">
             <span>
               <img src="/labaya-v2/assets/legumes-mini.webp" alt="" />
             </span>
             Légumes
           </button>
-          <button inert aria-pressed={plate === 2} type="button">
+          <button data-plate={2} aria-pressed={plate === 2} type="button">
             <span>
               <img src="/labaya-v2/assets/fruits-mini.webp" alt="" />
             </span>
             Fruits
           </button>
         </div>
+        <button type="button" className="hero-play" aria-label="Arrêter la rotation des photos">
+          <svg className="ico" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M9 6v12m6-12v12" />
+          </svg>
+        </button>
       </section>
     </div>
   )
