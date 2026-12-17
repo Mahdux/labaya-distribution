@@ -1,9 +1,22 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
+import { LaBayaHero } from '../../../../components/labaya-hero/LaBayaHero'
 import { packs } from './packs'
 import { Frame } from '../shared/Frame'
 export function Accueil({ plate = 0 }: { plate?: 0 | 1 | 2 }) {
   return (
-    <Frame active="Accueil" className="home" banner={<Banner plate={plate} />}>
+    <Frame
+      active="Accueil"
+      className="home"
+      banner={
+        <LaBayaHero
+          embedded
+          initialPlate={plate}
+          productsHref="/labaya-v2.preview/produits"
+          broccoliHref="/labaya-v2.preview/produits/brocolis"
+          contactHref="/labaya-v2.preview#contact"
+        />
+      }
+    >
       <main className="content">
         <PourquoiLaBaya />
         <Gammes />
@@ -30,8 +43,8 @@ function PourquoiLaBaya() {
           </svg>
           <h3>Une offre variée</h3>
           <p>
-            Des fruits rouges aux frites allumettes, de quoi composer un menu de
-            l’entrée au dessert.
+            Des fruits rouges aux frites allumettes, de quoi composer un menu de l’entrée au
+            dessert.
           </p>
         </div>
         <div>
@@ -40,8 +53,7 @@ function PourquoiLaBaya() {
           </svg>
           <h3>Le froid maîtrisé</h3>
           <p>
-            LaBaya assure le stockage et le transport des surgelés dans ses
-            propres équipements.
+            LaBaya assure le stockage et le transport des surgelés dans ses propres équipements.
           </p>
         </div>
         <div>
@@ -49,10 +61,7 @@ function PourquoiLaBaya() {
             <use href="#dish" />
           </svg>
           <h3>Pour toutes les tables</h3>
-          <p>
-            Des produits faciles à portionner pour un service en salle ou un
-            repas en famille.
-          </p>
+          <p>Des produits faciles à portionner pour un service en salle ou un repas en famille.</p>
         </div>
       </div>
     </section>
@@ -67,8 +76,8 @@ function Gammes() {
           Nos quatre <em>gammes</em>
         </h2>
         <p className="range-intro-home">
-          Chaque marque couvre un usage précis en cuisine, du légume prêt à
-          mijoter aux fruits surgelés et pommes de terre calibrées.
+          Chaque marque couvre un usage précis en cuisine, du légume prêt à mijoter aux fruits
+          surgelés et pommes de terre calibrées.
         </p>
       </div>
       <div className="product-grid">
@@ -164,11 +173,7 @@ function Gammes() {
 }
 function Publics() {
   return (
-    <section
-      id="profils"
-      className="profiles wrap"
-      aria-label="Professionnels et particuliers"
-    >
+    <section id="profils" className="profiles wrap" aria-label="Professionnels et particuliers">
       <article>
         <img
           loading="lazy"
@@ -182,8 +187,8 @@ function Publics() {
             Je suis <em>professionnel</em>
           </h2>
           <p>
-            Pour votre restaurant ou votre commerce, précisez les références et
-            les volumes souhaités.
+            Pour votre restaurant ou votre commerce, précisez les références et les volumes
+            souhaités.
           </p>
           <a className="btn light" href="/labaya-v2.preview/professionnels">
             Espace professionnel
@@ -202,10 +207,7 @@ function Publics() {
           <h2>
             Je cuisine <em>chez moi</em>
           </h2>
-          <p>
-            Indiquez-nous votre ville et le produit recherché pour savoir où le
-            trouver.
-          </p>
+          <p>Indiquez-nous votre ville et le produit recherché pour savoir où le trouver.</p>
           <a className="btn light" href="/labaya-v2.preview/particuliers">
             Espace particuliers{' '}
             <svg className="ico" aria-hidden="true">
@@ -267,9 +269,8 @@ function CollectionNile() {
         </div>
       </div>
       <p className="range-intro-home">
-        Une sélection de fruits et légumes surgelés, choisis avec soin pour
-        répondre aux besoins des professionnels et simplifier la cuisine au
-        quotidien des particuliers.
+        Une sélection de fruits et légumes surgelés, choisis avec soin pour répondre aux besoins des
+        professionnels et simplifier la cuisine au quotidien des particuliers.
       </p>
       <div className="shelf" id="catalogue">
         {packs.map(({ image, name }) => (
@@ -316,9 +317,8 @@ function Logistique() {
             Une logistique au service de <em>nos clients</em>
           </h2>
           <p>
-            LaBaya Distribution dispose de ses propres installations
-            frigorifiques et d’une flotte de camions réfrigérés pour maintenir
-            la chaîne du froid du stockage à la livraison.
+            LaBaya Distribution dispose de ses propres installations frigorifiques et d’une flotte
+            de camions réfrigérés pour maintenir la chaîne du froid du stockage à la livraison.
           </p>
           <ul>
             <li>
@@ -347,11 +347,7 @@ function Logistique() {
 }
 function Partenaires() {
   return (
-    <section
-      className="trust wrap running"
-      id="partenaires"
-      aria-labelledby="trust-title"
-    >
+    <section className="trust wrap running" id="partenaires" aria-labelledby="trust-title">
       <div className="trust-heading">
         <h2 id="trust-title">
           Ils nous font <em>confiance</em>
@@ -368,8 +364,8 @@ function Partenaires() {
         </button>
       </div>
       <p className="trust-intro">
-        Nous développons des relations durables avec les enseignes de la grande
-        distribution et nos partenaires commerciaux.
+        Nous développons des relations durables avec les enseignes de la grande distribution et nos
+        partenaires commerciaux.
       </p>
       <div className="trust-window">
         <div id="logo-track">
@@ -394,43 +390,40 @@ function Questions() {
         <details>
           <summary>Quels produits distribue LaBaya ?</summary>
           <p>
-            LaBaya distribue les fruits et légumes surgelés The Nile, les frites
-            allumettes Crispy et les quartiers de pommes de terre Crown.
-            Consultez{' '}
-            <a href="/labaya-v2.preview/produits">les quatre gammes</a> pour
-            découvrir leurs utilisations en cuisine.
+            LaBaya distribue les fruits et légumes surgelés The Nile, les frites allumettes Crispy
+            et les quartiers de pommes de terre Crown. Consultez{' '}
+            <a href="/labaya-v2.preview/produits">les quatre gammes</a> pour découvrir leurs
+            utilisations en cuisine.
           </p>
         </details>
         <details>
           <summary>Où acheter vos surgelés en Tunisie ?</summary>
           <p>
-            Indiquez votre ville ou votre quartier et le produit que vous
-            cherchez dans votre <a href="#contact">demande de point de vente</a>
-            . Nous pourrons vous orienter vers un distributeur.
+            Indiquez votre ville ou votre quartier et le produit que vous cherchez dans votre{' '}
+            <a href="#contact">demande de point de vente</a>. Nous pourrons vous orienter vers un
+            distributeur.
           </p>
         </details>
         <details>
           <summary>Comment obtenir un devis professionnel ?</summary>
           <p>
-            Précisez votre activité, les produits, les quantités et la ville de
-            livraison dans votre <a href="#contact">demande de devis</a>.
-            L’équipe pourra vous proposer des formats et des conditions adaptés.
+            Précisez votre activité, les produits, les quantités et la ville de livraison dans votre{' '}
+            <a href="#contact">demande de devis</a>. L’équipe pourra vous proposer des formats et
+            des conditions adaptés.
           </p>
         </details>
         <details>
           <summary>Comment assurez-vous la chaîne du froid ?</summary>
           <p>
-            Les produits séjournent dans nos chambres froides avant d’être
-            acheminés en camion réfrigéré. Retrouvez les étapes de{' '}
-            <a href="#logistique">notre logistique</a>.
+            Les produits séjournent dans nos chambres froides avant d’être acheminés en camion
+            réfrigéré. Retrouvez les étapes de <a href="#logistique">notre logistique</a>.
           </p>
         </details>
         <details>
           <summary>Quels formats sont disponibles ?</summary>
           <p>
-            Les conditionnements varient selon la référence. Sélectionnez un
-            produit puis cliquez sur « Demander les formats » pour préparer
-            votre demande auprès de LaBaya.
+            Les conditionnements varient selon la référence. Sélectionnez un produit puis cliquez
+            sur « Demander les formats » pour préparer votre demande auprès de LaBaya.
           </p>
         </details>
       </div>
@@ -446,10 +439,7 @@ function Contact() {
           <h2>
             Parlons de <em>vos besoins.</em>
           </h2>
-          <p>
-            Une demande de devis, un produit à trouver ou une question sur nos
-            gammes ?
-          </p>
+          <p>Une demande de devis, un produit à trouver ou une question sur nos gammes ?</p>
           <a className="mail" href="mailto:contact@labaya.tn">
             <svg className="ico">
               <use href="#mail" />
@@ -511,13 +501,11 @@ function Contact() {
             </svg>
             Préparer mon e-mail
           </button>
-          <p className="help">
-            Vous pourrez relire et envoyer la demande depuis votre messagerie.
-          </p>
+          <p className="help">Vous pourrez relire et envoyer la demande depuis votre messagerie.</p>
           <div id="draft" hidden>
             <p role="status">
-              Votre e-mail est prêt. Si votre messagerie ne s’ouvre pas, copiez
-              la demande et envoyez-la à contact@labaya.tn.
+              Votre e-mail est prêt. Si votre messagerie ne s’ouvre pas, copiez la demande et
+              envoyez-la à contact@labaya.tn.
             </p>
             <button className="copy" type="button">
               <svg className="ico">
@@ -525,12 +513,7 @@ function Contact() {
               </svg>
               <span>Copier la demande</span>
             </button>
-            <textarea
-              hidden
-              readOnly
-              id="copy-field"
-              aria-label="Demande à copier"
-            />
+            <textarea hidden readOnly id="copy-field" aria-label="Demande à copier" />
           </div>
         </form>
       </div>
@@ -538,169 +521,6 @@ function Contact() {
   )
 }
 const P = '/labaya-v2.preview/produits'
-const spots = [
-  [
-    { left: '34%', top: '36%', name: 'Frites allumettes', href: P + '/allumettes' },
-    { left: '72%', top: '60%', name: 'Potato Wedges', href: P + '/wedges' },
-  ],
-  [
-    { left: '26%', top: '35%', name: 'Brocolis', href: P + '/brocolis' },
-    { left: '61%', top: '61%', name: 'Petits pois', href: P + '/petits-pois' },
-    { left: '50%', top: '76%', name: 'Haricots verts', href: P + '/haricots' },
-  ],
-  [
-    { left: '37%', top: '27%', name: 'Fraises', href: P + '/fraises' },
-    { left: '80%', top: '45%', name: 'Framboises', href: P + '/framboises' },
-    { left: '55%', top: '57%', name: 'Myrtilles', href: P + '/myrtilles' },
-  ],
-]
-function Banner({ plate }: { plate: 0 | 1 | 2 }) {
-  return (
-    <div id="contenu">
-      <section className="hero wrap" aria-label="Les surgelés LaBaya">
-        <div className="hero-copy">
-          <h1>
-            Le goût du frais,
-            <br />
-            <em>toute l’année.</em>
-          </h1>
-          <p>
-            Des légumes, des fruits et des frites surgelés pour les
-            professionnels et les familles en Tunisie.
-          </p>
-          <a className="btn primary" href="/labaya-v2.preview/produits">
-            Découvrir nos produits
-          </a>
-        </div>
-        <div
-          className="showcase" data-plate-current={plate}
-          role="group"
-          aria-label="Explorer les produits sur la photo"
-        >
-          <div className="photos" id="photos-plats">
-            <picture
-              className={plate === 0 ? 'plate current' : 'plate'}
-              aria-hidden={plate !== 0}
-            >
-              <source
-                media="(max-width: 720px)"
-                srcSet="/labaya-v2/assets/frites-sm.webp"
-              />
-              <img
-                src="/labaya-v2/assets/frites.webp"
-                fetchPriority="high"
-                width="1254"
-                height="1254"
-                alt="Frites allumettes et quartiers de pommes de terre après cuisson"
-              />
-            </picture>
-            <picture
-              className={plate === 1 ? 'plate current' : 'plate'}
-              aria-hidden={plate !== 1}
-            >
-              <source
-                media="(max-width: 720px)"
-                srcSet="/labaya-v2/assets/legumes-sm.webp"
-              />
-              <img
-                src="/labaya-v2/assets/legumes.webp"
-                fetchPriority="low"
-                width="1254"
-                height="1254"
-                alt="Bol de légumes surgelés aux brocolis, petits pois et haricots verts"
-              />
-            </picture>
-            <picture
-              className={plate === 2 ? 'plate current' : 'plate'}
-              aria-hidden={plate !== 2}
-            >
-              <source
-                media="(max-width: 720px)"
-                srcSet="/labaya-v2/assets/fruits-sm.webp"
-              />
-              <img
-                src="/labaya-v2/assets/fruits.webp"
-                fetchPriority="low"
-                width="1254"
-                height="1254"
-                alt="Fruits surgelés, fraises, framboises et myrtilles"
-              />
-            </picture>
-          </div>
-          <div id="spots">
-            {spots.map((group, index) => (
-              <div
-                key={index}
-                className="spot-group"
-                data-plate={index}
-                hidden={index !== plate}
-              >
-                {group.map(({ name, href, ...pos }, i) => (
-                  <div key={name} className="spot" style={pos}>
-                    <button
-                      type="button"
-                      className="spot-btn"
-                      aria-expanded="false"
-                      aria-controls={`spot-${index}-${i}`}
-                      aria-label={'Voir ' + name}
-                    >
-                      <svg className="ico" aria-hidden="true">
-                        <use href="#cross" />
-                      </svg>
-                    </button>
-                    <a
-                      className="tooltip"
-                      id={`spot-${index}-${i}`}
-                      href={href}
-                      tabIndex={-1}
-                    >
-                      {name}
-                      <svg className="ico" aria-hidden="true">
-                        <use href="#go" />
-                      </svg>
-                    </a>
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-          <div className="sr" id="selection" aria-live="polite" />
-        </div>
-        <div
-          className="tabs"
-          role="group"
-          aria-label="Choisir une famille de produits"
-        >
-          <button data-plate={0} aria-pressed={plate === 0} type="button">
-            <span>
-              <img src="/labaya-v2/assets/frites-mini.webp" alt="" />
-            </span>
-            Frites
-          </button>
-          <button data-plate={1} aria-pressed={plate === 1} type="button">
-            <span>
-              <img src="/labaya-v2/assets/legumes-mini.webp" alt="" />
-            </span>
-            Légumes
-          </button>
-          <button data-plate={2} aria-pressed={plate === 2} type="button">
-            <span>
-              <img src="/labaya-v2/assets/fruits-mini.webp" alt="" />
-            </span>
-            Fruits
-          </button>
-        </div>
-        <button type="button" className="hero-play" aria-label="Suspendre la rotation des photos">
-          <svg className="ico" aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M9 6v12m6-12v12" />
-            <path d="M8 5l11 7-11 7Z" />
-          </svg>
-        </button>
-      </section>
-    </div>
-  )
-}
-
 function PartnerLogos({ duplicate = false }: { duplicate?: boolean }) {
   return (
     <ul aria-hidden={duplicate || undefined}>

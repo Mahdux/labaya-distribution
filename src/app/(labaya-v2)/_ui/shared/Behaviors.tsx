@@ -459,7 +459,7 @@ export function Behaviors() {
       // Fermer une fenêtre
       const closer = el('[data-close]')
       if (closer) return (closer.closest('dialog') as HTMLDialogElement | null)?.close()
-      if (t instanceof HTMLDialogElement && t.open) {
+      if (t instanceof HTMLDialogElement && t.open && !t.classList.contains('lbh-is-sheet')) {
         const r = t.getBoundingClientRect()
         const { clientX: x, clientY: y } = e as MouseEvent
         if (t.id === 'viewer' || x < r.left || x > r.right || y < r.top || y > r.bottom) t.close()
