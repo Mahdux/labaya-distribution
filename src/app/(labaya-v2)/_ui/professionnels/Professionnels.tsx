@@ -48,6 +48,7 @@ function Secteurs() {
   return (
     <section className="sectors">
       <div className="wrap">
+        <div className="label">Nos clients</div>
         <h2>
           Nos secteurs <em>d’activité</em>
         </h2>

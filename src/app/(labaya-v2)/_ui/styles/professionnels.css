@@ -67,6 +67,19 @@
 :where(html.labaya-v2-root:has(.lbv2.business)) .sectors h2 + p {
   margin-top: var(--s-4);
 }
+/* Titre centré : le petit texte se centre aussi, avec un filet de chaque côté */
+@media (min-width: 761px) {
+  :where(html.labaya-v2-root:has(.lbv2.business)) .sectors .label {
+    justify-content: center;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.business)) .sectors .label:after {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 1px;
+    background: var(--gold);
+  }
+}
 :where(html.labaya-v2-root:has(.lbv2.business)) .sectors ul {
   list-style: none;
   padding: 0;
