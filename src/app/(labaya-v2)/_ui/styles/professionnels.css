@@ -67,6 +67,19 @@
 :where(html.labaya-v2-root:has(.lbv2.business)) .sectors h2 + p {
   margin-top: var(--s-4);
 }
+/* Titre centré : le petit texte se centre aussi, avec un filet de chaque côté */
+@media (min-width: 761px) {
+  :where(html.labaya-v2-root:has(.lbv2.business)) .sectors .label {
+    justify-content: center;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.business)) .sectors .label:after {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 1px;
+    background: var(--gold);
+  }
+}
 :where(html.labaya-v2-root:has(.lbv2.business)) .sectors ul {
   list-style: none;
   padding: 0;
@@ -100,8 +113,32 @@
 :where(html.labaya-v2-root:has(.lbv2.business)) .pro-service img {
   aspect-ratio: 1.24;
 }
-:where(html.labaya-v2-root:has(.lbv2.business)) .pro-service h3 {
-  margin: var(--s-5) 0 var(--s-2);
+/* Nos atouts : étiquette, titre, description, puis deux atouts séparés d’un filet */
+:where(html.labaya-v2-root:has(.lbv2.business)) .pro-assets {
+  list-style: none;
+  padding: 0;
+  margin: var(--s-7) 0 0;
+}
+:where(html.labaya-v2-root:has(.lbv2.business)) .pro-assets li {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: var(--s-5);
+  align-items: start;
+  padding-block: var(--s-6);
+  border-top: 1px solid var(--line);
+}
+:where(html.labaya-v2-root:has(.lbv2.business)) .pro-assets li:last-child {
+  padding-bottom: 0;
+}
+:where(html.labaya-v2-root:has(.lbv2.business)) .pro-assets svg {
+  width: 40px;
+  height: 40px;
+  stroke-width: 1.35;
+  color: var(--bronze);
+}
+:where(html.labaya-v2-root:has(.lbv2.business)) .pro-assets h3 {
+  font-size: var(--fs-3);
+  line-height: 1.25;
 }
 :where(html.labaya-v2-root:has(.lbv2.business)) .pro-quote {
   background: var(--mist);
