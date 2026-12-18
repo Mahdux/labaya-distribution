@@ -1463,3 +1463,18 @@ html:has(dialog.lbh-is-sheet[open]) {
     margin-top: 48px;
   }
 }
+
+/* Ordinateur : le Hero n'occupe pas tout l'écran. En-tête compris, il s'arrête à 78 % de la
+   hauteur de la fenêtre, pour laisser voir le début de la section suivante. */
+@media (min-width: 1001px) {
+  .lbh-root.lbh-root.lbh-root .lbh-hero {
+    --lbh-hero-h: max(480px, calc(78svh - 72px));
+    min-height: 0;
+    height: var(--lbh-hero-h);
+    padding-block: 32px;
+    align-content: center;
+  }
+  .lbh-root.lbh-root.lbh-root .lbh-showcase {
+    width: min(100%, calc(var(--lbh-hero-h) - 64px));
+  }
+}
