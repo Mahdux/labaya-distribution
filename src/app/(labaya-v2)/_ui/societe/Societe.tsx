@@ -25,8 +25,9 @@ function Introduction() {
           Distributeur de surgelés <em>en&nbsp;Tunisie</em>
         </h1>
         <p>
-          Entreprise tunisienne, nous distribuons depuis 2015 des frites, des
-          fruits et des légumes surgelés.
+          Depuis 2015, notre histoire s’écrit en Tunisie, avec une ambition
+          simple&nbsp;: rendre les frites, les fruits et les légumes surgelés de
+          qualité accessibles à tous, particuliers comme professionnels.
         </p>
         <a className="story-link" href="#qui-sommes-nous">
           <span>
