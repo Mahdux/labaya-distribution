@@ -1,0 +1,197 @@
+/* Menu V2 : langue unique partout ; sur mobile, menu plein écran avec les réseaux sociaux en bas. */
+:where(html.labaya-v2-root) .nav-foot {
+  display: none;
+}
+/* Langue : on n'affiche que la langue inactive, écrite dans sa langue (partout) */
+:where(html.labaya-v2-root) .utilities .languages {
+  display: none;
+}
+:where(html.labaya-v2-root) .lang-switch {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgb(249 245 240 / 0.32);
+  border-radius: 999px;
+  color: var(--ivory);
+  font: 500 0.95rem/1 Tahoma, Arial, sans-serif;
+  cursor: not-allowed;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 160ms ease, transform 120ms ease;
+}
+:where(html.labaya-v2-root) .lang-switch:active {
+  transform: scale(0.97);
+}
+:where(html.labaya-v2-root) .lang-switch:hover {
+  border-color: var(--gold);
+}
+
+@media (max-width: 1000px) {
+  /* En-tête : seulement la langue inactive, sans réseaux sociaux */
+  :where(html.labaya-v2-root) .utilities .networks {
+    display: none;
+  }
+  :where(html.labaya-v2-root) .utilities {
+    position: relative;
+    z-index: 2;
+  }
+  :where(html.labaya-v2-root) .header-row .brand,
+  :where(html.labaya-v2-root) .menu-toggle {
+    position: relative;
+    z-index: 2;
+  }
+  :where(html.labaya-v2-root) header {
+    position: relative;
+    z-index: 60;
+  }
+
+  /* Le panneau couvre tout l'écran, sous la barre (logo, langue, fermer) */
+  :where(html.labaya-v2-root) nav#navigation {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    max-height: none;
+    height: 100dvh;
+    padding: calc(84px + env(safe-area-inset-top)) var(--gutter) calc(24px + env(safe-area-inset-bottom));
+    background: var(--green);
+    box-shadow: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    visibility: hidden;
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path 240ms cubic-bezier(0.4, 0, 1, 1),
+      opacity 200ms ease,
+      visibility 0s linear 240ms;
+    animation: none;
+  }
+  :where(html.labaya-v2-root) nav#navigation.open {
+    visibility: visible;
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transition:
+      clip-path 520ms cubic-bezier(0.32, 0.72, 0, 1),
+      opacity 200ms ease,
+      visibility 0s;
+  }
+  :where(html.labaya-v2-root:has(#navigation.open)) {
+    overflow: hidden;
+  }
+
+  /* Liens plus grands, qui montent l'un après l'autre */
+  :where(html.labaya-v2-root) nav#navigation > a,
+  :where(html.labaya-v2-root) nav#navigation > .submenu,
+  :where(html.labaya-v2-root) nav#navigation > .nav-foot {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 160ms ease,
+      transform 160ms ease;
+  }
+  :where(html.labaya-v2-root) nav#navigation > a,
+  :where(html.labaya-v2-root) nav#navigation .nav-products,
+  :where(html.labaya-v2-root) nav#navigation .range-link {
+    font-size: 1.6rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    min-height: 64px;
+  }
+  :where(html.labaya-v2-root) nav#navigation > .submenu {
+    width: 100%;
+    grid-template-columns: 1fr 52px;
+    justify-items: stretch;
+  }
+  :where(html.labaya-v2-root) nav#navigation .range-link {
+    justify-content: flex-start;
+  }
+  :where(html.labaya-v2-root) nav#navigation .nav-products {
+    width: 52px;
+    font-size: 1rem;
+  }
+  :where(html.labaya-v2-root) nav#navigation .nav-products .ico {
+    width: 22px;
+    height: 22px;
+  }
+  /* Page en cours : texte doré et petit point */
+  :where(html.labaya-v2-root) nav#navigation [aria-current='page'] {
+    color: var(--gold);
+  }
+  :where(html.labaya-v2-root) nav#navigation > a[aria-current='page']:after {
+    content: '';
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  :where(html.labaya-v2-root) nav#navigation .subnav a {
+    font-size: 1.1rem;
+    min-height: 48px;
+  }
+  :where(html.labaya-v2-root) nav#navigation.open > * {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 380ms ease-out,
+      transform 520ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  :where(html.labaya-v2-root) nav#navigation.open > :nth-child(1) { transition-delay: 80ms; }
+  :where(html.labaya-v2-root) nav#navigation.open > :nth-child(2) { transition-delay: 115ms; }
+  :where(html.labaya-v2-root) nav#navigation.open > :nth-child(3) { transition-delay: 150ms; }
+  :where(html.labaya-v2-root) nav#navigation.open > :nth-child(4) { transition-delay: 185ms; }
+  :where(html.labaya-v2-root) nav#navigation.open > :nth-child(5) { transition-delay: 220ms; }
+  :where(html.labaya-v2-root) nav#navigation.open > :nth-child(6) { transition-delay: 255ms; }
+  :where(html.labaya-v2-root) nav#navigation.open > :nth-child(7) { transition-delay: 290ms; }
+  :where(html.labaya-v2-root) nav#navigation.open > .nav-foot { transition-delay: 330ms; }
+
+  /* Pied du menu : réseaux sociaux */
+  :where(html.labaya-v2-root) .nav-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: auto;
+    padding-top: 28px;
+    color: rgb(249 245 240 / 0.72);
+  }
+  :where(html.labaya-v2-root) .nav-foot-label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  :where(html.labaya-v2-root) .nav-foot .networks {
+    display: flex;
+    gap: 8px;
+    padding: 0;
+  }
+  :where(html.labaya-v2-root) .nav-foot .networks:before {
+    display: none;
+  }
+  :where(html.labaya-v2-root) .nav-foot .networks a {
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgb(249 245 240 / 0.24);
+    border-radius: 50%;
+    color: var(--ivory);
+  }
+}
+@media (max-width: 1000px) and (prefers-reduced-motion: reduce) {
+  :where(html.labaya-v2-root) nav#navigation,
+  :where(html.labaya-v2-root) nav#navigation.open {
+    clip-path: none;
+    transition: opacity 200ms ease, visibility 0s linear 200ms;
+  }
+  :where(html.labaya-v2-root) nav#navigation.open {
+    transition: opacity 200ms ease, visibility 0s;
+  }
+  :where(html.labaya-v2-root) nav#navigation > *,
+  :where(html.labaya-v2-root) nav#navigation.open > * {
+    transform: none;
+    transition: opacity 200ms ease;
+    transition-delay: 0s;
+  }
+}
