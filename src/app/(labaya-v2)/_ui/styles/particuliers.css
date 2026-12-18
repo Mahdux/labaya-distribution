@@ -61,9 +61,20 @@
 :where(html.labaya-v2-root:has(.lbv2.families)) .food-links a {
   display: grid;
   justify-items: center;
-  gap: var(--s-3);
   width: 31%;
-  font-weight: 500;
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .food-links img {
+  margin-bottom: var(--s-3);
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .food-name {
+  font-size: var(--fs-3);
+  font-weight: 600;
+  line-height: 1.25;
+}
+:where(html.labaya-v2-root:has(.lbv2.families)) .food-count {
+  margin-top: var(--s-1);
+  font-size: var(--fs-1);
+  color: var(--ink);
 }
 :where(html.labaya-v2-root:has(.lbv2.families)) .food-links img {
   width: 90%;
@@ -214,6 +225,20 @@
   }
   :where(html.labaya-v2-root:has(.lbv2.families)) .home-range {
     text-align: center;
+  }
+  /* Titre centré sur mobile : le petit texte se centre, un filet de chaque côté */
+  :where(html.labaya-v2-root:has(.lbv2.families)) .home-range .label {
+    justify-content: center;
+  }
+  :where(html.labaya-v2-root:has(.lbv2.families)) .home-range .label:after {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 1px;
+    background: var(--gold);
+  }
+  :where(html.labaya-v2-root:has(.lbv2.families)) .home-range h2 + p {
+    margin-inline: auto;
   }
   :where(html.labaya-v2-root:has(.lbv2.families)) .families main .btn {
     margin-top: var(--s-5);
