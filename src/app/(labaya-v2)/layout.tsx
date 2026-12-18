@@ -10,6 +10,7 @@ import './_ui/styles/professionnels.css'
 import './_ui/styles/recettes.css'
 import './_ui/styles/interactions.css'
 import './_ui/styles/harmonie.css'
+import './_ui/styles/sheet.css'
 import { Behaviors } from './_ui/shared/Behaviors'
 export const metadata: Metadata = {
   robots: { index: false, follow: false },

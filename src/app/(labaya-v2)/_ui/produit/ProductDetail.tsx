@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 import { Frame } from '../shared/Frame'
+import { Sheet } from '../shared/Sheet'
 import { recipes } from '../recettes/recipes'
 import {
   type Fiche,
@@ -121,23 +122,24 @@ function Presentation({ f }: { f: Fiche }) {
             )}
             <span className="sr" id="photo-status" aria-live="polite" />
           </div>
-          <dialog id="viewer" aria-labelledby="viewer-title">
-            <img id="zoomed" src={photos[0].src} alt={photos[0].alt} />
-            <p id="viewer-title">{photos[0].label}</p>
-            {photos.length > 1 && (
-              <>
-                <button type="button" className="circle back-photo" aria-label="Photo précédente">
+          <Sheet id="viewer" labelledBy="viewer-title" closeLabel="Fermer la photo" width={760}>
+            <div className="viewer-photo">
+              <img id="zoomed" src={photos[0].src} alt={photos[0].alt} draggable={false} />
+            </div>
+            <div className="viewer-bar">
+              {photos.length > 1 && (
+                <button type="button" className="back-photo" aria-label="Photo précédente">
                   <Icon id="go" />
                 </button>
-                <button type="button" className="circle next-photo" aria-label="Photo suivante">
+              )}
+              <p id="viewer-title">{photos[0].label}</p>
+              {photos.length > 1 && (
+                <button type="button" className="next-photo" aria-label="Photo suivante">
                   <Icon id="go" />
                 </button>
-              </>
-            )}
-            <button type="button" className="circle exit-photo" aria-label="Fermer" data-close>
-              <Icon id="cross" />
-            </button>
-          </dialog>
+              )}
+            </div>
+          </Sheet>
         </div>
         <div className="sheet-info">
           <div className="overview">

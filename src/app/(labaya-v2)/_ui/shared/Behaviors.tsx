@@ -224,37 +224,118 @@ export function Behaviors() {
         status.textContent =
           cat === 'Toutes' ? '' : `${shown} recette${shown > 1 ? 's' : ''} : ${cat.toLowerCase()}`
     }
-    // Fenêtres : focus sur « Fermer » à l'ouverture, sortie animée (plus courte que l'entrée).
+    /* ---------- Fenêtres : même comportement que la fiche du Hero ---------- */
+    // Montée en ressort (CSS .is-presented), descente à la fermeture, fond flouté,
+    // poignée et tirer vers le bas sur mobile, retour du focus sur l'élément d'origine.
+    const openers = new WeakMap<HTMLDialogElement, HTMLElement | null>()
+    const panelOf = (d: HTMLDialogElement) => d.querySelector<HTMLElement>('.lb-sheet-panel')
     const openDialog = (dialog: HTMLDialogElement | null) => {
       if (!dialog || dialog.open) return
+      openers.set(dialog, document.activeElement as HTMLElement | null)
       dialog.showModal()
+      const scroll = dialog.querySelector<HTMLElement>('.lb-sheet-scroll')
+      if (scroll) scroll.scrollTop = 0
+      panelOf(dialog)?.getBoundingClientRect()
+      dialog.classList.add('is-presented')
       dialog.querySelector<HTMLElement>('[data-close]')?.focus({ preventScroll: true })
     }
-    const closeDialog = (dialog: HTMLDialogElement | null) => {
+    const resetPull = (dialog: HTMLDialogElement) => {
+      dialog.classList.remove('is-pulling')
+      panelOf(dialog)?.style.removeProperty('--pull')
+      dialog.querySelector<HTMLElement>('.lb-sheet-shade')?.style.removeProperty('--dim')
+    }
+    const closeDialog = (dialog: HTMLDialogElement | null, fling = false) => {
       if (!dialog?.open || dialog.dataset.closing) return
-      const sheet = dialog.classList.contains('recipe-window') && matchMedia('(max-width: 800px)').matches
-      const out = reduce()
-        ? [{ opacity: 1 }, { opacity: 0 }]
-        : sheet
-          ? [{ transform: 'translateY(0)' }, { transform: 'translateY(100%)' }]
-          : [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(0.97)' }]
-      const timing = { duration: sheet && !reduce() ? 220 : 150, easing: 'cubic-bezier(0.4, 0, 1, 1)' }
       dialog.dataset.closing = '1'
-      dialog.getAnimations().forEach((a) => a.cancel())
-      const done = () => {
+      const finish = () => {
+        if (!dialog.dataset.closing) return
         delete dialog.dataset.closing
         dialog.close()
+        dialog.classList.remove('is-releasing')
+        const origin = openers.get(dialog)
+        if (origin?.isConnected && origin.getClientRects().length) origin.focus({ preventScroll: true })
       }
-      try {
-        dialog.animate([{ opacity: 1 }, { opacity: 0 }], { ...timing, pseudoElement: '::backdrop' })
-      } catch {}
-      dialog.animate(out, { ...timing, fill: 'forwards' }).finished.then(
-        () => {
-          done()
-          dialog.getAnimations().forEach((a) => a.cancel())
-        },
-        done,
-      )
+      dialog.classList.toggle('is-releasing', fling)
+      dialog.classList.remove('is-presented')
+      resetPull(dialog)
+      // Le dialogue garde le focus et bloque le fond pendant toute la descente.
+      const panel = panelOf(dialog)
+      panel?.getBoundingClientRect()
+      const motion = panel?.getAnimations().find((x) => x instanceof CSSTransition)
+      if (motion) motion.finished.then(finish, finish)
+      else finish()
+      window.setTimeout(finish, 700)
+    }
+
+    // Tirer vers le bas depuis la poignée ou le haut du contenu. Le défilement reste natif.
+    type Pull = { x: number; y: number; t: number; dy: number; speed: number; height: number; offset: number }
+    for (const dialog of Array.from(document.querySelectorAll<HTMLDialogElement>('dialog.lb-sheet'))) {
+      const panel = panelOf(dialog)!
+      const shade = dialog.querySelector<HTMLElement>('.lb-sheet-shade')!
+      const grip = dialog.querySelector<HTMLElement>('.lb-sheet-grip')!
+      const scroll = dialog.querySelector<HTMLElement>('.lb-sheet-scroll')!
+      const sheetMode = () => matchMedia('(max-width: 760px)').matches
+      let drag: Pull | null = null
+      const begin = (x: number, y: number, t: number) => {
+        if (dialog.dataset.closing || !sheetMode()) return
+        drag = { x, y, t, dy: 0, speed: 0, height: panel.offsetHeight, offset: 0 }
+      }
+      const move = (x: number, y: number, t: number, e: Event) => {
+        if (!drag) return
+        const dy = Math.max(0, y - drag.y)
+        if (!dialog.classList.contains('is-pulling')) {
+          if (Math.max(Math.abs(y - drag.y), Math.abs(x - drag.x)) < 5) return
+          if (dy < Math.abs(x - drag.x) || dy === 0 || (!e.cancelable && e.type === 'touchmove')) {
+            drag = null
+            return
+          }
+          // En cas d'interruption, repartir de la position visible sous le doigt.
+          const transform = getComputedStyle(panel).transform
+          if (transform !== 'none') drag.offset = Math.max(0, new DOMMatrixReadOnly(transform).m42)
+          dialog.classList.add('is-pulling')
+        }
+        if (e.cancelable) e.preventDefault()
+        drag.speed = (dy - drag.dy) / Math.max(8, t - drag.t)
+        drag.t = t
+        drag.dy = dy
+        const pull = Math.min(dy + drag.offset, drag.height)
+        panel.style.setProperty('--pull', pull + 'px')
+        shade.style.setProperty('--dim', String(Math.max(0.08, 1 - pull / drag.height)))
+      }
+      const end = (t: number, cancelled = false) => {
+        if (!drag) return
+        const d = drag
+        drag = null
+        const fast = t - d.t < 90 && d.speed > 0.68 && d.dy > 28
+        if (!cancelled && (fast || d.dy > Math.min(132, d.height * 0.22))) closeDialog(dialog, true)
+        else resetPull(dialog)
+      }
+      const ctrl = new AbortController()
+      const o = { signal: ctrl.signal }
+      cleanups.push(() => ctrl.abort())
+      grip.addEventListener('pointerdown', (e) => {
+        if (!e.isPrimary || e.button !== 0) return
+        grip.setPointerCapture(e.pointerId)
+        begin(e.clientX, e.clientY, e.timeStamp)
+      }, o)
+      grip.addEventListener('pointermove', (e) => {
+        if (grip.hasPointerCapture(e.pointerId)) move(e.clientX, e.clientY, e.timeStamp, e)
+      }, o)
+      grip.addEventListener('pointerup', (e) => e.isPrimary && end(e.timeStamp), o)
+      grip.addEventListener('lostpointercapture', (e) => e.isPrimary && end(e.timeStamp, true), o)
+      scroll.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1 || scroll.scrollTop > 0 || (e.target as Element).closest('a,button,input,select,textarea')) {
+          drag = null
+          resetPull(dialog)
+          return
+        }
+        begin(e.touches[0].clientX, e.touches[0].clientY, e.timeStamp)
+      }, { passive: true, signal: ctrl.signal })
+      scroll.addEventListener('touchmove', (e) => {
+        if (drag && e.touches.length === 1) move(e.touches[0].clientX, e.touches[0].clientY, e.timeStamp, e)
+      }, { passive: false, signal: ctrl.signal })
+      scroll.addEventListener('touchend', (e) => end(e.timeStamp), o)
+      scroll.addEventListener('touchcancel', (e) => end(e.timeStamp, true), o)
     }
     const pending = document.querySelector<HTMLElement>('[data-open-on-load]')
     if (pending)
@@ -488,11 +569,8 @@ export function Behaviors() {
       // Fermer une fenêtre
       const closer = el('[data-close]')
       if (closer) return closeDialog(closer.closest('dialog'))
-      if (t instanceof HTMLDialogElement && t.open && !t.classList.contains('lbh-is-sheet')) {
-        const r = t.getBoundingClientRect()
-        const { clientX: x, clientY: y } = e as MouseEvent
-        if (t.id === 'viewer' || x < r.left || x > r.right || y < r.top || y > r.bottom) closeDialog(t)
-      }
+      // Clic sur le fond flouté
+      if (t instanceof Element && t.classList.contains('lb-sheet-shade')) return closeDialog(t.closest('dialog'))
 
       // Formulaires
       const mailBtn = el('form .btn')

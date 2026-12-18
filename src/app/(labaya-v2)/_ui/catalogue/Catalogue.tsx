@@ -1,4 +1,5 @@
 import { Frame } from '../shared/Frame'
+import { Sheet } from '../shared/Sheet'
 import { ProductCard } from './ProductCard'
 import { legumes, fruits, frites } from './products'
 export function Catalogue() {
@@ -199,12 +200,8 @@ function Contact() {
           Nous contacter
         </button>
       </div>
-      <dialog id="contact-dialog" aria-labelledby="contact-dialog-title">
-        <button className="dismiss" type="button" aria-label="Fermer" data-close>
-          <svg className="ico" aria-hidden="true">
-            <use href="#cross" />
-          </svg>
-        </button>
+      <Sheet id="contact-dialog" labelledBy="contact-dialog-title" width={620}>
+        <div className="lb-sheet-body">
         <h2 id="contact-dialog-title">
           Nous <em>contacter</em>
         </h2>
@@ -306,7 +303,8 @@ function Contact() {
             />
           </div>
         </form>
-      </dialog>
+      </div>
+      </Sheet>
     </section>
   )
 }

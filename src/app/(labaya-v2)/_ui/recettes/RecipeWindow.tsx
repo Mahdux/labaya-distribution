@@ -1,22 +1,14 @@
+import { Sheet } from '../shared/Sheet'
 import type { RecipeSample } from './recipes'
 export function RecipeWindow({ recipe }: { recipe: RecipeSample }) {
   return (
-    <dialog
+    <Sheet
       id={recipe.id}
-      aria-labelledby={recipe.id + '-title'}
+      labelledBy={recipe.id + '-title'}
       className="recipe-window"
+      closeLabel="Fermer la recette"
+      width={920}
     >
-      <button
-        type="button"
-        className="dismiss"
-        data-close
-        aria-label="Fermer la recette"
-      >
-        <svg className="ico" aria-hidden="true" viewBox="0 0 24 24">
-          <path d="M5 5l14 14M5 19 19 5" />
-        </svg>
-      </button>
-      <div className="recipe-scroll">
         <div className="recipe-layout">
           <div className="recipe-head">
             <h2 id={recipe.id + '-title'}>
@@ -67,7 +59,6 @@ export function RecipeWindow({ recipe }: { recipe: RecipeSample }) {
             </a>
           </div>
         </div>
-      </div>
-    </dialog>
+    </Sheet>
   )
 }
