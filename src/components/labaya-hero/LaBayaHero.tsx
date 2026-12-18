@@ -55,6 +55,7 @@ export function LaBayaHero({
     >
       <section className="lbh-hero lbh-wrap" aria-label="Les surgelés LaBaya">
         <div className="lbh-hero-copy">
+          <div className="lbh-label">Distributeur de surgelés</div>
           <h1>
             Le goût du frais,
             <br />

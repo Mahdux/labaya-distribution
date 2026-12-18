@@ -1421,3 +1421,45 @@ html:has(dialog.lbh-is-sheet[open]) {
     transition: none !important;
   }
 }
+
+/* Grille de 12 colonnes (ordinateur) : texte sur 5 colonnes, 1 colonne d’air, image sur 6.
+   Le texte s’aligne sur la marge gauche, l’image sur la marge droite.
+   Espacements en base 8 : petit texte 16, titre 24, texte 32, bouton 48. */
+@media (min-width: 1001px) {
+  .lbh-root.lbh-root.lbh-root .lbh-hero {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+  .lbh-root.lbh-root.lbh-root .lbh-hero-copy,
+  .lbh-root.lbh-root.lbh-root .lbh-tabs {
+    grid-column: 1 / span 5;
+  }
+  .lbh-root.lbh-root.lbh-root .lbh-showcase {
+    grid-column: 7 / span 6;
+    justify-self: end;
+    width: min(100%, max(420px, 72svh));
+  }
+  .lbh-root.lbh-root.lbh-root .lbh-hero-copy .lbh-label {
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .lbh-root.lbh-root.lbh-root .lbh-hero-copy .lbh-label:before {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .lbh-root.lbh-root.lbh-root .lbh-hero-copy p {
+    font-size: 1.25rem;
+    max-width: 26em;
+    margin-top: 24px;
+  }
+  .lbh-root.lbh-root.lbh-root .lbh-hero-copy .lbh-btn {
+    min-height: 48px;
+    margin-top: 32px;
+  }
+  .lbh-root.lbh-root.lbh-root .lbh-tabs {
+    margin-top: 48px;
+  }
+}
