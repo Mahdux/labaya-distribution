@@ -15,10 +15,10 @@
   margin: 0;
   color: var(--green);
   font:
-    400 1rem/1.55 LBV2Outfit,
+    400 var(--fs-2)/1.55 LBV2Outfit,
     Arial,
     sans-serif;
-  background: #fff;
+  background: var(--white);
   -webkit-font-smoothing: antialiased;
 }
 :where(html.labaya-v2-root):has(dialog[open]),
@@ -107,20 +107,20 @@
   top: 12px;
   left: 12px;
   z-index: 100;
-  background: white;
-  padding: 12px;
+  background: var(--white);
+  padding: var(--s-3);
   color: var(--green);
 }
 :where(html.labaya-v2-root) .btn {
   display: inline-flex;
-  gap: 0.7em;
+  gap: var(--s-3);
   align-items: center;
   justify-content: center;
-  font-size: 1rem;
+  font-size: var(--fs-2);
   line-height: 1.25;
   font-weight: 500;
   min-height: 55px;
-  padding: 1em 1.9em;
+  padding: var(--s-4) var(--s-6);
   border-radius: 99px;
   transition:
     background 0.23s,
@@ -151,7 +151,7 @@
 :where(html.labaya-v2-root) h1,
 :where(html.labaya-v2-root) h2,
 :where(html.labaya-v2-root) .name {
-  font: 400 clamp(2.5rem, 4.05vw, 4.35rem)/1.05 var(--serif);
+  font: 400 var(--fs-6)/1.05 var(--serif);
   letter-spacing: -0.058em;
 }
 :where(html.labaya-v2-root) h2 em,
@@ -160,23 +160,23 @@
 }
 :where(html.labaya-v2-root) h3 {
   font-weight: 500;
-  font-size: 1.28rem;
+  font-size: var(--fs-3);
   letter-spacing: -0.03em;
   line-height: 1.24;
 }
 :where(html.labaya-v2-root) .label,
 :where(html.labaya-v2-root) .kicker {
-  font-size: 0.8rem;
+  font-size: var(--fs-1);
   line-height: 1.4;
   letter-spacing: 0.16em;
-  font-weight: 550;
+  font-weight: 600;
   text-transform: uppercase;
 }
 :where(html.labaya-v2-root) .label {
   display: flex;
   align-items: center;
-  gap: 15px;
-  margin-bottom: 20px;
+  gap: var(--s-4);
+  margin-bottom: var(--s-5);
 }
 :where(html.labaya-v2-root) .label:before {
   content: '';
@@ -191,9 +191,7 @@
   color: var(--ivory);
   position: relative;
   background-color: var(--green);
-  background-image:
-    radial-gradient(ellipse 45% 60% at 78% 72%, #061c15 0, transparent 101%),
-    radial-gradient(ellipse 50% 90% at 0% 50%, #174737 0%, transparent 90%);
+  background-image: none;
   isolation: isolate;
 }
 :where(html.labaya-v2-root) .mast:before,
@@ -215,9 +213,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: var(--s-5);
   min-height: clamp(88px, 6.95vw, 114px);
-  border-bottom: 1px solid rgb(249 245 240/0.17);
+  border-bottom: 1px solid color-mix(in srgb, var(--ivory) 16%, transparent);
 }
 :where(html.labaya-v2-root) .brand {
   display: block;
@@ -227,8 +225,8 @@
 :where(html.labaya-v2-root) nav {
   display: flex;
   align-items: center;
-  gap: clamp(20px, 2.65vw, 49px);
-  font-size: clamp(0.94rem, 1.13vw, 1.125rem);
+  gap: var(--fl-5-7);
+  font-size: var(--fs-2);
   font-weight: 400;
 }
 :where(html.labaya-v2-root) nav > a,
@@ -236,7 +234,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 0.32em;
+  gap: var(--s-1);
   min-height: 46px;
   white-space: nowrap;
   transition: color 0.2s;
@@ -274,32 +272,32 @@
   min-width: 242px;
   background: var(--ivory);
   color: var(--green);
-  box-shadow: 0 20px 50px #051c1638;
+  box-shadow: 0 20px 50px color-mix(in srgb, var(--green) 24%, transparent);
   border-radius: 16px;
-  padding: 10px;
+  padding: var(--s-3);
   animation: lbv2-enter 0.25s ease-out;
 }
 :where(html.labaya-v2-root) .subnav > * {
   display: block;
-  padding: 10px 14px;
+  padding: var(--s-3) var(--s-4);
   width: 100%;
   border-radius: 8px;
-  font-size: 1rem;
+  font-size: var(--fs-2);
 }
 :where(html.labaya-v2-root) .subnav a {
-  font-weight: 550;
+  font-weight: 600;
 }
 :where(html.labaya-v2-root) .subnav > *:hover,
 :where(html.labaya-v2-root) .subnav > *:focus-visible {
-  background: #113d3210;
+  background: color-mix(in srgb, var(--green) 8%, transparent);
 }
 :where(html.labaya-v2-root) .header-btn {
-  border: 1px solid #f9f5f0af;
+  border: 1px solid color-mix(in srgb, var(--ivory) 64%, transparent);
   color: var(--ivory);
   min-height: 45px;
-  padding: 0.84em 1.55em;
-  font-weight: 450;
-  font-size: clamp(0.93rem, 1.07vw, 1.08rem);
+  padding: var(--s-3) var(--s-5);
+  font-weight: 400;
+  font-size: var(--fs-2);
 }
 :where(html.labaya-v2-root) .header-btn .ico {
   width: 1.15em;
@@ -319,20 +317,20 @@
   grid-template-rows: 1fr auto;
   align-items: center;
   isolation: isolate;
-  padding-block: clamp(38px, 3vw, 54px) clamp(50px, 4.4vw, 84px);
+  padding-block: var(--fl-6-7) var(--fl-7-9);
   min-height: clamp(590px, 48vw, 795px);
 }
 :where(html.labaya-v2-root) .hero-copy {
   grid-column: 1;
   grid-row: 1;
   z-index: 2;
-  padding-block: min(2.25vw, 36px) min(3.5vw, 58px);
+  padding-block: var(--fl-4-6) var(--fl-6-8);
 }
 :where(html.labaya-v2-root) .hero-copy .label {
   color: var(--gold);
-  gap: 12px;
-  margin-bottom: clamp(24px, 2.1vw, 36px);
-  font-size: clamp(0.8rem, 0.96vw, 1rem);
+  gap: var(--s-3);
+  margin-bottom: var(--fl-5-6);
+  font-size: var(--fs-2);
 }
 :where(html.labaya-v2-root) .hero-copy .label:before {
   display: none;
@@ -343,11 +341,11 @@
   stroke-width: 1.8;
 }
 :where(html.labaya-v2-root) h1 {
-  font-size: clamp(4.1rem, 6.58vw, 6.83rem);
+  font-size: var(--fs-6);
   line-height: 1.035;
   letter-spacing: -0.062em;
   white-space: nowrap;
-  margin-left: -0.05em;
+  margin-left: 0;
 }
 :where(html.labaya-v2-root) h1 em {
   color: var(--gold);
@@ -355,23 +353,23 @@
 }
 :where(html.labaya-v2-root) .hero-copy p {
   max-width: 23em;
-  color: #f9f5f0e0;
+  color: color-mix(in srgb, var(--ivory) 92%, transparent);
   line-height: 1.53;
-  font-size: clamp(1.13rem, 1.44vw, 1.46rem);
+  font-size: var(--fs-3);
   font-weight: 340;
-  margin-top: clamp(20px, 1.75vw, 32px);
+  margin-top: var(--fl-5-6);
   text-wrap: balance;
 }
 :where(html.labaya-v2-root) .hero-copy .btn {
-  font-size: clamp(1rem, 1.18vw, 1.22rem);
-  margin-top: clamp(26px, 2.2vw, 38px);
-  padding-inline: 1.96em;
+  font-size: var(--fs-3);
+  margin-top: var(--fl-5-6);
+  padding-inline: var(--s-6);
   min-height: 3.35em;
 }
 :where(html.labaya-v2-root) .showcase {
   grid-area: 1/2/3/3;
   min-width: 0;
-  margin-block: max(-2.3vw, -38px);
+  margin-block: calc(-1 * var(--fl-4-6));
   position: relative;
   width: 105%;
   aspect-ratio: 1;
@@ -397,22 +395,15 @@
   inset: -30%;
   pointer-events: none;
   opacity: var(--hero-halo);
-  background: radial-gradient(
-    ellipse 45% 44% at 45% 45%,
-    var(--gold) 0%,
-    rgb(204 176 117/0.85) 37%,
-    rgb(204 176 117/0.48) 61%,
-    rgb(204 176 117/0.1) 83%,
-    rgb(204 176 117/0) 100%
-  );
+  display: none;
 }
 :where(html.labaya-v2-root) .photos {
   isolation: isolate;
   pointer-events: none;
 }
 :where(html.labaya-v2-root) .plate img {
-  filter: drop-shadow(1px 4px 4px rgb(3 21 14/0.22))
-    drop-shadow(6px 15px 15px rgb(2 15 10/0.29));
+  filter: drop-shadow(1px 4px 4px color-mix(in srgb, var(--green) 24%, transparent))
+    drop-shadow(6px 15px 15px color-mix(in srgb, var(--green) 24%, transparent));
 }
 /* La photo et ses ingrédients suivent une seule trajectoire. */
 :where(html.labaya-v2-root) .plate {
@@ -458,7 +449,7 @@
   inset: 6px;
   border-radius: 50%;
   background: var(--ivory);
-  box-shadow: 0 2px 12px #08261e42;
+  box-shadow: 0 2px 12px color-mix(in srgb, var(--green) 24%, transparent);
   z-index: -1;
   transition:
     transform 0.25s,
@@ -466,8 +457,8 @@
 }
 :where(html.labaya-v2-root) .spot:after {
   inset: 0;
-  background: #fff5;
-  border: 1px solid #ffffffe0;
+  background: color-mix(in srgb, var(--white) 40%, transparent);
+  border: 1px solid color-mix(in srgb, var(--white) 92%, transparent);
   z-index: -2;
   animation: lbv2-halo 3.75s infinite;
 }
@@ -486,11 +477,11 @@
 :where(html.labaya-v2-root) .tooltip {
   position: absolute;
   bottom: calc(100% + 8px);
-  font-size: 0.96rem;
+  font-size: var(--fs-2);
   white-space: nowrap;
   background: var(--green);
   color: var(--ivory);
-  padding: 6px 14px;
+  padding: var(--s-2) var(--s-4);
   border-radius: 20px;
   opacity: 0;
   pointer-events: none;
@@ -517,17 +508,17 @@
   display: flex;
   grid-area: 2/1;
   align-items: center;
-  gap: clamp(26px, 2.55vw, 48px);
+  gap: var(--fl-5-7);
   z-index: 2;
   align-self: start;
-  margin-bottom: min(0.8vw, 14px);
+  margin-bottom: var(--fl-2-4);
 }
 :where(html.labaya-v2-root) .tabs button {
   display: flex;
-  gap: 12px;
+  gap: var(--s-3);
   align-items: center;
-  color: #f9f5f0cc;
-  font-size: clamp(1rem, 1.21vw, 1.22rem);
+  color: color-mix(in srgb, var(--ivory) 80%, transparent);
+  font-size: var(--fs-3);
   transition: color 0.25s;
 }
 :where(html.labaya-v2-root) .tabs button span {
@@ -535,8 +526,8 @@
   aspect-ratio: 1;
   display: grid;
   place-items: center;
-  padding: 4px;
-  border: 1px solid #f9f5f040;
+  padding: var(--s-1);
+  border: 1px solid color-mix(in srgb, var(--ivory) 24%, transparent);
   border-radius: 100%;
   transition:
     border-color 0.2s,
@@ -599,12 +590,9 @@
 }
 /* Accueil */
 :where(html.labaya-v2-root) .content {
-  --space: clamp(64px, 6.3vw, 108px);
+  --space: var(--fl-8-9);
 }
-:where(html.labaya-v2-root)
-  .content
-  :is(.heading, .collection-top, .log-copy, .faq, .trust)
-  h2 {
+:where(html.labaya-v2-root) .content :is(.heading, .collection-top, .log-copy, .faq, .trust) h2 {
   font-size: var(--section-title);
 }
 :where(html.labaya-v2-root) .content h2 {
@@ -620,37 +608,34 @@
   :is(.why, .heading, .collection-top, .log-copy, .faq, .trust)
   h2
   em,
-:where(html.labaya-v2-root)
-  .content
-  :is(.heading, .collection-top, .log-copy, .faq)
-  .label {
+:where(html.labaya-v2-root) .content :is(.heading, .collection-top, .log-copy, .faq) .label {
   color: var(--bronze);
 }
 :where(html.labaya-v2-root) .content .label {
-  font-size: clamp(0.75rem, 0.91vw, 0.88rem);
-  gap: 12px;
-  margin-bottom: 16px;
+  font-size: var(--fs-2);
+  gap: var(--s-3);
+  margin-bottom: var(--s-4);
 }
 :where(html.labaya-v2-root) .content .log-copy p,
 :where(html.labaya-v2-root) .trust-intro {
-  font-size: clamp(1rem, 1.28vw, 1.28rem);
+  font-size: var(--fs-3);
   line-height: 1.56;
   text-wrap: pretty;
 }
 :where(html.labaya-v2-root) .content .log-copy p {
-  margin: 18px 0 24px;
+  margin: var(--s-4) 0 var(--s-5);
 }
 @media (max-width: 760px) {
   :where(html.labaya-v2-root) .content {
-    --space: clamp(46px, 8vw, 62px);
+    --space: var(--fl-7-8);
   }
   :where(html.labaya-v2-root) .content .label {
-    font-size: 0.72rem;
-    gap: 10px;
-    margin-bottom: 12px;
+    font-size: var(--fs-1);
+    gap: var(--s-3);
+    margin-bottom: var(--s-3);
   }
   :where(html.labaya-v2-root) .content .log-copy p {
-    margin: 14px 0 18px;
+    margin: var(--s-4) 0 var(--s-4);
   }
 }
 :where(html.labaya-v2-root) .why {
@@ -660,10 +645,10 @@
   display: grid;
   grid-template-columns: 1.2fr 1fr 1fr 1fr;
   align-items: start;
-  padding-block: clamp(50px, 4.25vw, 86px) clamp(64px, 5.9vw, 106px);
+  padding-block: var(--fl-7-9) var(--fl-8-9);
 }
 :where(html.labaya-v2-root) .why h2 {
-  font-size: clamp(2.4rem, 3.4vw, 3.75rem);
+  font-size: var(--fs-5);
   max-width: 7.4em;
   align-self: center;
 }
@@ -671,8 +656,8 @@
   display: block;
 }
 :where(html.labaya-v2-root) .why-inner > div {
-  padding-inline: clamp(24px, 2.65vw, 48px);
-  border-left: 1px solid #113d3223;
+  padding-inline: var(--fl-5-7);
+  border-left: 1px solid color-mix(in srgb, var(--green) 16%, transparent);
 }
 :where(html.labaya-v2-root) .why-inner > div:last-child {
   padding-right: 0;
@@ -681,7 +666,7 @@
   width: 54px;
   height: 54px;
   stroke-width: 1.75;
-  margin-bottom: 1.1rem;
+  margin-bottom: var(--s-4);
 }
 :where(html.labaya-v2-root) .why p,
 :where(html.labaya-v2-root) .log-copy p,
@@ -692,10 +677,10 @@
   line-height: 1.56;
 }
 :where(html.labaya-v2-root) .why p {
-  margin-top: 10px;
+  margin-top: var(--s-3);
 }
 :where(html.labaya-v2-root) .why h3 {
-  font-size: clamp(1.16rem, 1.6vw, 1.68rem);
+  font-size: var(--fs-3);
 }
 :where(html.labaya-v2-root) .heading {
   text-align: center;
@@ -713,7 +698,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--gap);
-  margin-top: clamp(32px, 3.3vw, 70px);
+  margin-top: var(--fl-6-8);
 }
 :where(html.labaya-v2-root) .tile {
   min-width: 0;
@@ -741,17 +726,17 @@
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
-  gap: 0.4rem 0.25rem;
-  margin-top: 1.55rem;
+  gap: var(--s-2) var(--s-1);
+  margin-top: var(--s-5);
 }
 :where(html.labaya-v2-root) .name {
   grid-area: 2/1;
-  font-size: clamp(1.48rem, 1.97vw, 2.1rem);
+  font-size: var(--fs-4);
   letter-spacing: -0.045em;
 }
 :where(html.labaya-v2-root) .kicker {
   color: var(--bronze);
-  font-size: 0.77rem;
+  font-size: var(--fs-1);
 }
 :where(html.labaya-v2-root) .plus,
 :where(html.labaya-v2-root) .circle {
@@ -760,7 +745,7 @@
   border-radius: 100%;
   display: grid;
   place-items: center;
-  border: 1px solid #113d3240;
+  border: 1px solid color-mix(in srgb, var(--green) 24%, transparent);
   transition:
     background 0.25s,
     color 0.25s;
@@ -801,33 +786,33 @@
 :where(html.labaya-v2-root) .profiles article:after {
   content: '';
   z-index: -1;
-  background: linear-gradient(0deg, #041c17fa, #061e18a8 33%, transparent 78%);
+  display: none;
 }
 :where(html.labaya-v2-root) .profiles article > div {
-  padding: clamp(27px, 3.2vw, 58px);
+  padding: var(--fl-5-8);
 }
 :where(html.labaya-v2-root) .profiles h2 {
-  font-size: clamp(2.15rem, 3.35vw, 3.65rem);
+  font-size: var(--fs-5);
 }
 :where(html.labaya-v2-root) .profiles p {
-  font-size: 1.08rem;
+  font-size: var(--fs-2);
   max-width: 24em;
-  margin: 0.68rem 0 1.5rem;
-  font-weight: 350;
+  margin: var(--s-3) 0 var(--s-5);
+  font-weight: 400;
 }
 :where(html.labaya-v2-root) .profiles .btn {
   min-height: 49px;
-  padding: 0.9em 1.5em;
+  padding: var(--s-4) var(--s-5);
 }
 :where(html.labaya-v2-root) .collection-top,
 :where(html.labaya-v2-root) .controls {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--s-3);
 }
 :where(html.labaya-v2-root) .controls {
-  padding-bottom: 5px;
+  padding-bottom: var(--s-1);
 }
 :where(html.labaya-v2-root) .controls .circle {
   width: 49px;
@@ -847,7 +832,7 @@
   overflow: auto;
   scroll-snap-type: x mandatory;
   overscroll-behavior-inline: contain;
-  padding-block: clamp(30px, 3vw, 54px);
+  padding-block: var(--fl-6-7);
 }
 :where(html.labaya-v2-root) .shelf::-webkit-scrollbar {
   display: none;
@@ -859,7 +844,7 @@
   scroll-snap-align: start;
   flex-direction: column;
   align-items: center;
-  font-size: 1.18rem;
+  font-size: var(--fs-3);
   letter-spacing: -0.02em;
 }
 :where(html.labaya-v2-root) .pack:focus-visible {
@@ -874,7 +859,7 @@
   background: var(--mist);
   border-radius: 18px;
   overflow: hidden;
-  margin-bottom: 18px;
+  margin-bottom: var(--s-4);
 }
 :where(html.labaya-v2-root) .pack:nth-child(even) .pack-art {
   background: var(--ivory);
@@ -882,7 +867,7 @@
 :where(html.labaya-v2-root) .pack img {
   width: 71%;
   mix-blend-mode: multiply;
-  filter: drop-shadow(0 12px 9px #25362d25);
+  filter: drop-shadow(0 12px 9px color-mix(in srgb, var(--green) 16%, transparent));
   transition: transform 0.35s;
 }
 :where(html.labaya-v2-root) .pack:hover img {
@@ -901,10 +886,10 @@
   transform-origin: left;
 }
 :where(html.labaya-v2-root) .note {
-  font-size: 0.83rem;
-  color: #596f67;
+  font-size: var(--fs-1);
+  color: var(--ink);
   text-align: center;
-  margin-top: 22px;
+  margin-top: var(--s-5);
 }
 :where(html.labaya-v2-root) .logistics {
   background: var(--mist);
@@ -916,7 +901,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: 8%;
+  gap: var(--fl-6-8);
 }
 :where(html.labaya-v2-root) .truck-photo {
   width: 100%;
@@ -927,8 +912,8 @@
   border-radius: 22px;
 }
 :where(html.labaya-v2-root) .log-copy p {
-  margin: 1.5rem 0;
-  font-size: 1.12rem;
+  margin: var(--s-5) 0;
+  font-size: var(--fs-2);
 }
 :where(html.labaya-v2-root) .log-copy ul {
   list-style: none;
@@ -937,9 +922,9 @@
 :where(html.labaya-v2-root) .log-copy li {
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 14px 0;
-  font-size: 1.075rem;
+  gap: var(--s-4);
+  padding: var(--s-4) 0;
+  font-size: var(--fs-2);
   border-top: 1px solid var(--line);
 }
 :where(html.labaya-v2-root) .log-copy li .ico {
@@ -961,10 +946,10 @@
   border-bottom: 1px solid var(--line);
 }
 :where(html.labaya-v2-root) summary {
-  padding: 23px 44px 23px 0;
+  padding: var(--s-5) var(--s-7) var(--s-5) 0;
   position: relative;
   list-style: none;
-  font-size: clamp(1.1rem, 1.37vw, 1.45rem);
+  font-size: var(--fs-3);
   line-height: 1.35;
   letter-spacing: -0.018em;
 }
@@ -989,8 +974,8 @@
   transform: rotate(0);
 }
 :where(html.labaya-v2-root) .questions p {
-  padding: 0 34px 24px 0;
-  font-size: 1.045rem;
+  padding: 0 var(--s-6) var(--s-5) 0;
+  font-size: var(--fs-2);
 }
 :where(html.labaya-v2-root) .questions a,
 :where(html.labaya-v2-root) .mail:hover,
@@ -1008,38 +993,38 @@
   align-items: start;
 }
 :where(html.labaya-v2-root) .contact h2 {
-  font-size: clamp(3rem, 5vw, 5.6rem);
+  font-size: var(--fs-6);
 }
 :where(html.labaya-v2-root) .contact h2 em,
 :where(html.labaya-v2-root) .contact .label {
   color: var(--gold);
 }
 :where(html.labaya-v2-root) .contact .wrap > div p {
-  margin: 1.5rem 0 2.4rem;
-  font-size: 1.16rem;
+  margin: var(--s-5) 0 var(--s-6);
+  font-size: var(--fs-3);
   max-width: 20em;
-  font-weight: 350;
+  font-weight: 400;
 }
 :where(html.labaya-v2-root) .mail,
 :where(html.labaya-v2-root) .copy {
   display: inline-flex;
-  gap: 12px;
+  gap: var(--s-3);
   align-items: center;
 }
 :where(html.labaya-v2-root) .mail {
-  font-size: 1.25rem;
+  font-size: var(--fs-3);
 }
 :where(html.labaya-v2-root) form,
 :where(html.labaya-v2-root) .pair {
   display: grid;
-  gap: 22px;
+  gap: var(--s-5);
   min-width: 0;
 }
 :where(html.labaya-v2-root) .pair {
   grid-template-columns: 1fr 1fr;
 }
 :where(html.labaya-v2-root) form label {
-  font-size: 0.94rem;
+  font-size: var(--fs-2);
   min-width: 0;
   display: block;
 }
@@ -1048,20 +1033,20 @@
 :where(html.labaya-v2-root) textarea {
   display: block;
   width: 100%;
-  border: 1px solid #f9f5f054;
-  background: #f9f5f009;
+  border: 1px solid color-mix(in srgb, var(--ivory) 40%, transparent);
+  background: color-mix(in srgb, var(--ivory) 8%, transparent);
   color: inherit;
   border-radius: 10px;
-  font-size: 1rem;
-  font-weight: 350;
-  padding: 13px 15px;
-  margin-top: 8px;
+  font-size: var(--fs-2);
+  font-weight: 400;
+  padding: var(--s-3) var(--s-4);
+  margin-top: var(--s-2);
   line-height: 1.45;
   outline-offset: 2px;
 }
 :where(html.labaya-v2-root) input::placeholder,
 :where(html.labaya-v2-root) textarea::placeholder {
-  color: #f9f5f099;
+  color: color-mix(in srgb, var(--ivory) 64%, transparent);
 }
 :where(html.labaya-v2-root) textarea {
   resize: vertical;
@@ -1073,7 +1058,7 @@
 }
 :where(html.labaya-v2-root) select {
   appearance: none;
-  padding-right: 38px;
+  padding-right: var(--s-6);
 }
 :where(html.labaya-v2-root) .select .ico {
   position: absolute;
@@ -1084,27 +1069,27 @@
 }
 :where(html.labaya-v2-root) option {
   color: var(--green);
-  background: #fff;
+  background: var(--white);
 }
 :where(html.labaya-v2-root) form .btn {
   justify-self: start;
 }
 :where(html.labaya-v2-root) .help,
 :where(html.labaya-v2-root) #draft {
-  font-size: 0.91rem;
-  color: #f9f5f0c9;
+  font-size: var(--fs-2);
+  color: color-mix(in srgb, var(--ivory) 80%, transparent);
   line-height: 1.5;
 }
 :where(html.labaya-v2-root) .help {
-  margin-top: -10px;
+  margin-top: calc(-1 * var(--s-3));
 }
 :where(html.labaya-v2-root) #draft {
-  padding: 18px;
-  border: 1px solid #f9f5f043;
+  padding: var(--s-4);
+  border: 1px solid color-mix(in srgb, var(--ivory) 24%, transparent);
   border-radius: 12px;
 }
 :where(html.labaya-v2-root) .copy {
-  margin-top: 15px;
+  margin-top: var(--s-4);
   color: var(--gold);
 }
 :where(html.labaya-v2-root) footer {
@@ -1112,10 +1097,10 @@
 }
 :where(html.labaya-v2-root) footer .wrap {
   display: flex;
-  gap: 32px;
+  gap: var(--s-6);
   align-items: center;
-  padding-block: 36px;
-  font-size: 0.96rem;
+  padding-block: var(--s-6);
+  font-size: var(--fs-2);
 }
 :where(html.labaya-v2-root) footer span {
   margin-right: auto;
@@ -1132,8 +1117,8 @@
   border: 0;
   border-radius: 22px;
   color: var(--green);
-  background: white;
-  box-shadow: 0 26px 130px #001b1660;
+  background: var(--white);
+  box-shadow: 0 26px 130px color-mix(in srgb, var(--green) 40%, transparent);
 }
 :where(html.labaya-v2-root) dialog[open] {
   display: grid;
@@ -1141,7 +1126,7 @@
   animation: lbv2-enter 0.25s;
 }
 :where(html.labaya-v2-root) dialog::backdrop {
-  background: #021c16ae;
+  background: color-mix(in srgb, var(--green) 64%, transparent);
   backdrop-filter: blur(5px);
 }
 :where(html.labaya-v2-root) .close {
@@ -1179,18 +1164,18 @@
   mix-blend-mode: multiply;
 }
 :where(html.labaya-v2-root) .fiche-body {
-  padding: 60px 42px 44px;
+  padding: var(--s-8) var(--s-7) var(--s-7);
 }
 :where(html.labaya-v2-root) .fiche-body h2 {
-  font-size: 2.8rem;
-  margin-bottom: 15px;
+  font-size: var(--fs-5);
+  margin-bottom: var(--s-4);
 }
 :where(html.labaya-v2-root) .fiche-body h3 {
-  font-size: 1.14rem;
-  margin-block: 20px 6px;
+  font-size: var(--fs-3);
+  margin-block: var(--s-5) var(--s-2);
 }
 :where(html.labaya-v2-root) .fiche-body .btn {
-  margin-top: 26px;
+  margin-top: var(--s-5);
 }
 :where(html.labaya-v2-root) .fiche-body .btn:hover {
   background: var(--green);
@@ -1199,7 +1184,7 @@
 
 @media (min-width: 1660px) {
   :where(html.labaya-v2-root) .hero-copy {
-    padding-block: 36px 58px;
+    padding-block: var(--s-6) var(--s-8);
   }
 }
 @media (max-width: 1199px) {
@@ -1207,38 +1192,38 @@
     --gutter: 5vw;
   }
   :where(html.labaya-v2-root) .header-row {
-    gap: 14px;
+    gap: var(--s-4);
   }
   :where(html.labaya-v2-root) nav {
-    gap: 1.8vw;
+    gap: var(--fl-4-6);
   }
   :where(html.labaya-v2-root) .hero {
-    padding-block: 26px 52px;
+    padding-block: var(--s-5) var(--s-7);
     min-height: 560px;
   }
   :where(html.labaya-v2-root) h1 {
-    font-size: 6.75vw;
+    font-size: var(--fs-6);
   }
   :where(html.labaya-v2-root) .hero-copy p {
     max-width: 23em;
   }
   :where(html.labaya-v2-root) .hero-copy {
-    padding-block: 24px 36px;
+    padding-block: var(--s-5) var(--s-6);
   }
   :where(html.labaya-v2-root) .tabs {
-    gap: 24px;
+    gap: var(--s-5);
   }
   :where(html.labaya-v2-root) .tabs button {
-    gap: 9px;
+    gap: var(--s-2);
   }
   :where(html.labaya-v2-root) .why-inner {
     grid-template-columns: 1.12fr 1fr 1fr 1fr;
   }
   :where(html.labaya-v2-root) .why-inner > div {
-    padding-inline: 22px;
+    padding-inline: var(--s-5);
   }
   :where(html.labaya-v2-root) .name {
-    font-size: 1.44rem;
+    font-size: var(--fs-4);
   }
   :where(html.labaya-v2-root) .plus {
     width: 36px;
@@ -1246,10 +1231,10 @@
   }
   :where(html.labaya-v2-root) .logistics .wrap,
   :where(html.labaya-v2-root) .contact .wrap {
-    gap: 6%;
+    gap: var(--fl-6-8);
   }
   :where(html.labaya-v2-root) .pair {
-    gap: 14px;
+    gap: var(--s-4);
   }
 }
 @media (max-width: 1000px) {
@@ -1260,8 +1245,8 @@
     height: 44px;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    margin-right: -9px;
+    gap: var(--s-2);
+    margin-right: calc(-1 * var(--s-2));
   }
   :where(html.labaya-v2-root) .menu-toggle span {
     background: currentColor;
@@ -1269,14 +1254,10 @@
     height: 1.6px;
     transition: transform 0.25s;
   }
-  :where(html.labaya-v2-root)
-    .menu-toggle[aria-expanded='true']
-    span:first-child {
+  :where(html.labaya-v2-root) .menu-toggle[aria-expanded='true'] span:first-child {
     transform: translateY(4.3px) rotate(45deg);
   }
-  :where(html.labaya-v2-root)
-    .menu-toggle[aria-expanded='true']
-    span:last-child {
+  :where(html.labaya-v2-root) .menu-toggle[aria-expanded='true'] span:last-child {
     transform: translateY(-4.3px) rotate(-45deg);
   }
   :where(html.labaya-v2-root) .header-btn {
@@ -1287,8 +1268,8 @@
     position: absolute;
     inset: 100% 0 auto;
     background: var(--green);
-    padding: 12px var(--gutter) 28px;
-    box-shadow: 0 25px 30px #051e1640;
+    padding: var(--s-3) var(--gutter) var(--s-6);
+    box-shadow: 0 25px 30px color-mix(in srgb, var(--green) 24%, transparent);
     max-height: min(480px, calc(100dvh - 84px));
     overflow: auto;
   }
@@ -1298,11 +1279,11 @@
   }
   :where(html.labaya-v2-root) nav > a,
   :where(html.labaya-v2-root) .nav-products {
-    font-size: 1.15rem;
+    font-size: var(--fs-3);
     min-height: 52px;
     justify-content: space-between;
     width: 100%;
-    border-bottom: 1px solid #f9f5f02b;
+    border-bottom: 1px solid color-mix(in srgb, var(--ivory) 16%, transparent);
   }
   :where(html.labaya-v2-root) .home-link:after {
     display: none;
@@ -1310,7 +1291,7 @@
   :where(html.labaya-v2-root) .subnav {
     position: static;
     color: var(--ivory);
-    background: #f9f5f009;
+    background: color-mix(in srgb, var(--ivory) 8%, transparent);
     box-shadow: none;
   }
   :where(html.labaya-v2-root) .subnav > * {
@@ -1318,16 +1299,16 @@
   }
   :where(html.labaya-v2-root) .hero {
     min-height: 495px;
-    padding-block: 26px 46px;
+    padding-block: var(--s-5) var(--s-7);
   }
   :where(html.labaya-v2-root) .hero-copy p {
-    font-size: 1.05rem;
+    font-size: var(--fs-2);
     max-width: 21em;
   }
   :where(html.labaya-v2-root) .hero-copy .label {
-    font-size: 0.77rem;
+    font-size: var(--fs-1);
     letter-spacing: 0.145em;
-    margin-bottom: 22px;
+    margin-bottom: var(--s-5);
   }
   :where(html.labaya-v2-root) .hero-copy .label .ico {
     width: 23px;
@@ -1335,18 +1316,18 @@
   }
   :where(html.labaya-v2-root) .hero-copy .btn {
     min-height: 49px;
-    padding: 0.9em 1.66em;
+    padding: var(--s-4) var(--s-5);
   }
   :where(html.labaya-v2-root) .tabs {
-    gap: 1.8vw;
+    gap: var(--fl-4-6);
   }
   :where(html.labaya-v2-root) .tabs button {
-    font-size: 0.96rem;
-    gap: 7px;
+    font-size: var(--fs-2);
+    gap: var(--s-2);
   }
   :where(html.labaya-v2-root) .tabs button span {
     width: 44px;
-    padding: 3px;
+    padding: var(--s-1);
   }
   :where(html.labaya-v2-root) .showcase {
     margin-block: 0;
@@ -1368,23 +1349,23 @@
   :where(html.labaya-v2-root) .why h2 {
     grid-column: 1/-1;
     max-width: none;
-    margin-bottom: 34px;
+    margin-bottom: var(--s-6);
   }
   :where(html.labaya-v2-root) .why h2 em {
     display: inline;
   }
   :where(html.labaya-v2-root) .product-grid {
     grid-template-columns: 1fr 1fr;
-    gap: 36px 22px;
+    gap: var(--s-6) var(--s-5);
   }
   :where(html.labaya-v2-root) .crop {
     aspect-ratio: 1.35;
   }
   :where(html.labaya-v2-root) .caption {
-    margin-top: 18px;
+    margin-top: var(--s-4);
   }
   :where(html.labaya-v2-root) .name {
-    font-size: 1.66rem;
+    font-size: var(--fs-4);
   }
   :where(html.labaya-v2-root) .profiles article {
     aspect-ratio: auto;
@@ -1394,7 +1375,7 @@
     display: block;
   }
   :where(html.labaya-v2-root) .profiles p {
-    font-size: 1rem;
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root) .shelf {
     --count: 3;
@@ -1402,33 +1383,33 @@
   :where(html.labaya-v2-root) .logistics .wrap,
   :where(html.labaya-v2-root) .faq,
   :where(html.labaya-v2-root) .contact .wrap {
-    gap: 5%;
+    gap: var(--fl-6-8);
   }
   :where(html.labaya-v2-root) .truck-photo {
     aspect-ratio: auto;
   }
   :where(html.labaya-v2-root) .log-copy p {
-    font-size: 1rem;
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root) .faq {
     grid-template-columns: 1fr 1.6fr;
   }
   :where(html.labaya-v2-root) .pair {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: var(--s-5);
   }
   :where(html.labaya-v2-root) .contact h2 {
-    font-size: 2.95rem;
+    font-size: var(--fs-5);
   }
   :where(html.labaya-v2-root) footer .wrap {
-    gap: 22px;
+    gap: var(--s-5);
   }
 }
 @media (max-width: 760px) {
   :where(html.labaya-v2-root) {
     --gutter: 6vw;
-    --space: 64px;
-    --gap: 16px;
+    --space: var(--s-8);
+    --gap: var(--s-4);
   }
   :where(html.labaya-v2-root) .header-row {
     min-height: 78px;
@@ -1437,8 +1418,8 @@
     width: 108px;
   }
   :where(html.labaya-v2-root) .header-btn {
-    font-size: 0.9rem;
-    padding: 0.75em 1.24em;
+    font-size: var(--fs-2);
+    padding: var(--s-3) var(--s-4);
     min-height: 42px;
   }
   :where(html.labaya-v2-root) .hero {
@@ -1446,7 +1427,7 @@
     grid-template-rows: auto auto auto;
     text-align: center;
     justify-items: center;
-    padding-block: 44px 58px;
+    padding-block: var(--s-7) var(--s-8);
   }
   :where(html.labaya-v2-root) .hero-copy {
     grid-area: 1/1;
@@ -1455,47 +1436,47 @@
   }
   :where(html.labaya-v2-root) .hero-copy .label {
     justify-content: center;
-    margin: 0 0 19px;
-    gap: 9px;
+    margin: 0 0 var(--s-4);
+    gap: var(--s-2);
   }
   :where(html.labaya-v2-root) .hero-copy .label .ico {
     width: 22px;
     height: 22px;
   }
   :where(html.labaya-v2-root) h1 {
-    font-size: min(12.6vw, 4.65rem);
+    font-size: var(--fs-6);
     margin: 0;
     line-height: 1.035;
   }
   :where(html.labaya-v2-root) .hero-copy p {
-    font-size: clamp(1rem, 3.7vw, 1.12rem);
-    margin: 15px auto 0;
+    font-size: var(--fs-2);
+    margin: var(--s-4) auto 0;
     max-width: 24em;
     line-height: 1.5;
     text-wrap: balance;
   }
   :where(html.labaya-v2-root) .hero-copy .btn {
-    margin-top: 22px;
+    margin-top: var(--s-5);
   }
   :where(html.labaya-v2-root) .plate img {
-    filter: drop-shadow(1px 2px 3px rgb(3 21 14/0.22))
-      drop-shadow(3px 8px 9px rgb(2 15 10/0.26));
+    filter: drop-shadow(1px 2px 3px color-mix(in srgb, var(--green) 24%, transparent))
+      drop-shadow(3px 8px 9px color-mix(in srgb, var(--green) 24%, transparent));
   }
   :where(html.labaya-v2-root) .showcase {
     grid-area: 2/1;
     width: min(94%, 440px);
-    margin: 19px auto 14px;
+    margin: var(--s-4) auto var(--s-4);
   }
   :where(html.labaya-v2-root) .tabs {
     grid-area: 3/1;
     justify-content: center;
-    gap: clamp(13px, 5vw, 32px);
+    gap: var(--fl-3-6);
     margin: 0;
     max-width: 100%;
   }
   :where(html.labaya-v2-root) .tabs button {
-    font-size: 1rem;
-    gap: 9px;
+    font-size: var(--fs-2);
+    gap: var(--s-2);
   }
   :where(html.labaya-v2-root) .tabs button span {
     width: 46px;
@@ -1518,10 +1499,10 @@
     height: 24px;
   }
   :where(html.labaya-v2-root) .label {
-    font-size: 0.77rem;
+    font-size: var(--fs-1);
     letter-spacing: 0.13em;
-    gap: 10px;
-    margin-bottom: 16px;
+    gap: var(--s-3);
+    margin-bottom: var(--s-4);
   }
   :where(html.labaya-v2-root) .label:before,
   :where(html.labaya-v2-root) .heading .label:after {
@@ -1529,21 +1510,21 @@
   }
   :where(html.labaya-v2-root) h2,
   :where(html.labaya-v2-root) .why h2 {
-    font-size: clamp(2.2rem, 7.7vw, 3rem);
+    font-size: var(--fs-5);
   }
   :where(html.labaya-v2-root) .why-inner {
     grid-template-columns: 1fr;
-    padding-block: 40px 48px;
+    padding-block: var(--s-7) var(--s-7);
   }
   :where(html.labaya-v2-root) .why h2 {
-    margin: 0 0 24px;
+    margin: 0 0 var(--s-5);
   }
   :where(html.labaya-v2-root) .why-inner > div {
     border: 0;
     display: grid;
     grid-template-columns: 46px 1fr;
-    gap: 6px 20px;
-    padding: 22px 0 !important;
+    gap: var(--s-2) var(--s-5);
+    padding: var(--s-5) 0 !important;
   }
   :where(html.labaya-v2-root) .why-inner > div:not(:last-child) {
     border-bottom: 1px solid var(--line);
@@ -1561,18 +1542,18 @@
     grid-row: 1/3;
   }
   :where(html.labaya-v2-root) .product-grid {
-    gap: 32px var(--gap);
+    gap: var(--s-6) var(--gap);
   }
   :where(html.labaya-v2-root) .crop {
     aspect-ratio: 0.96;
     border-radius: 14px;
   }
   :where(html.labaya-v2-root) .caption {
-    margin-top: 14px;
-    gap: 7px;
+    margin-top: var(--s-4);
+    gap: var(--s-2);
   }
   :where(html.labaya-v2-root) .name {
-    font-size: clamp(1.25rem, 4vw, 1.65rem);
+    font-size: var(--fs-4);
   }
   :where(html.labaya-v2-root) .plus {
     width: 30px;
@@ -1587,30 +1568,30 @@
   :where(html.labaya-v2-root) .faq,
   :where(html.labaya-v2-root) .contact .wrap {
     grid-template-columns: 100%;
-    gap: 32px;
+    gap: var(--s-6);
   }
   :where(html.labaya-v2-root) .profiles {
-    gap: 18px;
+    gap: var(--s-4);
   }
   :where(html.labaya-v2-root) .profiles article {
     min-height: 390px;
     aspect-ratio: 1.24;
   }
   :where(html.labaya-v2-root) .profiles article > div {
-    padding: 28px;
+    padding: var(--s-6);
   }
   :where(html.labaya-v2-root) .profiles h2 {
-    font-size: clamp(2rem, 7.6vw, 2.6rem);
+    font-size: var(--fs-5);
   }
   :where(html.labaya-v2-root) .profiles h2 em {
     display: inline;
   }
   :where(html.labaya-v2-root) .profiles p {
     line-height: 1.45;
-    margin: 10px 0 20px;
+    margin: var(--s-3) 0 var(--s-5);
   }
   :where(html.labaya-v2-root) .profiles .btn {
-    font-size: 0.96rem;
+    font-size: var(--fs-2);
     min-height: 46px;
   }
   :where(html.labaya-v2-root) .collection-top {
@@ -1620,7 +1601,7 @@
     display: block;
   }
   :where(html.labaya-v2-root) .controls {
-    gap: 8px;
+    gap: var(--s-2);
     padding: 0;
   }
   :where(html.labaya-v2-root) .controls .circle {
@@ -1629,15 +1610,15 @@
   }
   :where(html.labaya-v2-root) .shelf {
     --count: 2;
-    padding: 28px 0;
+    padding: var(--s-6) 0;
   }
   :where(html.labaya-v2-root) .pack {
-    font-size: 1.04rem;
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root) .pack-art {
     aspect-ratio: 0.8;
     border-radius: 14px;
-    margin-bottom: 14px;
+    margin-bottom: var(--s-4);
   }
   :where(html.labaya-v2-root) .pack img {
     width: 78%;
@@ -1650,39 +1631,39 @@
     object-position: center 66%;
   }
   :where(html.labaya-v2-root) .log-copy li {
-    font-size: 1rem;
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root) .log-copy p {
-    margin: 1.05rem 0 1.4rem;
+    margin: var(--s-4) 0 var(--s-5);
   }
   :where(html.labaya-v2-root) .faq h2 em,
   :where(html.labaya-v2-root) .contact h2 em {
     display: inline;
   }
   :where(html.labaya-v2-root) .faq {
-    gap: 16px;
+    gap: var(--s-4);
   }
   :where(html.labaya-v2-root) summary {
-    font-size: 1.1rem;
-    padding-block: 19px;
+    font-size: var(--fs-2);
+    padding-block: var(--s-4);
   }
   :where(html.labaya-v2-root) .questions p {
-    padding-right: 10px;
-    font-size: 1rem;
+    padding-right: var(--s-3);
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root) .contact h2 {
-    font-size: clamp(2.25rem, 8vw, 3rem);
+    font-size: var(--fs-5);
   }
   :where(html.labaya-v2-root) .contact .wrap > div p {
-    margin: 1.15rem 0;
-    font-size: 1.08rem;
+    margin: var(--s-4) 0;
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root) .mail {
-    font-size: 1.12rem;
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root) form,
   :where(html.labaya-v2-root) .pair {
-    gap: 17px;
+    gap: var(--s-4);
   }
   :where(html.labaya-v2-root) .pair {
     grid-template-columns: 1fr 1fr;
@@ -1692,7 +1673,7 @@
   }
   :where(html.labaya-v2-root) footer .wrap {
     flex-wrap: wrap;
-    gap: 16px 24px;
+    gap: var(--s-4) var(--s-5);
     justify-content: center;
   }
   :where(html.labaya-v2-root) footer .brand {
@@ -1703,7 +1684,7 @@
     text-align: center;
     width: 100%;
     order: 2;
-    font-size: 0.91rem;
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root) dialog[open] {
     grid-template-columns: 1fr;
@@ -1716,16 +1697,16 @@
     height: 100%;
     width: 100%;
     position: absolute;
-    padding: 14px;
+    padding: var(--s-4);
   }
   :where(html.labaya-v2-root) .fiche-body {
-    padding: 26px 28px 32px;
+    padding: var(--s-5) var(--s-6) var(--s-6);
   }
   :where(html.labaya-v2-root) .fiche-body h2 {
-    font-size: 2.25rem;
+    font-size: var(--fs-5);
   }
   :where(html.labaya-v2-root) .fiche-body h3 {
-    margin-top: 16px;
+    margin-top: var(--s-4);
   }
   :where(html.labaya-v2-root) .close {
     top: 10px;
@@ -1735,12 +1716,12 @@
 @media (max-width: 520px) {
   :where(html.labaya-v2-root) .header-row {
     min-height: 72px;
-    gap: 10px;
+    gap: var(--s-3);
   }
   :where(html.labaya-v2-root) .header-btn {
-    font-size: 0.875rem;
+    font-size: var(--fs-2);
     min-height: 39px;
-    padding: 9px 14px;
+    padding: var(--s-2) var(--s-4);
   }
   :where(html.labaya-v2-root) .header-btn .ico {
     display: none;
@@ -1749,27 +1730,27 @@
     width: 100px;
   }
   :where(html.labaya-v2-root) .hero {
-    padding-block: 32px 49px;
+    padding-block: var(--s-6) var(--s-7);
   }
   :where(html.labaya-v2-root) .hero-copy .label {
-    font-size: 0.75rem;
-    margin-bottom: 17px;
+    font-size: var(--fs-1);
+    margin-bottom: var(--s-4);
   }
   :where(html.labaya-v2-root) .hero-copy .btn {
     min-height: 48px;
-    font-size: 0.96rem;
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root) .showcase {
     width: min(96%, max(300px, 38svh));
-    margin-block: 14px 10px;
+    margin-block: var(--s-4) var(--s-3);
   }
   :where(html.labaya-v2-root) .tabs {
-    gap: 7.5vw;
+    gap: var(--fl-6-8);
   }
   :where(html.labaya-v2-root) .tabs button {
     flex-direction: column;
-    gap: 5px;
-    font-size: 0.93rem;
+    gap: var(--s-1);
+    font-size: var(--fs-2);
     min-width: 60px;
   }
   :where(html.labaya-v2-root) .tabs button span {
@@ -1779,7 +1760,7 @@
     max-width: 9em;
   }
   :where(html.labaya-v2-root) .product-grid {
-    gap: 26px 12px;
+    gap: var(--s-5) var(--s-3);
   }
   :where(html.labaya-v2-root) .tile {
     position: relative;
@@ -1794,36 +1775,31 @@
   }
   :where(html.labaya-v2-root) .name {
     grid-column: span 2;
-    font-size: clamp(1.11rem, 4.78vw, 1.45rem);
+    font-size: var(--fs-3);
   }
   :where(html.labaya-v2-root) .kicker {
-    font-size: 0.75rem;
+    font-size: var(--fs-1);
   }
   :where(html.labaya-v2-root) .profiles article {
     aspect-ratio: auto;
     min-height: 414px;
   }
   :where(html.labaya-v2-root) .profiles article > div {
-    padding: 24px;
+    padding: var(--s-5);
   }
   :where(html.labaya-v2-root) .profiles h2 {
-    font-size: 2.13rem;
+    font-size: var(--fs-5);
   }
   :where(html.labaya-v2-root) .profiles h2 em {
     display: block;
   }
   :where(html.labaya-v2-root) .profiles article:after {
-    background: linear-gradient(
-      0deg,
-      #041c17fa,
-      #061e18c9 40%,
-      transparent 88%
-    );
+    display: none;
   }
   :where(html.labaya-v2-root) .collection-top .label {
     white-space: nowrap;
     letter-spacing: 0.09em;
-    font-size: 0.75rem;
+    font-size: var(--fs-1);
   }
   :where(html.labaya-v2-root) .collection-top .controls {
     position: absolute;
@@ -1840,7 +1816,7 @@
     display: grid;
     grid-template-columns: repeat(3, auto);
     justify-items: center;
-    gap: 22px;
+    gap: var(--s-5);
   }
   :where(html.labaya-v2-root) footer .brand,
   :where(html.labaya-v2-root) footer span {
@@ -1852,28 +1828,28 @@
     width: 86px;
   }
   :where(html.labaya-v2-root) .header-btn {
-    padding: 9px 11px;
+    padding: var(--s-2) var(--s-3);
   }
   :where(html.labaya-v2-root) .tabs {
-    gap: 5vw;
+    gap: var(--fl-6-8);
   }
   :where(html.labaya-v2-root) .showcase {
-    margin-block: 24px 18px;
+    margin-block: var(--s-5) var(--s-4);
   }
   :where(html.labaya-v2-root) .hero-copy p {
-    font-size: 1rem;
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root) .why-inner > div {
-    column-gap: 14px;
+    column-gap: var(--s-4);
   }
   :where(html.labaya-v2-root) .collection-top .label {
     letter-spacing: 0.055em;
   }
   :where(html.labaya-v2-root) .profiles article > div {
-    padding: 20px;
+    padding: var(--s-5);
   }
   :where(html.labaya-v2-root) .fiche-body {
-    padding: 23px;
+    padding: var(--s-5);
   }
 }
 /* Les repères du hero utilisent une feuille. Les autres fiches gardent leur grille. */
@@ -1966,7 +1942,7 @@
   position: absolute;
   inset: 0;
   touch-action: none;
-  background: rgba(0, 19, 14, 0.49);
+  background: color-mix(in srgb, var(--green) 40%, transparent);
   -webkit-backdrop-filter: blur(9px);
   backdrop-filter: blur(9px);
   opacity: 0;
@@ -1979,10 +1955,10 @@
   width: min(914px, 92vw);
   max-height: var(--limit);
   border-radius: 32px;
-  background: #fffefa;
+  background: var(--white);
   box-shadow:
-    0 28px 84px #00120d4a,
-    0 4px 20px #00120d16;
+    0 28px 84px color-mix(in srgb, var(--green) 24%, transparent),
+    0 4px 20px color-mix(in srgb, var(--green) 8%, transparent);
   transform: translate3d(0, var(--away), 0);
   transition: transform var(--exit) cubic-bezier(0.42, 0.03, 0.68, 0.42);
 }
@@ -2026,7 +2002,7 @@
   inset: 3px;
   z-index: -1;
   border-radius: 50%;
-  background: rgb(237 241 236/0.92);
+  background: color-mix(in srgb, var(--ivory) 92%, transparent);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   transition: background 0.18s ease;
@@ -2044,7 +2020,7 @@
 }
 @media (hover: hover) {
   :where(html.labaya-v2-root) .is-sheet .close:hover:before {
-    background: #dbe5de;
+    background: var(--ivory);
   }
 }
 :where(html.labaya-v2-root) .is-sheet .fiche-photo {
@@ -2057,7 +2033,7 @@
   pointer-events: none;
 }
 :where(html.labaya-v2-root) .is-sheet .fiche-photo.package {
-  background: radial-gradient(ellipse at 42% 32%, #fffefa, #edf2ec 84%);
+  background: var(--ivory);
 }
 :where(html.labaya-v2-root) .is-sheet .fiche-photo.package img {
   position: absolute;
@@ -2067,39 +2043,38 @@
   object-fit: contain;
 }
 :where(html.labaya-v2-root) .is-sheet .fiche-body {
-  padding: clamp(50px, 5vw, 64px) clamp(32px, 4vw, 56px)
-    clamp(36px, 3.9vw, 54px);
+  padding: var(--fl-7-8) var(--fl-6-8) var(--fl-6-7);
 }
 :where(html.labaya-v2-root) .is-sheet .label {
-  gap: 12px;
-  margin: 0 42px 14px 0;
-  font-size: 0.78rem;
+  gap: var(--s-3);
+  margin: 0 var(--s-7) var(--s-4) 0;
+  font-size: var(--fs-1);
 }
 :where(html.labaya-v2-root) .is-sheet .label:before {
   width: 30px;
   height: 2px;
 }
 :where(html.labaya-v2-root) .is-sheet h2 {
-  margin: 0 0 14px;
-  font-size: clamp(2.65rem, 4vw, 3.45rem);
+  margin: 0 0 var(--s-4);
+  font-size: var(--fs-5);
   line-height: 1.02;
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
 :where(html.labaya-v2-root) .is-sheet .fiche-body p {
-  font-size: 1.06rem;
+  font-size: var(--fs-2);
   font-weight: 380;
   line-height: 1.53;
-  color: #405b51;
+  color: var(--ink);
 }
 :where(html.labaya-v2-root) .is-sheet h3 {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 1.15rem;
-  margin: 24px 0 7px;
-  border-top: 1px solid #113d3228;
-  padding-top: 21px;
+  gap: var(--s-3);
+  font-size: var(--fs-3);
+  margin: var(--s-5) 0 var(--s-2);
+  border-top: 1px solid color-mix(in srgb, var(--green) 16%, transparent);
+  padding-top: var(--s-5);
 }
 :where(html.labaya-v2-root) .is-sheet .idea-icon {
   display: block;
@@ -2108,10 +2083,10 @@
   stroke-width: 3.1;
 }
 :where(html.labaya-v2-root) .is-sheet .btn {
-  margin-top: 30px;
+  margin-top: var(--s-6);
   min-height: 52px;
-  padding: 14px 24px;
-  gap: 16px;
+  padding: var(--s-4) var(--s-5);
+  gap: var(--s-4);
 }
 :where(html.labaya-v2-root) .is-sheet .formats-icon {
   display: block;
@@ -2151,10 +2126,10 @@
     content: '';
     height: 5px;
     width: 40px;
-    margin-top: 10px;
+    margin-top: var(--s-3);
     border-radius: 20px;
-    background: #18332880;
-    box-shadow: 0 0 0 1px #fff8;
+    background: color-mix(in srgb, var(--green) 40%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--white) 64%, transparent);
   }
   :where(html.labaya-v2-root) .is-sheet .sheet-grip:active {
     cursor: grabbing;
@@ -2164,50 +2139,49 @@
     right: 11px;
   }
   :where(html.labaya-v2-root) .is-sheet .close:before {
-    background: #fffef7eb;
-    box-shadow: 0 2px 9px #001a131c;
+    background: color-mix(in srgb, var(--white) 92%, transparent);
+    box-shadow: 0 2px 9px color-mix(in srgb, var(--green) 8%, transparent);
   }
   :where(html.labaya-v2-root) .is-sheet .fiche-photo {
     height: clamp(145px, 29vh, 300px);
     height: clamp(145px, 29dvh, 300px);
   }
   :where(html.labaya-v2-root) .is-sheet .fiche-photo.package img {
-    padding: 27px 12px 12px;
+    padding: var(--s-5) var(--s-3) var(--s-3);
   }
   :where(html.labaya-v2-root) .is-sheet .fiche-photo:not(.package):after {
     content: '';
     position: absolute;
     inset: 0 0 auto;
     height: 48px;
-    background: linear-gradient(#051d1833, transparent);
+    display: none;
   }
   :where(html.labaya-v2-root)
     .is-sheet
     .sheet-panel:has(.fiche-photo:not(.package))
     .sheet-grip:before {
-    background: #ffffffe6;
-    box-shadow: 0 1px 4px #00150e4d;
+    background: color-mix(in srgb, var(--white) 92%, transparent);
+    box-shadow: 0 1px 4px color-mix(in srgb, var(--green) 24%, transparent);
   }
   :where(html.labaya-v2-root) .is-sheet .fiche-body {
-    padding: clamp(22px, 6.5vw, 32px) clamp(22px, 6.5vw, 38px)
-      calc(24px + env(safe-area-inset-bottom, 0px));
+    padding: var(--fl-5-6) var(--fl-5-6) calc(var(--s-5) + env(safe-area-inset-bottom, 0px));
   }
   :where(html.labaya-v2-root) .is-sheet .label {
-    margin: 0 0 10px;
-    font-size: 0.74rem;
+    margin: 0 0 var(--s-3);
+    font-size: var(--fs-1);
   }
   :where(html.labaya-v2-root) .is-sheet h2 {
-    font-size: clamp(2.1rem, 9.6vw, 2.85rem);
-    margin-bottom: 10px;
+    font-size: var(--fs-5);
+    margin-bottom: var(--s-3);
   }
   :where(html.labaya-v2-root) .is-sheet .fiche-body p {
-    font-size: 1rem;
+    font-size: var(--fs-2);
     line-height: 1.48;
   }
   :where(html.labaya-v2-root) .is-sheet h3 {
-    margin: 18px 0 6px;
-    padding-top: 15px;
-    font-size: 1.09rem;
+    margin: var(--s-4) 0 var(--s-2);
+    padding-top: var(--s-4);
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root) .is-sheet .idea-icon {
     width: 26px;
@@ -2215,8 +2189,8 @@
   }
   :where(html.labaya-v2-root) .is-sheet .btn {
     width: 100%;
-    margin-top: 22px;
-    gap: 12px;
+    margin-top: var(--s-5);
+    gap: var(--s-3);
   }
 }
 @media (max-height: 520px) and (min-width: 620px) {
@@ -2230,28 +2204,28 @@
     height: auto;
   }
   :where(html.labaya-v2-root) .is-sheet .fiche-body {
-    padding: 24px max(30px, env(safe-area-inset-right, 0px))
-      calc(24px + env(safe-area-inset-bottom, 0px)) 30px;
+    padding: var(--s-5) max(var(--s-6), env(safe-area-inset-right, 0px))
+      calc(var(--s-5) + env(safe-area-inset-bottom, 0px)) var(--s-6);
   }
   :where(html.labaya-v2-root) .is-sheet .label {
-    margin-bottom: 8px;
+    margin-bottom: var(--s-2);
   }
   :where(html.labaya-v2-root) .is-sheet h2 {
-    font-size: 2.15rem;
-    margin-bottom: 10px;
+    font-size: var(--fs-5);
+    margin-bottom: var(--s-3);
   }
   :where(html.labaya-v2-root) .is-sheet .fiche-body p {
-    font-size: 0.98rem;
+    font-size: var(--fs-2);
     line-height: 1.42;
   }
   :where(html.labaya-v2-root) .is-sheet h3 {
-    margin: 14px 0 6px;
-    padding-top: 12px;
+    margin: var(--s-4) 0 var(--s-2);
+    padding-top: var(--s-3);
   }
   :where(html.labaya-v2-root) .is-sheet .btn {
-    margin-top: 16px;
+    margin-top: var(--s-4);
     min-height: 46px;
-    padding: 12px 22px;
+    padding: var(--s-3) var(--s-5);
   }
   :where(html.labaya-v2-root) .is-sheet .close {
     right: 10px;
@@ -2260,7 +2234,7 @@
 }
 @media (prefers-reduced-transparency: reduce) {
   :where(html.labaya-v2-root) .is-sheet .sheet-shade {
-    background: rgba(0, 19, 14, 0.75);
+    background: color-mix(in srgb, var(--green) 80%, transparent);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -2287,17 +2261,17 @@
     width: clamp(112px, 8.8vw, 136px);
   }
   :where(html.labaya-v2-root) .mast nav {
-    font-size: clamp(0.94rem, 1.1vw, 1rem);
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root) .mast .header-btn {
-    font-size: 0.9375rem;
+    font-size: var(--fs-2);
     min-height: 44px;
-    padding: 0.8em 1.5em;
+    padding: var(--s-3) var(--s-5);
   }
   :where(html.labaya-v2-root) .mast .hero {
     --photo: min(40vw, calc(28vw + 124.8px), 560px);
-    --air: clamp(32px, 2.8vw, 48px);
-    --base: clamp(52px, 4.8vw, 80px);
+    --air: var(--fl-6-7);
+    --base: var(--fl-7-8);
     display: grid;
     grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
     grid-template-rows: auto auto;
@@ -2315,41 +2289,41 @@
   }
   :where(html.labaya-v2-root) .mast .hero-copy .label {
     justify-content: flex-start;
-    gap: 10px;
-    font-size: clamp(0.75rem, calc(0.65rem + 0.18vw), 0.8125rem);
+    gap: var(--s-3);
+    font-size: var(--fs-1);
     letter-spacing: 0.145em;
     line-height: 1.45;
-    margin: 0 0 clamp(16px, 1.45vw, 24px);
+    margin: 0 0 var(--fl-4-5);
   }
   :where(html.labaya-v2-root) .mast .hero-copy .label .ico {
     width: 22px;
     height: 22px;
   }
   :where(html.labaya-v2-root) .mast h1 {
-    font-size: clamp(2.625rem, calc(0.75rem + 4.166667vw), 4.75rem);
+    font-size: var(--fs-6);
     line-height: 1.055;
     letter-spacing: -0.055em;
     white-space: normal;
     text-wrap: balance;
-    margin: 0 0 0 -0.045em;
+    margin: 0 0 0 0;
   }
   :where(html.labaya-v2-root) .mast h1 em {
     letter-spacing: -0.047em;
   }
   :where(html.labaya-v2-root) .mast .hero-copy p {
-    font-size: clamp(1rem, calc(0.75rem + 0.416667vw), 1.125rem);
+    font-size: var(--fs-2);
     line-height: 1.55;
-    font-weight: 360;
+    font-weight: 400;
     max-width: 23em;
-    margin: clamp(16px, 1.4vw, 22px) 0 0;
+    margin: var(--fl-4-5) 0 0;
     text-wrap: balance;
   }
   :where(html.labaya-v2-root) .mast .hero-copy .btn {
-    font-size: 1rem;
+    font-size: var(--fs-2);
     min-height: 50px;
     max-width: 100%;
-    padding: 0.875em 1.75em;
-    margin-top: clamp(22px, 1.85vw, 30px);
+    padding: var(--s-4) var(--s-6);
+    margin-top: var(--fl-5-6);
   }
   :where(html.labaya-v2-root) .mast .showcase {
     grid-area: 1/2/3/3;
@@ -2363,13 +2337,13 @@
     align-self: start;
     justify-content: flex-start;
     flex-wrap: wrap;
-    gap: 12px clamp(18px, 2vw, 32px);
-    margin: clamp(30px, 2.85vw, 46px) 0 0;
+    gap: var(--s-3) var(--fl-4-6);
+    margin: var(--fl-6-7) 0 0;
     max-width: 100%;
   }
   :where(html.labaya-v2-root) .mast .tabs button {
-    font-size: 1rem;
-    gap: 9px;
+    font-size: var(--fs-2);
+    gap: var(--s-2);
     min-height: 44px;
   }
   :where(html.labaya-v2-root) .mast .tabs button span {
@@ -2379,26 +2353,26 @@
 @media (min-width: 720px) and (max-width: 1000px) {
   :where(html.labaya-v2-root) .mast .hero {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    --air: 40px;
-    --base: 58px;
+    --air: var(--s-7);
+    --base: var(--s-7);
   }
   :where(html.labaya-v2-root) .mast .hero-copy p {
     max-width: 21em;
   }
   :where(html.labaya-v2-root) .mast .hero-copy .btn {
     min-height: 48px;
-    padding-inline: 1.5em;
+    padding-inline: var(--s-5);
   }
   :where(html.labaya-v2-root) .mast .tabs {
-    column-gap: clamp(12px, calc(6vw - 31px), 22px);
+    column-gap: var(--fl-3-5);
   }
   :where(html.labaya-v2-root) .mast .tabs button {
-    font-size: 0.9375rem;
-    gap: 6px;
+    font-size: var(--fs-2);
+    gap: var(--s-2);
   }
   :where(html.labaya-v2-root) .mast .tabs button span {
     width: clamp(40px, 5.15vw, 46px);
-    padding: 3px;
+    padding: var(--s-1);
   }
 }
 @media (min-width: 720px) and (max-width: 839px) {
@@ -2409,27 +2383,27 @@
 @media (min-width: 1001px) and (max-height: 800px) {
   :where(html.labaya-v2-root) .mast .hero {
     --photo: min(40vw, calc(28vw + 124.8px), max(420px, 65vh));
-    --air: 28px;
-    --base: clamp(52px, 4.25vw, 72px);
+    --air: var(--s-6);
+    --base: var(--fl-7-8);
   }
   :where(html.labaya-v2-root) .mast .header-row {
     min-height: 80px;
   }
   :where(html.labaya-v2-root) .mast .tabs {
-    margin-top: 30px;
+    margin-top: var(--s-6);
   }
 }
 
 /* Petites tablettes en portrait, composition centrée sur une colonne */
 @media (min-width: 600px) and (max-width: 719.98px) {
   :where(html.labaya-v2-root) .mast .hero {
-    padding-block: 36px 52px;
+    padding-block: var(--s-6) var(--s-7);
   }
   :where(html.labaya-v2-root) .mast h1 {
-    font-size: clamp(3.125rem, 8.4vw, 3.625rem);
+    font-size: var(--fs-5);
   }
   :where(html.labaya-v2-root) .mast .hero-copy p {
-    font-size: 1rem;
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root) .mast .showcase {
     width: min(58vw, 360px);
@@ -2441,21 +2415,21 @@
   display: none;
 }
 :where(html.labaya-v2-root) .mast .hero {
-  padding-block: 50px;
+  padding-block: var(--s-7);
 }
 @media (min-width: 521px) {
   :where(html.labaya-v2-root) .mast .hero {
-    padding-block: 60px;
+    padding-block: var(--s-8);
   }
 }
 @media (min-width: 720px) {
   :where(html.labaya-v2-root) .mast .hero {
-    padding-block: clamp(64px, 5.55556vw, 96px);
+    padding-block: var(--fl-8-9);
   }
 }
 @media (min-width: 1001px) and (max-height: 800px) {
   :where(html.labaya-v2-root) .mast .hero {
-    padding-block: clamp(56px, min(4.6875vw, 8vh), 76px);
+    padding-block: var(--s-8);
   }
 }
 /* Téléphones : une hauteur visible, en-tête compris. */
@@ -2473,12 +2447,11 @@
   :where(html.labaya-v2-root) .mast .hero {
     min-height: 0;
     grid-template-rows: auto minmax(156px, 1fr) auto;
-    padding-block: clamp(14px, calc(12dvh - 60px), 58px)
-      max(16px, 4dvh, env(safe-area-inset-bottom));
-    row-gap: clamp(6px, 1.3dvh, 16px);
+    padding-block: var(--fl-4-8) max(var(--s-4), 4dvh, env(safe-area-inset-bottom));
+    row-gap: var(--fl-2-4);
   }
   :where(html.labaya-v2-root) .mast h1 {
-    font-size: min(12.6vw, 6.2dvh, 3.625rem);
+    font-size: var(--fs-5);
   }
   :where(html.labaya-v2-root) .mast .showcase {
     width: auto;
@@ -2493,32 +2466,32 @@
     min-height: 62px;
   }
   :where(html.labaya-v2-root) .mast h1 {
-    font-size: clamp(2rem, min(12vw, 6.2dvh), 2.75rem);
+    font-size: var(--fs-5);
   }
   :where(html.labaya-v2-root) .mast .hero-copy p {
-    margin-top: 10px;
+    margin-top: var(--s-3);
     line-height: 1.35;
-    font-size: 1rem;
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root) .mast .hero-copy .btn {
-    margin-top: 14px;
+    margin-top: var(--s-4);
     min-height: 44px;
-    padding-block: 10px;
+    padding-block: var(--s-3);
   }
   :where(html.labaya-v2-root) .mast .tabs button span {
     width: 42px;
   }
   :where(html.labaya-v2-root) .mast .tabs button {
-    gap: 3px;
+    gap: var(--s-1);
   }
 }
 
 :where(html.labaya-v2-root) .link-product {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: var(--s-2);
   width: fit-content;
-  margin-top: 18px;
+  margin-top: var(--s-4);
   color: var(--green);
   font-weight: 500;
   text-decoration: underline;
@@ -2529,7 +2502,7 @@
   height: 18px;
 }
 :where(html.labaya-v2-root) .link-product:hover {
-  color: #725720;
+  color: var(--bronze);
 }
 
 :where(html.labaya-v2-root) .submenu {
@@ -2551,7 +2524,7 @@
   width: 30px;
   min-height: 44px;
   justify-content: center;
-  margin-right: -9px;
+  margin-right: calc(-1 * var(--s-2));
 }
 :where(html.labaya-v2-root) .product-page .submenu .nav-products:after {
   display: none;
@@ -2574,8 +2547,8 @@
   :where(html.labaya-v2-root) .submenu .range-link,
   :where(html.labaya-v2-root) .submenu .nav-products {
     min-height: 52px;
-    font-size: 1.15rem;
-    border-bottom: 1px solid #f9f5f02b;
+    font-size: var(--fs-3);
+    border-bottom: 1px solid color-mix(in srgb, var(--ivory) 16%, transparent);
   }
   :where(html.labaya-v2-root) .submenu .nav-products {
     margin-right: 0;
@@ -2590,8 +2563,8 @@
   align-items: center;
   justify-content: center;
   width: fit-content;
-  gap: 10px;
-  margin: 30px auto 0;
+  gap: var(--s-3);
+  margin: var(--s-6) auto 0;
   min-height: 46px;
   font-weight: 500;
   border-bottom: 1px solid var(--gold);
@@ -2605,11 +2578,11 @@
 :where(html.labaya-v2-root) .networks {
   display: flex;
   align-items: center;
-  color: #fff;
+  color: var(--white);
   direction: ltr;
 }
 :where(html.labaya-v2-root) .utilities {
-  gap: 12px;
+  gap: var(--s-3);
 }
 :where(html.labaya-v2-root) .languages button,
 :where(html.labaya-v2-root) .networks a {
@@ -2619,7 +2592,7 @@
   height: 44px;
 }
 :where(html.labaya-v2-root) .languages button {
-  font-size: 0.875rem;
+  font-size: var(--fs-2);
   font-weight: 500;
   letter-spacing: 0.04em;
   position: relative;
@@ -2634,7 +2607,7 @@
 }
 :where(html.labaya-v2-root) .networks {
   position: relative;
-  padding-left: 12px;
+  padding-left: var(--s-3);
 }
 :where(html.labaya-v2-root) .networks:before {
   content: '';
@@ -2642,7 +2615,7 @@
   left: 0;
   height: 19px;
   width: 1px;
-  background: #ffffff50;
+  background: color-mix(in srgb, var(--white) 24%, transparent);
 }
 :where(html.labaya-v2-root) .networks svg {
   width: 20px;
@@ -2658,7 +2631,7 @@
 }
 :where(html.labaya-v2-root) #navigation[lang='ar'] {
   font:
-    500 1.1rem/1.5 Tahoma,
+    500 var(--fs-2)/1.5 Tahoma,
     Arial,
     sans-serif;
   text-align: right;
@@ -2669,10 +2642,10 @@
 }
 @media (min-width: 1001px) {
   :where(html.labaya-v2-root) #navigation {
-    gap: clamp(16px, 2.1vw, 37px);
+    gap: var(--fl-4-6);
   }
   :where(html.labaya-v2-root) .header-row {
-    gap: 14px;
+    gap: var(--s-4);
   }
 }
 @media (max-width: 1000px) {
@@ -2682,8 +2655,8 @@
 }
 @media (max-width: 520px) {
   :where(html.labaya-v2-root) .networks {
-    padding: 12px 0 0;
-    gap: 8px;
+    padding: var(--s-3) 0 0;
+    gap: var(--s-2);
     justify-content: center;
   }
   :where(html.labaya-v2-root) .networks a {
@@ -2696,7 +2669,7 @@
 
 /* Enseignes partenaires */
 :where(html.labaya-v2-root) .trust {
-  padding-block: clamp(48px, 5vw, 84px) clamp(32px, 3.4vw, 62px);
+  padding-block: var(--fl-7-9) var(--fl-6-8);
   border-bottom: 1px solid var(--line);
 }
 :where(html.labaya-v2-root) .trust-heading {
@@ -2710,7 +2683,7 @@
   color: var(--ink);
   text-align: center;
   max-width: 62ch;
-  margin: 17px auto 0;
+  margin: var(--s-4) auto 0;
   text-wrap: balance;
 }
 :where(html.labaya-v2-root) .trust-heading button {
@@ -2721,7 +2694,7 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid #113d324a;
+  border: 1px solid color-mix(in srgb, var(--green) 24%, transparent);
   transition: background 0.18s;
 }
 :where(html.labaya-v2-root) .trust-heading button:hover {
@@ -2739,7 +2712,7 @@
 }
 :where(html.labaya-v2-root) .trust-window {
   container-type: inline-size;
-  margin-top: clamp(17px, 1.75vw, 30px);
+  margin-top: var(--fl-4-6);
   overflow: hidden;
 }
 :where(html.labaya-v2-root) #logo-track,
@@ -2775,13 +2748,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   :where(html.labaya-v2-root) .trust.running .trust-window {
-    mask-image: linear-gradient(
-      90deg,
-      transparent,
-      #000 5%,
-      #000 95%,
-      transparent
-    );
+    mask-image: none;
   }
   :where(html.labaya-v2-root) .running #logo-track {
     justify-content: flex-start;
@@ -2809,14 +2776,14 @@
 @media (max-width: 760px) {
   :where(html.labaya-v2-root) .trust-heading {
     justify-content: flex-start;
-    padding-right: 48px;
+    padding-right: var(--s-7);
   }
   :where(html.labaya-v2-root) .content .trust h2 {
-    font-size: clamp(1.72rem, 7.3vw, 2.45rem);
+    font-size: var(--fs-5);
   }
   :where(html.labaya-v2-root) .trust-intro {
     text-align: left;
-    margin: 12px 0 0;
+    margin: var(--s-3) 0 0;
     text-wrap: pretty;
   }
   :where(html.labaya-v2-root) #logo-track li {
@@ -2826,10 +2793,10 @@
 
 /* Introduction des gammes et sachets détourés */
 :where(html.labaya-v2-root) .range-intro-home {
-  margin-top: 16px;
+  margin-top: var(--s-4);
   max-width: 72ch;
   color: var(--ink);
-  font-size: clamp(1rem, 1.28vw, 1.28rem);
+  font-size: var(--fs-3);
   line-height: 1.56;
   text-wrap: pretty;
 }
@@ -2840,11 +2807,11 @@
 }
 :where(html.labaya-v2-root) .collection .shelf {
   --count: 6;
-  gap: clamp(10px, 1.2vw, 20px);
-  --gap: clamp(10px, 1.2vw, 20px);
+  gap: var(--fl-3-5);
+  --gap: var(--fl-3-5);
 }
 :where(html.labaya-v2-root) .collection .pack {
-  font-size: clamp(1rem, 1.2vw, 1.18rem);
+  font-size: var(--fs-3);
   font-weight: 500;
   line-height: 1.3;
   text-align: center;
@@ -2853,14 +2820,14 @@
   aspect-ratio: 1;
   background: none;
   overflow: visible;
-  margin-bottom: 14px;
+  margin-bottom: var(--s-4);
 }
 :where(html.labaya-v2-root) .collection .pack img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   mix-blend-mode: normal;
-  filter: drop-shadow(0 5px 5px #16392e1c);
+  filter: drop-shadow(0 5px 5px color-mix(in srgb, var(--green) 8%, transparent));
 }
 :where(html.labaya-v2-root) .shelf-play path:last-child,
 :where(html.labaya-v2-root) .shelf-play.stopped path:first-child {
@@ -2871,10 +2838,10 @@
 }
 @media (max-width: 1000px) {
   :where(html.labaya-v2-root) .collection .pack {
-    font-size: 0.94rem;
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root) .collection .controls {
-    gap: 6px;
+    gap: var(--s-2);
   }
   :where(html.labaya-v2-root) .collection .circle {
     width: 42px;
@@ -2886,7 +2853,7 @@
     --count: 4;
   }
   :where(html.labaya-v2-root) .range-intro-home {
-    margin-top: 12px;
+    margin-top: var(--s-3);
   }
 }
 @media (max-width: 599px) {
@@ -2894,7 +2861,7 @@
     --count: 2;
   }
   :where(html.labaya-v2-root) .collection .pack {
-    font-size: 1rem;
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root) .collection .collection-top {
     position: relative;
@@ -2907,30 +2874,30 @@
 }
 @media (max-width: 365px) {
   :where(html.labaya-v2-root) .collection .controls {
-    gap: 1px;
+    gap: 0;
   }
   :where(html.labaya-v2-root) .collection .circle {
     width: 37px;
     height: 37px;
   }
   :where(html.labaya-v2-root) .content .collection-top h2 {
-    font-size: 1.84rem;
+    font-size: var(--fs-4);
   }
 }
 
 @media (min-width: 1001px) and (max-width: 1200px) {
   :where(html.labaya-v2-root) #navigation {
-    gap: 1.2vw;
+    gap: var(--fl-4-6);
   }
   :where(html.labaya-v2-root) .utilities {
-    gap: 5px;
+    gap: var(--s-1);
   }
 }
 @media (max-width: 520px) {
   :where(html.labaya-v2-root) footer .wrap {
     grid-template-columns: repeat(4, auto);
-    column-gap: clamp(10px, 4vw, 20px);
-    font-size: clamp(0.85rem, 3.7vw, 0.96rem);
+    column-gap: var(--fl-3-5);
+    font-size: var(--fs-2);
   }
 }
 

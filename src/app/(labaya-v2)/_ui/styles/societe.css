@@ -1,6 +1,6 @@
 /* La société — les mêmes repères typographiques que sur les fiches produits. */
 :where(html.labaya-v2-root:has(.lbv2.company)) .company {
-  --breath: clamp(64px, 6.3vw, 108px);
+  --breath: var(--space);
   --corners: clamp(19px, 1.9vw, 32px);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .company .mast {
@@ -17,9 +17,7 @@
   display: none;
 }
 @media (min-width: 1001px) {
-  :where(html.labaya-v2-root:has(.lbv2.company))
-    #navigation
-    > a[aria-current]:after {
+  :where(html.labaya-v2-root:has(.lbv2.company)) #navigation > a[aria-current]:after {
     content: '';
     position: absolute;
     inset: auto 0 4px;
@@ -28,7 +26,7 @@
   }
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .company main p {
-  font-size: clamp(1.05rem, 1.28vw, 1.28rem);
+  font-size: var(--fs-3);
   line-height: 1.58;
   color: var(--ink);
   text-wrap: pretty;
@@ -39,9 +37,9 @@
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .company .label {
   color: var(--bronze);
-  font-size: clamp(0.75rem, 0.91vw, 0.88rem);
-  gap: 12px;
-  margin-bottom: 17px;
+  font-size: var(--fs-2);
+  gap: var(--s-3);
+  margin-bottom: var(--s-4);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .company h2 {
   font-size: var(--section-title);
@@ -54,13 +52,13 @@
   letter-spacing: inherit;
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .company-copy h2 + p {
-  margin-top: 21px;
+  margin-top: var(--s-5);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .company-copy p + p {
-  margin-top: 0.95em;
+  margin-top: var(--s-4);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .company-copy strong {
-  font-weight: 550;
+  font-weight: 600;
   color: var(--green);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .pair-grid,
@@ -78,37 +76,37 @@
 /* Ouverture */
 :where(html.labaya-v2-root:has(.lbv2.company)) .intro {
   grid-template-columns: 38.5% 55%;
-  padding-block: clamp(44px, 4.5vw, 78px) clamp(58px, 5.5vw, 94px);
+  padding-block: var(--fl-7-8) var(--fl-8-9);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .intro h1 {
-  font-size: clamp(3.85rem, 6.8vw, 7rem);
+  font-size: var(--fs-6);
   line-height: 1.05;
   letter-spacing: -0.062em;
   white-space: normal;
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .company .intro p {
-  margin-top: 22px;
+  margin-top: var(--s-5);
   max-width: 25em;
-  font-size: clamp(1.12rem, 1.51vw, 1.5rem);
+  font-size: var(--fs-3);
   line-height: 1.5;
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .story-link,
 :where(html.labaya-v2-root:has(.lbv2.company)) .range-cta {
   display: inline-flex;
   align-items: center;
-  gap: 13px;
+  gap: var(--s-3);
   min-height: 44px;
-  font-size: clamp(1rem, 1.18vw, 1.18rem);
+  font-size: var(--fs-3);
   font-weight: 500;
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .story-link {
-  margin-top: clamp(22px, 2.45vw, 44px);
+  margin-top: var(--fl-5-7);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .story-link span {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid #113d3259;
+  border: 1px solid color-mix(in srgb, var(--green) 40%, transparent);
   display: grid;
   place-items: center;
   transition:
@@ -133,11 +131,11 @@
   bottom: 6%;
   left: -8%;
   display: block;
-  filter: drop-shadow(0 3px 10px #1a382514);
+  filter: drop-shadow(0 3px 10px color-mix(in srgb, var(--green) 8%, transparent));
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .year text {
   font:
-    550 11.8px LBV2Outfit,
+    600 11.8px LBV2Outfit,
     sans-serif;
   letter-spacing: 0.19em;
 }
@@ -150,10 +148,10 @@
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .story .pair-grid {
   grid-template-columns: 37% 55%;
-  padding-block: calc(0.84 * var(--breath));
+  padding-block: var(--space);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .story h2 {
-  font-size: clamp(2.35rem, 3.8vw, 4rem);
+  font-size: var(--fs-5);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .story .company-copy {
   max-width: 63ch;
@@ -176,14 +174,14 @@
   padding: 0;
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .audiences {
-  margin-top: clamp(22px, 2.1vw, 32px);
+  margin-top: var(--fl-5-6);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .audiences li {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: clamp(15px, 1.55vw, 26px);
+  gap: var(--fl-4-5);
   align-items: start;
-  padding-block: clamp(17px, 1.38vw, 25px);
+  padding-block: var(--fl-4-5);
   border-top: 1px solid var(--line);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .audiences li:last-child {
@@ -193,17 +191,17 @@
   width: clamp(34px, 2.95vw, 46px);
   height: auto;
   color: var(--green);
-  margin-top: 3px;
+  margin-top: var(--s-1);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .company h3 {
-  font-size: clamp(1.16rem, 1.42vw, 1.4rem);
+  font-size: var(--fs-3);
   letter-spacing: -0.02em;
-  font-weight: 550;
+  font-weight: 600;
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .company li p {
-  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  font-size: var(--fs-2);
   line-height: 1.48;
-  margin-top: 5px;
+  margin-top: var(--s-1);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .growth {
   border-top: 1px solid var(--line);
@@ -215,12 +213,7 @@
   overflow: hidden;
   aspect-ratio: 1.26;
   border-radius: var(--corners);
-  background: radial-gradient(
-    ellipse at 54% 40%,
-    #fffaf0,
-    #f6eddf 74%,
-    #efe2cc
-  );
+  background: var(--ivory);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .brand-photo:before {
   content: '';
@@ -234,7 +227,7 @@
   grid-area: 1/1;
   align-self: center;
   width: 59%;
-  filter: drop-shadow(1px 12px 11px #4e33142b);
+  filter: drop-shadow(1px 12px 11px color-mix(in srgb, var(--bronze) 16%, transparent));
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .crown {
   justify-self: start;
@@ -245,7 +238,7 @@
   transform: translate(0, 3%) rotate(7deg);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .range-cta {
-  margin-top: 18px;
+  margin-top: var(--s-4);
   border-bottom: 1px solid var(--green);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .range-cta .ico {
@@ -253,7 +246,7 @@
 }
 @media (hover: hover) and (pointer: fine) {
   :where(html.labaya-v2-root:has(.lbv2.company)) .story-link:hover span {
-    color: #fff;
+    color: var(--white);
     background: var(--green);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .range-cta:hover .ico {
@@ -267,7 +260,7 @@
 /* Engagements */
 :where(html.labaya-v2-root:has(.lbv2.company)) .values {
   background: var(--mist);
-  padding-block: calc(0.88 * var(--breath));
+  padding-block: var(--space);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .belief {
   text-align: center;
@@ -282,18 +275,18 @@
   background: var(--gold);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .company .belief p {
-  margin: 19px auto 0;
+  margin: var(--s-4) auto 0;
   max-width: 66ch;
   text-wrap: balance;
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .principles {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  margin-top: clamp(32px, 3.25vw, 60px);
+  margin-top: var(--fl-6-8);
   text-align: center;
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .principles li {
-  padding-inline: clamp(16px, 1.8vw, 38px);
+  padding-inline: var(--fl-4-6);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .principles li + li {
   border-left: 1px solid var(--line);
@@ -301,17 +294,17 @@
 :where(html.labaya-v2-root:has(.lbv2.company)) .principles .ico {
   width: clamp(40px, 3.4vw, 54px);
   height: auto;
-  margin: 0 auto 14px;
+  margin: 0 auto var(--s-4);
   stroke-width: 1.8;
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .company .principles p {
   max-width: 28ch;
   text-wrap: balance;
-  margin: 8px auto 0;
+  margin: var(--s-2) auto 0;
 }
 /* Invitation à échanger */
 :where(html.labaya-v2-root:has(.lbv2.company)) .connect {
-  background: #07372b;
+  background: var(--green);
   color: var(--ivory);
   position: relative;
   isolation: isolate;
@@ -331,16 +324,10 @@
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .connect:after {
   content: '';
-  background: linear-gradient(
-    90deg,
-    #07372b 0%,
-    #07372bfa 31%,
-    #07372bd4 46%,
-    transparent 70%
-  );
+  display: none;
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .connect .wrap {
-  padding-block: clamp(60px, 5.25vw, 104px);
+  padding-block: var(--fl-8-9);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .connect h2 {
   max-width: 20ch;
@@ -352,10 +339,10 @@
 :where(html.labaya-v2-root:has(.lbv2.company)) .company .connect p {
   color: var(--ivory);
   max-width: min(48%, 49ch);
-  margin: 20px 0 30px;
+  margin: var(--s-5) 0 var(--s-6);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .connect .btn {
-  font-size: clamp(1rem, 1.15vw, 1.15rem);
+  font-size: var(--fs-3);
 }
 @media (max-width: 1050px) {
   :where(html.labaya-v2-root:has(.lbv2.company)) .intro {
@@ -374,12 +361,7 @@
     grid-template-columns: 40% 54%;
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .connect:after {
-    background: linear-gradient(
-      90deg,
-      #07372b 0%,
-      #07372bf7 44%,
-      transparent 92%
-    );
+    display: none;
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .company .connect p {
     max-width: 54%;
@@ -387,34 +369,34 @@
 }
 @media (max-width: 900px) {
   :where(html.labaya-v2-root:has(.lbv2.company)) .intro h1 {
-    font-size: 7.3vw;
+    font-size: var(--fs-6);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .intro .label {
-    margin-bottom: 13px;
+    margin-bottom: var(--s-3);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .company .intro p {
-    margin-top: 15px;
-    font-size: 1.0625rem;
+    margin-top: var(--s-4);
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .year {
     width: 23%;
     left: -9%;
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .story-link {
-    margin-top: 18px;
+    margin-top: var(--s-4);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .company h2 {
-    font-size: 2.18rem;
+    font-size: var(--fs-5);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .company main p {
-    font-size: 1rem;
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .company li p {
-    font-size: 0.97rem;
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .principles {
     grid-template-columns: 1fr 1fr;
-    row-gap: 36px;
+    row-gap: var(--s-6);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .principles li:nth-child(odd) {
     border-left: none;
@@ -425,32 +407,32 @@
 }
 @media (max-width: 740px) {
   :where(html.labaya-v2-root:has(.lbv2.company)) .company {
-    --breath: clamp(45px, 8vw, 62px);
+    --breath: var(--space);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .intro,
   :where(html.labaya-v2-root:has(.lbv2.company)) .pair-grid,
   :where(html.labaya-v2-root:has(.lbv2.company)) .story .pair-grid {
     grid-template-columns: 1fr;
-    gap: 25px;
+    gap: var(--s-5);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .company .label {
-    font-size: 0.72rem;
-    gap: 10px;
-    margin-bottom: 13px;
+    font-size: var(--fs-1);
+    gap: var(--s-3);
+    margin-bottom: var(--s-3);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .company h2 {
-    font-size: clamp(2rem, 8vw, 2.52rem);
+    font-size: var(--fs-5);
     line-height: 1.09;
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .intro {
-    padding-block: 36px 49px;
-    gap: 26px;
+    padding-block: var(--s-6) var(--s-7);
+    gap: var(--s-5);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .intro h1 {
-    font-size: clamp(3.2rem, 12.75vw, 4.6rem);
+    font-size: var(--fs-6);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .company .intro p {
-    font-size: clamp(1.08rem, 3.5vw, 1.23rem);
+    font-size: var(--fs-3);
     max-width: 36em;
     line-height: 1.47;
   }
@@ -460,25 +442,25 @@
     left: 5%;
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .story-link {
-    margin-top: 14px;
-    gap: 10px;
+    margin-top: var(--s-4);
+    gap: var(--s-3);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .story-link span {
     width: 37px;
     height: 37px;
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .story .pair-grid {
-    gap: 18px;
+    gap: var(--s-4);
     padding-block: var(--breath);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .company main p {
     line-height: 1.54;
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .company-copy h2 + p {
-    margin-top: 15px;
+    margin-top: var(--s-4);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .company-copy p + p {
-    margin-top: 0.84em;
+    margin-top: var(--s-3);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .kitchen {
     aspect-ratio: 1.28;
@@ -486,25 +468,25 @@
     object-position: center top;
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .audiences li {
-    padding-block: 16px;
+    padding-block: var(--s-4);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .audiences li:last-child {
     padding-bottom: 0;
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .company h3 {
-    font-size: 1.135rem;
+    font-size: var(--fs-3);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .brand-photo {
     aspect-ratio: 1.34;
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .range-cta {
-    margin-top: 12px;
+    margin-top: var(--s-3);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .values {
     padding-block: var(--breath);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .principles {
-    gap: 26px 20px;
+    gap: var(--s-5) var(--s-5);
     text-align: left;
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .principles li {
@@ -514,16 +496,16 @@
     border: 0;
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .principles .ico {
-    margin: 0 0 10px;
+    margin: 0 0 var(--s-3);
     width: 37px;
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .company .principles p {
-    margin: 6px 0 0;
+    margin: var(--s-2) 0 0;
     text-wrap: pretty;
     line-height: 1.44;
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .connect .wrap {
-    padding: var(--breath) 0 clamp(150px, 40vw, 280px);
+    padding: var(--breath) 0 var(--s-10);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .connect > img {
     inset: auto 0 0;
@@ -531,31 +513,26 @@
     object-position: 95% 38%;
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .connect:after {
-    background: linear-gradient(
-      180deg,
-      #07372b 0%,
-      #07372b calc(100% - clamp(185px, 50vw, 362px)),
-      transparent 94%
-    );
+    display: none;
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .company .connect p {
     max-width: 47ch;
-    margin: 15px 0 22px;
+    margin: var(--s-4) 0 var(--s-5);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .connect .btn {
     min-height: 49px;
-    padding: 0.85em 1.55em;
+    padding: var(--s-3) var(--s-5);
   }
 }
 @media (max-width: 370px) {
   :where(html.labaya-v2-root:has(.lbv2.company)) .principles {
     grid-template-columns: 1fr;
-    gap: 22px;
+    gap: var(--s-5);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .principles li {
     display: grid;
     grid-template-columns: auto 1fr;
-    column-gap: 14px;
+    column-gap: var(--s-4);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .principles .ico {
     grid-row: span 2;
@@ -581,9 +558,9 @@
 :where(html.labaya-v2-root:has(.lbv2.company)) .certificate {
   display: grid;
   grid-template-columns: auto 1fr auto;
-  gap: clamp(16px, 2vw, 32px);
+  gap: var(--fl-4-6);
   align-items: center;
-  padding-block: 22px;
+  padding-block: var(--s-5);
   border-top: 1px solid var(--line);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .certificate:last-child {
@@ -591,36 +568,34 @@
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .certificate img {
   width: clamp(80px, 7.4vw, 112px);
-  box-shadow: 0 3px 12px #113d321a;
+  box-shadow: 0 3px 12px color-mix(in srgb, var(--green) 8%, transparent);
   border-radius: 3px;
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .certificate span {
   color: var(--ink);
   line-height: 1.4;
-  font-size: clamp(1rem, 1.16vw, 1.15rem);
+  font-size: var(--fs-3);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .certificate strong,
 :where(html.labaya-v2-root:has(.lbv2.company)) .certificate small {
   display: block;
-  font-weight: 550;
+  font-weight: 600;
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .certificate strong {
   color: var(--green);
-  font-size: 1.25em;
-  margin-bottom: 4px;
+  font-size: var(--fs-3);
+  margin-bottom: var(--s-1);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .certificate small {
-  margin-top: 13px;
+  margin-top: var(--s-3);
   color: var(--bronze);
-  font-size: 0.91em;
+  font-size: var(--fs-2);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .certificate .ico {
   width: 24px;
   height: 24px;
 }
-:where(html.labaya-v2-root:has(.lbv2.company))
-  .certificate:is(:hover, :focus-visible)
-  small {
+:where(html.labaya-v2-root:has(.lbv2.company)) .certificate:is(:hover, :focus-visible) small {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -636,12 +611,12 @@
 :where(html.labaya-v2-root:has(.lbv2.company)) .doc-bar {
   display: flex;
   align-items: center;
-  padding: 6px 9px 6px 20px;
+  padding: var(--s-2) var(--s-2) var(--s-2) var(--s-5);
   flex: none;
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .doc-bar strong {
   margin-right: auto;
-  font-weight: 550;
+  font-weight: 600;
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .doc-bar :is(a, button) {
   display: grid;
@@ -666,32 +641,28 @@
   width: 100%;
   cursor: zoom-in;
 }
-:where(html.labaya-v2-root:has(.lbv2.company))
-  .doc-scroll
-  button:focus-visible {
+:where(html.labaya-v2-root:has(.lbv2.company)) .doc-scroll button:focus-visible {
   outline-offset: -4px;
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .doc-scroll img {
   width: 100%;
 }
-:where(html.labaya-v2-root:has(.lbv2.company))
-  .doc-scroll
-  [aria-pressed='true'] {
+:where(html.labaya-v2-root:has(.lbv2.company)) .doc-scroll [aria-pressed='true'] {
   width: max(165%, 780px);
   cursor: zoom-out;
 }
 @media (max-width: 960px) {
   :where(html.labaya-v2-root:has(.lbv2.company)) .quality {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: var(--s-6);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .documents {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 24px;
+    gap: var(--s-5);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .certificate {
-    gap: 14px;
+    gap: var(--s-4);
     border-bottom: 1px solid var(--line);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .certificate .ico {
@@ -708,15 +679,15 @@
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .certificate {
     border-bottom: 0;
-    padding-block: 18px;
+    padding-block: var(--s-4);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .certificate img {
     width: 72px;
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .certificate strong {
-    font-size: 1.1rem;
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .certificate small {
-    margin-top: 8px;
+    margin-top: var(--s-2);
   }
 }

@@ -19,20 +19,20 @@
 }
 .lbh-root {
   --bronze: #855f22;
-  --ink: #40584f;
+  --ink: var(--ink);
   --section-title: clamp(2.25rem, 3.6vw, 3.8rem);
   --section-tracking: -0.047em;
 }
 .lbh-root {
   --green: #113d32;
-  --mist: #edf2f0;
+  --mist: var(--ivory);
   --gold: #ccb075;
   --ivory: #f9f5f0;
   --serif: LBHSpectral, Georgia, serif;
   --gutter: max(6.5vw, calc((100vw - 1420px) / 2));
-  --line: rgb(17 61 50/0.18);
-  --space: clamp(78px, 7.4vw, 134px);
-  --gap: clamp(16px, 1.9vw, 36px);
+  --line: color-mix(in srgb, var(--green) 16%, transparent);
+  --space: var(--fl-8-10);
+  --gap: var(--fl-4-6);
 }
 .lbh-root * {
   box-sizing: border-box;
@@ -41,7 +41,7 @@
   margin: 0;
   color: var(--green);
   font:
-    400 1rem/1.55 LBHOutfit,
+    400 var(--fs-2)/1.55 LBHOutfit,
     Arial,
     sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -122,14 +122,14 @@ body:has(dialog.lbh-is-sheet[open]) {
 }
 .lbh-root .lbh-btn {
   display: inline-flex;
-  gap: 0.7em;
+  gap: var(--s-3);
   align-items: center;
   justify-content: center;
-  font-size: 1rem;
+  font-size: var(--fs-2);
   line-height: 1.25;
   font-weight: 500;
   min-height: 55px;
-  padding: 1em 1.9em;
+  padding: var(--s-4) var(--s-6);
   border-radius: 99px;
   transition:
     background 0.23s,
@@ -160,7 +160,7 @@ body:has(dialog.lbh-is-sheet[open]) {
 .lbh-root h1,
 .lbh-root h2,
 .lbh-root .lbh-name {
-  font: 400 clamp(2.5rem, 4.05vw, 4.35rem)/1.05 var(--serif);
+  font: 400 var(--fs-6)/1.05 var(--serif);
   letter-spacing: -0.058em;
 }
 .lbh-root h2 em,
@@ -169,23 +169,23 @@ body:has(dialog.lbh-is-sheet[open]) {
 }
 .lbh-root h3 {
   font-weight: 500;
-  font-size: 1.28rem;
+  font-size: var(--fs-3);
   letter-spacing: -0.03em;
   line-height: 1.24;
 }
 .lbh-root .lbh-label,
 .lbh-root .lbh-kicker {
-  font-size: 0.8rem;
+  font-size: var(--fs-1);
   line-height: 1.4;
   letter-spacing: 0.16em;
-  font-weight: 550;
+  font-weight: 600;
   text-transform: uppercase;
 }
 .lbh-root .lbh-label {
   display: flex;
   align-items: center;
-  gap: 15px;
-  margin-bottom: 20px;
+  gap: var(--s-4);
+  margin-bottom: var(--s-5);
 }
 .lbh-root .lbh-label:before {
   content: '';
@@ -200,9 +200,7 @@ body:has(dialog.lbh-is-sheet[open]) {
   color: var(--ivory);
   position: relative;
   background-color: var(--green);
-  background-image:
-    radial-gradient(ellipse 45% 60% at 78% 72%, #061c15 0, transparent 101%),
-    radial-gradient(ellipse 50% 90% at 0% 50%, #174737 0%, transparent 90%);
+  background-image: none;
   isolation: isolate;
 }
 .lbh-root.lbh-bg:before {
@@ -222,20 +220,20 @@ body:has(dialog.lbh-is-sheet[open]) {
   grid-template-rows: 1fr auto;
   align-items: center;
   isolation: isolate;
-  padding-block: clamp(38px, 3vw, 54px) clamp(50px, 4.4vw, 84px);
+  padding-block: var(--fl-6-7) var(--fl-7-9);
   min-height: clamp(590px, 48vw, 795px);
 }
 .lbh-root .lbh-hero-copy {
   grid-column: 1;
   grid-row: 1;
   z-index: 2;
-  padding-block: min(2.25vw, 36px) min(3.5vw, 58px);
+  padding-block: var(--fl-4-6) var(--fl-6-8);
 }
 .lbh-root .lbh-hero-copy .lbh-label {
   color: var(--gold);
-  gap: 12px;
-  margin-bottom: clamp(24px, 2.1vw, 36px);
-  font-size: clamp(0.8rem, 0.96vw, 1rem);
+  gap: var(--s-3);
+  margin-bottom: var(--fl-5-6);
+  font-size: var(--fs-2);
 }
 .lbh-root .lbh-hero-copy .lbh-label:before {
   display: none;
@@ -246,11 +244,11 @@ body:has(dialog.lbh-is-sheet[open]) {
   stroke-width: 1.8;
 }
 .lbh-root h1 {
-  font-size: clamp(4.1rem, 6.58vw, 6.83rem);
+  font-size: var(--fs-6);
   line-height: 1.035;
   letter-spacing: -0.062em;
   white-space: nowrap;
-  margin-left: -0.05em;
+  margin-left: 0;
 }
 .lbh-root h1 em {
   color: var(--gold);
@@ -258,23 +256,23 @@ body:has(dialog.lbh-is-sheet[open]) {
 }
 .lbh-root .lbh-hero-copy p {
   max-width: 23em;
-  color: #f9f5f0e0;
+  color: color-mix(in srgb, var(--ivory) 92%, transparent);
   line-height: 1.53;
-  font-size: clamp(1.13rem, 1.44vw, 1.46rem);
+  font-size: var(--fs-3);
   font-weight: 340;
-  margin-top: clamp(20px, 1.75vw, 32px);
+  margin-top: var(--fl-5-6);
   text-wrap: balance;
 }
 .lbh-root .lbh-hero-copy .lbh-btn {
-  font-size: clamp(1rem, 1.18vw, 1.22rem);
-  margin-top: clamp(26px, 2.2vw, 38px);
-  padding-inline: 1.96em;
+  font-size: var(--fs-3);
+  margin-top: var(--fl-5-6);
+  padding-inline: var(--s-6);
   min-height: 3.35em;
 }
 .lbh-root .lbh-showcase {
   grid-area: 1/2/3/3;
   min-width: 0;
-  margin-block: max(-2.3vw, -38px);
+  margin-block: calc(-1 * var(--fl-4-6));
   position: relative;
   width: 105%;
   aspect-ratio: 1;
@@ -299,22 +297,15 @@ body:has(dialog.lbh-is-sheet[open]) {
   inset: -30%;
   pointer-events: none;
   opacity: var(--lbh-hero-halo);
-  background: radial-gradient(
-    ellipse 45% 44% at 45% 45%,
-    var(--gold) 0%,
-    rgb(204 176 117/0.85) 37%,
-    rgb(204 176 117/0.48) 61%,
-    rgb(204 176 117/0.1) 83%,
-    rgb(204 176 117/0) 100%
-  );
+  display: none;
 }
 .lbh-root .lbh-photos {
   isolation: isolate;
   pointer-events: none;
 }
 .lbh-root .lbh-plate img {
-  filter: drop-shadow(1px 4px 4px rgb(3 21 14/0.22))
-    drop-shadow(6px 15px 15px rgb(2 15 10/0.29));
+  filter: drop-shadow(1px 4px 4px color-mix(in srgb, var(--green) 24%, transparent))
+    drop-shadow(6px 15px 15px color-mix(in srgb, var(--green) 24%, transparent));
 }
 .lbh-root .lbh-plate {
   opacity: 0;
@@ -359,7 +350,7 @@ body:has(dialog.lbh-is-sheet[open]) {
   inset: 6px;
   border-radius: 50%;
   background: var(--ivory);
-  box-shadow: 0 2px 12px #08261e42;
+  box-shadow: 0 2px 12px color-mix(in srgb, var(--green) 24%, transparent);
   z-index: -1;
   transition:
     transform 0.25s,
@@ -367,8 +358,8 @@ body:has(dialog.lbh-is-sheet[open]) {
 }
 .lbh-root .lbh-spot:after {
   inset: 0;
-  background: #fff5;
-  border: 1px solid #ffffffe0;
+  background: color-mix(in srgb, var(--white) 40%, transparent);
+  border: 1px solid color-mix(in srgb, var(--white) 92%, transparent);
   z-index: -2;
   animation: lbh-halo 3.75s infinite;
 }
@@ -387,11 +378,11 @@ body:has(dialog.lbh-is-sheet[open]) {
 .lbh-root .lbh-tooltip {
   position: absolute;
   bottom: calc(100% + 8px);
-  font-size: 0.96rem;
+  font-size: var(--fs-2);
   white-space: nowrap;
   background: var(--green);
   color: var(--ivory);
-  padding: 6px 14px;
+  padding: var(--s-2) var(--s-4);
   border-radius: 20px;
   opacity: 0;
   pointer-events: none;
@@ -418,17 +409,17 @@ body:has(dialog.lbh-is-sheet[open]) {
   display: flex;
   grid-area: 2/1;
   align-items: center;
-  gap: clamp(26px, 2.55vw, 48px);
+  gap: var(--fl-5-7);
   z-index: 2;
   align-self: start;
-  margin-bottom: min(0.8vw, 14px);
+  margin-bottom: var(--fl-2-4);
 }
 .lbh-root .lbh-tabs button {
   display: flex;
-  gap: 12px;
+  gap: var(--s-3);
   align-items: center;
-  color: #f9f5f0cc;
-  font-size: clamp(1rem, 1.21vw, 1.22rem);
+  color: color-mix(in srgb, var(--ivory) 80%, transparent);
+  font-size: var(--fs-3);
   transition: color 0.25s;
 }
 .lbh-root .lbh-tabs button span {
@@ -436,8 +427,8 @@ body:has(dialog.lbh-is-sheet[open]) {
   aspect-ratio: 1;
   display: grid;
   place-items: center;
-  padding: 4px;
-  border: 1px solid #f9f5f040;
+  padding: var(--s-1);
+  border: 1px solid color-mix(in srgb, var(--ivory) 24%, transparent);
   border-radius: 100%;
   transition:
     border-color 0.2s,
@@ -496,7 +487,7 @@ body:has(dialog.lbh-is-sheet[open]) {
   border-radius: 100%;
   display: grid;
   place-items: center;
-  border: 1px solid #113d3240;
+  border: 1px solid color-mix(in srgb, var(--green) 24%, transparent);
   transition:
     background 0.25s,
     color 0.25s;
@@ -510,8 +501,8 @@ body:has(dialog.lbh-is-sheet[open]) {
   border: 0;
   border-radius: 22px;
   color: var(--green);
-  background: white;
-  box-shadow: 0 26px 130px #001b1660;
+  background: var(--white);
+  box-shadow: 0 26px 130px color-mix(in srgb, var(--green) 40%, transparent);
 }
 .lbh-root dialog[open] {
   display: grid;
@@ -519,7 +510,7 @@ body:has(dialog.lbh-is-sheet[open]) {
   animation: lbh-enter 0.25s;
 }
 .lbh-root dialog::backdrop {
-  background: #021c16ae;
+  background: color-mix(in srgb, var(--green) 64%, transparent);
   backdrop-filter: blur(5px);
 }
 .lbh-root .lbh-close {
@@ -557,18 +548,18 @@ body:has(dialog.lbh-is-sheet[open]) {
   mix-blend-mode: multiply;
 }
 .lbh-root .lbh-fiche-body {
-  padding: 60px 42px 44px;
+  padding: var(--s-8) var(--s-7) var(--s-7);
 }
 .lbh-root .lbh-fiche-body h2 {
-  font-size: 2.8rem;
-  margin-bottom: 15px;
+  font-size: var(--fs-5);
+  margin-bottom: var(--s-4);
 }
 .lbh-root .lbh-fiche-body h3 {
-  font-size: 1.14rem;
-  margin-block: 20px 6px;
+  font-size: var(--fs-3);
+  margin-block: var(--s-5) var(--s-2);
 }
 .lbh-root .lbh-fiche-body .lbh-btn {
-  margin-top: 26px;
+  margin-top: var(--s-5);
 }
 .lbh-root .lbh-fiche-body .lbh-btn:hover {
   background: var(--green);
@@ -577,7 +568,7 @@ body:has(dialog.lbh-is-sheet[open]) {
 
 @media (min-width: 1660px) {
   .lbh-root .lbh-hero-copy {
-    padding-block: 36px 58px;
+    padding-block: var(--s-6) var(--s-8);
   }
 }
 @media (max-width: 1199px) {
@@ -585,38 +576,38 @@ body:has(dialog.lbh-is-sheet[open]) {
     --gutter: 5vw;
   }
   .lbh-root .lbh-hero {
-    padding-block: 26px 52px;
+    padding-block: var(--s-5) var(--s-7);
     min-height: 560px;
   }
   .lbh-root h1 {
-    font-size: 6.75vw;
+    font-size: var(--fs-6);
   }
   .lbh-root .lbh-hero-copy p {
     max-width: 23em;
   }
   .lbh-root .lbh-hero-copy {
-    padding-block: 24px 36px;
+    padding-block: var(--s-5) var(--s-6);
   }
   .lbh-root .lbh-tabs {
-    gap: 24px;
+    gap: var(--s-5);
   }
   .lbh-root .lbh-tabs button {
-    gap: 9px;
+    gap: var(--s-2);
   }
 }
 @media (max-width: 1000px) {
   .lbh-root .lbh-hero {
     min-height: 495px;
-    padding-block: 26px 46px;
+    padding-block: var(--s-5) var(--s-7);
   }
   .lbh-root .lbh-hero-copy p {
-    font-size: 1.05rem;
+    font-size: var(--fs-2);
     max-width: 21em;
   }
   .lbh-root .lbh-hero-copy .lbh-label {
-    font-size: 0.77rem;
+    font-size: var(--fs-1);
     letter-spacing: 0.145em;
-    margin-bottom: 22px;
+    margin-bottom: var(--s-5);
   }
   .lbh-root .lbh-hero-copy .lbh-label .lbh-ico {
     width: 23px;
@@ -624,18 +615,18 @@ body:has(dialog.lbh-is-sheet[open]) {
   }
   .lbh-root .lbh-hero-copy .lbh-btn {
     min-height: 49px;
-    padding: 0.9em 1.66em;
+    padding: var(--s-4) var(--s-5);
   }
   .lbh-root .lbh-tabs {
-    gap: 1.8vw;
+    gap: var(--fl-4-6);
   }
   .lbh-root .lbh-tabs button {
-    font-size: 0.96rem;
-    gap: 7px;
+    font-size: var(--fs-2);
+    gap: var(--s-2);
   }
   .lbh-root .lbh-tabs button span {
     width: 44px;
-    padding: 3px;
+    padding: var(--s-1);
   }
   .lbh-root .lbh-showcase {
     margin-block: 0;
@@ -651,15 +642,15 @@ body:has(dialog.lbh-is-sheet[open]) {
 @media (max-width: 760px) {
   .lbh-root {
     --gutter: 6vw;
-    --space: 64px;
-    --gap: 16px;
+    --space: var(--s-8);
+    --gap: var(--s-4);
   }
   .lbh-root .lbh-hero {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto;
     text-align: center;
     justify-items: center;
-    padding-block: 44px 58px;
+    padding-block: var(--s-7) var(--s-8);
   }
   .lbh-root .lbh-hero-copy {
     grid-area: 1/1;
@@ -668,47 +659,47 @@ body:has(dialog.lbh-is-sheet[open]) {
   }
   .lbh-root .lbh-hero-copy .lbh-label {
     justify-content: center;
-    margin: 0 0 19px;
-    gap: 9px;
+    margin: 0 0 var(--s-4);
+    gap: var(--s-2);
   }
   .lbh-root .lbh-hero-copy .lbh-label .lbh-ico {
     width: 22px;
     height: 22px;
   }
   .lbh-root h1 {
-    font-size: min(12.6vw, 4.65rem);
+    font-size: var(--fs-6);
     margin: 0;
     line-height: 1.035;
   }
   .lbh-root .lbh-hero-copy p {
-    font-size: clamp(1rem, 3.7vw, 1.12rem);
-    margin: 15px auto 0;
+    font-size: var(--fs-2);
+    margin: var(--s-4) auto 0;
     max-width: 24em;
     line-height: 1.5;
     text-wrap: balance;
   }
   .lbh-root .lbh-hero-copy .lbh-btn {
-    margin-top: 22px;
+    margin-top: var(--s-5);
   }
   .lbh-root .lbh-plate img {
-    filter: drop-shadow(1px 2px 3px rgb(3 21 14/0.22))
-      drop-shadow(3px 8px 9px rgb(2 15 10/0.26));
+    filter: drop-shadow(1px 2px 3px color-mix(in srgb, var(--green) 24%, transparent))
+      drop-shadow(3px 8px 9px color-mix(in srgb, var(--green) 24%, transparent));
   }
   .lbh-root .lbh-showcase {
     grid-area: 2/1;
     width: min(94%, 440px);
-    margin: 19px auto 14px;
+    margin: var(--s-4) auto var(--s-4);
   }
   .lbh-root .lbh-tabs {
     grid-area: 3/1;
     justify-content: center;
-    gap: clamp(13px, 5vw, 32px);
+    gap: var(--fl-3-6);
     margin: 0;
     max-width: 100%;
   }
   .lbh-root .lbh-tabs button {
-    font-size: 1rem;
-    gap: 9px;
+    font-size: var(--fs-2);
+    gap: var(--s-2);
   }
   .lbh-root .lbh-tabs button span {
     width: 46px;
@@ -728,10 +719,10 @@ body:has(dialog.lbh-is-sheet[open]) {
     display: none;
   }
   .lbh-root .lbh-label {
-    font-size: 0.77rem;
+    font-size: var(--fs-1);
     letter-spacing: 0.13em;
-    gap: 10px;
-    margin-bottom: 16px;
+    gap: var(--s-3);
+    margin-bottom: var(--s-4);
   }
   .lbh-root .lbh-label:before,
   .lbh-root .lbh-heading .lbh-label:after {
@@ -740,27 +731,27 @@ body:has(dialog.lbh-is-sheet[open]) {
 }
 @media (max-width: 520px) {
   .lbh-root .lbh-hero {
-    padding-block: 32px 49px;
+    padding-block: var(--s-6) var(--s-7);
   }
   .lbh-root .lbh-hero-copy .lbh-label {
-    font-size: 0.75rem;
-    margin-bottom: 17px;
+    font-size: var(--fs-1);
+    margin-bottom: var(--s-4);
   }
   .lbh-root .lbh-hero-copy .lbh-btn {
     min-height: 48px;
-    font-size: 0.96rem;
+    font-size: var(--fs-2);
   }
   .lbh-root .lbh-showcase {
     width: min(96%, max(300px, 38svh));
-    margin-block: 14px 10px;
+    margin-block: var(--s-4) var(--s-3);
   }
   .lbh-root .lbh-tabs {
-    gap: 7.5vw;
+    gap: var(--fl-6-8);
   }
   .lbh-root .lbh-tabs button {
     flex-direction: column;
-    gap: 5px;
-    font-size: 0.93rem;
+    gap: var(--s-1);
+    font-size: var(--fs-2);
     min-width: 60px;
   }
   .lbh-root .lbh-tabs button span {
@@ -769,13 +760,13 @@ body:has(dialog.lbh-is-sheet[open]) {
 }
 @media (max-width: 359px) {
   .lbh-root .lbh-tabs {
-    gap: 5vw;
+    gap: var(--fl-6-8);
   }
   .lbh-root .lbh-showcase {
-    margin-block: 24px 18px;
+    margin-block: var(--s-5) var(--s-4);
   }
   .lbh-root .lbh-hero-copy p {
-    font-size: 1rem;
+    font-size: var(--fs-2);
   }
 }
 .lbh-root .lbh-sheet-panel,
@@ -866,7 +857,7 @@ html:has(dialog.lbh-is-sheet[open]) {
   position: absolute;
   inset: 0;
   touch-action: none;
-  background: rgba(0, 19, 14, 0.49);
+  background: color-mix(in srgb, var(--green) 40%, transparent);
   -webkit-backdrop-filter: blur(9px);
   backdrop-filter: blur(9px);
   opacity: 0;
@@ -879,10 +870,10 @@ html:has(dialog.lbh-is-sheet[open]) {
   width: min(914px, 92vw);
   max-height: var(--limit);
   border-radius: 32px;
-  background: #fffefa;
+  background: var(--white);
   box-shadow:
-    0 28px 84px #00120d4a,
-    0 4px 20px #00120d16;
+    0 28px 84px color-mix(in srgb, var(--green) 24%, transparent),
+    0 4px 20px color-mix(in srgb, var(--green) 8%, transparent);
   transform: translate3d(0, var(--away), 0);
   transition: transform var(--exit) cubic-bezier(0.42, 0.03, 0.68, 0.42);
 }
@@ -926,7 +917,7 @@ html:has(dialog.lbh-is-sheet[open]) {
   inset: 3px;
   z-index: -1;
   border-radius: 50%;
-  background: rgb(237 241 236/0.92);
+  background: color-mix(in srgb, var(--ivory) 92%, transparent);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   transition: background 0.18s ease;
@@ -944,7 +935,7 @@ html:has(dialog.lbh-is-sheet[open]) {
 }
 @media (hover: hover) {
   .lbh-root .lbh-is-sheet .lbh-close:hover:before {
-    background: #dbe5de;
+    background: var(--ivory);
   }
 }
 .lbh-root .lbh-is-sheet .lbh-fiche-photo {
@@ -957,7 +948,7 @@ html:has(dialog.lbh-is-sheet[open]) {
   pointer-events: none;
 }
 .lbh-root .lbh-is-sheet .lbh-fiche-photo.lbh-package {
-  background: radial-gradient(ellipse at 42% 32%, #fffefa, #edf2ec 84%);
+  background: var(--ivory);
 }
 .lbh-root .lbh-is-sheet .lbh-fiche-photo.lbh-package img {
   position: absolute;
@@ -967,39 +958,38 @@ html:has(dialog.lbh-is-sheet[open]) {
   object-fit: contain;
 }
 .lbh-root .lbh-is-sheet .lbh-fiche-body {
-  padding: clamp(50px, 5vw, 64px) clamp(32px, 4vw, 56px)
-    clamp(36px, 3.9vw, 54px);
+  padding: var(--fl-7-8) var(--fl-6-8) var(--fl-6-7);
 }
 .lbh-root .lbh-is-sheet .lbh-label {
-  gap: 12px;
-  margin: 0 42px 14px 0;
-  font-size: 0.78rem;
+  gap: var(--s-3);
+  margin: 0 var(--s-7) var(--s-4) 0;
+  font-size: var(--fs-1);
 }
 .lbh-root .lbh-is-sheet .lbh-label:before {
   width: 30px;
   height: 2px;
 }
 .lbh-root .lbh-is-sheet h2 {
-  margin: 0 0 14px;
-  font-size: clamp(2.65rem, 4vw, 3.45rem);
+  margin: 0 0 var(--s-4);
+  font-size: var(--fs-5);
   line-height: 1.02;
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
 .lbh-root .lbh-is-sheet .lbh-fiche-body p {
-  font-size: 1.06rem;
+  font-size: var(--fs-2);
   font-weight: 380;
   line-height: 1.53;
-  color: #405b51;
+  color: var(--ink);
 }
 .lbh-root .lbh-is-sheet h3 {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 1.15rem;
-  margin: 24px 0 7px;
-  border-top: 1px solid #113d3228;
-  padding-top: 21px;
+  gap: var(--s-3);
+  font-size: var(--fs-3);
+  margin: var(--s-5) 0 var(--s-2);
+  border-top: 1px solid color-mix(in srgb, var(--green) 16%, transparent);
+  padding-top: var(--s-5);
 }
 .lbh-root .lbh-is-sheet .lbh-idea-icon {
   display: block;
@@ -1008,10 +998,10 @@ html:has(dialog.lbh-is-sheet[open]) {
   stroke-width: 3.1;
 }
 .lbh-root .lbh-is-sheet .lbh-btn {
-  margin-top: 30px;
+  margin-top: var(--s-6);
   min-height: 52px;
-  padding: 14px 24px;
-  gap: 16px;
+  padding: var(--s-4) var(--s-5);
+  gap: var(--s-4);
 }
 .lbh-root .lbh-is-sheet .lbh-formats-icon {
   display: block;
@@ -1051,10 +1041,10 @@ html:has(dialog.lbh-is-sheet[open]) {
     content: '';
     height: 5px;
     width: 40px;
-    margin-top: 10px;
+    margin-top: var(--s-3);
     border-radius: 20px;
-    background: #18332880;
-    box-shadow: 0 0 0 1px #fff8;
+    background: color-mix(in srgb, var(--green) 40%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--white) 64%, transparent);
   }
   .lbh-root .lbh-is-sheet .lbh-sheet-grip:active {
     cursor: grabbing;
@@ -1064,50 +1054,49 @@ html:has(dialog.lbh-is-sheet[open]) {
     right: 11px;
   }
   .lbh-root .lbh-is-sheet .lbh-close:before {
-    background: #fffef7eb;
-    box-shadow: 0 2px 9px #001a131c;
+    background: color-mix(in srgb, var(--white) 92%, transparent);
+    box-shadow: 0 2px 9px color-mix(in srgb, var(--green) 8%, transparent);
   }
   .lbh-root .lbh-is-sheet .lbh-fiche-photo {
     height: clamp(145px, 29vh, 300px);
     height: clamp(145px, 29dvh, 300px);
   }
   .lbh-root .lbh-is-sheet .lbh-fiche-photo.lbh-package img {
-    padding: 27px 12px 12px;
+    padding: var(--s-5) var(--s-3) var(--s-3);
   }
   .lbh-root .lbh-is-sheet .lbh-fiche-photo:not(.lbh-package):after {
     content: '';
     position: absolute;
     inset: 0 0 auto;
     height: 48px;
-    background: linear-gradient(#051d1833, transparent);
+    display: none;
   }
   .lbh-root
     .lbh-is-sheet
     .lbh-sheet-panel:has(.lbh-fiche-photo:not(.lbh-package))
     .lbh-sheet-grip:before {
-    background: #ffffffe6;
-    box-shadow: 0 1px 4px #00150e4d;
+    background: color-mix(in srgb, var(--white) 92%, transparent);
+    box-shadow: 0 1px 4px color-mix(in srgb, var(--green) 24%, transparent);
   }
   .lbh-root .lbh-is-sheet .lbh-fiche-body {
-    padding: clamp(22px, 6.5vw, 32px) clamp(22px, 6.5vw, 38px)
-      calc(24px + env(safe-area-inset-bottom, 0px));
+    padding: var(--fl-5-6) var(--fl-5-6) calc(var(--s-5) + env(safe-area-inset-bottom, 0px));
   }
   .lbh-root .lbh-is-sheet .lbh-label {
-    margin: 0 0 10px;
-    font-size: 0.74rem;
+    margin: 0 0 var(--s-3);
+    font-size: var(--fs-1);
   }
   .lbh-root .lbh-is-sheet h2 {
-    font-size: clamp(2.1rem, 9.6vw, 2.85rem);
-    margin-bottom: 10px;
+    font-size: var(--fs-5);
+    margin-bottom: var(--s-3);
   }
   .lbh-root .lbh-is-sheet .lbh-fiche-body p {
-    font-size: 1rem;
+    font-size: var(--fs-2);
     line-height: 1.48;
   }
   .lbh-root .lbh-is-sheet h3 {
-    margin: 18px 0 6px;
-    padding-top: 15px;
-    font-size: 1.09rem;
+    margin: var(--s-4) 0 var(--s-2);
+    padding-top: var(--s-4);
+    font-size: var(--fs-2);
   }
   .lbh-root .lbh-is-sheet .lbh-idea-icon {
     width: 26px;
@@ -1115,8 +1104,8 @@ html:has(dialog.lbh-is-sheet[open]) {
   }
   .lbh-root .lbh-is-sheet .lbh-btn {
     width: 100%;
-    margin-top: 22px;
-    gap: 12px;
+    margin-top: var(--s-5);
+    gap: var(--s-3);
   }
 }
 @media (max-height: 520px) and (min-width: 620px) {
@@ -1130,28 +1119,28 @@ html:has(dialog.lbh-is-sheet[open]) {
     height: auto;
   }
   .lbh-root .lbh-is-sheet .lbh-fiche-body {
-    padding: 24px max(30px, env(safe-area-inset-right, 0px))
-      calc(24px + env(safe-area-inset-bottom, 0px)) 30px;
+    padding: var(--s-5) max(var(--s-6), env(safe-area-inset-right, 0px))
+      calc(var(--s-5) + env(safe-area-inset-bottom, 0px)) var(--s-6);
   }
   .lbh-root .lbh-is-sheet .lbh-label {
-    margin-bottom: 8px;
+    margin-bottom: var(--s-2);
   }
   .lbh-root .lbh-is-sheet h2 {
-    font-size: 2.15rem;
-    margin-bottom: 10px;
+    font-size: var(--fs-5);
+    margin-bottom: var(--s-3);
   }
   .lbh-root .lbh-is-sheet .lbh-fiche-body p {
-    font-size: 0.98rem;
+    font-size: var(--fs-2);
     line-height: 1.42;
   }
   .lbh-root .lbh-is-sheet h3 {
-    margin: 14px 0 6px;
-    padding-top: 12px;
+    margin: var(--s-4) 0 var(--s-2);
+    padding-top: var(--s-3);
   }
   .lbh-root .lbh-is-sheet .lbh-btn {
-    margin-top: 16px;
+    margin-top: var(--s-4);
     min-height: 46px;
-    padding: 12px 22px;
+    padding: var(--s-3) var(--s-5);
   }
   .lbh-root .lbh-is-sheet .lbh-close {
     right: 10px;
@@ -1160,7 +1149,7 @@ html:has(dialog.lbh-is-sheet[open]) {
 }
 @media (prefers-reduced-transparency: reduce) {
   .lbh-root .lbh-is-sheet .lbh-sheet-shade {
-    background: rgba(0, 19, 14, 0.75);
+    background: color-mix(in srgb, var(--green) 80%, transparent);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -1177,8 +1166,8 @@ html:has(dialog.lbh-is-sheet[open]) {
 @media (min-width: 720px) {
   .lbh-root.lbh-root .lbh-hero {
     --photo: min(40vw, calc(28vw + 124.8px), 560px);
-    --air: clamp(32px, 2.8vw, 48px);
-    --base: clamp(52px, 4.8vw, 80px);
+    --air: var(--fl-6-7);
+    --base: var(--fl-7-8);
     display: grid;
     grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
     grid-template-rows: auto auto;
@@ -1196,41 +1185,41 @@ html:has(dialog.lbh-is-sheet[open]) {
   }
   .lbh-root.lbh-root .lbh-hero-copy .lbh-label {
     justify-content: flex-start;
-    gap: 10px;
-    font-size: clamp(0.75rem, calc(0.65rem + 0.18vw), 0.8125rem);
+    gap: var(--s-3);
+    font-size: var(--fs-1);
     letter-spacing: 0.145em;
     line-height: 1.45;
-    margin: 0 0 clamp(16px, 1.45vw, 24px);
+    margin: 0 0 var(--fl-4-5);
   }
   .lbh-root.lbh-root .lbh-hero-copy .lbh-label .lbh-ico {
     width: 22px;
     height: 22px;
   }
   .lbh-root.lbh-root h1 {
-    font-size: clamp(2.625rem, calc(0.75rem + 4.166667vw), 4.75rem);
+    font-size: var(--fs-6);
     line-height: 1.055;
     letter-spacing: -0.055em;
     white-space: normal;
     text-wrap: balance;
-    margin: 0 0 0 -0.045em;
+    margin: 0 0 0 0;
   }
   .lbh-root.lbh-root h1 em {
     letter-spacing: -0.047em;
   }
   .lbh-root.lbh-root .lbh-hero-copy p {
-    font-size: clamp(1rem, calc(0.75rem + 0.416667vw), 1.125rem);
+    font-size: var(--fs-2);
     line-height: 1.55;
-    font-weight: 360;
+    font-weight: 400;
     max-width: 23em;
-    margin: clamp(16px, 1.4vw, 22px) 0 0;
+    margin: var(--fl-4-5) 0 0;
     text-wrap: balance;
   }
   .lbh-root.lbh-root .lbh-hero-copy .lbh-btn {
-    font-size: 1rem;
+    font-size: var(--fs-2);
     min-height: 50px;
     max-width: 100%;
-    padding: 0.875em 1.75em;
-    margin-top: clamp(22px, 1.85vw, 30px);
+    padding: var(--s-4) var(--s-6);
+    margin-top: var(--fl-5-6);
   }
   .lbh-root.lbh-root .lbh-showcase {
     grid-area: 1/2/3/3;
@@ -1244,13 +1233,13 @@ html:has(dialog.lbh-is-sheet[open]) {
     align-self: start;
     justify-content: flex-start;
     flex-wrap: wrap;
-    gap: 12px clamp(18px, 2vw, 32px);
-    margin: clamp(30px, 2.85vw, 46px) 0 0;
+    gap: var(--s-3) var(--fl-4-6);
+    margin: var(--fl-6-7) 0 0;
     max-width: 100%;
   }
   .lbh-root.lbh-root .lbh-tabs button {
-    font-size: 1rem;
-    gap: 9px;
+    font-size: var(--fs-2);
+    gap: var(--s-2);
     min-height: 44px;
   }
   .lbh-root.lbh-root .lbh-tabs button span {
@@ -1260,26 +1249,26 @@ html:has(dialog.lbh-is-sheet[open]) {
 @media (min-width: 720px) and (max-width: 1000px) {
   .lbh-root.lbh-root .lbh-hero {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    --air: 40px;
-    --base: 58px;
+    --air: var(--s-7);
+    --base: var(--s-7);
   }
   .lbh-root.lbh-root .lbh-hero-copy p {
     max-width: 21em;
   }
   .lbh-root.lbh-root .lbh-hero-copy .lbh-btn {
     min-height: 48px;
-    padding-inline: 1.5em;
+    padding-inline: var(--s-5);
   }
   .lbh-root.lbh-root .lbh-tabs {
-    column-gap: clamp(12px, calc(6vw - 31px), 22px);
+    column-gap: var(--fl-3-5);
   }
   .lbh-root.lbh-root .lbh-tabs button {
-    font-size: 0.9375rem;
-    gap: 6px;
+    font-size: var(--fs-2);
+    gap: var(--s-2);
   }
   .lbh-root.lbh-root .lbh-tabs button span {
     width: clamp(40px, 5.15vw, 46px);
-    padding: 3px;
+    padding: var(--s-1);
   }
 }
 @media (min-width: 720px) and (max-width: 839px) {
@@ -1290,43 +1279,43 @@ html:has(dialog.lbh-is-sheet[open]) {
 @media (min-width: 1001px) and (max-height: 800px) {
   .lbh-root.lbh-root .lbh-hero {
     --photo: min(40vw, calc(28vw + 124.8px), max(420px, 65vh));
-    --air: 28px;
-    --base: clamp(52px, 4.25vw, 72px);
+    --air: var(--s-6);
+    --base: var(--fl-7-8);
   }
   .lbh-root.lbh-root .lbh-tabs {
-    margin-top: 30px;
+    margin-top: var(--s-6);
   }
 }
 @media (min-width: 600px) and (max-width: 719.98px) {
   .lbh-root.lbh-root .lbh-hero {
-    padding-block: 36px 52px;
+    padding-block: var(--s-6) var(--s-7);
   }
   .lbh-root.lbh-root h1 {
-    font-size: clamp(3.125rem, 8.4vw, 3.625rem);
+    font-size: var(--fs-5);
   }
   .lbh-root.lbh-root .lbh-hero-copy p {
-    font-size: 1rem;
+    font-size: var(--fs-2);
   }
   .lbh-root.lbh-root .lbh-showcase {
     width: min(58vw, 360px);
   }
 }
 .lbh-root.lbh-root .lbh-hero {
-  padding-block: 50px;
+  padding-block: var(--s-7);
 }
 @media (min-width: 521px) {
   .lbh-root.lbh-root .lbh-hero {
-    padding-block: 60px;
+    padding-block: var(--s-8);
   }
 }
 @media (min-width: 720px) {
   .lbh-root.lbh-root .lbh-hero {
-    padding-block: clamp(64px, 5.55556vw, 96px);
+    padding-block: var(--fl-8-9);
   }
 }
 @media (min-width: 1001px) and (max-height: 800px) {
   .lbh-root.lbh-root .lbh-hero {
-    padding-block: clamp(56px, min(4.6875vw, 8vh), 76px);
+    padding-block: var(--s-8);
   }
 }
 @media (max-width: 599.98px) {
@@ -1337,12 +1326,11 @@ html:has(dialog.lbh-is-sheet[open]) {
   .lbh-root.lbh-root .lbh-hero {
     min-height: 0;
     grid-template-rows: auto minmax(156px, 1fr) auto;
-    padding-block: clamp(14px, calc(12dvh - 60px), 58px)
-      max(16px, 4dvh, env(safe-area-inset-bottom));
-    row-gap: clamp(6px, 1.3dvh, 16px);
+    padding-block: var(--fl-4-8) max(var(--s-4), 4dvh, env(safe-area-inset-bottom));
+    row-gap: var(--fl-2-4);
   }
   .lbh-root.lbh-root h1 {
-    font-size: min(12.6vw, 6.2dvh, 3.625rem);
+    font-size: var(--fs-5);
   }
   .lbh-root.lbh-root .lbh-showcase {
     width: auto;
@@ -1354,32 +1342,32 @@ html:has(dialog.lbh-is-sheet[open]) {
 }
 @media (max-width: 599.98px) and (max-height: 710px) {
   .lbh-root.lbh-root h1 {
-    font-size: clamp(2rem, min(12vw, 6.2dvh), 2.75rem);
+    font-size: var(--fs-5);
   }
   .lbh-root.lbh-root .lbh-hero-copy p {
-    margin-top: 10px;
+    margin-top: var(--s-3);
     line-height: 1.35;
-    font-size: 1rem;
+    font-size: var(--fs-2);
   }
   .lbh-root.lbh-root .lbh-hero-copy .lbh-btn {
-    margin-top: 14px;
+    margin-top: var(--s-4);
     min-height: 44px;
-    padding-block: 10px;
+    padding-block: var(--s-3);
   }
   .lbh-root.lbh-root .lbh-tabs button span {
     width: 42px;
   }
   .lbh-root.lbh-root .lbh-tabs button {
-    gap: 3px;
+    gap: var(--s-1);
   }
 }
 
 .lbh-root .lbh-link-product {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: var(--s-2);
   width: fit-content;
-  margin-top: 18px;
+  margin-top: var(--s-4);
   color: var(--green);
   font-weight: 500;
   text-decoration: underline;
@@ -1390,7 +1378,7 @@ html:has(dialog.lbh-is-sheet[open]) {
   height: 18px;
 }
 .lbh-root .lbh-link-product:hover {
-  color: #725720;
+  color: var(--bronze);
 }
 
 .lbh-root {
