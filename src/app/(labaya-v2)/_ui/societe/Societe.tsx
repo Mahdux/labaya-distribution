@@ -22,11 +22,12 @@ function Introduction() {
       <div>
         <div className="label">LaBaya Distribution</div>
         <h1 id="titre">
-          Distributeur de surgelés <em>en Tunisie depuis 2015</em>
+          Distributeur de surgelés <em>en&nbsp;Tunisie</em>
         </h1>
         <p>
-          Nous sommes une entreprise tunisienne spécialisée dans la distribution
-          de frites, de fruits et de légumes surgelés.
+          Depuis 2015, notre histoire s’écrit en Tunisie, avec une ambition
+          simple&nbsp;: rendre les frites, les fruits et les légumes surgelés de
+          qualité accessibles à tous, particuliers comme professionnels.
         </p>
         <a className="story-link" href="#qui-sommes-nous">
           <span>
