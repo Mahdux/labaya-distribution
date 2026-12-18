@@ -20,6 +20,15 @@ const fake = {
   lon: 10.2189,
 }
 
+const span = 0.012
+const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${[
+  fake.lon - span * 1.4,
+  fake.lat - span,
+  fake.lon + span * 1.4,
+  fake.lat + span,
+].join(',')}&layer=mapnik&marker=${fake.lat},${fake.lon}`
+const routeHref = `https://www.google.com/maps/dir/?api=1&destination=${fake.lat},${fake.lon}`
+
 /*
  * Page Contact V2, sur le modèle de la page Contact de la V1 : un titre, les canaux directs,
  * le formulaire, puis les questions fréquentes. Téléphone, WhatsApp, adresse et carte viennent
@@ -30,7 +39,6 @@ export function ContactPage() {
     <Frame active="Contact" className="contact-page">
       <main className="content" id="contenu">
         <Intro />
-        <Adresse />
         <Formulaire />
         <Questions />
       </main>
@@ -60,6 +68,13 @@ const channels = [
     note: 'Pour toute question, nous répondons par e-mail.',
     href: 'mailto:contact@labaya.tn',
   },
+  {
+    icon: 'pin',
+    kind: 'Entrepôt',
+    value: `${fake.street}, ${fake.city}`,
+    note: 'Obtenir l’itinéraire',
+    href: routeHref,
+  },
 ]
 
 function Intro() {
@@ -72,7 +87,7 @@ function Intro() {
         </h1>
         <p>
           Une question sur nos gammes, un devis ou un point de vente à trouver : appelez-nous,
-          écrivez-nous sur WhatsApp ou par e-mail, notre équipe vous répond.
+          écrivez-nous ou passez à l’entrepôt, notre équipe vous répond.
         </p>
         <ul className="channels" aria-label="Nous joindre">
           {channels.map((c) => (
@@ -100,63 +115,35 @@ function Intro() {
           ))}
         </ul>
       </div>
-      <div className="contact-photo">
-        <img
-          src="/labaya-v2/assets/flotte.webp"
-          alt="Camions frigorifiques LaBaya devant les quais de chargement de l’entrepôt"
-          width="623"
-          height="623"
-          fetchPriority="high"
-        />
-      </div>
-    </section>
-  )
-}
-
-function Adresse() {
-  const d = 0.012
-  const bbox = [fake.lon - d * 1.6, fake.lat - d, fake.lon + d * 1.6, fake.lat + d].join(',')
-  const map = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${fake.lat},${fake.lon}`
-  const route = `https://www.google.com/maps/dir/?api=1&destination=${fake.lat},${fake.lon}`
-  return (
-    <section className="visit wrap space" aria-labelledby="visit-title">
-      <div className="visit-map">
-        <iframe
-          src={map}
-          title="Carte : entrepôt LaBaya Distribution"
-          loading="lazy"
-          referrerPolicy="no-referrer"
-        />
-      </div>
-      <div className="visit-card">
-        <div className="label">Nous trouver</div>
-        <h2 id="visit-title">
-          Notre <em>entrepôt</em>
-        </h2>
-        <address>
-          <svg className="ico" aria-hidden="true">
-            <use href="#pin" />
-          </svg>
-          <span>
-            {fake.street}
-            <br />
-            {fake.city}
-          </span>
-        </address>
-        <dl className="hours">
-          {fake.hours.map(([day, time]) => (
-            <div key={day}>
-              <dt>{day}</dt>
-              <dd>{time}</dd>
-            </div>
-          ))}
-        </dl>
-        <a className="btn primary" href={route} target="_blank" rel="noopener">
-          <svg className="ico" aria-hidden="true">
-            <use href="#go" />
-          </svg>
-          Itinéraire
-        </a>
+      <div className="contact-map">
+        <iframe src={mapSrc} title="Carte : entrepôt LaBaya Distribution" referrerPolicy="no-referrer" />
+        <div className="map-card">
+          <div className="map-card-head">
+            <span className="channel-icon">
+              <svg className="ico" aria-hidden="true">
+                <use href="#pin" />
+              </svg>
+            </span>
+            <address>
+              <strong>LaBaya Distribution</strong>
+              {fake.street}, {fake.city}
+            </address>
+          </div>
+          <dl className="hours">
+            {fake.hours.map(([day, time]) => (
+              <div key={day}>
+                <dt>{day}</dt>
+                <dd>{time}</dd>
+              </div>
+            ))}
+          </dl>
+          <a className="btn primary" href={routeHref} target="_blank" rel="noopener">
+            <svg className="ico" aria-hidden="true">
+              <use href="#go" />
+            </svg>
+            Itinéraire
+          </a>
+        </div>
       </div>
     </section>
   )

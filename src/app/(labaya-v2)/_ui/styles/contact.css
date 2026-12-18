@@ -91,17 +91,73 @@
   outline: 2px solid var(--green);
   outline-offset: 2px;
 }
-:where(html.labaya-v2-root) .contact-photo {
-  aspect-ratio: 1;
+/* Carte à droite de l'intro, avec la fiche de l'entrepôt posée dessus */
+:where(html.labaya-v2-root) .contact-map {
+  position: relative;
+  align-self: stretch;
+  min-height: 560px;
   overflow: hidden;
   border-radius: 16px;
   background: var(--mist);
+  border: 1px solid var(--line);
 }
-:where(html.labaya-v2-root) .contact-photo img {
-  display: block;
+:where(html.labaya-v2-root) .contact-map iframe {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  border: 0;
+}
+:where(html.labaya-v2-root) .map-card {
+  position: absolute;
+  inset: auto 16px 16px 16px;
+  max-width: 360px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(17 61 50 / 0.16), 0 2px 6px rgb(17 61 50 / 0.08);
+}
+:where(html.labaya-v2-root) .map-card-head {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+:where(html.labaya-v2-root) .map-card address {
+  display: grid;
+  gap: 2px;
+  font-style: normal;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+:where(html.labaya-v2-root) .map-card address strong {
+  font-size: 1.0625rem;
+  color: var(--green);
+}
+:where(html.labaya-v2-root) .hours {
+  margin: 16px 0;
+  border-top: 1px solid var(--line);
+}
+:where(html.labaya-v2-root) .hours div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+:where(html.labaya-v2-root) .hours dt {
+  color: var(--ink);
+}
+:where(html.labaya-v2-root) .hours dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+}
+:where(html.labaya-v2-root) .map-card .btn {
+  width: 100%;
+  justify-content: center;
 }
 :where(html.labaya-v2-root) .contact-page #request .optional {
   font-weight: 400;
@@ -114,8 +170,22 @@
   :where(html.labaya-v2-root) .contact-intro {
     grid-template-columns: 1fr;
   }
-  :where(html.labaya-v2-root) .contact-photo {
-    aspect-ratio: 4 / 3;
+  /* Sur mobile, la fiche passe sous la carte pour ne pas cacher le repère */
+  :where(html.labaya-v2-root) .contact-map {
+    min-height: 0;
+    background: #fff;
+  }
+  :where(html.labaya-v2-root) .contact-map iframe {
+    position: relative;
+    display: block;
+    height: 300px;
+  }
+  :where(html.labaya-v2-root) .map-card {
+    position: static;
+    max-width: none;
+    border-radius: 0;
+    box-shadow: none;
+    border-top: 1px solid var(--line);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -145,72 +215,5 @@
     inset: auto 0 4px;
     height: 1.5px;
     background: var(--gold);
-  }
-}
-/* Nous trouver : carte + adresse (coordonnées factices pour la maquette) */
-:where(html.labaya-v2-root) .visit {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-  gap: calc(var(--gap) * 2);
-  align-items: center;
-  padding-top: 0;
-}
-:where(html.labaya-v2-root) .visit-map {
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-radius: 16px;
-  background: var(--mist);
-  border: 1px solid var(--line);
-}
-:where(html.labaya-v2-root) .visit-map iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-:where(html.labaya-v2-root) .visit-card h2 {
-  color: var(--green);
-}
-:where(html.labaya-v2-root) .visit-card address {
-  display: flex;
-  gap: 12px;
-  margin: 24px 0 0;
-  font-style: normal;
-  font-size: 1.0625rem;
-  line-height: 1.5;
-  color: var(--green);
-}
-:where(html.labaya-v2-root) .visit-card address .ico {
-  width: 22px;
-  height: 22px;
-  margin-top: 2px;
-}
-:where(html.labaya-v2-root) .hours {
-  margin: 20px 0 28px;
-  border-top: 1px solid var(--line);
-}
-:where(html.labaya-v2-root) .hours div {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-}
-:where(html.labaya-v2-root) .hours dt {
-  color: var(--ink);
-}
-:where(html.labaya-v2-root) .hours dd {
-  margin: 0;
-  font-weight: 600;
-  color: var(--green);
-  font-variant-numeric: tabular-nums;
-}
-@media (max-width: 900px) {
-  :where(html.labaya-v2-root) .visit {
-    grid-template-columns: 1fr;
-  }
-  :where(html.labaya-v2-root) .visit-map {
-    order: 2;
-    aspect-ratio: 4 / 3;
   }
 }
