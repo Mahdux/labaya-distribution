@@ -1,6 +1,6 @@
 # 005 — V2 : fermeture du menu mobile en ease-out (plus en ease-in)
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: 49eb9bd
 - **Severity**: HIGH
 - **Category**: Easing & duration

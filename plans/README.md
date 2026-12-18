@@ -39,13 +39,13 @@ Audit du 18 décembre 2026, commit `49eb9bd`, branche `claude/labaya-v2-preview`
 
 | # | Titre | Gravité | Statut |
 |---|---|---|---|
-| 005 | [Fermeture du menu mobile en ease-out](005-v2-menu-mobile-fermeture-ease-out.md) | HIGH | TODO |
-| 006 | [Ouverture du menu mobile plus rapide, cascade irrégulière](006-v2-menu-mobile-ouverture-plus-rapide.md) | MEDIUM | TODO |
-| 007 | [« Réduire les animations » garde le fondu du menu](007-v2-mouvement-reduit-garder-le-fondu-du-menu.md) | MEDIUM | TODO |
-| 008 | [Sous-menu « Nos produits » depuis son bouton, avec sortie](008-v2-sous-menu-produits-depuis-son-bouton.md) | MEDIUM | TODO |
-| 009 | [Icône Menu ↔ croix et flèche avec une vraie courbe](009-v2-icones-menu-courbe-sur-place.md) | LOW | TODO |
-| 010 | [« Menu » devient « Fermer » en fondu](010-v2-libelle-menu-fermer-en-fondu.md) | LOW (ajout) | TODO |
-| 011 | [Accordéon « Nos produits » sur mobile qui glisse](011-v2-accordeon-nos-produits-mobile.md) | LOW (ajout) | TODO |
+| 005 | [Fermeture du menu mobile en ease-out](005-v2-menu-mobile-fermeture-ease-out.md) | HIGH | DONE |
+| 006 | [Ouverture du menu mobile plus rapide, cascade irrégulière](006-v2-menu-mobile-ouverture-plus-rapide.md) | MEDIUM | DONE |
+| 007 | [« Réduire les animations » garde le fondu du menu](007-v2-mouvement-reduit-garder-le-fondu-du-menu.md) | MEDIUM | DONE |
+| 008 | [Sous-menu « Nos produits » depuis son bouton, avec sortie](008-v2-sous-menu-produits-depuis-son-bouton.md) | MEDIUM | DONE |
+| 009 | [Icône Menu ↔ croix et flèche avec une vraie courbe](009-v2-icones-menu-courbe-sur-place.md) | LOW | DONE |
+| 010 | [« Menu » devient « Fermer » en fondu](010-v2-libelle-menu-fermer-en-fondu.md) | LOW (ajout) | DONE |
+| 011 | [Accordéon « Nos produits » sur mobile qui glisse](011-v2-accordeon-nos-produits-mobile.md) | LOW (ajout) | DONE |
 
 ## Ordre d'exécution recommandé
 

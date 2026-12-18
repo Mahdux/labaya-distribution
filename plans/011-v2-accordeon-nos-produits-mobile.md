@@ -1,6 +1,6 @@
 # 011 — V2 : sur mobile, « Nos produits » s'ouvre en glissant au lieu de faire sauter les liens
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: 49eb9bd
 - **Severity**: LOW
 - **Category**: Missed opportunity

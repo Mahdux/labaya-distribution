@@ -1,6 +1,6 @@
 # 008 — V2 : le sous-menu « Nos produits » s'ouvre depuis son bouton et se referme en douceur
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: 49eb9bd
 - **Severity**: MEDIUM
 - **Category**: Physicality & origin / Interruptibility

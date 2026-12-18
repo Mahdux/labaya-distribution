@@ -1,6 +1,6 @@
 # 010 — V2 : le mot « Menu » devient « Fermer » en fondu
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: 49eb9bd
 - **Severity**: LOW
 - **Category**: Missed opportunity

@@ -1,6 +1,6 @@
 # 006 — V2 : ouverture du menu mobile plus rapide, cascade irrégulière
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: 49eb9bd
 - **Severity**: MEDIUM
 - **Category**: Easing & duration / Cohesion (stagger)

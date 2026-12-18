@@ -1,6 +1,6 @@
 # 007 — V2 : « réduire les animations » garde le fondu du menu
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: 49eb9bd
 - **Severity**: MEDIUM
 - **Category**: Accessibility

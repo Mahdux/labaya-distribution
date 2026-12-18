@@ -1,6 +1,6 @@
 # 009 — V2 : icône Menu ↔ croix et flèche « Nos produits » avec une vraie courbe
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: 49eb9bd
 - **Severity**: LOW
 - **Category**: Easing & duration

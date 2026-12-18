@@ -453,8 +453,21 @@ export function Behaviors() {
         .forEach((el) => {
           el.inert = open
         })
-      const label = document.querySelector('.menu-label')
-      if (label) label.textContent = open ? 'Fermer' : 'Menu'
+      const label = document.querySelector<HTMLElement>('.menu-label')
+      const word = open ? 'Fermer' : 'Menu'
+      if (label && label.textContent !== word) {
+        label.textContent = word
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        label.animate(
+          reduce
+            ? [{ opacity: 0 }, { opacity: 1 }]
+            : [
+                { opacity: 0, filter: 'blur(2px)' },
+                { opacity: 1, filter: 'blur(0px)' },
+              ],
+          { duration: 150, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+        )
+      }
     }
     const menuMO = navPanel ? new MutationObserver(syncMenu) : null
     if (navPanel && menuMO) menuMO.observe(navPanel, { attributes: true, attributeFilter: ['class'] })
