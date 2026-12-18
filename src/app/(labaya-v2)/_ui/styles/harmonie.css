@@ -1,0 +1,85 @@
+/*
+ * Harmonie typographique V2 : une seule échelle pour tout le site.
+ * Chargée en dernier. Le Hero de l'accueil (.lbh-root) garde ses propres styles.
+ *
+ *  Titre de page (h1)        72 px · Spectral 400 · interligne 1.05
+ *  Titre de section (h2)     52 px · Spectral 400 · interligne 1.09
+ *  Sous-titre éditorial (h3) 32 px · Spectral 400 · interligne 1.14
+ *  Sous-titre de carte (h3)  20 px · Outfit 550  · interligne 1.25
+ *  Étiquette                 13 px · Outfit 550  · capitales, espacement 0.16em
+ *  Description (chapô)       18 px · Outfit 400  · interligne 1.58
+ */
+html.labaya-v2-root {
+  --t-h1: clamp(2.5rem, 5vw, 4.5rem);
+  --t-h2: clamp(2rem, 3.6vw, 3.24rem);
+  --t-h3-serif: clamp(1.5rem, 2.2vw, 2rem);
+  --t-h3: clamp(1.0625rem, 1.4vw, 1.25rem);
+  --t-label: 0.8125rem;
+  --t-lead: clamp(1.0625rem, 1.28vw, 1.15rem);
+}
+
+html.labaya-v2-root .lbv2 h1:not(.lbh-root *) {
+  font-family: var(--serif);
+  font-size: var(--t-h1);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+
+html.labaya-v2-root .lbv2 main h2:not(.lbh-root *) {
+  font-family: var(--serif);
+  font-size: var(--t-h2);
+  font-weight: 400;
+  line-height: 1.09;
+  letter-spacing: -0.047em;
+}
+
+/* Sous-titres : serif (éditorial) ou sans-serif (cartes) selon leur rôle, une taille par rôle */
+html.labaya-v2-root .lbv2 main h3:not(.lbh-root *) {
+  font-size: var(--t-h3);
+  font-weight: 550;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+html.labaya-v2-root .lbv2 main .cooking-zone h3,
+html.labaya-v2-root .lbv2 main .ideas h3 {
+  font-family: var(--serif);
+  font-size: var(--t-h3-serif);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+}
+
+html.labaya-v2-root .lbv2 main .label:not(.lbh-root *) {
+  font-size: var(--t-label);
+  font-weight: 550;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Description sous un titre de section */
+html.labaya-v2-root .lbv2 main h2:not(.lbh-root *) ~ p:not([class*='label']):not(.text-link):not(h3 ~ p) {
+  font-size: var(--t-lead);
+  font-weight: 400;
+  line-height: 1.58;
+}
+
+/* Espacements constants : étiquette → titre → description */
+html.labaya-v2-root .lbv2 main .label + h2,
+html.labaya-v2-root .lbv2 main .label + h1 {
+  margin-top: 14px;
+}
+html.labaya-v2-root .lbv2 main h2 + p {
+  margin-top: 20px;
+}
+
+/* Texte de carte sous un sous-titre : 16 px partout (le format du sachet reste une mention) */
+html.labaya-v2-root .lbv2 main h3:not(.lbh-root *) + p:not(.format) {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.55;
+}
+html.labaya-v2-root .lbv2 main h3:not(.lbh-root *) + p {
+  margin-top: 8px;
+}
