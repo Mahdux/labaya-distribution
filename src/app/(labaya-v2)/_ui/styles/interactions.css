@@ -13,7 +13,7 @@
 :where(html.labaya-v2-root) .spot .tooltip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--s-2);
   text-decoration: none;
 }
 :where(html.labaya-v2-root) .spot .tooltip .ico {
@@ -134,7 +134,7 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  border: 1px solid #f9f5f04d;
+  border: 1px solid color-mix(in srgb, var(--ivory) 24%, transparent);
   background: none;
   color: var(--ivory);
 }
@@ -153,8 +153,8 @@
 }
 @media (prefers-contrast: more) {
   :where(html.labaya-v2-root) .spot .tooltip {
-    background: #fff;
-    color: #000;
+    background: var(--white);
+    color: var(--green);
     border: 2px solid currentColor;
   }
   :where(html.labaya-v2-root) .spot-btn {
@@ -212,7 +212,7 @@
 }
 @media (hover: hover) and (pointer: fine) {
   :where(html.labaya-v2-root) .hero-play:hover {
-    background: #f9f5f01a;
+    background: color-mix(in srgb, var(--ivory) 8%, transparent);
   }
 }
 /* Contraste renforcé sur la fiche produit */
@@ -220,7 +220,8 @@
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .pdf-link .filetype {
     border-color: currentColor;
   }
-  :where(html.labaya-v2-root:has(.lbv2.product-page)) :is(.pdp .label, .sheet-info h1 em, .pdp h2 em) {
+  :where(html.labaya-v2-root:has(.lbv2.product-page))
+    :is(.pdp .label, .sheet-info h1 em, .pdp h2 em) {
     color: var(--green);
   }
 }
@@ -240,4 +241,3 @@
     background: none;
   }
 }
-

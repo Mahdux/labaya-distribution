@@ -2,20 +2,21 @@
  * Harmonie typographique V2 : une seule échelle pour tout le site.
  * Chargée en dernier. Le Hero de l'accueil (.lbh-root) garde ses propres styles.
  *
- *  Titre de page (h1)        72 px · Spectral 400 · interligne 1.05
- *  Titre de section (h2)     52 px · Spectral 400 · interligne 1.09
- *  Sous-titre éditorial (h3) 32 px · Spectral 400 · interligne 1.14
- *  Sous-titre de carte (h3)  20 px · Outfit 550  · interligne 1.25
- *  Étiquette                 13 px · Outfit 550  · capitales, espacement 0.16em
- *  Description (chapô)       18 px · Outfit 400  · interligne 1.58
+ *  Titre de page (h1)        --fs-6  40 → 72 px · Spectral 400 · interligne 1.05
+ *  Titre de section (h2)     --fs-5  32 → 48 px · Spectral 400 · interligne 1.09
+ *  Sous-titre éditorial (h3) --fs-4  24 → 32 px · Spectral 400 · interligne 1.14
+ *  Sous-titre de carte (h3)  --fs-3  20 px      · Outfit 600  · interligne 1.25
+ *  Étiquette                 --fs-1  13 px      · Outfit 600  · capitales, espacement 0.16em
+ *  Description (chapô)       --fs-3  20 px      · Outfit 400  · interligne 1.58
+ *  Texte                     --fs-2  16 px      · Outfit 400
  */
 html.labaya-v2-root {
-  --t-h1: clamp(2.5rem, 5vw, 4.5rem);
-  --t-h2: clamp(2rem, 3.6vw, 3.24rem);
-  --t-h3-serif: clamp(1.5rem, 2.2vw, 2rem);
-  --t-h3: clamp(1.0625rem, 1.4vw, 1.25rem);
-  --t-label: 0.8125rem;
-  --t-lead: clamp(1.0625rem, 1.28vw, 1.15rem);
+  --t-h1: var(--fs-6);
+  --t-h2: var(--fs-5);
+  --t-h3-serif: var(--fs-4);
+  --t-h3: var(--fs-3);
+  --t-label: var(--fs-1);
+  --t-lead: var(--fs-3);
 }
 
 html.labaya-v2-root .lbv2 h1:not(.lbh-root *) {
@@ -37,7 +38,7 @@ html.labaya-v2-root .lbv2 main h2:not(.lbh-root *) {
 /* Sous-titres : serif (éditorial) ou sans-serif (cartes) selon leur rôle, une taille par rôle */
 html.labaya-v2-root .lbv2 main h3:not(.lbh-root *) {
   font-size: var(--t-h3);
-  font-weight: 550;
+  font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.02em;
 }
@@ -52,14 +53,18 @@ html.labaya-v2-root .lbv2 main .ideas h3 {
 
 html.labaya-v2-root .lbv2 main .label:not(.lbh-root *) {
   font-size: var(--t-label);
-  font-weight: 550;
+  font-weight: 600;
   line-height: 1.4;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
 /* Description sous un titre de section */
-html.labaya-v2-root .lbv2 main h2:not(.lbh-root *) ~ p:not([class*='label']):not(.text-link):not(h3 ~ p) {
+html.labaya-v2-root
+  .lbv2
+  main
+  h2:not(.lbh-root *)
+  ~ p:not([class*='label']):not(.text-link):not(h3 ~ p) {
   font-size: var(--t-lead);
   font-weight: 400;
   line-height: 1.58;
@@ -68,18 +73,115 @@ html.labaya-v2-root .lbv2 main h2:not(.lbh-root *) ~ p:not([class*='label']):not
 /* Espacements constants : étiquette → titre → description */
 html.labaya-v2-root .lbv2 main .label + h2,
 html.labaya-v2-root .lbv2 main .label + h1 {
-  margin-top: 14px;
+  margin-top: var(--s-4);
 }
 html.labaya-v2-root .lbv2 main h2 + p {
-  margin-top: 20px;
+  margin-top: var(--s-5);
 }
 
 /* Texte de carte sous un sous-titre : 16 px partout (le format du sachet reste une mention) */
 html.labaya-v2-root .lbv2 main h3:not(.lbh-root *) + p:not(.format) {
-  font-size: 1rem;
+  font-size: var(--fs-2);
   font-weight: 400;
   line-height: 1.55;
 }
 html.labaya-v2-root .lbv2 main h3:not(.lbh-root *) + p {
-  margin-top: 8px;
+  margin-top: var(--s-2);
+}
+
+/*
+ * Cartes photo + texte, sans dégradé : la photo en haut, le texte en dessous
+ * sur un fond vert plein. Le texte ne dépend plus d'un voile sur la photo.
+ */
+html.labaya-v2-root .lbv2 .profiles article,
+html.labaya-v2-root .lbv2.families .idea-grid article {
+  flex-direction: column;
+  align-items: stretch;
+  aspect-ratio: auto;
+  min-height: 0;
+  padding: 0;
+}
+html.labaya-v2-root .lbv2 .profiles article > img,
+html.labaya-v2-root .lbv2.families .idea-grid article > img {
+  position: relative;
+  inset: auto;
+  z-index: 0;
+  flex: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+html.labaya-v2-root .lbv2 .profiles article > div,
+html.labaya-v2-root .lbv2.families .idea-grid article > div {
+  flex: 1;
+  padding: var(--s-6);
+}
+html.labaya-v2-root .lbv2 .profiles h2 {
+  font-size: var(--fs-5);
+}
+@media (max-width: 760px) {
+  html.labaya-v2-root .lbv2 .profiles article > div,
+  html.labaya-v2-root .lbv2.families .idea-grid article > div {
+    padding: var(--s-5);
+  }
+}
+
+/* Trois graisses seulement : 400, 500, 600 */
+html.labaya-v2-root .lbv2 b,
+html.labaya-v2-root .lbv2 strong {
+  font-weight: 600;
+}
+
+/* Chapô sous le titre de page : même taille sur toutes les pages */
+html.labaya-v2-root
+  .lbv2
+  main
+  h1:not(.lbh-root *)
+  ~ p:not([class*='label']):not(.text-link):not(.meta):not(.recipe-meta) {
+  font-size: var(--t-lead);
+  line-height: 1.5;
+}
+
+/* Sur mobile, le chapô revient à la taille du texte : la hiérarchie tient par le titre */
+@media (max-width: 760px) {
+  html.labaya-v2-root {
+    --t-lead: var(--fs-2);
+  }
+}
+
+/* « Construisons ensemble » : la photo à droite, le texte sur le vert plein */
+@media (min-width: 741px) {
+  html.labaya-v2-root .lbv2.company .connect > img {
+    left: 46%;
+    width: 54%;
+  }
+}
+@media (max-width: 740px) {
+  html.labaya-v2-root .lbv2.company .connect {
+    display: flex;
+    flex-direction: column;
+  }
+  html.labaya-v2-root .lbv2.company .connect > img {
+    position: relative;
+    inset: auto;
+    order: 2;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+  html.labaya-v2-root .lbv2.company .connect .wrap {
+    padding-block: var(--space);
+  }
+}
+
+/*
+ * Hero de l'accueil : conservé tel qu'avant le système de valeurs
+ * (choix du client). Son fond et src/components/labaya-hero/hero.css
+ * gardent leurs valeurs d'origine.
+ */
+html.labaya-v2-root .lbv2.home .mast {
+  background-image:
+    radial-gradient(ellipse 45% 60% at 78% 72%, #061c15 0, transparent 101%),
+    radial-gradient(ellipse 50% 90% at 0% 50%, #174737 0%, transparent 90%);
 }

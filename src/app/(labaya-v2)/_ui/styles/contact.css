@@ -2,11 +2,11 @@
 :where(html.labaya-v2-root) .contact-intro {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: calc(var(--gap) * 2);
+  gap: var(--fl-6-8);
   align-items: center;
 }
 :where(html.labaya-v2-root) .contact-intro h1 {
-  margin: 14px 0 0;
+  margin: var(--s-4) 0 0;
   color: var(--green);
 }
 :where(html.labaya-v2-root) .contact-intro h1 em {
@@ -15,13 +15,13 @@
   color: var(--bronze);
 }
 :where(html.labaya-v2-root) .contact-copy > p {
-  margin: 20px 0 0;
+  margin: var(--s-5) 0 0;
   max-width: 34rem;
   color: var(--ink);
 }
 :where(html.labaya-v2-root) .channels {
   list-style: none;
-  margin: 36px 0 0;
+  margin: var(--s-6) 0 0;
   padding: 0;
   border-top: 1px solid var(--line);
 }
@@ -31,10 +31,10 @@
 :where(html.labaya-v2-root) .channel {
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr) 20px;
-  gap: 18px;
+  gap: var(--s-4);
   align-items: center;
   min-height: 88px;
-  padding: 18px 4px;
+  padding: var(--s-4) var(--s-1);
   color: var(--green);
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
@@ -46,7 +46,9 @@
   height: 48px;
   border-radius: 50%;
   background: var(--mist);
-  transition: background-color 200ms ease, color 200ms ease;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
 }
 :where(html.labaya-v2-root) .channel-icon .ico {
   width: 24px;
@@ -54,7 +56,7 @@
 }
 :where(html.labaya-v2-root) .channel-text {
   display: grid;
-  gap: 2px;
+  gap: var(--s-1);
   min-width: 0;
 }
 :where(html.labaya-v2-root) .channel-kind {
@@ -65,12 +67,12 @@
   color: var(--bronze);
 }
 :where(html.labaya-v2-root) .channel-value {
-  font-size: 1.0625rem;
+  font-size: var(--fs-2);
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 :where(html.labaya-v2-root) .channel-note {
-  font-size: 0.9375rem;
+  font-size: var(--fs-2);
   color: var(--ink);
 }
 :where(html.labaya-v2-root) .channel-go {
@@ -112,39 +114,41 @@
   position: absolute;
   inset: auto 16px 16px 16px;
   max-width: 360px;
-  padding: 20px;
+  padding: var(--s-5);
   border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 12px 32px rgb(17 61 50 / 0.16), 0 2px 6px rgb(17 61 50 / 0.08);
+  background: var(--white);
+  box-shadow:
+    0 12px 32px color-mix(in srgb, var(--green) 16%, transparent),
+    0 2px 6px color-mix(in srgb, var(--green) 8%, transparent);
 }
 :where(html.labaya-v2-root) .map-card-head {
   display: flex;
-  gap: 14px;
+  gap: var(--s-4);
   align-items: center;
 }
 :where(html.labaya-v2-root) .map-card address {
   display: grid;
-  gap: 2px;
+  gap: var(--s-1);
   font-style: normal;
-  font-size: 0.9375rem;
+  font-size: var(--fs-2);
   line-height: 1.45;
   color: var(--ink);
 }
 :where(html.labaya-v2-root) .map-card address strong {
-  font-size: 1.0625rem;
+  font-size: var(--fs-2);
   color: var(--green);
 }
 :where(html.labaya-v2-root) .hours {
-  margin: 16px 0;
+  margin: var(--s-4) 0;
   border-top: 1px solid var(--line);
 }
 :where(html.labaya-v2-root) .hours div {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
-  padding: 10px 0;
+  gap: var(--s-4);
+  padding: var(--s-3) 0;
   border-bottom: 1px solid var(--line);
-  font-size: 0.9375rem;
+  font-size: var(--fs-2);
 }
 :where(html.labaya-v2-root) .hours dt {
   color: var(--ink);
@@ -173,7 +177,7 @@
   /* Sur mobile, la fiche passe sous la carte pour ne pas cacher le repère */
   :where(html.labaya-v2-root) .contact-map {
     min-height: 0;
-    background: #fff;
+    background: var(--white);
   }
   :where(html.labaya-v2-root) .contact-map iframe {
     position: relative;

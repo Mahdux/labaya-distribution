@@ -18,19 +18,117 @@
   font-display: swap;
 }
 :where(html.labaya-v2-root) {
-  --bronze: #855f22;
-  --ink: #40584f;
-  --section-title: clamp(2.25rem, 3.6vw, 3.8rem);
-  --section-tracking: -0.047em;
-}
-:where(html.labaya-v2-root) {
+  /*
+   * Système V2 — seules valeurs autorisées dans le CSS de la V2.
+   *
+   * Couleurs (5) : vert, or, bronze, ivoire, blanc.
+   * Les nuances (texte secondaire, filets, voiles) sont des mélanges
+   * de ces 5 couleurs avec color-mix(), jamais une nouvelle teinte.
+   * Aucun dégradé.
+   */
   --green: #113d32;
-  --mist: #edf2f0;
   --gold: #ccb075;
+  --bronze: #855f22;
   --ivory: #f9f5f0;
+  --white: #ffffff;
+
+  /* Espacements : base 4, dix pas */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  /* Typographie : six pas (les deux plus grands s'adaptent à l'écran) */
+  --fs-1: 0.8125rem; /* 13 px : étiquettes, mentions */
+  --fs-2: 1rem; /* 16 px : texte, boutons, liens */
+  --fs-3: 1.25rem; /* 20 px : chapô, titres de cartes */
+  --fs-4: clamp(1.5rem, 2.2vw, 2rem); /* 24 → 32 px : sous-titres éditoriaux */
+  --fs-5: clamp(2rem, 3.4vw, 3rem); /* 32 → 48 px : titres de section */
+  --fs-6: clamp(2.5rem, 5vw, 4.5rem); /* 40 → 72 px : titres de page */
+
+  /* Dérivés (mélanges des 5 couleurs) */
+  --ink: color-mix(in srgb, var(--green) 80%, var(--white));
+  --mist: var(--ivory);
+  --line: color-mix(in srgb, var(--green) 18%, transparent);
+
   --serif: LBV2Spectral, Georgia, serif;
   --gutter: max(6.5vw, calc((100vw - 1420px) / 2));
-  --line: rgb(17 61 50/0.18);
-  --space: clamp(78px, 7.4vw, 134px);
-  --gap: clamp(16px, 1.9vw, 36px);
+  --section-title: var(--fs-5);
+  --section-tracking: -0.047em;
+  --space: var(--s-9);
+  --gap: var(--fl-4-6);
+}
+@media (max-width: 760px) {
+  :where(html.labaya-v2-root) {
+    --space: var(--s-8);
+  }
+}
+
+/*
+ * Espacements adaptatifs : --fl-a-b vaut --s-b sur ordinateur, un pas
+ * intermédiaire sur tablette et --s-a sur mobile. Toujours une valeur de l'échelle.
+ */
+:where(html.labaya-v2-root) {
+  --fl-2-4: var(--s-4);
+  --fl-3-4: var(--s-4);
+  --fl-3-5: var(--s-5);
+  --fl-3-6: var(--s-6);
+  --fl-4-5: var(--s-5);
+  --fl-4-6: var(--s-6);
+  --fl-4-8: var(--s-8);
+  --fl-5-6: var(--s-6);
+  --fl-5-7: var(--s-7);
+  --fl-5-8: var(--s-8);
+  --fl-6-7: var(--s-7);
+  --fl-6-8: var(--s-8);
+  --fl-7-8: var(--s-8);
+  --fl-7-9: var(--s-9);
+  --fl-8-9: var(--s-9);
+  --fl-8-10: var(--s-10);
+}
+@media (max-width: 1100px) {
+  :where(html.labaya-v2-root) {
+    --fl-2-4: var(--s-3);
+    --fl-3-4: var(--s-4);
+    --fl-3-5: var(--s-4);
+    --fl-3-6: var(--s-5);
+    --fl-4-5: var(--s-5);
+    --fl-4-6: var(--s-5);
+    --fl-4-8: var(--s-6);
+    --fl-5-6: var(--s-6);
+    --fl-5-7: var(--s-6);
+    --fl-5-8: var(--s-7);
+    --fl-6-7: var(--s-7);
+    --fl-6-8: var(--s-7);
+    --fl-7-8: var(--s-8);
+    --fl-7-9: var(--s-8);
+    --fl-8-9: var(--s-9);
+    --fl-8-10: var(--s-9);
+  }
+}
+@media (max-width: 760px) {
+  :where(html.labaya-v2-root) {
+    --fl-2-4: var(--s-2);
+    --fl-3-4: var(--s-3);
+    --fl-3-5: var(--s-3);
+    --fl-3-6: var(--s-3);
+    --fl-4-5: var(--s-4);
+    --fl-4-6: var(--s-4);
+    --fl-4-8: var(--s-4);
+    --fl-5-6: var(--s-5);
+    --fl-5-7: var(--s-5);
+    --fl-5-8: var(--s-5);
+    --fl-6-7: var(--s-6);
+    --fl-6-8: var(--s-6);
+    --fl-7-8: var(--s-7);
+    --fl-7-9: var(--s-7);
+    --fl-8-9: var(--s-8);
+    --fl-8-10: var(--s-8);
+  }
 }

@@ -1,9 +1,9 @@
 /* Page Brocolis · les fontes, la navigation et les couleurs sont celles de l'accueil */
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-page {
-  background: #fff;
-  --keyline: rgb(17 61 50/0.19);
-  --pdp-section-space: clamp(48px, 6vw, 96px);
-  --pdp-heading-gap: clamp(24px, 3vw, 40px);
+  background: var(--white);
+  --keyline: color-mix(in srgb, var(--green) 16%, transparent);
+  --pdp-section-space: var(--space);
+  --pdp-heading-gap: var(--fl-5-7);
   --pdp-panel-radius: clamp(16px, 1.55vw, 24px);
   --pdp-touch-size: 44px;
   --pdp-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -18,15 +18,11 @@
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-page .header-row {
   border: none;
 }
-:where(html.labaya-v2-root:has(.lbv2.product-page))
-  .product-page
-  .home-link:after {
+:where(html.labaya-v2-root:has(.lbv2.product-page)) .product-page .home-link:after {
   display: none;
 }
 @media (min-width: 1001px) {
-  :where(html.labaya-v2-root:has(.lbv2.product-page))
-    .product-page
-    .nav-products:after {
+  :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-page .nav-products:after {
     content: '';
     position: absolute;
     height: 1.5px;
@@ -42,10 +38,10 @@
   stroke-width: 1.65;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .pdp .label {
-  font-size: 0.78rem;
+  font-size: var(--fs-1);
   letter-spacing: 0.16em;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: var(--s-3);
+  margin-bottom: var(--s-3);
   color: var(--bronze);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .pdp .label:before {
@@ -81,17 +77,17 @@
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .trail {
   justify-content: space-between;
-  gap: 16px;
-  padding-block: clamp(12px, 1.45vw, 24px);
+  gap: var(--s-4);
+  padding-block: var(--fl-3-5);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .trail ol {
-  gap: 10px;
+  gap: var(--s-3);
   list-style: none;
   flex-wrap: wrap;
   margin: 0;
   padding: 0;
   color: var(--ink);
-  font-size: 0.9rem;
+  font-size: var(--fs-2);
   line-height: 1.4;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .trail li + li:before {
@@ -101,8 +97,8 @@
   transform: rotate(45deg);
   border-right: 1.3px solid;
   border-top: 1.3px solid;
-  margin-right: 14px;
-  color: #71867e;
+  margin-right: var(--s-4);
+  color: color-mix(in srgb, var(--green) 60%, var(--white));
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .trail li:last-child {
   font-weight: 500;
@@ -115,8 +111,8 @@
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .pdf-link,
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .text-link {
-  gap: 10px;
-  font-size: 0.94rem;
+  gap: var(--s-3);
+  font-size: var(--fs-2);
   font-weight: 500;
   min-height: 40px;
   width: fit-content;
@@ -125,13 +121,13 @@
   white-space: nowrap;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .pdf-link .filetype {
-  font-size: 0.67rem;
+  font-size: var(--fs-1);
   letter-spacing: 0.04em;
-  padding: 2px 5px;
+  padding: var(--s-1) var(--s-1);
   border-radius: 4px;
-  border: 1px solid #113d3259;
+  border: 1px solid color-mix(in srgb, var(--green) 40%, transparent);
   vertical-align: 2px;
-  margin-left: 5px;
+  margin-left: var(--s-1);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .pdf-link .ico {
   width: 18px;
@@ -140,7 +136,7 @@
   display: grid;
   grid-template-columns: minmax(0, 48fr) minmax(0, 46fr);
   align-items: start;
-  gap: 6%;
+  gap: var(--fl-6-8);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .gallery {
   position: sticky;
@@ -150,7 +146,7 @@
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .thumbs button,
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .recipe-grid figure {
   overflow: hidden;
-  background: #dee7d9;
+  background: var(--ivory);
   border-radius: var(--pdp-panel-radius);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .photo {
@@ -175,9 +171,7 @@
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .photo:hover img {
     transform: scale(1.025);
   }
-  :where(html.labaya-v2-root:has(.lbv2.product-page))
-    .thumbs
-    button[aria-pressed='false']:hover {
+  :where(html.labaya-v2-root:has(.lbv2.product-page)) .thumbs button[aria-pressed='false']:hover {
     border-color: var(--gold);
   }
 }
@@ -190,7 +184,7 @@
   right: 18px;
   bottom: 18px;
   border-radius: 50%;
-  background: rgb(255 254 249/0.94);
+  background: color-mix(in srgb, var(--white) 92%, transparent);
   width: 45px;
   height: 45px;
 }
@@ -200,28 +194,26 @@
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .gallery-bar {
   justify-content: space-between;
-  margin-top: 19px;
-  gap: 8px;
+  margin-top: var(--s-4);
+  gap: var(--s-2);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .thumbs,
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .gallery-nav {
-  gap: 12px;
+  gap: var(--s-3);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .thumbs button {
   width: clamp(64px, 5.6vw, 90px);
   aspect-ratio: 1;
   border-radius: 12px;
   background: transparent;
-  padding: 4px;
+  padding: var(--s-1);
   border: 1.5px solid transparent;
   transition: border-color 0.2s;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .thumbs img {
   border-radius: 8px;
 }
-:where(html.labaya-v2-root:has(.lbv2.product-page))
-  .thumbs
-  button[aria-pressed='true'] {
+:where(html.labaya-v2-root:has(.lbv2.product-page)) .thumbs button[aria-pressed='true'] {
   border-color: var(--green);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .back-photo .ico {
@@ -232,17 +224,17 @@
   height: var(--pdp-touch-size);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .gallery-nav .circle {
-  border-color: #113d324a;
+  border-color: color-mix(in srgb, var(--green) 24%, transparent);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .sheet-info {
   align-self: center;
-  padding-bottom: clamp(0px, calc(22vw - 228px), 94px);
+  padding-bottom: clamp(0px, calc(22vw - var(--s-10)), var(--s-9));
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .pdp .overview .label {
-  margin-bottom: clamp(12px, 1.1vw, 16px);
+  margin-bottom: var(--fl-3-4);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .sheet-info h1 {
-  font-size: clamp(2.4rem, 4.85vw, 4.95rem);
+  font-size: var(--fs-6);
   font-weight: 400;
   line-height: 1.07;
   letter-spacing: -0.05em;
@@ -256,20 +248,20 @@
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .lead {
   text-wrap: balance;
-  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  font-size: var(--fs-3);
   line-height: 1.6;
   max-width: 51ch;
   color: var(--ink);
-  margin-top: clamp(16px, 1.4vw, 20px);
+  margin-top: var(--fl-4-5);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-actions {
-  gap: 12px;
-  margin-top: clamp(32px, 2.8vw, 40px);
+  gap: var(--s-3);
+  margin-top: var(--fl-6-7);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-actions .btn {
-  gap: 12px;
-  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
-  padding: 14px clamp(18px, 1.9vw, 32px);
+  gap: var(--s-3);
+  font-size: var(--fs-2);
+  padding: var(--s-4) var(--fl-4-6);
   min-height: 54px;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .quote {
@@ -294,14 +286,10 @@
     border-color 150ms ease,
     transform 150ms var(--pdp-ease-out);
 }
-:where(html.labaya-v2-root:has(.lbv2.product-page))
-  .product-actions
-  .btn:active {
+:where(html.labaya-v2-root:has(.lbv2.product-page)) .product-actions .btn:active {
   transform: scale(0.97);
 }
-:where(html.labaya-v2-root:has(.lbv2.product-page))
-  .product-actions
-  .btn:focus-visible,
+:where(html.labaya-v2-root:has(.lbv2.product-page)) .product-actions .btn:focus-visible,
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-pdf:focus-visible,
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .gallery :focus-visible {
   outline: 2px solid var(--green);
@@ -314,8 +302,8 @@
   border-color: var(--keyline);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .folds summary {
-  font-size: clamp(1.04rem, 1.23vw, 1.23rem);
-  padding: clamp(14px, 1.18vw, 20px) 30px clamp(14px, 1.18vw, 20px) 0;
+  font-size: var(--fs-3);
+  padding: var(--fl-4-5) var(--s-6) var(--fl-4-5) 0;
   font-weight: 500;
   letter-spacing: -0.01em;
 }
@@ -325,21 +313,18 @@
   width: 15px;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .folds summary:hover,
-:where(html.labaya-v2-root:has(.lbv2.product-page))
-  .folds
-  details[open]
-  summary {
+:where(html.labaya-v2-root:has(.lbv2.product-page)) .folds details[open] summary {
   color: var(--bronze);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .folds details > div {
-  font-size: 1rem;
+  font-size: var(--fs-2);
   line-height: 1.55;
   color: var(--ink);
-  padding: 0 1.5rem 1.3rem 0;
+  padding: 0 var(--s-5) var(--s-5) 0;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .folds p + p,
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .folds .text-link {
-  margin-top: 12px;
+  margin-top: var(--s-3);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .folds a {
   color: var(--green);
@@ -367,10 +352,7 @@
   aspect-ratio: 1.08;
   overflow: hidden;
 }
-:where(html.labaya-v2-root:has(.lbv2.product-page))
-  .more-products
-  .pack-art
-  img {
+:where(html.labaya-v2-root:has(.lbv2.product-page)) .more-products .pack-art img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -386,8 +368,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 7px;
-  font-size: clamp(1rem, 1.39vw, 1.38rem);
+  gap: var(--s-2);
+  font-size: var(--fs-3);
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
@@ -404,18 +386,18 @@
   color: var(--ivory);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .related .note {
-  margin-top: 32px;
+  margin-top: var(--s-6);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-page footer {
   border-top: 1px solid var(--line);
 }
 @media (max-width: 1150px) {
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-layout {
-    gap: 4%;
+    gap: var(--fl-4-6);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-actions .btn {
     min-height: 50px;
-    padding-inline: 18px;
+    padding-inline: var(--s-4);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .more-products .pack-art {
     aspect-ratio: 1;
@@ -424,54 +406,54 @@
 @media (min-width: 761px) and (max-width: 985px) {
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-layout {
     grid-template-columns: minmax(0, 45fr) minmax(0, 51fr);
-    row-gap: 30px;
+    row-gap: var(--s-6);
     align-items: center;
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .gallery {
     position: static;
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .sheet-info h1 {
-    font-size: 4.9vw;
+    font-size: var(--fs-6);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .lead {
-    font-size: 1rem;
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .features li {
-    padding-block: 6px;
+    padding-block: var(--s-2);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-actions {
-    gap: 9px;
+    gap: var(--s-2);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-actions .btn {
-    padding: 11px 13px;
+    padding: var(--s-3) var(--s-3);
     min-height: 47px;
-    gap: 7px;
-    font-size: 0.91rem;
+    gap: var(--s-2);
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .folds summary {
-    font-size: 1rem;
-    padding-block: 14px;
+    font-size: var(--fs-2);
+    padding-block: var(--s-4);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .thumbs button {
     width: clamp(51px, 6.8vw, 64px);
-    padding: 3px;
+    padding: var(--s-1);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .thumbs,
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .gallery-nav {
-    gap: 6px;
+    gap: var(--s-2);
   }
 }
 @media (max-width: 760px) {
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .trail {
-    padding-block: 8px;
-    gap: 10px;
+    padding-block: var(--s-2);
+    gap: var(--s-3);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .trail ol {
-    gap: 7px;
-    font-size: 0.82rem;
+    gap: var(--s-2);
+    font-size: var(--fs-1);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .trail li + li:before {
-    margin-right: 10px;
+    margin-right: var(--s-3);
     width: 4px;
     height: 4px;
   }
@@ -479,8 +461,8 @@
     display: none;
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .pdf-link {
-    gap: 5px;
-    font-size: 0.83rem;
+    gap: var(--s-1);
+    font-size: var(--fs-1);
     min-height: 44px;
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .pdf-link .filetype {
@@ -500,15 +482,15 @@
     object-position: 50% 50%;
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .gallery-bar {
-    margin-top: 12px;
+    margin-top: var(--s-3);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .thumbs,
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .gallery-nav {
-    gap: 8px;
+    gap: var(--s-2);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .thumbs button {
     width: clamp(52px, 15vw, 68px);
-    padding: 3px;
+    padding: var(--s-1);
     border-radius: 10px;
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .thumbs img {
@@ -521,43 +503,43 @@
     height: var(--pdp-touch-size);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .sheet-info {
-    padding: 32px 0 0;
+    padding: var(--s-6) 0 0;
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .overview .lead {
     max-width: none;
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .pdp .label {
-    margin-bottom: 10px;
-    font-size: 0.72rem;
-    gap: 10px;
+    margin-bottom: var(--s-3);
+    font-size: var(--fs-1);
+    gap: var(--s-3);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .sheet-info h1 {
-    font-size: clamp(2rem, 10.4vw, 3.6rem);
+    font-size: var(--fs-5);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .lead {
-    font-size: 1rem;
+    font-size: var(--fs-2);
     line-height: 1.6;
     text-wrap: pretty;
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-actions {
-    gap: 10px;
+    gap: var(--s-3);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-actions .btn {
     flex: auto;
-    padding: 12px;
+    padding: var(--s-3);
     min-height: 48px;
-    gap: 8px;
-    font-size: 0.92rem;
+    gap: var(--s-2);
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .folds summary {
-    font-size: 1rem;
-    padding-block: 16px;
+    font-size: var(--fs-2);
+    padding-block: var(--s-4);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .folds details > div {
-    padding-right: 2px;
+    padding-right: var(--s-1);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .pdp h2 {
-    font-size: clamp(2.05rem, 8vw, 2.85rem);
+    font-size: var(--fs-5);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .related {
     display: flex;
@@ -568,15 +550,15 @@
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .more-heading .text-link {
     order: 1;
-    margin-top: 22px;
+    margin-top: var(--s-5);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .more-products {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 15px;
-    margin-top: 25px;
+    gap: var(--s-5) var(--s-4);
+    margin-top: var(--s-5);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .more-products .pack-art {
-    margin-bottom: 11px;
+    margin-bottom: var(--s-3);
     border-radius: 14px;
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .pack-name .plus {
@@ -590,7 +572,7 @@
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .related .note {
     order: 2;
     text-align: left;
-    margin-top: 12px;
+    margin-top: var(--s-3);
   }
 }
 @media (max-width: 530px) {
@@ -600,50 +582,45 @@
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .trail li:nth-child(1) {
     display: none;
   }
-  :where(html.labaya-v2-root:has(.lbv2.product-page))
-    .trail
-    li:nth-child(3):before {
+  :where(html.labaya-v2-root:has(.lbv2.product-page)) .trail li:nth-child(3):before {
     transform: rotate(225deg);
     width: 7px;
     height: 7px;
     border-color: var(--green);
-    margin-left: 3px;
+    margin-left: var(--s-1);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .pdf-link span {
     font-size: 0;
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .pdf-link .filetype {
     display: inline;
-    font-size: 0.72rem;
+    font-size: var(--fs-1);
     border: none;
     margin-left: 0;
     padding: 0;
     vertical-align: 1px;
   }
-  :where(html.labaya-v2-root:has(.lbv2.product-page))
-    .product-actions
-    .quote
-    .ico {
+  :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-actions .quote .ico {
     display: none;
   }
 }
 @media (max-width: 389px) {
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-actions .btn {
-    font-size: 0.86rem;
-    padding-inline: 8px;
-    gap: 6px;
+    font-size: var(--fs-2);
+    padding-inline: var(--s-2);
+    gap: var(--s-2);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-actions .ico {
     width: 16px;
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-actions {
-    gap: 7px;
+    gap: var(--s-2);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .gallery-nav {
-    gap: 5px;
+    gap: var(--s-1);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .pack-name {
-    font-size: 0.9rem;
+    font-size: var(--fs-2);
   }
 }
 @media (max-width: 350px) {
@@ -652,7 +629,7 @@
     align-items: stretch;
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .thumbs {
-    gap: 4px;
+    gap: var(--s-1);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .thumbs button {
     width: 47px;
@@ -668,19 +645,19 @@
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .features {
   display: grid;
   width: min(100%, 24rem);
-  margin: clamp(28px, 2.5vw, 36px) 0 0;
+  margin: var(--s-6) 0 0;
   padding: 0;
   list-style: none;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .features li {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding-block: 10px;
+  gap: var(--s-4);
+  padding-block: var(--s-3);
   line-height: 1.2;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .features li + li {
-  border-top: 1px solid rgb(17 61 50/0.14);
+  border-top: 1px solid color-mix(in srgb, var(--green) 16%, transparent);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .features li:first-child {
   padding-top: 0;
@@ -690,28 +667,28 @@
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .feature-copy {
   display: grid;
-  gap: 2px;
+  gap: var(--s-1);
   min-width: 0;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .pack-sizes {
   display: flex;
   flex-wrap: wrap;
-  gap: 3px 8px;
+  gap: var(--s-1) var(--s-2);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .pack-sizes span {
   white-space: nowrap;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .pack-sizes span + span {
-  padding-left: 8px;
+  padding-left: var(--s-2);
   border-left: 1px solid var(--keyline);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .feature-label {
   color: var(--ink);
-  font-size: 0.875rem;
+  font-size: var(--fs-2);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .feature-value {
-  font-size: 1rem;
-  font-weight: 550;
+  font-size: var(--fs-2);
+  font-weight: 600;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .feature-icon {
   display: grid;
@@ -729,7 +706,7 @@
   flex: none;
   min-height: 44px;
   margin-inline-start: auto;
-  gap: 8px;
+  gap: var(--s-2);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-pdf .filetype {
   margin-inline-start: 0;
@@ -743,7 +720,7 @@
     display: inline;
     padding: 0;
     border: 0;
-    font-size: 0.83rem;
+    font-size: var(--fs-1);
     letter-spacing: 0;
   }
 }
@@ -763,12 +740,12 @@
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .kitchen {
   background: var(--green);
   color: var(--ivory);
-  padding-block: clamp(40px, 5vw, 80px);
+  padding-block: var(--fl-7-9);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .recipe-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(22px, 1.9vw, 30px) 6%;
+  gap: var(--fl-5-6) var(--fl-6-8);
   scroll-margin-top: clamp(22px, 5vw, 80px);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .recipe-grid figure {
@@ -792,49 +769,49 @@
   display: block;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .recipe-meta {
-  margin-top: 16px;
+  margin-top: var(--s-4);
   flex-wrap: wrap;
-  gap: 8px 22px;
-  font-size: 1rem;
+  gap: var(--s-2) var(--s-5);
+  font-size: var(--fs-2);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .recipe-meta span {
-  gap: 8px;
+  gap: var(--s-2);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .recipe-grid h3 {
-  font-size: 1.2rem;
+  font-size: var(--fs-3);
   letter-spacing: -0.015em;
-  margin-bottom: 12px;
+  margin-bottom: var(--s-3);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .recipe-ingredients {
-  border-block: 1px solid #f9f5f03d;
-  padding-block: clamp(20px, 1.65vw, 26px);
+  border-block: 1px solid color-mix(in srgb, var(--ivory) 24%, transparent);
+  padding-block: var(--s-5);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .ingredients,
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .steps {
-  font-size: clamp(1rem, 1.16vw, 1.1rem);
+  font-size: var(--fs-2);
   line-height: 1.5;
-  color: #f9f5f0f2;
+  color: color-mix(in srgb, var(--ivory) 92%, transparent);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .ingredients {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-  gap: 5px 24px;
-  padding-left: 1.1em;
+  gap: var(--s-1) var(--s-5);
+  padding-left: var(--s-4);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .ingredients li {
-  padding-left: 2px;
+  padding-left: var(--s-1);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .steps {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 12px;
+  gap: var(--s-3);
   counter-reset: step;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .steps li {
   display: grid;
   grid-template-columns: 1.3em 1fr;
-  gap: 8px;
+  gap: var(--s-2);
   counter-increment: step;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .steps li::before {
@@ -844,7 +821,7 @@
 @media (min-width: 761px) and (max-width: 1100px) {
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .recipe-grid {
     grid-template-columns: minmax(0, 55fr) minmax(0, 41fr);
-    column-gap: 4%;
+    column-gap: var(--fl-4-6);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .recipe-grid figure {
     grid-row: 1/3;
@@ -855,26 +832,26 @@
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .recipe-method {
     grid-column: 1/-1;
-    border-top: 1px solid #f9f5f03d;
-    padding-top: 20px;
+    border-top: 1px solid color-mix(in srgb, var(--ivory) 24%, transparent);
+    padding-top: var(--s-5);
   }
 }
 @media (max-width: 760px) {
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .recipe-grid {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 22px;
+    row-gap: var(--s-5);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .recipe-grid figure {
     grid-area: auto;
     aspect-ratio: 1.9;
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .recipe-meta {
-    font-size: 0.94rem;
-    gap: 8px clamp(12px, 4vw, 20px);
-    margin-top: 14px;
+    font-size: var(--fs-2);
+    gap: var(--s-2) var(--fl-3-5);
+    margin-top: var(--s-4);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .recipe-meta span {
-    gap: 6px;
+    gap: var(--s-2);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .recipe-meta .ico {
     width: 18px;
@@ -885,25 +862,25 @@
     border-top: 0;
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .recipe-grid h3 {
-    font-size: 1.15rem;
-    margin-bottom: 10px;
+    font-size: var(--fs-3);
+    margin-bottom: var(--s-3);
   }
 }
 @media (max-width: 510px) {
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .ingredients {
-    row-gap: 4px;
+    row-gap: var(--s-1);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .pdp #recipe-name {
-    font-size: clamp(1.85rem, 8.4vw, 2.55rem);
+    font-size: var(--fs-5);
   }
 }
 @media (max-width: 370px) {
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .recipe-meta {
-    gap: 10px;
-    font-size: 0.875rem;
+    gap: var(--s-3);
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .recipe-meta span {
-    gap: 4px;
+    gap: var(--s-1);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .recipe-meta .ico {
     width: 16px;
@@ -914,52 +891,50 @@
   text-wrap: pretty;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .pdp strong {
-  font-weight: 550;
+  font-weight: 600;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .pdp .text-link {
   min-height: 44px;
   line-height: 1.35;
-  font-size: 1rem;
+  font-size: var(--fs-2);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .storage-zone {
   background: var(--ivory);
-  padding-block: clamp(40px, 4vw, 68px);
+  padding-block: var(--fl-7-8);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .nutrition-grid,
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .faq-layout {
   display: grid;
   align-items: center;
-  gap: 6%;
+  gap: var(--fl-6-8);
   grid-template-columns: minmax(0, 48fr) minmax(0, 46fr);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .zone-heading p,
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .more-heading p {
   color: var(--ink);
-  margin-top: 12px;
+  margin-top: var(--s-3);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .storage-zone h2 {
-  font-size: clamp(2rem, 3.25vw, 3.4rem);
+  font-size: var(--fs-5);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .storage-tips {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: clamp(26px, 2.5vw, 40px);
+  margin-top: var(--fl-5-7);
   padding: 0;
   list-style: none;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .storage-tips li {
   display: flex;
   align-items: flex-start;
-  gap: clamp(14px, 1.2vw, 20px);
-  padding-inline-end: clamp(16px, 2vw, 32px);
+  gap: var(--fl-4-5);
+  padding-inline-end: var(--fl-4-6);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .storage-tips li + li {
   border-inline-start: 1px solid var(--keyline);
-  padding-inline-start: clamp(24px, 2.6vw, 44px);
+  padding-inline-start: var(--fl-5-7);
 }
-:where(html.labaya-v2-root:has(.lbv2.product-page))
-  .storage-tips
-  li:last-child {
+:where(html.labaya-v2-root:has(.lbv2.product-page)) .storage-tips li:last-child {
   padding-inline-end: 0;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .storage-tips .ico {
@@ -969,11 +944,11 @@
   stroke-width: 2.65;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .storage-tips h3 {
-  font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+  font-size: var(--fs-3);
   letter-spacing: -0.02em;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .storage-tips p {
-  margin-top: 6px;
+  margin-top: var(--s-2);
   line-height: 1.45;
   color: var(--ink);
 }
@@ -984,12 +959,10 @@
 @media (min-width: 761px) and (max-width: 1050px) {
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .storage-tips li {
     flex-direction: column;
-    gap: 14px;
+    gap: var(--s-4);
   }
 }
-:where(html.labaya-v2-root:has(.lbv2.product-page))
-  .cooking-zone
-  .zone-heading {
+:where(html.labaya-v2-root:has(.lbv2.product-page)) .cooking-zone .zone-heading {
   text-align: center;
   margin-bottom: var(--pdp-heading-gap);
 }
@@ -1002,14 +975,11 @@
   width: 28px;
   background: var(--gold);
 }
-:where(html.labaya-v2-root:has(.lbv2.product-page))
-  .cooking-zone
-  .zone-heading
-  p {
+:where(html.labaya-v2-root:has(.lbv2.product-page)) .cooking-zone .zone-heading p {
   max-width: 54ch;
   margin-inline: auto;
   text-wrap: balance;
-  font-size: 1.065rem;
+  font-size: var(--fs-2);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .cook-cards {
   display: grid;
@@ -1017,12 +987,9 @@
   text-align: center;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .cook-cards article {
-  padding-inline: clamp(16px, 2vw, 36px);
+  padding-inline: var(--fl-4-6);
 }
-:where(html.labaya-v2-root:has(.lbv2.product-page))
-  .cook-cards
-  article
-  + article {
+:where(html.labaya-v2-root:has(.lbv2.product-page)) .cook-cards article + article {
   border-inline-start: 1px solid var(--keyline);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .cook-icon {
@@ -1031,9 +998,9 @@
   width: 68px;
   height: 68px;
   border-radius: 50%;
-  background: #f9f5f0;
-  color: #ccb075;
-  margin: 0 auto 16px;
+  background: var(--ivory);
+  color: var(--gold);
+  margin: 0 auto var(--s-4);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .cook-icon .ico {
   width: 36px;
@@ -1041,17 +1008,17 @@
   stroke-width: 1.95;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .cook-cards h3 {
-  font: 400 clamp(1.6rem, 2.2vw, 2.1rem)/1.14 var(--serif);
+  font: 400 var(--fs-4)/1.14 var(--serif);
   letter-spacing: -0.035em;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .cook-cards p {
-  margin: 9px auto 0;
+  margin: var(--s-2) auto 0;
   max-width: 33ch;
   color: var(--ink);
   text-wrap: balance;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .recipe-link {
-  margin: clamp(22px, 2.5vw, 38px) auto 0;
+  margin: var(--fl-5-6) auto 0;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .recipe-link .ico {
   transform: rotate(90deg);
@@ -1074,10 +1041,10 @@
   object-fit: cover;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .nutrition-panel h2 {
-  font-size: clamp(2.1rem, 3.35vw, 3.5rem);
+  font-size: var(--fs-5);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .ingredient-copy {
-  margin-block: 14px 19px;
+  margin-block: var(--s-4) var(--s-4);
   color: var(--ink);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .nutrition-panel table {
@@ -1087,34 +1054,31 @@
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .nutrition-panel th,
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .nutrition-panel td {
-  padding: 8px 0;
+  padding: var(--s-2) 0;
   border-bottom: 1px solid var(--keyline);
   text-align: start;
   line-height: 1.35;
   font-weight: 400;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .nutrition-panel thead th {
-  font-weight: 550;
-  border-color: #113d3266;
+  font-weight: 600;
+  border-color: color-mix(in srgb, var(--green) 40%, transparent);
 }
-:where(html.labaya-v2-root:has(.lbv2.product-page))
-  .nutrition-panel
-  tr
-  > :last-child {
-  padding-inline-start: 6px;
+:where(html.labaya-v2-root:has(.lbv2.product-page)) .nutrition-panel tr > :last-child {
+  padding-inline-start: var(--s-2);
   text-align: end;
   white-space: nowrap;
   font-weight: 500;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .nutrition-panel .sub th {
-  padding-inline-start: 14px;
+  padding-inline-start: var(--s-4);
   color: var(--ink);
-  font-size: 0.925em;
+  font-size: var(--fs-2);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .nutrition-source {
-  margin-top: 15px;
+  margin-top: var(--s-4);
   color: var(--ink);
-  font-size: 0.88rem;
+  font-size: var(--fs-2);
   line-height: 1.48;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .nutrition-source a {
@@ -1128,88 +1092,72 @@
   align-items: start;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .faq-layout .text-link {
-  margin-top: 18px;
+  margin-top: var(--s-4);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .faq-layout summary {
-  padding-block: clamp(16px, 1.5vw, 23px);
+  padding-block: var(--fl-4-5);
   line-height: 1.4;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .faq-layout .folds a {
-  margin-top: 6px;
+  margin-top: var(--s-2);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-page .contact {
-  background: #f5efe5;
+  background: var(--ivory);
   color: var(--green);
 }
-:where(html.labaya-v2-root:has(.lbv2.product-page))
-  .product-page
-  .contact
-  .wrap {
+:where(html.labaya-v2-root:has(.lbv2.product-page)) .product-page .contact .wrap {
   align-items: center;
   padding-block: var(--pdp-section-space);
-  gap: 6%;
+  gap: var(--fl-6-8);
   grid-template-columns: minmax(0, 40fr) minmax(0, 54fr);
 }
-:where(html.labaya-v2-root:has(.lbv2.product-page))
-  .product-page
-  .contact
-  .wrap
-  > div
-  p {
+:where(html.labaya-v2-root:has(.lbv2.product-page)) .product-page .contact .wrap > div p {
   max-width: 36ch;
-  font-size: clamp(1rem, 1.2vw, 1.16rem);
-  margin: 18px 0 24px;
+  font-size: var(--fs-3);
+  margin: var(--s-4) 0 var(--s-5);
   color: var(--ink);
   font-weight: 400;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .contact-product {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: var(--s-3);
+  margin-bottom: var(--s-3);
   font-weight: 500;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .contact-zone .mail,
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-dialog .mail {
-  font-size: 1rem;
+  font-size: var(--fs-2);
   min-height: 44px;
-  gap: 10px;
+  gap: var(--s-3);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) #request {
-  gap: 18px;
-  padding: clamp(22px, 2.5vw, 40px);
+  gap: var(--s-4);
+  padding: var(--fl-5-7);
   border-radius: var(--pdp-panel-radius);
-  background: #fff;
-  border: 1px solid #87642526;
+  background: var(--white);
+  border: 1px solid color-mix(in srgb, var(--bronze) 16%, transparent);
 }
-:where(html.labaya-v2-root:has(.lbv2.product-page))
-  #request
-  :is(input, select, textarea),
-:where(html.labaya-v2-root:has(.lbv2.product-page))
-  .product-dialog
-  :is(input, select) {
-  background: white;
-  border-color: rgb(17 61 50/0.4);
+:where(html.labaya-v2-root:has(.lbv2.product-page)) #request :is(input, select, textarea),
+:where(html.labaya-v2-root:has(.lbv2.product-page)) .product-dialog :is(input, select) {
+  background: var(--white);
+  border-color: color-mix(in srgb, var(--green) 40%, transparent);
   font-weight: 400;
-  padding-block: 11px;
-  margin-top: 6px;
+  padding-block: var(--s-3);
+  margin-top: var(--s-2);
 }
-:where(html.labaya-v2-root:has(.lbv2.product-page))
-  #request
-  :is(input, textarea)::placeholder,
-:where(html.labaya-v2-root:has(.lbv2.product-page))
-  .product-dialog
-  input::placeholder {
-  color: #596d65;
+:where(html.labaya-v2-root:has(.lbv2.product-page)) #request :is(input, textarea)::placeholder,
+:where(html.labaya-v2-root:has(.lbv2.product-page)) .product-dialog input::placeholder {
+  color: var(--ink);
   opacity: 1;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) #request .help,
 :where(html.labaya-v2-root:has(.lbv2.product-page)) #draft,
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-dialog small {
   color: var(--ink);
-  font-size: 0.875rem;
+  font-size: var(--fs-2);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page))
   #request
@@ -1228,14 +1176,12 @@
 :where(html.labaya-v2-root:has(.lbv2.product-page)) #request .primary,
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-dialog .primary {
   background: var(--green);
-  color: white;
+  color: var(--white);
   min-height: 50px;
-  padding: 13px 24px;
+  padding: var(--s-3) var(--s-5);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) #request .primary:hover,
-:where(html.labaya-v2-root:has(.lbv2.product-page))
-  .product-dialog
-  .primary:hover {
+:where(html.labaya-v2-root:has(.lbv2.product-page)) .product-dialog .primary:hover {
   background: var(--gold);
   color: var(--green);
   transform: none;
@@ -1258,11 +1204,9 @@
   border: 1px solid var(--keyline);
   background: transparent;
 }
-:where(html.labaya-v2-root:has(.lbv2.product-page))
-  .more-products
-  .pack-format {
+:where(html.labaya-v2-root:has(.lbv2.product-page)) .more-products .pack-format {
   color: var(--ink);
-  font-size: 0.92rem;
+  font-size: var(--fs-2);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) #fiche.is-sheet[open] {
   --enter: 260ms;
@@ -1273,19 +1217,15 @@
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) #fiche .btn {
   background: var(--green);
-  color: white;
+  color: var(--white);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) #fiche .btn:hover {
   background: var(--gold);
   color: var(--green);
 }
 @media (prefers-reduced-motion: reduce) {
-  :where(html.labaya-v2-root:has(.lbv2.product-page))
-    #fiche.is-sheet
-    .sheet-panel,
-  :where(html.labaya-v2-root:has(.lbv2.product-page))
-    #fiche.is-sheet
-    .sheet-shade {
+  :where(html.labaya-v2-root:has(.lbv2.product-page)) #fiche.is-sheet .sheet-panel,
+  :where(html.labaya-v2-root:has(.lbv2.product-page)) #fiche.is-sheet .sheet-shade {
     transition: none;
   }
 }
@@ -1293,15 +1233,13 @@
   width: min(500px, calc(100% - 32px));
   max-height: calc(100dvh - 32px);
   margin: auto;
-  padding: clamp(20px, 3vw, 38px);
+  padding: var(--fl-5-6);
   border-radius: var(--pdp-panel-radius);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-dialog[open] {
   display: block;
 }
-:where(html.labaya-v2-root:has(.lbv2.product-page))
-  .product-dialog
-  form[method='dialog'] {
+:where(html.labaya-v2-root:has(.lbv2.product-page)) .product-dialog form[method='dialog'] {
   position: absolute;
   right: 12px;
   top: 12px;
@@ -1310,110 +1248,94 @@
   width: 44px;
   height: 44px;
 }
-:where(html.labaya-v2-root:has(.lbv2.product-page))
-  .product-dialog
-  .circle
-  .ico {
+:where(html.labaya-v2-root:has(.lbv2.product-page)) .product-dialog .circle .ico {
   transform: rotate(45deg);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-dialog .label {
-  font-size: 0.75rem;
-  gap: 10px;
-  margin: 4px 38px 16px 0;
+  font-size: var(--fs-1);
+  gap: var(--s-3);
+  margin: var(--s-1) var(--s-6) var(--s-4) 0;
   color: var(--bronze);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-dialog h2 {
-  font-size: clamp(1.95rem, 5vw, 2.55rem);
+  font-size: var(--fs-5);
   letter-spacing: -0.045em;
   text-wrap: balance;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-dialog p {
-  margin-block: 12px;
+  margin-block: var(--s-3);
   color: var(--ink);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-dialog select {
   appearance: auto;
-  padding-inline: 12px;
+  padding-inline: var(--s-3);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-dialog .btn {
-  margin-top: 10px;
+  margin-top: var(--s-3);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-dialog .mail {
   display: flex;
-  margin-top: 12px;
+  margin-top: var(--s-3);
   width: fit-content;
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) #quote-request {
-  gap: 14px;
-  margin-top: 20px;
+  gap: var(--s-4);
+  margin-top: var(--s-5);
 }
 :where(html.labaya-v2-root:has(.lbv2.product-page)) #distribution label {
   display: block;
-  margin: 20px 0 10px;
+  margin: var(--s-5) 0 var(--s-3);
 }
 
 @media (max-width: 1050px) {
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .nutrition-grid {
-    gap: 4%;
+    gap: var(--fl-4-6);
     grid-template-columns: minmax(0, 41fr) minmax(0, 55fr);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .faq-layout,
-  :where(html.labaya-v2-root:has(.lbv2.product-page))
-    .product-page
-    .contact
-    .wrap {
-    gap: 4%;
+  :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-page .contact .wrap {
+    gap: var(--fl-4-6);
   }
 }
 @media (max-width: 760px) {
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .nutrition-grid,
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .faq-layout,
-  :where(html.labaya-v2-root:has(.lbv2.product-page))
-    .product-page
-    .contact
-    .wrap {
+  :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-page .contact .wrap {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+    gap: var(--s-5);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .storage-tips {
     grid-template-columns: 1fr;
-    margin-top: 24px;
+    margin-top: var(--s-5);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .storage-tips li {
     padding: 0;
-    gap: 16px;
+    gap: var(--s-4);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .storage-tips li + li {
     border-inline-start: 0;
     border-top: 1px solid var(--keyline);
-    padding: 18px 0 0;
-    margin-top: 18px;
+    padding: var(--s-4) 0 0;
+    margin-top: var(--s-4);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .storage-tips .ico {
     width: 40px;
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .storage-tips p {
-    margin-top: 4px;
+    margin-top: var(--s-1);
   }
-  :where(html.labaya-v2-root:has(.lbv2.product-page))
-    .cooking-zone
-    .zone-heading {
+  :where(html.labaya-v2-root:has(.lbv2.product-page)) .cooking-zone .zone-heading {
     text-align: left;
-    margin-bottom: 6px;
+    margin-bottom: var(--s-2);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .cooking-zone .label {
     justify-content: start;
   }
-  :where(html.labaya-v2-root:has(.lbv2.product-page))
-    .cooking-zone
-    .label:after {
+  :where(html.labaya-v2-root:has(.lbv2.product-page)) .cooking-zone .label:after {
     display: none;
   }
-  :where(html.labaya-v2-root:has(.lbv2.product-page))
-    .cooking-zone
-    .zone-heading
-    p {
-    font-size: 1rem;
+  :where(html.labaya-v2-root:has(.lbv2.product-page)) .cooking-zone .zone-heading p {
+    font-size: var(--fs-2);
     text-wrap: pretty;
     max-width: none;
   }
@@ -1424,13 +1346,10 @@
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .cook-cards article {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 16px;
-    padding: 22px 0;
+    column-gap: var(--s-4);
+    padding: var(--s-5) 0;
   }
-  :where(html.labaya-v2-root:has(.lbv2.product-page))
-    .cook-cards
-    article
-    + article {
+  :where(html.labaya-v2-root:has(.lbv2.product-page)) .cook-cards article + article {
     border-inline-start: 0;
     border-top: 1px solid var(--keyline);
   }
@@ -1446,12 +1365,12 @@
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .cook-cards p {
     max-width: none;
-    margin: 6px 0 0;
+    margin: var(--s-2) 0 0;
     text-wrap: pretty;
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .pdp .recipe-link {
     margin: 0;
-    font-size: 0.94rem;
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .nutrition-grid {
     display: flex;
@@ -1465,77 +1384,58 @@
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .ingredient-panel {
     order: 1;
     aspect-ratio: 2.05;
-    margin-bottom: 16px;
+    margin-bottom: var(--s-4);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .nutrition-panel table,
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .nutrition-source {
     order: 2;
   }
-  :where(html.labaya-v2-root:has(.lbv2.product-page))
-    .faq-layout
-    .zone-heading {
+  :where(html.labaya-v2-root:has(.lbv2.product-page)) .faq-layout .zone-heading {
     display: contents;
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .faq-layout {
     gap: 0;
   }
-  :where(html.labaya-v2-root:has(.lbv2.product-page))
-    .faq-layout
-    .zone-heading
-    .text-link {
+  :where(html.labaya-v2-root:has(.lbv2.product-page)) .faq-layout .zone-heading .text-link {
     order: 1;
-    margin-top: 12px;
+    margin-top: var(--s-3);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .faq-layout .folds {
-    margin-top: 24px;
+    margin-top: var(--s-5);
   }
-  :where(html.labaya-v2-root:has(.lbv2.product-page))
-    .contact-zone
-    #request
-    .pair {
+  :where(html.labaya-v2-root:has(.lbv2.product-page)) .contact-zone #request .pair {
     grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
+    gap: var(--s-4);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) #request {
-    padding: 20px;
+    padding: var(--s-5);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) #request .btn,
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-dialog .btn {
     width: 100%;
-    padding-inline: 12px;
-    font-size: 0.94rem;
-    gap: 8px;
+    padding-inline: var(--s-3);
+    font-size: var(--fs-2);
+    gap: var(--s-2);
   }
-  :where(html.labaya-v2-root:has(.lbv2.product-page))
-    .product-page
-    .contact
-    .wrap
-    > div
-    p {
+  :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-page .contact .wrap > div p {
     max-width: none;
-    margin: 12px 0 18px;
+    margin: var(--s-3) 0 var(--s-4);
   }
-  :where(html.labaya-v2-root:has(.lbv2.product-page))
-    .more-products
-    .pack-name {
+  :where(html.labaya-v2-root:has(.lbv2.product-page)) .more-products .pack-name {
     min-height: 30px;
   }
-  :where(html.labaya-v2-root:has(.lbv2.product-page))
-    .more-products
-    .pack-format {
-    font-size: 0.85rem;
+  :where(html.labaya-v2-root:has(.lbv2.product-page)) .more-products .pack-format {
+    font-size: var(--fs-1);
   }
 }
 @media (max-width: 370px) {
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .nutrition-panel table {
-    font-size: 0.9rem;
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-dialog .label {
     letter-spacing: 0.1em;
   }
-  :where(html.labaya-v2-root:has(.lbv2.product-page))
-    .product-dialog
-    .label:before {
+  :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-dialog .label:before {
     display: none;
   }
 }
@@ -1544,7 +1444,7 @@
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .features {
     width: 100%;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 14px;
+    column-gap: var(--s-4);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .features .feature-icon {
     width: 26px;
@@ -1554,44 +1454,38 @@
     height: 25px;
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .features li {
-    gap: 8px;
-    padding-block: 9px;
+    gap: var(--s-2);
+    padding-block: var(--s-2);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .features li + li {
     border-top: 0;
   }
-  :where(html.labaya-v2-root:has(.lbv2.product-page))
-    .features
-    li:nth-child(n + 3) {
-    border-top: 1px solid rgb(17 61 50/0.14);
+  :where(html.labaya-v2-root:has(.lbv2.product-page)) .features li:nth-child(n + 3) {
+    border-top: 1px solid color-mix(in srgb, var(--green) 16%, transparent);
   }
-  :where(html.labaya-v2-root:has(.lbv2.product-page))
-    .features
-    li:nth-child(-n + 2) {
+  :where(html.labaya-v2-root:has(.lbv2.product-page)) .features li:nth-child(-n + 2) {
     padding-top: 0;
   }
-  :where(html.labaya-v2-root:has(.lbv2.product-page))
-    .features
-    li:nth-child(n + 3) {
+  :where(html.labaya-v2-root:has(.lbv2.product-page)) .features li:nth-child(n + 3) {
     padding-bottom: 0;
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .features .feature-label {
-    font-size: 0.8125rem;
+    font-size: var(--fs-1);
   }
 }
 
 @media (max-width: 360px) {
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .features {
-    column-gap: 8px;
+    column-gap: var(--s-2);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .features li {
-    gap: 4px;
+    gap: var(--s-1);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .features .feature-label {
-    font-size: 0.77rem;
+    font-size: var(--fs-1);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .features .feature-value {
-    font-size: 0.92rem;
+    font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .features .feature-icon {
     width: 24px;
@@ -1609,9 +1503,7 @@
     transition: none;
   }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .photo:hover img,
-  :where(html.labaya-v2-root:has(.lbv2.product-page))
-    .product-actions
-    .btn:active,
+  :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-actions .btn:active,
   :where(html.labaya-v2-root:has(.lbv2.product-page))
     .more-products
     > :is(:hover, :focus-visible)
