@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 import { Frame } from '../shared/Frame'
+import { Sheet } from '../shared/Sheet'
 export function Societe() {
   return (
     <Frame active="Societe" className="company">
@@ -325,7 +326,7 @@ function Certifications() {
           </svg>
         </a>
       </div>
-      <dialog id="certificate-view" aria-labelledby="certificate-title">
+      <Sheet id="certificate-view" labelledBy="certificate-title" closeLabel="Fermer le certificat" width={760}>
         <div className="doc-bar">
           <strong id="certificate-title">Certificat</strong>
           <a href="/labaya-v2/assets/89ISO22E.webp" download aria-label="Télécharger le certificat">
@@ -333,16 +334,11 @@ function Certifications() {
               <use href="#dl" />
             </svg>
           </a>
-          <button type="button" data-close aria-label="Fermer">
-            <svg className="ico" aria-hidden="true">
-              <use href="#cross" />
-            </svg>
-          </button>
         </div>
         <div className="doc-scroll">
           <img src="/labaya-v2/assets/89ISO22E.webp" alt="" />
         </div>
-      </dialog>
+      </Sheet>
     </section>
   )
 }

@@ -142,30 +142,13 @@
   width: 18px;
   height: 18px;
 }
-:where(html.labaya-v2-root) :is(.recipe-window, #viewer, #contact-dialog, #certificate-view)[open] {
-  animation: lbv2-dialog-in 240ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-@keyframes lbv2-dialog-in {
-  from {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   :where(html.labaya-v2-root) #spots .spot {
     animation: none;
   }
-  :where(html.labaya-v2-root) :is(.recipe-window, #viewer, #contact-dialog, #certificate-view)[open] {
-    animation: lbv2-dialog-fade 150ms ease;
-  }
   :where(html.labaya-v2-root) .spot .tooltip,
   :where(html.labaya-v2-root) .spot-btn .ico {
     transition: none;
-  }
-}
-@keyframes lbv2-dialog-fade {
-  from {
-    opacity: 0;
   }
 }
 @media (prefers-contrast: more) {
@@ -241,3 +224,20 @@
     color: var(--green);
   }
 }
+
+/* ---------- Fenêtres modales : finitions ---------- */
+/* Le fond assombri apparaît en fondu, comme la fenêtre */
+:where(html.labaya-v2-root) dialog[open]::backdrop {
+  animation: lbv2-backdrop-in 200ms ease-out;
+}
+@keyframes lbv2-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (hover: none) {
+  :where(html.labaya-v2-root:has(.lbv2.company)) .doc-bar :is(a, button):hover {
+    background: none;
+  }
+}
+

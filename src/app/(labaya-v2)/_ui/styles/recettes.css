@@ -250,38 +250,6 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-:where(html.labaya-v2-root:has(.lbv2.cookbook)):has(.recipe-window[open]) {
-  scrollbar-gutter: stable;
-}
-:where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-window[open] {
-  width: min(920px, 93vw);
-  max-height: 90dvh;
-  margin: auto;
-  display: block;
-  overflow: hidden;
-  animation: none;
-}
-:where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-scroll {
-  max-height: 90dvh;
-  overflow: auto;
-  overscroll-behavior: contain;
-}
-:where(html.labaya-v2-root:has(.lbv2.cookbook)) .dismiss {
-  position: absolute;
-  top: 12px;
-  right: 14px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  background: var(--ivory);
-  border: 1px solid var(--line);
-  z-index: 1;
-}
-:where(html.labaya-v2-root:has(.lbv2.cookbook)) .dismiss:hover {
-  background: var(--mist);
-}
 :where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-layout {
   display: grid;
   grid-template-columns: 40% 1fr;
@@ -385,16 +353,6 @@
   :where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-kitchen p {
     margin: 14px 0 20px;
   }
-  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-window[open] {
-    margin: auto 0 0;
-    max-width: 100%;
-    width: 100%;
-    border-radius: 24px 24px 0 0;
-    max-height: 94dvh;
-  }
-  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-scroll {
-    max-height: 94dvh;
-  }
   :where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-layout {
     display: flex;
     flex-direction: column;
@@ -418,10 +376,6 @@
     flex-wrap: wrap;
     margin-top: 12px;
   }
-  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .dismiss {
-    right: 17px;
-    top: 10px;
-  }
   :where(html.labaya-v2-root:has(.lbv2.cookbook)) .method,
   :where(html.labaya-v2-root:has(.lbv2.cookbook)) .shopping {
     width: 100%;
@@ -439,26 +393,4 @@
     padding-inline: 12px;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  :where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-window[open] {
-    animation: lbv2-recipe-in 0.2s ease-out;
-  }
-  @keyframes lbv2-recipe-in {
-    from {
-      opacity: 0;
-      transform: translateY(18px);
-    }
-  }
-}
 
-:where(html.labaya-v2-root:has(.lbv2.cookbook)) .recipe-window[open] {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  box-shadow: 0 0 0 110vmax #021c16ae;
-}
-:where(html.labaya-v2-root:has(.lbv2.cookbook))
-  .lbv2:has(.recipe-window[open])
-  > :is(.mast, main, footer) {
-  filter: blur(4px);
-}
