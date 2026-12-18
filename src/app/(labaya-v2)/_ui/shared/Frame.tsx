@@ -22,7 +22,9 @@ export function Frame({ active, className, banner, children }: FrameProps) {
         Aller au contenu
       </a>
       <div className="mast" id="accueil">
-        <Header active={active} />
+        <div className="header-slot">
+          <Header active={active} />
+        </div>
         {banner}
       </div>
       {children}
@@ -111,8 +113,13 @@ function Header({ active }: Pick<FrameProps, 'active'>) {
             Contact
           </a>
           <div className="nav-foot">
-            <span className="nav-foot-label">Suivez-nous</span>
-            <Networks />
+            <a className="nav-foot-cta" href="/labaya-v2.preview/contact?sujet=Devis%20professionnel#formulaire">
+              Demander un devis
+            </a>
+            <div className="nav-foot-row">
+              <span className="nav-foot-label">Suivez-nous</span>
+              <Networks />
+            </div>
           </div>
         </nav>
         <div className="utilities">
@@ -146,7 +153,10 @@ function Header({ active }: Pick<FrameProps, 'active'>) {
           >
             العربية
           </button>
-          <Networks />
+          <a className="nav-cta" href="/labaya-v2.preview/contact?sujet=Devis%20professionnel#formulaire">
+            <span className="nav-cta-long">Demander un devis</span>
+            <span className="nav-cta-short">Devis</span>
+          </a>
         </div>
         <button
           className="menu-toggle"
@@ -157,6 +167,9 @@ function Header({ active }: Pick<FrameProps, 'active'>) {
         >
           <span />
           <span />
+          <b className="menu-label" aria-hidden="true">
+            Menu
+          </b>
         </button>
       </div>
     </header>
@@ -219,6 +232,7 @@ function Footer({ active }: Pick<FrameProps, 'active'>) {
         >
           Contact
         </a>
+        <Networks />
       </div>
     </footer>
   )

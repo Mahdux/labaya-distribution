@@ -397,6 +397,69 @@ export function Behaviors() {
       window.location.href = `mailto:contact@labaya.tn?subject=${encodeURIComponent('LaBaya · ' + subject)}&body=${encodeURIComponent(body)}`
     }
 
+    /* ---------- En-tête : partiellement fixe (caché en descendant, revient en remontant) ---------- */
+    const slot = document.querySelector<HTMLElement>('.header-slot')
+    const head = slot?.querySelector<HTMLElement>('header')
+    const navPanel = document.getElementById('navigation')
+    let lastY = window.scrollY
+    let headState: 'static' | 'shown' | 'hidden' = 'static'
+    const setHead = (s: typeof headState) => {
+      if (!head || s === headState) return
+      headState = s
+      head.classList.toggle('is-pinned', s !== 'static')
+      head.classList.toggle('is-hidden', s === 'hidden')
+    }
+    const measureHead = () => {
+      if (!slot || !head || headState !== 'static') return
+      const h = head.getBoundingClientRect().height
+      slot.style.setProperty('--hh', h + 'px')
+      document.documentElement.style.setProperty('--lbv2-head', h + 'px')
+    }
+    measureHead()
+    const headRO = head ? new ResizeObserver(measureHead) : null
+    if (head && headRO) headRO.observe(head)
+    const onHeadScroll = () => {
+      if (!slot || !head || navPanel?.classList.contains('open')) return
+      const y = window.scrollY
+      const top = slot.getBoundingClientRect().top + y
+      const bottom = top + slot.offsetHeight
+      if (y <= top) setHead('static')
+      else if (headState === 'static') {
+        if (y > bottom) setHead('hidden')
+      } else if (y < lastY - 6) setHead('shown')
+      else if (
+        y > lastY + 6 &&
+        !head.contains(document.activeElement) &&
+        document.getElementById('subnav')?.hidden !== false
+      )
+        setHead('hidden')
+      if (Math.abs(y - lastY) > 6 || y <= top) lastY = y
+    }
+    window.addEventListener('scroll', onHeadScroll, { passive: true })
+    cleanups.push(() => {
+      window.removeEventListener('scroll', onHeadScroll)
+      headRO?.disconnect()
+    })
+    // Un élément de l'en-tête qui reçoit le focus le fait réapparaître
+    head?.addEventListener('focusin', () => {
+      if (headState === 'hidden') setHead('shown')
+    })
+
+    /* ---------- Menu mobile : page inerte, libellé du bouton ---------- */
+    const syncMenu = () => {
+      const open = !!navPanel?.classList.contains('open')
+      document
+        .querySelectorAll<HTMLElement>('.lbv2 > :not(.mast):not(svg), .mast > :not(.header-slot)')
+        .forEach((el) => {
+          el.inert = open
+        })
+      const label = document.querySelector('.menu-label')
+      if (label) label.textContent = open ? 'Fermer' : 'Menu'
+    }
+    const menuMO = navPanel ? new MutationObserver(syncMenu) : null
+    if (navPanel && menuMO) menuMO.observe(navPanel, { attributes: true, attributeFilter: ['class'] })
+    cleanups.push(() => menuMO?.disconnect())
+
     /* ---------- Délégation des clics ---------- */
     on('click', (e) => {
       const t = e.target as HTMLElement
@@ -663,6 +726,14 @@ export function Behaviors() {
       const loc = t.form?.querySelector<HTMLElement>('.locality')
       if (loc) loc.hidden = !/Devis|Point de vente/.test(t.value)
     })
+
+    /* ---------- Sujet passé dans l'adresse (bouton Devis de l'en-tête) ---------- */
+    const askedSubject = new URLSearchParams(window.location.search).get('sujet')
+    const subjectSelect = document.querySelector<HTMLSelectElement>('#request select[name="sujet"]')
+    if (askedSubject && subjectSelect && [...subjectSelect.options].some((o) => o.value === askedSubject)) {
+      subjectSelect.value = askedSubject
+      subjectSelect.dispatchEvent(new Event('change', { bubbles: true }))
+    }
 
     return () => cleanups.forEach((fn) => fn())
   }, [])

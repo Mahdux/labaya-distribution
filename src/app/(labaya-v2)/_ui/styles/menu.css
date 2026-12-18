@@ -195,3 +195,211 @@
     transition-delay: 0s;
   }
 }
+
+/* ================= En-tête V2 selon le guide de navigation ================= */
+/* Emplacement réservé : l'en-tête peut devenir fixe sans faire sauter la page */
+:where(html.labaya-v2-root) .header-slot {
+  min-height: var(--hh, auto);
+}
+:where(html.labaya-v2-root) {
+  scroll-padding-top: calc(var(--lbv2-head, 72px) + 8px);
+}
+
+/* Hauteur et logo : 72 px sur ordinateur, 64 px sur tablette et mobile */
+:where(html.labaya-v2-root) .lbv2 .mast .header-row,
+:where(html.labaya-v2-root) .lbv2 .header-row {
+  min-height: 72px;
+}
+:where(html.labaya-v2-root) .lbv2 .header-row .brand {
+  width: 104px;
+}
+@media (max-width: 1000px) {
+  :where(html.labaya-v2-root) .lbv2 .mast .header-row,
+  :where(html.labaya-v2-root) .lbv2 .header-row {
+    min-height: 64px;
+  }
+  :where(html.labaya-v2-root) .lbv2 .header-row .brand {
+    width: 92px;
+  }
+}
+
+/* Liens : graisse 500, zone de 44 px */
+@media (min-width: 1001px) {
+  :where(html.labaya-v2-root) .lbv2 #navigation > a,
+  :where(html.labaya-v2-root) .lbv2 #navigation .range-link {
+    font-weight: 500;
+    min-height: 44px;
+  }
+}
+
+/* Bouton d'action unique, à droite */
+:where(html.labaya-v2-root) .nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 99px;
+  background: var(--gold);
+  color: var(--green);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 150ms ease,
+    transform 100ms ease;
+}
+:where(html.labaya-v2-root) .nav-cta:active {
+  transform: scale(0.97);
+}
+:where(html.labaya-v2-root) .nav-cta:focus-visible,
+:where(html.labaya-v2-root) .nav-foot-cta:focus-visible,
+:where(html.labaya-v2-root) .lang-switch:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(html.labaya-v2-root) .nav-cta:hover {
+    background: var(--ivory);
+  }
+}
+:where(html.labaya-v2-root) .nav-cta-short {
+  display: none;
+}
+@media (max-width: 1279px) {
+  :where(html.labaya-v2-root) .nav-cta-long {
+    display: none;
+  }
+  :where(html.labaya-v2-root) .nav-cta-short {
+    display: inline;
+  }
+  :where(html.labaya-v2-root) .nav-cta {
+    padding: 0 18px;
+  }
+}
+@media (max-width: 599px) {
+  :where(html.labaya-v2-root) .utilities .nav-cta {
+    display: none;
+  }
+}
+
+/* Réseaux sociaux : plus dans l'en-tête, en pied de page */
+:where(html.labaya-v2-root) .utilities > .networks {
+  display: none;
+}
+:where(html.labaya-v2-root) footer .networks {
+  display: flex;
+  gap: 4px;
+  padding: 0;
+  color: var(--green);
+}
+:where(html.labaya-v2-root) footer .networks:before {
+  display: none;
+}
+:where(html.labaya-v2-root) footer .networks a {
+  width: 44px;
+  height: 44px;
+}
+@media (max-width: 760px) {
+  :where(html.labaya-v2-root) footer .networks {
+    grid-column: 1/-1;
+    justify-content: center;
+  }
+}
+
+/* En-tête partiellement fixe : caché en descendant, revient en remontant */
+:where(html.labaya-v2-root) .lbv2 header.is-pinned {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  background: var(--green);
+  box-shadow: 0 8px 24px rgb(5 30 22 / 0.18);
+  transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+:where(html.labaya-v2-root) .lbv2 header.is-pinned .header-row {
+  border-bottom-color: transparent;
+}
+:where(html.labaya-v2-root) .lbv2 header.is-pinned.is-hidden {
+  transform: translateY(-100%);
+  box-shadow: none;
+  transition-duration: 200ms;
+}
+:where(html.labaya-v2-root:has(#navigation.open)) .lbv2 header.is-pinned {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(html.labaya-v2-root) .lbv2 header.is-pinned {
+    transition: none;
+  }
+}
+
+/* Bouton du menu mobile : icône + mot « Menu » */
+@media (max-width: 1000px) {
+  :where(html.labaya-v2-root) .lbv2 .menu-toggle {
+    display: grid;
+    grid-template-columns: auto 22px;
+    grid-template-rows: 1fr 1.6px 1.6px 1fr;
+    column-gap: 10px;
+    row-gap: 7px;
+    align-items: center;
+    width: auto;
+    height: 44px;
+    padding: 0 4px 0 10px;
+    margin-right: -4px;
+  }
+  :where(html.labaya-v2-root) .lbv2 .menu-toggle > span {
+    grid-column: 2;
+    width: 22px;
+  }
+  :where(html.labaya-v2-root) .lbv2 .menu-toggle > span:first-child {
+    grid-row: 2;
+  }
+  :where(html.labaya-v2-root) .lbv2 .menu-toggle > span:nth-child(2) {
+    grid-row: 3;
+  }
+  :where(html.labaya-v2-root) .lbv2 .menu-toggle .menu-label {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    min-width: 3.2em;
+    text-align: right;
+  }
+  :where(html.labaya-v2-root) .lbv2 .menu-toggle[aria-expanded='true'] > span:first-child {
+    transform: translateY(4.3px) rotate(45deg);
+  }
+  :where(html.labaya-v2-root) .lbv2 .menu-toggle[aria-expanded='true'] > span:nth-child(2) {
+    transform: translateY(-4.3px) rotate(-45deg);
+  }
+
+  /* Pied du menu : devis pleine largeur, puis réseaux sociaux */
+  :where(html.labaya-v2-root) .nav-foot {
+    flex-direction: column;
+    align-items: stretch;
+    align-self: stretch;
+    gap: 20px;
+  }
+  :where(html.labaya-v2-root) .nav-foot-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    border-radius: 99px;
+    background: var(--gold);
+    color: var(--green);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  :where(html.labaya-v2-root) .nav-foot-cta:active {
+    transform: scale(0.98);
+  }
+  :where(html.labaya-v2-root) .nav-foot-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+}
