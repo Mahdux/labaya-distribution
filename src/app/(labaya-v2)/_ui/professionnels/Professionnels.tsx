@@ -118,22 +118,25 @@ function Accompagnement() {
         height="1024"
       />
       <div>
-        <div className="label">Notre accompagnement</div>
+        <div className="label">Nos atouts</div>
         <h2>
-          Nos atouts pour <em>vous accompagner</em>
+          Du conseil <em>à la livraison</em>
         </h2>
-        <p>Du choix des produits à la livraison, une même équipe vous suit.</p>
+        <p>
+          Nous vous aidons à choisir vos produits, puis nous les livrons sans
+          rompre la chaîne du froid.
+        </p>
         <ul className="pro-assets">
           <li>
             <svg className="ico" aria-hidden="true" viewBox="0 0 24 24">
               <path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19M10 10.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM20 19v-1.5a3.5 3.5 0 0 0-2.5-3.35M15 4.6a3 3 0 0 1 0 5.8" />
             </svg>
             <div>
-              <h3>Une équipe à votre écoute</h3>
+              <h3>Conseil sur les références</h3>
               <p>
-                Parlez-nous de vos menus, de vos rayons et des volumes
-                recherchés. Nous vous guidons dans le choix des références et
-                des conditionnements.
+                Parlez-nous de vos menus, de vos rayons et de vos
+                volumes&nbsp;: nous vous aidons à choisir les références et les
+                conditionnements.
               </p>
             </div>
           </li>
@@ -142,10 +145,11 @@ function Accompagnement() {
               <path d="M2 6h11v10H2zM13 9h4.5L21 12.5V16h-8M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
             </svg>
             <div>
-              <h3>Du stockage à la livraison</h3>
+              <h3>Stockage et livraison au froid</h3>
               <p>
-                Nos installations frigorifiques et nos camions réfrigérés
-                assurent la continuité de la chaîne du froid.
+                Vos produits restent au froid dans nos installations
+                frigorifiques, puis dans nos camions réfrigérés jusqu’à la
+                livraison.
               </p>
             </div>
           </li>
