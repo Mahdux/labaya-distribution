@@ -13,6 +13,7 @@ import './_ui/styles/interactions.css'
 import './_ui/styles/harmonie.css'
 import './_ui/styles/sheet.css'
 import './_ui/styles/menu.css'
+import './_ui/styles/grille.css'
 import { Behaviors } from './_ui/shared/Behaviors'
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
