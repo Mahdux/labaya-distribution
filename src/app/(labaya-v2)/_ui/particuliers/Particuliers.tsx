@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 import { Frame } from '../shared/Frame'
+import { frites, fruits, legumes } from '../catalogue/products'
 export function Particuliers() {
   return (
     <Frame active="Particuliers" className="company families">
@@ -43,26 +44,31 @@ function Introduction() {
     </section>
   )
 }
+const familles = [
+  { id: 'legumes', name: 'Légumes', count: legumes.length },
+  { id: 'fruits', name: 'Fruits', count: fruits.length },
+  { id: 'frites', name: 'Frites', count: frites.length },
+]
 function Familles() {
   return (
     <section className="home-range">
       <div className="wrap">
-        <h2>
-          Nos <em>produits</em>
-        </h2>
+        <div>
+          <div className="label">Nos gammes</div>
+          <h2>
+            Légumes, fruits <em>et frites</em>
+          </h2>
+          <p>Choisissez une famille pour voir ses produits et leurs formats.</p>
+        </div>
         <div className="food-links">
-          <a href="/labaya-v2.preview/produits#legumes">
-            <img src="/labaya-v2/assets/legumes-sm.webp" alt="" />
-            Légumes
-          </a>
-          <a href="/labaya-v2.preview/produits#fruits">
-            <img src="/labaya-v2/assets/fruits-sm.webp" alt="" />
-            Fruits
-          </a>
-          <a href="/labaya-v2.preview/produits#frites">
-            <img src="/labaya-v2/assets/frites-sm.webp" alt="" />
-            Frites
-          </a>
+          {familles.map((f) => (
+            <a key={f.id} href={`/labaya-v2.preview/produits#${f.id}`}>
+              <img src={`/labaya-v2/assets/${f.id}-sm.webp`} alt="" />
+              <span className="food-name">{f.name}</span>
+              {' '}
+              <span className="food-count">{f.count} produits</span>
+            </a>
+          ))}
         </div>
       </div>
     </section>
