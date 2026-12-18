@@ -2,6 +2,25 @@
 import { Frame } from '../shared/Frame'
 
 /*
+ * COORDONNÉES FACTICES (maquette) : téléphone, WhatsApp, adresse, horaires et position de la carte
+ * sont des exemples à remplacer par les vraies coordonnées de LaBaya Distribution.
+ */
+const fake = {
+  phone: '+216 71 000 000',
+  phoneHref: 'tel:+21671000000',
+  whatsapp: '+216 20 000 000',
+  whatsappHref: 'https://wa.me/21620000000',
+  street: 'Zone industrielle',
+  city: 'Ben Arous, Tunisie',
+  hours: [
+    ['Lundi – vendredi', '8 h – 17 h'],
+    ['Samedi', '8 h – 13 h'],
+  ],
+  lat: 36.7531,
+  lon: 10.2189,
+}
+
+/*
  * Page Contact V2, sur le modèle de la page Contact de la V1 : un titre, les canaux directs,
  * le formulaire, puis les questions fréquentes. Téléphone, WhatsApp, adresse et carte viennent
  * des réglages du site en V1 : ils seront ajoutés ici avec les vraies coordonnées.
@@ -11,6 +30,7 @@ export function ContactPage() {
     <Frame active="Contact" className="contact-page">
       <main className="content" id="contenu">
         <Intro />
+        <Adresse />
         <Formulaire />
         <Questions />
       </main>
@@ -20,27 +40,25 @@ export function ContactPage() {
 
 const channels = [
   {
+    icon: 'phone',
+    kind: 'Téléphone',
+    value: fake.phone,
+    note: 'Du lundi au samedi, aux heures d’ouverture.',
+    href: fake.phoneHref,
+  },
+  {
+    icon: 'chat',
+    kind: 'WhatsApp',
+    value: fake.whatsapp,
+    note: 'Écrivez-nous, nous répondons dans la journée.',
+    href: fake.whatsappHref,
+  },
+  {
     icon: 'mail',
     kind: 'E-mail',
     value: 'contact@labaya.tn',
     note: 'Pour toute question, nous répondons par e-mail.',
     href: 'mailto:contact@labaya.tn',
-  },
-  {
-    icon: 'truck',
-    kind: 'Devis professionnel',
-    value: 'Restaurants, hôtels, traiteurs, enseignes',
-    note: 'Indiquez vos produits, quantités et ville de livraison.',
-    href: '#formulaire',
-    subject: 'Devis professionnel',
-  },
-  {
-    icon: 'pin',
-    kind: 'Point de vente',
-    value: 'Trouver nos produits près de chez vous',
-    note: 'Dites-nous le produit et votre ville.',
-    href: '#formulaire',
-    subject: 'Point de vente',
   },
 ]
 
@@ -53,13 +71,17 @@ function Intro() {
           Un échange, <em>en direct</em>
         </h1>
         <p>
-          Une question sur nos gammes, un devis ou un point de vente à trouver : choisissez le
-          canal qui vous convient, notre équipe vous répond.
+          Une question sur nos gammes, un devis ou un point de vente à trouver : appelez-nous,
+          écrivez-nous sur WhatsApp ou par e-mail, notre équipe vous répond.
         </p>
         <ul className="channels" aria-label="Nous joindre">
           {channels.map((c) => (
             <li key={c.kind}>
-              <a className="channel" href={c.href} data-subject={c.subject}>
+              <a
+                className="channel"
+                href={c.href}
+                {...(c.href.startsWith('https') ? { target: '_blank', rel: 'noopener' } : {})}
+              >
                 <span className="channel-icon">
                   <svg className="ico" aria-hidden="true">
                     <use href={'#' + c.icon} />
@@ -86,6 +108,55 @@ function Intro() {
           height="623"
           fetchPriority="high"
         />
+      </div>
+    </section>
+  )
+}
+
+function Adresse() {
+  const d = 0.012
+  const bbox = [fake.lon - d * 1.6, fake.lat - d, fake.lon + d * 1.6, fake.lat + d].join(',')
+  const map = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${fake.lat},${fake.lon}`
+  const route = `https://www.google.com/maps/dir/?api=1&destination=${fake.lat},${fake.lon}`
+  return (
+    <section className="visit wrap space" aria-labelledby="visit-title">
+      <div className="visit-map">
+        <iframe
+          src={map}
+          title="Carte : entrepôt LaBaya Distribution"
+          loading="lazy"
+          referrerPolicy="no-referrer"
+        />
+      </div>
+      <div className="visit-card">
+        <div className="label">Nous trouver</div>
+        <h2 id="visit-title">
+          Notre <em>entrepôt</em>
+        </h2>
+        <address>
+          <svg className="ico" aria-hidden="true">
+            <use href="#pin" />
+          </svg>
+          <span>
+            {fake.street}
+            <br />
+            {fake.city}
+          </span>
+        </address>
+        <dl className="hours">
+          {fake.hours.map(([day, time]) => (
+            <div key={day}>
+              <dt>{day}</dt>
+              <dd>{time}</dd>
+            </div>
+          ))}
+        </dl>
+        <a className="btn primary" href={route} target="_blank" rel="noopener">
+          <svg className="ico" aria-hidden="true">
+            <use href="#go" />
+          </svg>
+          Itinéraire
+        </a>
       </div>
     </section>
   )
