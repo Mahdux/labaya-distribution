@@ -1,29 +1,35 @@
-/* Menu mobile V2 : plein écran, entrée douce, réseaux sociaux en bas, langue unique. */
-:where(html.labaya-v2-root) .lang-switch,
+/* Menu V2 : langue unique partout ; sur mobile, menu plein écran avec les réseaux sociaux en bas. */
 :where(html.labaya-v2-root) .nav-foot {
   display: none;
 }
+/* Langue : on n'affiche que la langue inactive, écrite dans sa langue (partout) */
+:where(html.labaya-v2-root) .utilities .languages {
+  display: none;
+}
+:where(html.labaya-v2-root) .lang-switch {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgb(249 245 240 / 0.32);
+  border-radius: 999px;
+  color: var(--ivory);
+  font: 500 0.95rem/1 Tahoma, Arial, sans-serif;
+  cursor: not-allowed;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 160ms ease, transform 120ms ease;
+}
+:where(html.labaya-v2-root) .lang-switch:active {
+  transform: scale(0.97);
+}
+:where(html.labaya-v2-root) .lang-switch:hover {
+  border-color: var(--gold);
+}
+
 @media (max-width: 1000px) {
   /* En-tête : seulement la langue inactive, sans réseaux sociaux */
-  :where(html.labaya-v2-root) .utilities .languages,
   :where(html.labaya-v2-root) .utilities .networks {
     display: none;
-  }
-  :where(html.labaya-v2-root) .lang-switch {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 12px;
-    border: 1px solid rgb(249 245 240 / 0.32);
-    border-radius: 999px;
-    color: var(--ivory);
-    font: 500 0.95rem/1 Tahoma, Arial, sans-serif;
-    cursor: not-allowed;
-    -webkit-tap-highlight-color: transparent;
-    transition: border-color 160ms ease, transform 120ms ease;
-  }
-  :where(html.labaya-v2-root) .lang-switch:active {
-    transform: scale(0.97);
   }
   :where(html.labaya-v2-root) .utilities {
     position: relative;
