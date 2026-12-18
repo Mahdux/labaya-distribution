@@ -174,3 +174,14 @@ html.labaya-v2-root
     padding-block: var(--space);
   }
 }
+
+/*
+ * Hero de l'accueil : conservé tel qu'avant le système de valeurs
+ * (choix du client). Son fond et src/components/labaya-hero/hero.css
+ * gardent leurs valeurs d'origine.
+ */
+html.labaya-v2-root .lbv2.home .mast {
+  background-image:
+    radial-gradient(ellipse 45% 60% at 78% 72%, #061c15 0, transparent 101%),
+    radial-gradient(ellipse 50% 90% at 0% 50%, #174737 0%, transparent 90%);
+}
