@@ -1,0 +1,236 @@
+/*
+ * Grille et rythme V2 : une seule règle de placement et d'espacement pour tout le site.
+ * Chargée en dernier. Le Hero de l'accueil (.lbh-root) a sa propre grille (hero.css),
+ * construite sur les mêmes valeurs.
+ *
+ * GRILLE (ordinateur, ≥ 1200 px)
+ *   12 colonnes, gouttière 24 px, bords = .wrap (marges gauche et droite égales).
+ *   A  texte + image    : texte 5 colonnes · 1 colonne d'air · image 6 colonnes (comme le Hero)
+ *   B  image + texte    : image 6 colonnes · 1 colonne d'air · texte 5 colonnes (A inversé)
+ *   C  titre + liste    : titre 4 colonnes · 1 colonne d'air · liste 7 colonnes (FAQ)
+ *   D  deux panneaux    : 6 + 6 colonnes
+ *   En dessous de 1200 px : la mise en page existante (deux colonnes souples, puis une seule).
+ *
+ * RYTHME VERTICAL
+ *   Entre deux sections         : 96 px ordinateur · 64 px mobile (--space)
+ *   Bande courte (familles…)    : 64 px · 48 px
+ *   Haut de page (1re section)  : 96 px · 48 px
+ *   Étiquette → titre           : 16 px
+ *   Titre → texte               : 24 px
+ *   En-tête de section → contenu: 48 px · 32 px
+ */
+
+/* ---------- Grille ---------- */
+@media (min-width: 1200px) {
+  html.labaya-v2-root .lbv2 main :is(
+      .contact > .wrap,
+      .family-intro,
+      .home-range > .wrap,
+      .pro-intro,
+      .pro-quote > .wrap,
+      section.intro:not(:has(.product-layout)),
+      .story > .wrap,
+      .growth,
+      .quality,
+      .contact-intro,
+      .contact-zone .wrap.space,
+      .special,
+      .logistics > .wrap,
+      .pro-service,
+      .clients,
+      .recipe-kitchen,
+      .product-layout,
+      section.faq,
+      .faq-layout,
+      .nutrition-grid,
+      section.profiles
+    ) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--s-5);
+    justify-content: stretch;
+  }
+
+  /* A : texte 1→5, image 7→12 */
+  html.labaya-v2-root .lbv2 main :is(
+      .contact > .wrap,
+      .family-intro,
+      .home-range > .wrap,
+      .retail > .wrap,
+      .pro-intro,
+      .pro-quote > .wrap,
+      section.intro:not(:has(.product-layout)),
+      .story > .wrap,
+      .growth,
+      .quality,
+      .contact-intro,
+      .contact-zone .wrap.space,
+      .special
+    ) {
+    & > :nth-child(1) {
+      grid-column: 1 / span 5;
+      width: 100%;
+      max-width: none;
+    }
+    & > :nth-child(2) {
+      grid-column: 7 / span 6;
+      width: 100%;
+      max-width: none;
+    }
+  }
+
+  /* B : image 1→6, texte 8→12 */
+  html.labaya-v2-root .lbv2 main :is(
+      .logistics > .wrap,
+      .pro-service,
+      .clients,
+      .recipe-kitchen,
+      .product-layout
+    ) {
+    & > :nth-child(1) {
+      grid-column: 1 / span 6;
+      width: 100%;
+      max-width: none;
+    }
+    & > :nth-child(2) {
+      grid-column: 8 / span 5;
+      width: 100%;
+      max-width: none;
+    }
+  }
+
+  /* Carte de Tunisie (Particuliers) : texte 1→6, illustration 8→12 */
+  html.labaya-v2-root .lbv2 main .retail > .wrap {
+    & > :nth-child(1) {
+      grid-column: 1 / span 6;
+    }
+    & > :nth-child(2) {
+      grid-column: 8 / span 5;
+      width: 100%;
+    }
+  }
+
+  /* C : titre 1→4, liste 6→12 */
+  html.labaya-v2-root .lbv2 main :is(section.faq, .faq-layout) {
+    & > :nth-child(1) {
+      grid-column: 1 / span 4;
+    }
+    & > :nth-child(2) {
+      grid-column: 6 / span 7;
+    }
+  }
+
+  /* D : deux panneaux égaux */
+  html.labaya-v2-root .lbv2 main :is(.nutrition-grid, section.profiles) {
+    & > :nth-child(1) {
+      grid-column: 1 / span 6;
+    }
+    & > :nth-child(2) {
+      grid-column: 7 / span 6;
+    }
+  }
+}
+
+/* ---------- Rythme vertical ---------- */
+
+/* L'accueil suit le même rythme que les autres pages (96 / 64) */
+html.labaya-v2-root .lbv2 .content {
+  --space: var(--s-9);
+}
+
+/* Les enseignes ferment leur section comme les autres */
+html.labaya-v2-root .lbv2 main .trust {
+  padding-bottom: var(--space);
+}
+
+/* Les deux cartes profil se collent à la section suivante : un seul écart de 96 px */
+html.labaya-v2-root .lbv2 main section.profiles {
+  padding-bottom: 0;
+}
+
+/* Bandes courtes : 64 / 48 */
+html.labaya-v2-root .lbv2 main .home-range {
+  padding-block: 0;
+}
+html.labaya-v2-root .lbv2 main .home-range > .wrap,
+html.labaya-v2-root .lbv2 main .storage-zone {
+  padding-block: var(--s-8);
+}
+
+/* Les enseignes ouvrent aussi leur section au rythme commun */
+html.labaya-v2-root .lbv2 main .trust {
+  padding-top: var(--space);
+}
+
+/* Haut de page : 96 / 48 */
+html.labaya-v2-root .lbv2 main > :is(.family-intro, .pro-intro, section.intro:not(:has(.product-layout)), .contact-intro, .special):first-child {
+  padding-top: var(--s-9);
+}
+
+/* Étiquette → titre 16, titre → texte 24 */
+html.labaya-v2-root .lbv2 main .label:not(.lbh-root *):has(+ :is(h1, h2)) {
+  margin-bottom: 0;
+}
+html.labaya-v2-root .lbv2 main .label:not(.lbh-root *) + :is(h1, h2) {
+  margin-top: var(--s-4);
+}
+html.labaya-v2-root .lbv2 main :is(h1, h2):not(.lbh-root *) + p {
+  margin-top: var(--s-5);
+}
+
+/* En-tête de section → contenu : 48 / 32 */
+html.labaya-v2-root .lbv2 main .collection-top + p {
+  margin-top: var(--s-5);
+}
+html.labaya-v2-root .lbv2 main :is(.products .heading, .collection-top, .collection-top + p, .trust-intro, .belief) {
+  margin-bottom: 0;
+}
+html.labaya-v2-root .lbv2 main :is(
+    .products .product-grid,
+    .collection .shelf,
+    .trust .trust-window,
+    .sectors ul,
+    .values .principles,
+    .ideas .idea-grid
+  ) {
+  margin-top: var(--s-7);
+}
+
+@media (max-width: 760px) {
+  html.labaya-v2-root .lbv2 .content {
+    --space: var(--s-8);
+  }
+  html.labaya-v2-root .lbv2 main .home-range > .wrap,
+  html.labaya-v2-root .lbv2 main .storage-zone {
+    padding-block: var(--s-7);
+  }
+  /* Secteurs : l'écart de la grille s'ajoutait aux marges du titre */
+  html.labaya-v2-root .lbv2 main .sectors > .wrap {
+    row-gap: 0;
+  }
+  /* Recettes : le haut de page se ferme comme les autres (48) */
+  html.labaya-v2-root .lbv2 main > .special:first-child {
+    padding-bottom: var(--s-7);
+  }
+  html.labaya-v2-root .lbv2 main > :is(.family-intro, .pro-intro, section.intro:not(:has(.product-layout)), .contact-intro, .special):first-child {
+    padding-top: var(--s-7);
+  }
+  html.labaya-v2-root .lbv2 main :is(
+      .products .product-grid,
+      .collection .shelf,
+      .trust .trust-window,
+      .sectors ul,
+      .values .principles,
+      .ideas .idea-grid
+    ) {
+    margin-top: var(--s-6);
+  }
+}
+
+/* Fiche produit entre 1200 et 1359 px : la colonne de 5 est plus étroite,
+   les deux boutons gardent leur texte sur une ligne */
+@media (min-width: 1200px) and (max-width: 1359px) {
+  html.labaya-v2-root .lbv2 main .product-actions > * {
+    padding-inline: var(--s-5);
+    white-space: nowrap;
+  }
+}
