@@ -29,3 +29,35 @@ peut l'exécuter tel quel.
 - Message après envoi en fondu, barres du sélecteur de période des statistiques : ajouts optionnels.
 
 Exécuter un plan : `improve-animations execute plans/00X-….md`
+
+---
+
+# V2 : animation du menu de navigation
+
+Audit du 18 décembre 2026, commit `49eb9bd`, branche `claude/labaya-v2-preview`
+(fichiers sous `src/app/(labaya-v2)/`). Ces plans ne touchent pas la V1.
+
+| # | Titre | Gravité | Statut |
+|---|---|---|---|
+| 005 | [Fermeture du menu mobile en ease-out](005-v2-menu-mobile-fermeture-ease-out.md) | HIGH | TODO |
+| 006 | [Ouverture du menu mobile plus rapide, cascade irrégulière](006-v2-menu-mobile-ouverture-plus-rapide.md) | MEDIUM | TODO |
+| 007 | [« Réduire les animations » garde le fondu du menu](007-v2-mouvement-reduit-garder-le-fondu-du-menu.md) | MEDIUM | TODO |
+| 008 | [Sous-menu « Nos produits » depuis son bouton, avec sortie](008-v2-sous-menu-produits-depuis-son-bouton.md) | MEDIUM | TODO |
+| 009 | [Icône Menu ↔ croix et flèche avec une vraie courbe](009-v2-icones-menu-courbe-sur-place.md) | LOW | TODO |
+| 010 | [« Menu » devient « Fermer » en fondu](010-v2-libelle-menu-fermer-en-fondu.md) | LOW (ajout) | TODO |
+| 011 | [Accordéon « Nos produits » sur mobile qui glisse](011-v2-accordeon-nos-produits-mobile.md) | LOW (ajout) | TODO |
+
+## Ordre d'exécution recommandé
+
+1. **005** puis **006** : même fichier (`menu.css`), même panneau
+2. **007** : mouvement réduit (prépare 008, 010, 011)
+3. **008** : sous-menu ordinateur
+4. **009** : courbes des icônes (indépendant)
+5. **010** : libellé en fondu
+6. **011** : accordéon mobile (après 008, même fichier)
+
+## Dépendances
+
+- 006 → 005 (conseillé : même règles voisines ; la sortie des liens de 006 doit rester plus courte que les 220ms du rideau de 005)
+- 008, 010, 011 → 007 (ils fournissent leur propre version « mouvement réduit », que la règle globale écraserait sans 007)
+- 011 → 008 (bloc ajouté après celui de 008 dans `menu.css`)
