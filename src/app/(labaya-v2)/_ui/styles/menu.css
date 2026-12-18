@@ -335,6 +335,15 @@
   }
 }
 
+/*
+ * Le bandeau .mast isole ses enfants (isolation: isolate) : le z-index du
+ * menu ne vaut qu'à l'intérieur. On place donc tout le bandeau au-dessus du
+ * contenu, sinon images, cartes et animations passent devant le menu fixé.
+ */
+:where(html.labaya-v2-root) .lbv2 .mast {
+  z-index: 60;
+}
+
 /* En-tête partiellement fixe : caché en descendant, revient en remontant */
 :where(html.labaya-v2-root) .lbv2 header.is-pinned {
   position: fixed;
