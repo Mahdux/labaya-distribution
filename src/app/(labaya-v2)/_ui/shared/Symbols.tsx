@@ -14,6 +14,13 @@ export function Symbols() {
         <rect x="2" y="4.5" width="20" height="15" rx="3" />
         <path d="m3.4 6 7.4 5.7a2 2 0 0 0 2.4 0L20.6 6" />
       </symbol>
+      <symbol id="phone" viewBox="0 0 24 24">
+        <path d="M21 16.4v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.7 2 2 0 0 1 3.1 1.5h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.4a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" />
+      </symbol>
+      <symbol id="chat" viewBox="0 0 24 24">
+        <path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.3 3.2Z" />
+        <path d="M9 10.5h6M9 13.5h4" />
+      </symbol>
       <symbol id="chevron" viewBox="0 0 24 24">
         <path d="m6 9 6 6 6-6" />
       </symbol>

@@ -9,6 +9,7 @@ type FrameProps = {
     | 'Particuliers'
     | 'Professionnels'
     | 'Recettes'
+    | 'Contact'
   className: string
   banner?: ReactNode
   children: ReactNode
@@ -103,7 +104,12 @@ function Header({ active }: Pick<FrameProps, 'active'>) {
           >
             Particuliers
           </a>
-          <a href="/labaya-v2.preview#contact">Contact</a>
+          <a
+            aria-current={active === 'Contact' ? 'page' : undefined}
+            href="/labaya-v2.preview/contact"
+          >
+            Contact
+          </a>
         </nav>
         <div className="utilities">
           <div className="languages" role="group" aria-label="Langue du menu">
@@ -188,7 +194,12 @@ function Footer({ active }: Pick<FrameProps, 'active'>) {
           Recettes
         </a>
         <a href="/labaya-v2.preview#faq">FAQ</a>
-        <a href="/labaya-v2.preview#contact">Contact</a>
+        <a
+          aria-current={active === 'Contact' ? 'page' : undefined}
+          href="/labaya-v2.preview/contact"
+        >
+          Contact
+        </a>
       </div>
     </footer>
   )
