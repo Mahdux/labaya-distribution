@@ -19,7 +19,7 @@ function Introduction() {
       <div>
         <div className="label">Espace particuliers</div>
         <h1>
-          Des surgelés pour vos <em>repas de la semaine</em>
+          Le plaisir du surgelé <em>au quotidien</em>
         </h1>
         <p>
           Une poêlée pour le dîner, une tarte à préparer en famille… Nos fruits
