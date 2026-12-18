@@ -448,7 +448,10 @@ export function Behaviors() {
       const subject = el('[data-subject]')
       if (subject) {
         const select = document.querySelector<HTMLSelectElement>('#request select[name="sujet"]')
-        if (select) select.value = subject.dataset.subject!
+        if (select) {
+          select.value = subject.dataset.subject!
+          select.dispatchEvent(new Event('change', { bubbles: true }))
+        }
       }
 
       // Certificats (page société)
