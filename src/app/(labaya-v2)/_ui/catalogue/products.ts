@@ -264,7 +264,7 @@ export const frites: readonly ProductSample[] = [
   },
   {
     id: 'larges',
-    name: 'Frites classiques',
+    name: 'Frites 10 × 10 mm',
     brand: 'Hot & Crispy',
     format: '10 × 10 mm · 2,5 kg',
     src: '/labaya-v2/assets/details/larges-400.webp',
@@ -273,6 +273,6 @@ export const frites: readonly ProductSample[] = [
     sizes: '(max-width: 599px) 43vw, (max-width: 1650px) 14vw, 222px',
     width: 400,
     height: 600,
-    alt: 'Frites classiques',
+    alt: 'Frites 10 × 10 mm',
   },
 ]

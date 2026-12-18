@@ -36,7 +36,7 @@ function PourquoiLaBaya() {
     <section id="labaya" className="why">
       <div className="wrap why-inner">
         <h2>
-          Pourquoi choisir <em>LaBaya ?</em>
+          Nos <em>points forts</em>
         </h2>
         <div>
           <svg className="engraving">
@@ -113,7 +113,7 @@ function Gammes() {
             />
           </span>
           <span className="caption">
-            <span className="kicker">Crispy</span>
+            <span className="kicker">Hot &amp; Crispy</span>
             <span className="name">Frites allumettes</span>
             <span className="plus">
               <svg className="ico">
@@ -338,7 +338,7 @@ function Logistique() {
               <svg className="ico">
                 <use href="#pin" />
               </svg>
-              Distribution réactive
+              Livraison en Tunisie
             </li>
           </ul>
         </div>
@@ -391,8 +391,8 @@ function Questions() {
         <details>
           <summary>Quels produits distribue LaBaya ?</summary>
           <p>
-            LaBaya distribue les fruits et légumes surgelés The Nile, les frites allumettes Crispy
-            et les quartiers de pommes de terre Crown. Consultez{' '}
+            LaBaya distribue les fruits et légumes surgelés The Nile, les frites allumettes Hot
+            &amp; Crispy et les quartiers de pommes de terre Crown. Consultez{' '}
             <a href="/labaya-v2.preview/produits">les quatre gammes</a> pour découvrir leurs
             utilisations en cuisine.
           </p>

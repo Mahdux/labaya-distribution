@@ -31,7 +31,7 @@ function Introduction() {
               <use href="#go" />
             </svg>
           </a>
-          <a href="/labaya-v2.preview/produits">Découvrir la gamme</a>
+          <a href="/labaya-v2.preview/produits">Voir tous les produits</a>
         </div>
       </div>
       <img
@@ -220,7 +220,7 @@ function Devis() {
           </label>
           <div>
             <button className="btn" type="button">
-              Préparer ma demande{' '}
+              Préparer mon e-mail{' '}
               <svg className="ico" aria-hidden="true">
                 <use href="#go" />
               </svg>

@@ -19,7 +19,7 @@ function Introduction() {
       <div>
         <div className="label">Espace particuliers</div>
         <h1>
-          Le plaisir du surgelé <em>au quotidien</em>
+          Des surgelés pour vos <em>repas de la semaine</em>
         </h1>
         <p>
           Une poêlée pour le dîner, une tarte à préparer en famille… Nos fruits
@@ -48,7 +48,7 @@ function Familles() {
     <section className="home-range">
       <div className="wrap">
         <h2>
-          La gourmandise <em>à portée de main</em>
+          Nos <em>produits</em>
         </h2>
         <div className="food-links">
           <a href="/labaya-v2.preview/produits#legumes">

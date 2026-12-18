@@ -22,7 +22,7 @@ function Introduction() {
       <div>
         <div className="label">LaBaya Distribution</div>
         <h1 id="titre">
-          La <em>société</em>
+          Distributeur de surgelés <em>en Tunisie depuis 2015</em>
         </h1>
         <p>
           Nous sommes une entreprise tunisienne spécialisée dans la distribution
@@ -251,8 +251,8 @@ function Engagements() {
             <svg className="ico" viewBox="0 0 48 48" aria-hidden="true">
               <path d="M8 27a18 18 0 1 1 7 10M25 13v11l8 4M3 22h9m-7 7h9m-6 7h9" />
             </svg>
-            <h3>Réactivité</h3>
-            <p>Notre équipe répond rapidement à vos demandes.</p>
+            <h3>Écoute</h3>
+            <p>Notre équipe répond à chacune de vos demandes.</p>
           </li>
           <li>
             <svg className="ico" viewBox="0 0 48 48" aria-hidden="true">
@@ -277,7 +277,7 @@ function Certifications() {
       <div className="company-copy">
         <div className="label">The Nile</div>
         <h2 id="qualite">
-          Certifications et <em>garanties de qualité</em>
+          Les certifications de <em>notre fournisseur The Nile</em>
         </h2>
         <p>
           Nous veillons au respect des exigences de qualité et des normes

@@ -253,7 +253,7 @@ const extras: Record<string, Extra> = {
     recipe: 'recipe-frites',
   },
   larges: {
-    the: 'les frites classiques',
+    the: 'les frites 10 × 10 mm',
     frozen: 'surgelées',
     lead: 'Des frites de 10 mm, généreuses et moelleuses, en carton de 2,5 kg pour les cuisines professionnelles.',
     ingredient: 'Pommes de terre, huile végétale.',
