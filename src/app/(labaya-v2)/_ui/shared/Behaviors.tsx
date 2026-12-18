@@ -412,13 +412,13 @@ export function Behaviors() {
         return
       }
       const navEl = document.getElementById('navigation')
-      if (navEl?.classList.contains('open') && (!el('#navigation') || el('#navigation a'))) {
+      if (navEl?.classList.contains('open') && (!el('#navigation') || el('#navigation a:not([aria-disabled])'))) {
         navEl.classList.remove('open')
         const mt = document.querySelector('.menu-toggle')
         mt?.setAttribute('aria-expanded', 'false')
         mt?.setAttribute('aria-label', 'Ouvrir le menu')
       }
-      if (el('#navigation a')) {
+      if (el('#navigation a:not([aria-disabled])')) {
         document.getElementById('navigation')?.classList.remove('open')
         document.querySelector('.menu-toggle')?.setAttribute('aria-expanded', 'false')
       }
