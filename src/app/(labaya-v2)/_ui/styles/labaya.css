@@ -608,7 +608,10 @@
   :is(.why, .heading, .collection-top, .log-copy, .faq, .trust)
   h2
   em,
-:where(html.labaya-v2-root) .content :is(.heading, .collection-top, .log-copy, .faq) .label {
+:where(html.labaya-v2-root)
+  .content
+  :is(.heading, .collection-top, .log-copy, .faq, .trust)
+  .label {
   color: var(--bronze);
 }
 :where(html.labaya-v2-root) .content .label {
@@ -2672,6 +2675,17 @@
   padding-block: var(--fl-7-9) var(--fl-6-8);
   border-bottom: 1px solid var(--line);
 }
+:where(html.labaya-v2-root) .trust > .label {
+  justify-content: center;
+  margin-bottom: var(--s-4);
+}
+:where(html.labaya-v2-root) .trust > .label:after {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: var(--gold);
+}
 :where(html.labaya-v2-root) .trust-heading {
   position: relative;
   display: flex;
@@ -2681,9 +2695,10 @@
 }
 :where(html.labaya-v2-root) .trust-intro {
   color: var(--ink);
+  font-size: var(--t-lead);
   text-align: center;
   max-width: 62ch;
-  margin: var(--s-4) auto 0;
+  margin: var(--s-5) auto 0;
   text-wrap: balance;
 }
 :where(html.labaya-v2-root) .trust-heading button {
@@ -2774,6 +2789,12 @@
   }
 }
 @media (max-width: 760px) {
+  :where(html.labaya-v2-root) .trust > .label {
+    justify-content: flex-start;
+  }
+  :where(html.labaya-v2-root) .trust > .label:after {
+    content: none;
+  }
   :where(html.labaya-v2-root) .trust-heading {
     justify-content: flex-start;
     padding-right: var(--s-7);
@@ -2783,7 +2804,7 @@
   }
   :where(html.labaya-v2-root) .trust-intro {
     text-align: left;
-    margin: var(--s-3) 0 0;
+    margin: var(--s-5) 0 0;
     text-wrap: pretty;
   }
   :where(html.labaya-v2-root) #logo-track li {

@@ -349,9 +349,10 @@ function Logistique() {
 function Partenaires() {
   return (
     <section className="trust wrap running" id="partenaires" aria-labelledby="trust-title">
+      <div className="label">Grande distribution</div>
       <div className="trust-heading">
         <h2 id="trust-title">
-          Ils nous font <em>confiance</em>
+          Nos enseignes <em>partenaires</em>
         </h2>
         <button
           type="button"
@@ -365,8 +366,8 @@ function Partenaires() {
         </button>
       </div>
       <p className="trust-intro">
-        Nous développons des relations durables avec les enseignes de la grande distribution et nos
-        partenaires commerciaux.
+        Nous travaillons dans la durée avec ces enseignes&nbsp;: vous trouvez nos produits dans leur
+        rayon surgelés.
       </p>
       <div className="trust-window">
         <div id="logo-track">
