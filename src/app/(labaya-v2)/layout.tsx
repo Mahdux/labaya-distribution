@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import './_ui/styles/tokens.css'
 import './_ui/styles/labaya.css'
 import './_ui/styles/societe.css'
@@ -14,6 +14,14 @@ import { Behaviors } from './_ui/shared/Behaviors'
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
   icons: { icon: '/labaya-v2/assets/icone.svg' },
+}
+// Plein écran sous l'encoche (les fenêtres compensent avec env(safe-area-inset-*)),
+// barre du navigateur aux couleurs de l'en-tête vert. Le zoom reste autorisé.
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#113d32',
 }
 export default function PreviewLayout({ children }: { children: ReactNode }) {
   return (

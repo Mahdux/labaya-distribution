@@ -224,8 +224,37 @@ export function Behaviors() {
         status.textContent =
           cat === 'Toutes' ? '' : `${shown} recette${shown > 1 ? 's' : ''} : ${cat.toLowerCase()}`
     }
+    // Fenêtres : focus sur « Fermer » à l'ouverture, sortie animée (plus courte que l'entrée).
     const openDialog = (dialog: HTMLDialogElement | null) => {
-      if (dialog && !dialog.open) dialog.showModal()
+      if (!dialog || dialog.open) return
+      dialog.showModal()
+      dialog.querySelector<HTMLElement>('[data-close]')?.focus({ preventScroll: true })
+    }
+    const closeDialog = (dialog: HTMLDialogElement | null) => {
+      if (!dialog?.open || dialog.dataset.closing) return
+      const sheet = dialog.classList.contains('recipe-window') && matchMedia('(max-width: 800px)').matches
+      const out = reduce()
+        ? [{ opacity: 1 }, { opacity: 0 }]
+        : sheet
+          ? [{ transform: 'translateY(0)' }, { transform: 'translateY(100%)' }]
+          : [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(0.97)' }]
+      const timing = { duration: sheet && !reduce() ? 220 : 150, easing: 'cubic-bezier(0.4, 0, 1, 1)' }
+      dialog.dataset.closing = '1'
+      dialog.getAnimations().forEach((a) => a.cancel())
+      const done = () => {
+        delete dialog.dataset.closing
+        dialog.close()
+      }
+      try {
+        dialog.animate([{ opacity: 1 }, { opacity: 0 }], { ...timing, pseudoElement: '::backdrop' })
+      } catch {}
+      dialog.animate(out, { ...timing, fill: 'forwards' }).finished.then(
+        () => {
+          done()
+          dialog.getAnimations().forEach((a) => a.cancel())
+        },
+        done,
+      )
     }
     const pending = document.querySelector<HTMLElement>('[data-open-on-load]')
     if (pending)
@@ -458,11 +487,11 @@ export function Behaviors() {
 
       // Fermer une fenêtre
       const closer = el('[data-close]')
-      if (closer) return (closer.closest('dialog') as HTMLDialogElement | null)?.close()
+      if (closer) return closeDialog(closer.closest('dialog'))
       if (t instanceof HTMLDialogElement && t.open && !t.classList.contains('lbh-is-sheet')) {
         const r = t.getBoundingClientRect()
         const { clientX: x, clientY: y } = e as MouseEvent
-        if (t.id === 'viewer' || x < r.left || x > r.right || y < r.top || y > r.bottom) t.close()
+        if (t.id === 'viewer' || x < r.left || x > r.right || y < r.top || y > r.bottom) closeDialog(t)
       }
 
       // Formulaires
@@ -485,6 +514,35 @@ export function Behaviors() {
           if (status) status.textContent = 'Demande copiée. Collez-la dans un e-mail à contact@labaya.tn.'
         }, fail)
       }
+    })
+
+    // Échap : même sortie animée que le bouton Fermer (la fiche du Hero gère la sienne)
+    const onCancel = (e: Event) => {
+      const d = e.target
+      if (!(d instanceof HTMLDialogElement) || d.classList.contains('lbh-is-sheet')) return
+      e.preventDefault()
+      closeDialog(d)
+    }
+    document.addEventListener('cancel', onCancel, true)
+    cleanups.push(() => document.removeEventListener('cancel', onCancel, true))
+
+    // Visionneuse : balayer à gauche ou à droite pour changer de photo
+    let swipeX: number | null = null
+    let swipeY = 0
+    on('pointerdown', (e) => {
+      if ((e.target as Element).id !== 'zoomed' || e.pointerType === 'mouse') return
+      swipeX = e.clientX
+      swipeY = e.clientY
+    })
+    on('pointerup', (e) => {
+      if (swipeX === null) return
+      const dx = e.clientX - swipeX
+      const dy = e.clientY - swipeY
+      swipeX = null
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) showPhoto(photo + (dx < 0 ? 1 : -1))
+    })
+    on('pointercancel', () => {
+      swipeX = null
     })
 
     on('keydown', (e) => {
