@@ -22,11 +22,11 @@ function Introduction() {
       <div>
         <div className="label">LaBaya Distribution</div>
         <h1 id="titre">
-          Distributeur de surgelés <em>en Tunisie depuis 2015</em>
+          Distributeur de surgelés <em>en&nbsp;Tunisie</em>
         </h1>
         <p>
-          Nous sommes une entreprise tunisienne spécialisée dans la distribution
-          de frites, de fruits et de légumes surgelés.
+          Entreprise tunisienne, nous distribuons depuis 2015 des frites, des
+          fruits et des légumes surgelés.
         </p>
         <a className="story-link" href="#qui-sommes-nous">
           <span>
