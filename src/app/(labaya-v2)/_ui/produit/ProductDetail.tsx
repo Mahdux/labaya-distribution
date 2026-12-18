@@ -464,7 +464,7 @@ function Contact({ f }: { f: Fiche }) {
             </label>
             <button type="submit" className="btn primary">
               <Icon id="mail" />
-              Préparer mon e‑mail
+              Préparer mon e-mail
             </button>
             <p className="help">Vous pourrez relire et envoyer la demande depuis votre messagerie.</p>
             <div id="draft" hidden>
@@ -495,10 +495,10 @@ function ProduitsAssocies({ f }: { f: Fiche }) {
           <h2 id="related-title">
             À découvrir <em>aussi</em>
           </h2>
-          <p>D’autres {familyLabel[f.family].toLowerCase()} de la gamme LaBaya.</p>
+          <p>D’autres {familyLabel[f.family].toLowerCase()} de la gamme The Nile.</p>
         </div>
         <a className="text-link" href="/labaya-v2.preview/produits">
-          Toute la collection <Icon id="go" />
+          Voir tous les produits <Icon id="go" />
         </a>
       </div>
       <div className="more-products">

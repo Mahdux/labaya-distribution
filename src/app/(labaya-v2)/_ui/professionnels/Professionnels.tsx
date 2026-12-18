@@ -16,13 +16,13 @@ function Introduction() {
   return (
     <section className="pro-intro wrap">
       <div>
-        <div className="label">Espace professionnel</div>
+        <div className="label">Espace professionnels</div>
         <h1>
-          Votre partenaire en fruits et légumes <em>surgelés</em>
+          Le surgelé au service <em>de&nbsp;votre métier</em>
         </h1>
         <p>
-          Du service en cuisine à la mise en rayon, LaBaya Distribution vous
-          aide à choisir les produits et les formats adaptés à votre activité.
+          Au buffet, à la carte ou en rayon… Nos fruits et légumes surgelés
+          s’adaptent à vos besoins.
         </p>
         <div className="pro-actions">
           <a className="btn" href="#devis">
@@ -31,7 +31,7 @@ function Introduction() {
               <use href="#go" />
             </svg>
           </a>
-          <a href="/labaya-v2.preview/produits">Découvrir la gamme</a>
+          <a href="/labaya-v2.preview/produits">Voir tous les produits</a>
         </div>
       </div>
       <img
@@ -220,7 +220,7 @@ function Devis() {
           </label>
           <div>
             <button className="btn" type="button">
-              Préparer ma demande{' '}
+              Préparer mon e-mail{' '}
               <svg className="ico" aria-hidden="true">
                 <use href="#go" />
               </svg>

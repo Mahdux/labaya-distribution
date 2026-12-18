@@ -10,7 +10,7 @@ export const products = {
   },
   frites: {
     slug: 'allumettes',
-    brand: 'Crispy',
+    brand: 'Hot & Crispy',
     title: 'Frites allumettes',
     image: 'allumettes-736.webp',
     intro:

@@ -51,21 +51,19 @@ const channels = [
     icon: 'phone',
     kind: 'Téléphone',
     value: fake.phone,
-    note: 'Du lundi au samedi, aux heures d’ouverture.',
     href: fake.phoneHref,
   },
   {
     icon: 'chat',
     kind: 'WhatsApp',
     value: fake.whatsapp,
-    note: 'Écrivez-nous, nous répondons dans la journée.',
+    note: 'Écrivez-nous, nous vous répondons.',
     href: fake.whatsappHref,
   },
   {
     icon: 'mail',
     kind: 'E-mail',
     value: 'contact@labaya.tn',
-    note: 'Pour toute question, nous répondons par e-mail.',
     href: 'mailto:contact@labaya.tn',
   },
   {
@@ -105,7 +103,7 @@ function Intro() {
                 <span className="channel-text">
                   <span className="channel-kind">{c.kind}</span>
                   <span className="channel-value">{c.value}</span>
-                  <span className="channel-note">{c.note}</span>
+                  {c.note && <span className="channel-note">{c.note}</span>}
                 </span>
                 <svg className="ico channel-go" aria-hidden="true">
                   <use href="#go" />
@@ -158,7 +156,7 @@ function Formulaire() {
           <h2 id="form-title">
             Écrivez-nous <em>en quelques lignes.</em>
           </h2>
-          <p>Précisez votre demande : nous vous répondons rapidement par e-mail.</p>
+          <p>Précisez votre demande : nous vous répondons par e-mail.</p>
           <a className="mail" href="mailto:contact@labaya.tn">
             <svg className="ico" aria-hidden="true">
               <use href="#mail" />

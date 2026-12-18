@@ -48,7 +48,7 @@ function Familles() {
     <section className="home-range">
       <div className="wrap">
         <h2>
-          La gourmandise <em>à portée de main</em>
+          Nos <em>produits</em>
         </h2>
         <div className="food-links">
           <a href="/labaya-v2.preview/produits#legumes">
