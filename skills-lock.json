@@ -105,6 +105,13 @@
       "source": "jakubkrehel/skills",
       "sourceType": "github"
     },
+    "taste-copywriting": {
+      "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+      "computedHash": "2066e934cad8567d3350055a645802d09f76a4312b77f13d16d21547e8869fbe",
+      "skillPath": "skills/taste-copywriting/SKILL.md",
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github"
+    },
     "upskill": {
       "commit": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
       "computedHash": "2582c2e842072f25b94323dde58cd4a09f22343e01c10385608d89b6cee9477e",
