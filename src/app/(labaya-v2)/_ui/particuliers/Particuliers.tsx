@@ -169,12 +169,6 @@ function PointsDeVente() {
               />
             </li>
           </ul>
-          <a className="btn" href="/labaya-v2.preview/contact">
-            Nous contacter{' '}
-            <svg className="ico" aria-hidden="true">
-              <use href="#go" />
-            </svg>
-          </a>
         </div>
         <StoreFinder />
       </div>
