@@ -253,3 +253,32 @@
     transform: none;
   }
 }
+
+/* Image du haut de page (détourée) : toujours entière, jamais recadrée */
+html.labaya-v2-root .lbv2.families main .family-intro.family-intro img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: 0;
+}
+@media (min-width: 1001px) {
+  html.labaya-v2-root .lbv2.families main .family-intro.family-intro img {
+    max-height: calc(var(--hero-h, 600px) - 2 * var(--s-7));
+    width: auto;
+    max-width: 100%;
+    justify-self: end;
+  }
+}
+
+/* Haut de page : fond vert uni comme l'espace professionnels */
+html.labaya-v2-root .lbv2.families main .family-intro {
+  background: var(--green);
+  box-shadow: 0 0 0 100vmax var(--green);
+  clip-path: inset(0 -100vmax);
+  color: var(--ivory);
+}
+html.labaya-v2-root .lbv2.families main .family-intro :is(h1, p) { color: var(--ivory); }
+html.labaya-v2-root .lbv2.families main .family-intro :is(h1 em, .label) { color: var(--gold); }
+html.labaya-v2-root .lbv2.families main .family-intro .btn { background: var(--gold); color: var(--green); }
+html.labaya-v2-root .lbv2.families main .family-intro img { filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.35)); }
