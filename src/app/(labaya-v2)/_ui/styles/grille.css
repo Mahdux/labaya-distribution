@@ -249,3 +249,37 @@ html.labaya-v2-root .lbv2 main :is(
     margin-inline: calc(var(--gutter) * -1);
   }
 }
+
+/* ==========================================================================
+   Hero des pages intérieures (toutes sauf l'accueil) : mêmes proportions
+   que la page Professionnels.
+   - titre : même taille partout, calculée sur la colonne de texte ;
+   - ordinateur : 75 % de l'écran (en-tête compris), contenu centré,
+     image limitée à la hauteur disponible.
+   Le Contact garde sa hauteur (coordonnées + carte), seul son titre s'aligne.
+   ========================================================================== */
+html.labaya-v2-root .lbv2 main :is(section.intro, .pro-intro, .family-intro, .special, .contact-intro) > div:first-child {
+  container-type: inline-size;
+}
+html.labaya-v2-root .lbv2.lbv2 main :is(section.intro, .pro-intro, .family-intro, .special, .contact-intro) > div:first-child h1 {
+  font-size: min(var(--t-h1), 11.6cqi);
+}
+@media (min-width: 1001px) {
+  html.labaya-v2-root .lbv2.lbv2 main :is(section.intro:not(:has(.product-layout)), .pro-intro, .family-intro, .special):first-child {
+    --hero-h: max(480px, calc(75svh - 72px));
+    height: auto;
+    min-height: var(--hero-h);
+    padding-block: var(--s-7);
+    align-items: center;
+    align-content: center;
+  }
+  html.labaya-v2-root .lbv2.lbv2 main :is(.pro-intro, .family-intro, .special):first-child > img,
+  html.labaya-v2-root .lbv2.lbv2 main section.intro:first-child > .fleet img {
+    max-height: calc(var(--hero-h) - 2 * var(--s-7));
+    align-self: center;
+  }
+  html.labaya-v2-root .lbv2.lbv2 main :is(.family-intro, .special):first-child > img {
+    height: calc(var(--hero-h) - 2 * var(--s-7));
+    aspect-ratio: auto;
+  }
+}
