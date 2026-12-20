@@ -185,3 +185,42 @@ html.labaya-v2-root .lbv2.home .mast {
     radial-gradient(ellipse 45% 60% at 78% 72%, #061c15 0, transparent 101%),
     radial-gradient(ellipse 50% 90% at 0% 50%, #174737 0%, transparent 90%);
 }
+
+/* « Construisons ensemble » (audit) :
+   - la photo se fond dans le vert au lieu de former une coupure verticale ;
+   - le texte reste sur le vert plein, sans déborder sur la photo ;
+   - bouton à la taille des autres boutons du site ; texte courant en ivoire doux. */
+html.labaya-v2-root .lbv2.company .connect .wrap > p {
+  color: rgb(249 245 240 / 0.86);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+html.labaya-v2-root .lbv2.company .connect .btn {
+  font-size: var(--fs-2);
+  min-height: 55px;
+  padding: var(--s-4) var(--s-6);
+}
+html.labaya-v2-root .lbv2.company .connect .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+@media (min-width: 741px) {
+  html.labaya-v2-root .lbv2.company .connect > img {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 32%);
+    mask-image: linear-gradient(to right, transparent 0, #000 32%);
+  }
+  html.labaya-v2-root .lbv2.company .connect .wrap > :is(h2, p) {
+    max-width: min(46ch, calc(46vw - var(--gutter) - var(--s-6)));
+  }
+}
+@media (min-width: 741px) and (max-width: 1199px) {
+  html.labaya-v2-root .lbv2.company .connect > img { left: 50%; width: 50%; }
+  html.labaya-v2-root .lbv2.company .connect .wrap > :is(h2, p) {
+    max-width: calc(50vw - var(--gutter) - var(--s-5));
+  }
+}
+@media (max-width: 740px) {
+  html.labaya-v2-root .lbv2.company .connect > img {
+    margin-top: calc(-1 * var(--s-7));
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 35%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 35%);
+  }
+  html.labaya-v2-root .lbv2.company .connect .btn { width: 100%; }
+}
