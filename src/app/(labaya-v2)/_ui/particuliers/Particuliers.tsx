@@ -23,9 +23,8 @@ function Introduction() {
           Le plaisir du surgelé <em>au quotidien</em>
         </h1>
         <p>
-          Une poêlée pour le dîner, une tarte à préparer en famille… Nos fruits
-          et légumes surgelés trouvent naturellement leur place dans votre
-          cuisine.
+          Une poêlée, une tarte en famille… Nos fruits et légumes surgelés
+          trouvent leur place chez vous.
         </p>
         <a className="btn" href="/labaya-v2.preview/produits">
           Découvrir nos produits{' '}
