@@ -1,14 +1,19 @@
 'use client'
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { stores, zones } from './stores'
 
 // Recherche sans accents ni majuscules : « menzeh », « Ménzah » et « MENZAH » se valent.
 const norm = (s: string) =>
-  s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
+  s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim()
 
 export function StoreFinder() {
   const [query, setQuery] = useState('')
   const [zone, setZone] = useState<string>('Toutes')
+  const input = useRef<HTMLInputElement>(null)
 
   const results = useMemo(() => {
     const q = norm(query)
@@ -28,20 +33,37 @@ export function StoreFinder() {
 
   return (
     <div className="store-finder" id="recherche-magasin">
-      <label className="sf-search">
-        <span className="sf-visually-hidden">Rechercher une ville ou un quartier</span>
-        <svg className="ico" aria-hidden="true">
-          <use href="#pin" />
+      <div className="sf-search">
+        <svg className="sf-search-ico" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="m16 16 4.5 4.5" />
         </svg>
         <input
+          ref={input}
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Votre ville ou votre quartier"
+          aria-label="Rechercher une ville ou un quartier"
           autoComplete="off"
           enterKeyHint="search"
         />
-      </label>
+        {query && (
+          <button
+            type="button"
+            className="sf-clear"
+            aria-label="Effacer la recherche"
+            onClick={() => {
+              setQuery('')
+              input.current?.focus()
+            }}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 7l10 10M17 7 7 17" />
+            </svg>
+          </button>
+        )}
+      </div>
 
       <div className="sf-zones" role="group" aria-label="Filtrer par région">
         {['Toutes', ...zones].map((z) => (
@@ -62,30 +84,32 @@ export function StoreFinder() {
         {query.trim() && results.length > 0 && <> pour « {query.trim()} »</>}
       </p>
 
-      {results.length > 0 ? (
-        <ul className="sf-list">
-          {results.map((s) => (
-            <li key={s.id}>
-              <div className="sf-store">
-                <span className="sf-name">{s.name}</span>
-                <span className="sf-place">
-                  {s.district}, {s.city} · {s.address}
-                </span>
-              </div>
-              <ul className="sf-products" aria-label="Produits disponibles">
-                {s.products.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="sf-empty">
-          <p>Pas encore de point de vente trouvé ici.</p>
-          <a href="/labaya-v2.preview/contact">Demandez-nous le plus proche</a>
-        </div>
-      )}
+      <div className="sf-results">
+        {results.length > 0 ? (
+          <ul className="sf-list">
+            {results.map((s) => (
+              <li key={s.id}>
+                <div className="sf-store">
+                  <span className="sf-name">{s.name}</span>
+                  <span className="sf-place">
+                    {s.district}, {s.city} · {s.address}
+                  </span>
+                </div>
+                <ul className="sf-products" aria-label="Produits disponibles">
+                  {s.products.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="sf-empty">
+            <p>Pas encore de point de vente trouvé ici.</p>
+            <a href="/labaya-v2.preview/contact">Demandez-nous le plus proche</a>
+          </div>
+        )}
+      </div>
     </div>
   )
 }

@@ -26,5 +26,5 @@ export const stores: readonly Store[] = [
   { id: 'khezama', name: 'MG Khezama', zone: 'Sahel', city: 'Sousse', district: 'Khezama', address: 'Avenue de la Perle', products: ['Légumes', 'Frites'] },
   { id: 'monastir', name: 'Géant Monastir', zone: 'Sahel', city: 'Monastir', district: 'Skanes', address: 'Route de l’aéroport', products: ['Fruits', 'Frites'] },
   { id: 'sfax-centre', name: 'MG Sfax Centre', zone: 'Sfax', city: 'Sfax', district: 'Centre-ville', address: 'Avenue Hédi Chaker', products: ['Légumes', 'Fruits'] },
-  { id: 'sfax-tunis', name: 'Carrefour Sfax', zone: 'Sfax', city: 'Sfax', district: 'Route de Tunis', address: 'Route de Tunis', products: ['Légumes', 'Fruits', 'Frites'] },
+  { id: 'sfax-tunis', name: 'Carrefour Sfax', zone: 'Sfax', city: 'Sfax', district: 'Route de Tunis', address: 'Zone commerciale', products: ['Légumes', 'Fruits', 'Frites'] },
 ]

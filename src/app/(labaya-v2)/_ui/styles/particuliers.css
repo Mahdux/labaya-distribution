@@ -495,3 +495,92 @@ html.labaya-v2-root .lbv2.families main .store-finder .sf-empty a { color: var(-
 @media (prefers-reduced-motion: reduce) {
   html.labaya-v2-root .lbv2.families :is(.sf-chip, .sf-search) { transition: none; }
 }
+
+/* --- Finitions de la recherche ------------------------------------------- */
+/* Barre : loupe à gauche, texte centré en hauteur, bouton effacer à droite */
+html.labaya-v2-root .lbv2.families main .store-finder .sf-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 8px 0 20px;
+  gap: 12px;
+  border-radius: 999px;
+  background: var(--ivory);
+}
+html.labaya-v2-root .lbv2.families .sf-search-ico {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+html.labaya-v2-root .lbv2.families main .store-finder .sf-search input {
+  height: 100%;
+  margin: 0;
+  line-height: normal;
+  font-size: var(--fs-2);
+  -webkit-appearance: none;
+  appearance: none;
+}
+html.labaya-v2-root .lbv2.families main .store-finder .sf-search input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+html.labaya-v2-root .lbv2.families .sf-clear {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(17 61 50 / 0.08);
+  color: var(--green);
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+html.labaya-v2-root .lbv2.families .sf-clear svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+@media (hover: hover) and (pointer: fine) {
+  html.labaya-v2-root .lbv2.families .sf-clear:hover { background: rgb(17 61 50 / 0.16); }
+}
+html.labaya-v2-root .lbv2.families .sf-clear:active { transform: scale(0.94); }
+html.labaya-v2-root .lbv2.families .sf-clear:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* Résultats : hauteur fixe de 3 magasins, défilement au-delà.
+   La section ne change jamais de taille pendant la recherche. */
+html.labaya-v2-root .lbv2.families .store-finder { --sf-row: 72px; }
+html.labaya-v2-root .lbv2.families main .store-finder .sf-results {
+  height: calc(var(--sf-row) * 3 + 1px);
+  border-top: 1px solid var(--sf-line);
+}
+html.labaya-v2-root .lbv2.families main .store-finder .sf-results .sf-list {
+  height: 100%;
+  max-height: none;
+  border-top: 0;
+  scrollbar-gutter: stable;
+}
+html.labaya-v2-root .lbv2.families main .store-finder .sf-list > li {
+  min-height: var(--sf-row);
+  box-sizing: border-box;
+  padding-block: var(--s-3);
+  padding-inline-end: var(--s-2);
+}
+html.labaya-v2-root .lbv2.families main .store-finder .sf-results .sf-empty { border-top: 0; }
+@media (min-width: 761px) and (max-width: 1199px) {
+  html.labaya-v2-root .lbv2.families .store-finder { --sf-row: 92px; }
+}
+@media (max-width: 760px) {
+  html.labaya-v2-root .lbv2.families .store-finder { --sf-row: 112px; }
+  html.labaya-v2-root .lbv2.families main .store-finder .sf-search { height: 52px; padding-inline-start: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.labaya-v2-root .lbv2.families .sf-clear { transition: none; }
+}
+/* Tablette étroite : colonne trop fine, chaque magasin passe sur plusieurs lignes */
+@media (min-width: 761px) and (max-width: 1000px) {
+  html.labaya-v2-root .lbv2.families .store-finder { --sf-row: 124px; }
+  html.labaya-v2-root .lbv2.families main .store-finder .sf-list > li { flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--s-2); }
+  html.labaya-v2-root .lbv2.families main .store-finder .sf-products { justify-content: flex-start; }
+}
