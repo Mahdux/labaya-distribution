@@ -290,3 +290,11 @@ html.labaya-v2-root .lbv2.families main .home-range h2 {
   font-size: min(var(--t-h2, var(--fs-5)), 9.4cqi);
 }
 html.labaya-v2-root .lbv2.families main .home-range h2 em { display: inline; }
+
+/* Haut de page : mêmes mesures que l'espace professionnels
+   (largeur de paragraphe, marges du bouton, bouton pleine largeur sur mobile) */
+html.labaya-v2-root .lbv2.families main .family-intro h1 + p { max-width: 46ch; }
+html.labaya-v2-root .lbv2.families main .family-intro .btn { padding-inline: var(--s-5); }
+@media (max-width: 760px) {
+  html.labaya-v2-root .lbv2.families main .family-intro .btn { width: 100%; justify-content: center; }
+}
