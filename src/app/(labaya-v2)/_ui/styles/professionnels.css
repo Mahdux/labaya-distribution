@@ -289,3 +289,12 @@ html.labaya-v2-root .lbv2.business .pro-intro > div:first-child {
 html.labaya-v2-root .lbv2.business main .pro-intro h1 {
   font-size: min(var(--t-h1), 11.6cqi);
 }
+
+/* Image du chef (détourée) : toujours entière, jamais recadrée */
+html.labaya-v2-root .lbv2.business main .pro-intro img {
+  aspect-ratio: auto;
+  height: auto;
+  min-height: 0;
+  object-fit: contain;
+  border-radius: 0;
+}
