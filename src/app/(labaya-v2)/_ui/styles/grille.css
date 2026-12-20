@@ -234,3 +234,18 @@ html.labaya-v2-root .lbv2 main :is(
     white-space: nowrap;
   }
 }
+
+/* Société : l'illustration détourée des quais est agrandie. Ses bords s'estompent dans
+   le blanc ; elle commence dans la colonne d'air et déborde vers le bord droit de l'écran. */
+@media (min-width: 1200px) {
+  html.labaya-v2-root .lbv2.company main section.intro.intro.intro > .fleet {
+    grid-column: 6 / span 7;
+    width: calc(100% + var(--gutter) * 0.6);
+    max-width: none;
+  }
+}
+@media (max-width: 760px) {
+  html.labaya-v2-root .lbv2.company main section.intro > .fleet {
+    margin-inline: calc(var(--gutter) * -1);
+  }
+}

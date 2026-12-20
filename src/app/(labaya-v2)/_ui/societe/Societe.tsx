@@ -45,37 +45,8 @@ function Introduction() {
           sizes="(max-width: 740px) 90vw, (max-width: 1632px) 49vw, 788px"
           alt="Camions frigorifiques LaBaya Distribution devant les quais de l’entrepôt"
           width="1536"
-          height="768"
+          height="711"
         />
-        <svg className="year" viewBox="0 0 140 140" aria-hidden="true">
-          <defs>
-            <path id="top-arc" d="M23 70a47 47 0 1 1 94 0" />
-            <path id="bottom-arc" d="M15 70a55 55 0 0 0 110 0" />
-          </defs>
-          <circle cx="70" cy="70" r="69.5" fill="#f9f5f0" />
-          <circle cx="70" cy="70" r="63" stroke="#ccb075" fill="none" />
-          <g fill="#113d32" textAnchor="middle">
-            <text>
-              <textPath href="#top-arc" startOffset="50%">
-                DEPUIS
-              </textPath>
-            </text>
-            <text className="numerals" x="69" y="81">
-              2015
-            </text>
-            <text>
-              <textPath href="#bottom-arc" startOffset="50%">
-                TUNISIE
-              </textPath>
-            </text>
-          </g>
-          <path
-            d="M66 41H74M66 99H74"
-            stroke="#b18c48"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-          />
-        </svg>
       </div>
     </section>
   )
