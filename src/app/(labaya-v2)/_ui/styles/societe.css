@@ -693,3 +693,16 @@
 }
 
 
+
+/* Titre : « Distributeur de » sur une ligne, « surgelés en Tunisie » sur la suivante.
+   La taille suit la largeur du bloc texte pour que la 2e ligne ne déborde jamais. */
+html.labaya-v2-root .lbv2.company section.intro > div:first-child {
+  container-type: inline-size;
+}
+html.labaya-v2-root .lbv2.company section.intro h1 .h1-line {
+  display: block;
+  white-space: nowrap;
+}
+html.labaya-v2-root .lbv2.company main section.intro h1 {
+  font-size: min(var(--t-h1), 13.6cqi);
+}
