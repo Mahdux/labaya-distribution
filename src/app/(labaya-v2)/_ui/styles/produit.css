@@ -1511,3 +1511,27 @@
     transform: none;
   }
 }
+
+/* Galerie alignée sur le texte : la grande photo et les vignettes vont
+   du haut de la marque jusqu'au bas des boutons « Demander un devis / Où acheter ». */
+@media (min-width: 761px) {
+  html.labaya-v2-root .lbv2.product-page .product-layout { align-items: stretch; }
+  html.labaya-v2-root .lbv2.product-page .product-layout > .sheet-info {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-bottom: 0;
+  }
+  html.labaya-v2-root .lbv2.product-page .product-layout > .gallery {
+    position: static;
+    display: flex;
+    flex-direction: column;
+  }
+  html.labaya-v2-root .lbv2.product-page .gallery > .photo {
+    flex: 1 1 0;
+    height: 0;
+    min-height: 320px;
+    aspect-ratio: auto;
+  }
+}
