@@ -315,3 +315,21 @@ html.labaya-v2-root .lbv2.business main .pro-intro .pro-actions a:not(.btn) {
   border-color: var(--gold);
 }
 html.labaya-v2-root .lbv2.business main .pro-intro img { filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.35)); }
+
+/* Haut de page : 75 % de l'écran sur ordinateur (en-tête compris) */
+@media (min-width: 1001px) {
+  html.labaya-v2-root .lbv2.business main .pro-intro.pro-intro.pro-intro {
+    --pro-hero-h: max(480px, calc(75svh - 72px));
+    height: var(--pro-hero-h);
+    min-height: 0;
+    padding-block: 0;
+    align-items: center;
+  }
+  html.labaya-v2-root .lbv2.business main .pro-intro.pro-intro img {
+    width: auto;
+    max-width: 100%;
+    height: calc(var(--pro-hero-h) - 120px);
+    justify-self: end;
+    align-self: center;
+  }
+}
