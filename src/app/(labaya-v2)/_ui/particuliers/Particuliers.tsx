@@ -35,10 +35,12 @@ function Introduction() {
         </a>
       </div>
       <img
-        src="/labaya-v2/assets/famille.webp"
-        alt="Une mère et sa fille garnissent une tarte aux fruits rouges"
-        width="623"
-        height="623"
+        src="/labaya-v2/assets/famille-gateau-1440.webp"
+        srcSet="/labaya-v2/assets/famille-gateau-720.webp 720w, /labaya-v2/assets/famille-gateau-1440.webp 1440w"
+        sizes="(max-width: 760px) 90vw, 44vw"
+        alt="Une mère et sa fille décorent un gâteau aux fraises et aux myrtilles"
+        width="1440"
+        height="1080"
         fetchPriority="high"
       />
     </section>
