@@ -167,7 +167,7 @@ function Presentation({ f }: { f: Fiche }) {
               ))}
             </ul>
             <div className="product-actions">
-              <a href="#contact" className="btn quote" data-subject="Devis professionnel">
+              <a href={`/labaya-v2.preview/contact?demande=devis&produits=${f.id}#formulaire`} className="btn quote">
                 Demander un devis <Icon id="go" />
               </a>
               <a href="/labaya-v2.preview/particuliers#points-de-vente" className="btn where">

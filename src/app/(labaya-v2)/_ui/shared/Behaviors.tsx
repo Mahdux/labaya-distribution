@@ -652,7 +652,7 @@ export function Behaviors() {
       if (t instanceof Element && t.classList.contains('lb-sheet-shade')) return closeDialog(t.closest('dialog'))
 
       // Formulaires
-      const mailBtn = el('form:not(.newsletter-form) .btn')
+      const mailBtn = el('form:not(.newsletter-form):not(.demande-form) .btn')
       if (mailBtn) {
         e.preventDefault()
         return prepareMail(mailBtn.closest('form')!)
@@ -729,7 +729,7 @@ export function Behaviors() {
 
     on('submit', (e) => {
       // La newsletter envoie elle-même son inscription.
-      if ((e.target as HTMLElement).classList.contains('newsletter-form')) return
+      if ((e.target as HTMLElement).matches('.newsletter-form, .demande-form')) return
       e.preventDefault()
       prepareMail(e.target as HTMLFormElement)
     })
