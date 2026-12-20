@@ -337,7 +337,7 @@ function Contact() {
           offre ? Notre équipe est à votre disposition pour répondre à vos
           questions.
         </p>
-        <a href="/labaya-v2.preview#contact" className="btn light">
+        <a href="/labaya-v2.preview/contact" className="btn light">
           <svg className="ico" aria-hidden="true">
             <use href="#mail" />
           </svg>

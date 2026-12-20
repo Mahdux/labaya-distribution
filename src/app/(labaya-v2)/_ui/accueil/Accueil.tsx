@@ -15,7 +15,7 @@ export function Accueil({ plate = 0 }: { plate?: 0 | 1 | 2 }) {
           productsHref="/labaya-v2.preview/produits"
           broccoliHref="/labaya-v2.preview/produits/brocolis"
           productBaseHref="/labaya-v2.preview/produits"
-          contactHref="/labaya-v2.preview#contact"
+          contactHref="/labaya-v2.preview/contact"
         />
       }
     >
@@ -28,7 +28,6 @@ export function Accueil({ plate = 0 }: { plate?: 0 | 1 | 2 }) {
         <Partenaires />
         <Questions />
         <Newsletter />
-        <Contact />
       </main>
     </Frame>
   )
@@ -412,7 +411,7 @@ function Questions() {
           <summary>Où acheter vos surgelés en Tunisie ?</summary>
           <p>
             Indiquez votre ville ou votre quartier et le produit que vous cherchez dans votre{' '}
-            <a href="#contact">demande de point de vente</a>. Nous pourrons vous orienter vers un
+            <a href="/labaya-v2.preview/contact">demande de point de vente</a>. Nous pourrons vous orienter vers un
             distributeur.
           </p>
         </details>
@@ -420,7 +419,7 @@ function Questions() {
           <summary>Comment obtenir un devis professionnel ?</summary>
           <p>
             Précisez votre activité, les produits, les quantités et la ville de livraison dans votre{' '}
-            <a href="#contact">demande de devis</a>. L’équipe pourra vous proposer des formats et
+            <a href="/labaya-v2.preview/contact">demande de devis</a>. L’équipe pourra vous proposer des formats et
             des conditions adaptés.
           </p>
         </details>
@@ -438,96 +437,6 @@ function Questions() {
             sur « Demander les formats » pour préparer votre demande auprès de LaBaya.
           </p>
         </details>
-      </div>
-    </section>
-  )
-}
-function Contact() {
-  return (
-    <section id="contact" className="contact">
-      <div className="wrap space">
-        <div>
-          <div className="label">Contact</div>
-          <h2>
-            Parlons de <em>vos besoins.</em>
-          </h2>
-          <p>Une demande de devis, un produit à trouver ou une question sur nos gammes ?</p>
-          <a className="mail" href="mailto:contact@labaya.tn">
-            <svg className="ico">
-              <use href="#mail" />
-            </svg>
-            contact@labaya.tn
-          </a>
-        </div>
-        <form id="request">
-          <div className="pair">
-            <label>
-              Nom ou société
-              <input
-                required
-                name="nom"
-                maxLength={80}
-                placeholder="Votre nom"
-                autoComplete="name"
-              />
-            </label>
-            <label>
-              Adresse e-mail
-              <input
-                type="email"
-                required
-                name="email"
-                maxLength={150}
-                autoComplete="email"
-                placeholder="vous@exemple.tn"
-              />
-            </label>
-          </div>
-          <label>
-            Objet de la demande
-            <span className="select">
-              <select name="sujet">
-                <option>Renseignement produit</option>
-                <option>Devis professionnel</option>
-                <option>Point de vente</option>
-                <option>Autre demande</option>
-              </select>
-              <svg className="ico">
-                <use href="#chevron" />
-              </svg>
-            </span>
-          </label>
-          <label>
-            Message
-            <textarea
-              required
-              rows={3}
-              name="message"
-              maxLength={1200}
-              placeholder="Quels produits vous intéressent ?"
-            />
-          </label>
-          <button type="button" className="btn primary">
-            <svg className="ico">
-              <use href="#mail" />
-            </svg>
-            Préparer mon e-mail
-          </button>
-          <p className="help">Vous pourrez relire et envoyer la demande depuis votre messagerie.</p>
-          <div id="draft" hidden>
-            <p role="status">
-              Votre e-mail est prêt. Si votre messagerie ne s’ouvre pas, copiez la demande et
-              envoyez-la à contact@labaya.tn.
-            </p>
-            <button className="copy" type="button">
-              <svg className="ico">
-                <use href="#copy" />
-              </svg>
-              <span>Copier la demande</span>
-            </button>
-            <textarea hidden readOnly id="copy-field" aria-label="Demande à copier" />
-          </div>
-        </form>
       </div>
     </section>
   )
