@@ -22,7 +22,10 @@ function Introduction() {
       <div>
         <div className="label">LaBaya Distribution</div>
         <h1 id="titre">
-          Distributeur de surgelés <em>en&nbsp;Tunisie</em>
+          <span className="h1-line">Distributeur de</span>{' '}
+          <span className="h1-line">
+            surgelés <em>en&nbsp;Tunisie</em>
+          </span>
         </h1>
         <p>
           Depuis 2015, nous distribuons des frites, des fruits et des légumes
