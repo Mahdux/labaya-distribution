@@ -283,3 +283,22 @@ html.labaya-v2-root .lbv2.lbv2 main :is(section.intro, .pro-intro, .family-intro
     aspect-ratio: auto;
   }
 }
+
+/* Particuliers : image du haut plus grande (7 colonnes, déborde un peu dans la marge droite) */
+@media (min-width: 1200px) {
+  html.labaya-v2-root .lbv2.families main .family-intro.family-intro.family-intro > img {
+    grid-column: 6 / span 7;
+    width: calc(100% + var(--gutter) * 0.6);
+    max-width: none;
+    max-height: none;
+    height: auto;
+    justify-self: start;
+  }
+}
+@media (max-width: 760px) {
+  html.labaya-v2-root .lbv2.families main .family-intro.family-intro > img {
+    width: calc(100% + var(--gutter) * 2);
+    max-width: none;
+    margin-inline: calc(var(--gutter) * -1);
+  }
+}
