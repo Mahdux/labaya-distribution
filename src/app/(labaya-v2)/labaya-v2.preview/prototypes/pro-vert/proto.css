@@ -1,0 +1,42 @@
+/* PROTOTYPE — fond vert pour le haut de la page Professionnels. */
+html:is([data-pf='2'], [data-pf='3'], [data-pf='4']) .lbv2.business main .pro-intro {
+  position: relative; isolation: isolate;
+  background: var(--green);
+  box-shadow: 0 0 0 100vmax var(--green);
+  clip-path: inset(0 -100vmax);
+  color: var(--ivory);
+}
+/* 2 — Vert accueil : mêmes reflets que le Hero de l'accueil */
+html[data-pf='2'] .lbv2.business main .pro-intro::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  inset: 0 calc(var(--gutter) * -1);
+  background:
+    radial-gradient(ellipse 45% 60% at 78% 72%, #061c15 0, transparent 101%),
+    radial-gradient(ellipse 50% 90% at 0% 50%, #174737 0%, transparent 90%);
+}
+/* 4 — Vert + halo : une lumière ivoire douce derrière l'assiette */
+html[data-pf='4'] .lbv2.business main .pro-intro::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  inset: 0 calc(var(--gutter) * -1);
+  background: radial-gradient(circle at 72% 50%, rgb(249 245 240 / 0.16) 0, rgb(249 245 240 / 0.06) 22%, transparent 42%);
+}
+@media (max-width: 760px) {
+  html[data-pf='4'] .lbv2.business main .pro-intro::before { background: radial-gradient(circle at 50% 78%, rgb(249 245 240 / 0.16) 0, transparent 45%); }
+}
+/* Texte et boutons lisibles sur vert */
+html:is([data-pf='2'], [data-pf='3'], [data-pf='4']) .lbv2.business main .pro-intro :is(h1, p) { color: var(--ivory); }
+html:is([data-pf='2'], [data-pf='3'], [data-pf='4']) .lbv2.business main .pro-intro :is(h1 em, .label) { color: var(--gold); }
+html:is([data-pf='2'], [data-pf='3'], [data-pf='4']) .lbv2.business main .pro-intro .btn { background: var(--gold); color: var(--green); }
+html:is([data-pf='2'], [data-pf='3'], [data-pf='4']) .lbv2.business main .pro-intro .pro-actions a:not(.btn) { color: var(--ivory); text-decoration-color: var(--gold); border-color: var(--gold); }
+html:is([data-pf='2'], [data-pf='3'], [data-pf='4']) .lbv2.business main .pro-intro img { filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.35)); }
+
+/* ---- Sélecteur : spec verbatim ---- */
+.proto-picker{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:2147483647;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(10,10,10,.82);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 8px 24px rgba(0,0,0,.24),0 2px 6px rgba(0,0,0,.12);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:13px;line-height:1;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+.proto-picker-highlight{position:absolute;top:4px;left:0;height:28px;border-radius:999px;background:rgba(255,255,255,.12)}
+.proto-picker[data-ready] .proto-picker-highlight{transition:transform 250ms cubic-bezier(.23,1,.32,1),width 250ms cubic-bezier(.23,1,.32,1)}
+@media (prefers-reduced-motion:reduce){.proto-picker[data-ready] .proto-picker-highlight{transition:none}}
+.proto-picker-item{position:relative;display:flex;align-items:center;height:28px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:rgba(255,255,255,.55);font:inherit;cursor:pointer;transition:color 150ms ease-out,transform 160ms cubic-bezier(.23,1,.32,1)}
+@media (hover:hover) and (pointer:fine){.proto-picker-item:hover{color:rgba(255,255,255,.85)}}
+.proto-picker-item:active{transform:scale(.97)}
+.proto-picker-item:focus-visible{outline:2px solid rgba(255,255,255,.4);outline-offset:2px}
+.proto-picker-item[data-active]{color:#fff}
