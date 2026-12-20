@@ -315,10 +315,12 @@ function Logistique() {
         <div className="truck-photo">
           <img
             loading="lazy"
-            src="/labaya-v2/assets/flotte.webp"
-            alt="Illustration de camions frigorifiques devant un entrepôt"
-            width="623"
-            height="623"
+            src="/labaya-v2/assets/logistique-quai-1440.webp"
+            srcSet="/labaya-v2/assets/logistique-quai-720.webp 720w, /labaya-v2/assets/logistique-quai-1440.webp 1440w"
+            sizes="(max-width: 760px) 90vw, 45vw"
+            alt="Camion frigorifique LaBaya devant les quais de chargement de l’entrepôt"
+            width="1440"
+            height="1072"
           />
         </div>
         <div className="log-copy">
