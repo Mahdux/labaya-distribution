@@ -359,3 +359,139 @@ html.labaya-v2-root .lbv2.families main .ideas .idea-card:focus-visible { outlin
   html.labaya-v2-root .lbv2.families main .ideas .idea-cards { gap: var(--s-5) var(--s-4); }
   html.labaya-v2-root .lbv2.families main .ideas .idea-name { font-size: var(--fs-2); }
 }
+
+/* ==========================================================================
+   Où trouver nos produits ? : recherche de points de vente (vert sur beige)
+   ========================================================================== */
+html.labaya-v2-root .lbv2.families main .retail .wrap { align-items: center; }
+html.labaya-v2-root .lbv2.families .store-finder {
+  --sf-line: rgb(249 245 240 / 0.16);
+  background: var(--green);
+  color: var(--ivory);
+  border-radius: var(--corners);
+  padding: var(--s-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  width: 100%;
+  min-width: 0;
+}
+html.labaya-v2-root .lbv2.families .sf-visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+html.labaya-v2-root .lbv2.families .sf-search {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  height: 56px;
+  padding-inline: var(--s-4);
+  background: var(--ivory);
+  border-radius: 999px;
+  color: var(--green);
+  transition: box-shadow 150ms ease;
+}
+html.labaya-v2-root .lbv2.families .sf-search:focus-within { box-shadow: 0 0 0 3px var(--gold); }
+html.labaya-v2-root .lbv2.families .sf-search .ico { width: 22px; height: 22px; flex: none; color: var(--bronze); }
+html.labaya-v2-root .lbv2.families main .store-finder .sf-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  font: inherit;
+  font-size: var(--fs-2);
+  color: var(--green);
+  outline: none;
+}
+html.labaya-v2-root .lbv2.families .sf-search input::placeholder { color: rgb(17 61 50 / 0.6); }
+html.labaya-v2-root .lbv2.families .sf-zones { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+html.labaya-v2-root .lbv2.families .sf-chip {
+  min-height: 40px;
+  padding-inline: var(--s-4);
+  border-radius: 999px;
+  border: 1px solid rgb(249 245 240 / 0.35);
+  background: transparent;
+  color: var(--ivory);
+  font: inherit;
+  font-size: var(--fs-1);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+html.labaya-v2-root .lbv2.families .sf-chip[aria-pressed='true'] { background: var(--gold); border-color: var(--gold); color: var(--green); }
+@media (hover: hover) and (pointer: fine) {
+  html.labaya-v2-root .lbv2.families .sf-chip:not([aria-pressed='true']):hover { border-color: var(--gold); }
+}
+html.labaya-v2-root .lbv2.families .sf-chip:active { transform: scale(0.97); }
+html.labaya-v2-root .lbv2.families .sf-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+html.labaya-v2-root .lbv2.families main .store-finder .sf-count {
+  margin: 0;
+  font-size: var(--fs-1);
+  color: var(--gold);
+  letter-spacing: 0.02em;
+}
+html.labaya-v2-root .lbv2.families main .store-finder .sf-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  display: block;
+  max-height: 300px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--sf-line);
+  scrollbar-color: rgb(249 245 240 / 0.3) transparent;
+}
+html.labaya-v2-root .lbv2.families main .store-finder .sf-list > li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-4);
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--sf-line);
+}
+html.labaya-v2-root .lbv2.families .sf-store { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+html.labaya-v2-root .lbv2.families .sf-name { font-weight: 600; font-size: var(--fs-2); }
+html.labaya-v2-root .lbv2.families .sf-place { font-size: var(--fs-1); color: rgb(249 245 240 / 0.75); }
+html.labaya-v2-root .lbv2.families main .store-finder .sf-products {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--s-1);
+  flex: none;
+}
+html.labaya-v2-root .lbv2.families main .store-finder .sf-products li {
+  font-size: 12px;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgb(249 245 240 / 0.12);
+  color: var(--ivory);
+}
+html.labaya-v2-root .lbv2.families main .store-finder .sf-empty {
+  padding-block: var(--s-5);
+  border-top: 1px solid var(--sf-line);
+}
+html.labaya-v2-root .lbv2.families main .store-finder .sf-empty p { margin: 0 0 var(--s-2); color: var(--ivory); }
+html.labaya-v2-root .lbv2.families main .store-finder .sf-empty a { color: var(--gold); text-underline-offset: 4px; }
+@media (min-width: 761px) and (max-width: 1199px) {
+  html.labaya-v2-root .lbv2.families main .retail.retail > .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s-6); }
+}
+@media (min-width: 1200px) {
+  html.labaya-v2-root .lbv2.families main .retail.retail > .wrap { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  html.labaya-v2-root .lbv2.families main .retail > .wrap > :nth-child(1) { grid-column: 1 / span 5; }
+  html.labaya-v2-root .lbv2.families main .retail > .wrap > .store-finder { grid-column: 7 / span 6; }
+}
+@media (max-width: 760px) {
+  html.labaya-v2-root .lbv2.families .store-finder { padding: var(--s-5) var(--s-4); }
+  html.labaya-v2-root .lbv2.families main .store-finder .sf-list > li { flex-direction: column; align-items: flex-start; gap: var(--s-2); }
+  html.labaya-v2-root .lbv2.families main .store-finder .sf-products { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.labaya-v2-root .lbv2.families :is(.sf-chip, .sf-search) { transition: none; }
+}

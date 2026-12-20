@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 import { recipes } from '../recettes/recipes'
 import { Frame } from '../shared/Frame'
+import { StoreFinder } from './StoreFinder'
 import { frites, fruits, legumes } from '../catalogue/products'
 export function Particuliers() {
   return (
@@ -126,8 +127,8 @@ function PointsDeVente() {
           </h2>
           <p>
             Retrouvez nos surgelés dans les magasins de nos enseignes
-            partenaires. Pour connaître le point de vente le plus proche,
-            indiquez-nous votre ville et le produit recherché.
+            partenaires. Tapez votre ville ou votre quartier pour voir les
+            points de vente les plus proches.
           </p>
 
           <ul>
@@ -168,45 +169,14 @@ function PointsDeVente() {
               />
             </li>
           </ul>
-          <a className="btn" href="/labaya-v2.preview#contact">
-            Trouver un point de vente{' '}
+          <a className="btn" href="/labaya-v2.preview/contact">
+            Nous contacter{' '}
             <svg className="ico" aria-hidden="true">
               <use href="#go" />
             </svg>
           </a>
         </div>
-        <svg
-          className="tunisia"
-          viewBox="0 0 320 340"
-          role="img"
-          aria-label="Silhouette décorative de la Tunisie"
-        >
-          <g fill="none" stroke="#ccdcd5">
-            <circle cx="160" cy="170" r="148" />
-            <circle cx="160" cy="170" r="116" />
-            <circle cx="160" cy="170" r="84" />
-          </g>
-          <path
-            fill="#fff"
-            stroke="#376454"
-            strokeWidth="2"
-            strokeLinejoin="round"
-            d="M94 54l12-14 25-12 18-5 10 6 13-3 6 9-3 11 11 5 24-16 7 4-9 21-16 10-4 11 12 13 11 2-3 9 9 12-6 13 2 12-20 10-17 14-2 11 9 8 18-2 8 9 22-2 10 11-20 12-6 15-10 10-23 10-14 13-6 17 8 14-16 30-9-42-20-27-45-29-13-20 5-13 19-6 14-9-4-20 10-11-6-14 6-18-4-16 7-13-12-10z"
-          />
-          <path
-            fill="#fff"
-            stroke="#376454"
-            strokeWidth="2"
-            d="M190 176l6-8 7 4-3 7z"
-          />
-          <image
-            href="/labaya-v2/assets/labaya.svg"
-            x="116"
-            y="123"
-            width="76"
-            height="32"
-          />
-        </svg>
+        <StoreFinder />
       </div>
     </section>
   )

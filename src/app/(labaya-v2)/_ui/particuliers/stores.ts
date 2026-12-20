@@ -1,0 +1,30 @@
+/*
+ * EXEMPLE : points de vente fictifs pour tester la recherche.
+ * À remplacer par la liste gérée dans le back-office (zone, ville, quartier,
+ * magasin, adresse, produits disponibles), en français et en arabe.
+ */
+export type Famille = 'Légumes' | 'Fruits' | 'Frites'
+export type Store = {
+  id: string
+  name: string
+  zone: string
+  city: string
+  district: string
+  address: string
+  products: readonly Famille[]
+}
+export const zones = ['Grand Tunis', 'Cap Bon', 'Sahel', 'Sfax'] as const
+export const stores: readonly Store[] = [
+  { id: 'lac', name: 'Carrefour Lac', zone: 'Grand Tunis', city: 'Tunis', district: 'Les Berges du Lac', address: 'Rue du Lac Biwa', products: ['Légumes', 'Fruits', 'Frites'] },
+  { id: 'marsa', name: 'Carrefour Market La Marsa', zone: 'Grand Tunis', city: 'La Marsa', district: 'Marsa Ville', address: 'Avenue Habib Bourguiba', products: ['Légumes', 'Frites'] },
+  { id: 'ennasr', name: 'MG Ennasr', zone: 'Grand Tunis', city: 'Ariana', district: 'Ennasr', address: 'Avenue Hédi Nouira', products: ['Légumes', 'Fruits'] },
+  { id: 'menzah', name: 'Géant Menzah', zone: 'Grand Tunis', city: 'Tunis', district: 'El Menzah', address: 'Avenue Mustapha Hjaiej', products: ['Légumes', 'Fruits', 'Frites'] },
+  { id: 'megrine', name: 'Cash & Carry Mégrine', zone: 'Grand Tunis', city: 'Ben Arous', district: 'Mégrine', address: 'Route de Sousse', products: ['Frites', 'Légumes'] },
+  { id: 'nabeul', name: 'MG Nabeul', zone: 'Cap Bon', city: 'Nabeul', district: 'Centre-ville', address: 'Avenue Farhat Hached', products: ['Légumes', 'Fruits'] },
+  { id: 'hammamet', name: 'Carrefour Market Hammamet', zone: 'Cap Bon', city: 'Hammamet', district: 'Yasmine Hammamet', address: 'Boulevard de la Corniche', products: ['Frites', 'Fruits'] },
+  { id: 'sahloul', name: 'Carrefour Sousse', zone: 'Sahel', city: 'Sousse', district: 'Sahloul', address: 'Route de Ceinture', products: ['Légumes', 'Fruits', 'Frites'] },
+  { id: 'khezama', name: 'MG Khezama', zone: 'Sahel', city: 'Sousse', district: 'Khezama', address: 'Avenue de la Perle', products: ['Légumes', 'Frites'] },
+  { id: 'monastir', name: 'Géant Monastir', zone: 'Sahel', city: 'Monastir', district: 'Skanes', address: 'Route de l’aéroport', products: ['Fruits', 'Frites'] },
+  { id: 'sfax-centre', name: 'MG Sfax Centre', zone: 'Sfax', city: 'Sfax', district: 'Centre-ville', address: 'Avenue Hédi Chaker', products: ['Légumes', 'Fruits'] },
+  { id: 'sfax-tunis', name: 'Carrefour Sfax', zone: 'Sfax', city: 'Sfax', district: 'Route de Tunis', address: 'Route de Tunis', products: ['Légumes', 'Fruits', 'Frites'] },
+]
