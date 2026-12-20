@@ -2,6 +2,7 @@
 import { LaBayaHero } from '../../../../components/labaya-hero/LaBayaHero'
 import { packs } from './packs'
 import { Frame } from '../shared/Frame'
+import { Newsletter } from './Newsletter'
 export function Accueil({ plate = 0 }: { plate?: 0 | 1 | 2 }) {
   return (
     <Frame
@@ -26,6 +27,7 @@ export function Accueil({ plate = 0 }: { plate?: 0 | 1 | 2 }) {
         <Logistique />
         <Partenaires />
         <Questions />
+        <Newsletter />
         <Contact />
       </main>
     </Frame>
@@ -85,19 +87,21 @@ function Gammes() {
         <a className="tile" href="/labaya-v2.preview/produits/wedges">
           <span className="crop">
             <img
-              src="/labaya-v2/assets/details/wedges-800.webp"
+              src="/labaya-v2/assets/gamme-wedges-993.webp"
+              srcSet="/labaya-v2/assets/gamme-wedges-480.webp 480w, /labaya-v2/assets/gamme-wedges-993.webp 993w"
+              sizes="(max-width: 1000px) 50vw, 25vw"
               loading="lazy"
-              width="800"
-              height="1200"
-              alt="Quartiers de pommes de terre dorés"
+              width="993"
+              height="1092"
+              alt="Quartiers de pommes de terre épicés sur une planche en bois"
             />
           </span>
           <span className="caption">
             <span className="kicker">Crown</span>
             <span className="name">Potato Wedges</span>
-            <span className="plus">
+            <span className="plus" aria-hidden="true">
               <svg className="ico">
-                <use href="#cross" />
+                <use href="#go" />
               </svg>
             </span>
           </span>
@@ -105,19 +109,21 @@ function Gammes() {
         <a className="tile" href="/labaya-v2.preview/produits/allumettes">
           <span className="crop">
             <img
-              src="/labaya-v2/assets/details/allumettes-736.webp"
+              src="/labaya-v2/assets/gamme-frites-993.webp"
+              srcSet="/labaya-v2/assets/gamme-frites-480.webp 480w, /labaya-v2/assets/gamme-frites-993.webp 993w"
+              sizes="(max-width: 1000px) 50vw, 25vw"
               loading="lazy"
-              width="736"
-              height="1308"
-              alt="Frites fines dorées"
+              width="993"
+              height="1092"
+              alt="Assiette de frites dorées avec du ketchup"
             />
           </span>
           <span className="caption">
             <span className="kicker">Hot &amp; Crispy</span>
             <span className="name">Frites allumettes</span>
-            <span className="plus">
+            <span className="plus" aria-hidden="true">
               <svg className="ico">
-                <use href="#cross" />
+                <use href="#go" />
               </svg>
             </span>
           </span>
@@ -125,19 +131,21 @@ function Gammes() {
         <a className="tile" href="/labaya-v2.preview/produits#fruits">
           <span className="crop">
             <img
-              src="/labaya-v2/assets/details/fruits-rouges-800.webp"
+              src="/labaya-v2/assets/gamme-fruits-993.webp"
+              srcSet="/labaya-v2/assets/gamme-fruits-480.webp 480w, /labaya-v2/assets/gamme-fruits-993.webp 993w"
+              sizes="(max-width: 1000px) 50vw, 25vw"
               loading="lazy"
-              width="800"
-              height="1200"
-              alt="Mélange de baies givrées"
+              width="993"
+              height="1092"
+              alt="Saladier de fraises, framboises, myrtilles et mûres"
             />
           </span>
           <span className="caption">
             <span className="kicker">The Nile</span>
             <span className="name">Fruits surgelés</span>
-            <span className="plus">
+            <span className="plus" aria-hidden="true">
               <svg className="ico">
-                <use href="#cross" />
+                <use href="#go" />
               </svg>
             </span>
           </span>
@@ -145,19 +153,21 @@ function Gammes() {
         <a className="tile" href="/labaya-v2.preview/produits/macedoine">
           <span className="crop">
             <img
-              src="/labaya-v2/assets/details/macedoine-800.webp"
+              src="/labaya-v2/assets/gamme-legumes-993.webp"
+              srcSet="/labaya-v2/assets/gamme-legumes-480.webp 480w, /labaya-v2/assets/gamme-legumes-993.webp 993w"
+              sizes="(max-width: 1000px) 50vw, 25vw"
               loading="lazy"
-              width="800"
-              height="1200"
-              alt="Assortiment de légumes surgelés"
+              width="993"
+              height="1092"
+              alt="Assiette de brocolis, haricots verts, petits pois et carottes"
             />
           </span>
           <span className="caption">
             <span className="kicker">The Nile</span>
             <span className="name">Légumes surgelés</span>
-            <span className="plus">
+            <span className="plus" aria-hidden="true">
               <svg className="ico">
-                <use href="#cross" />
+                <use href="#go" />
               </svg>
             </span>
           </span>
