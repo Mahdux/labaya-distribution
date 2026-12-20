@@ -290,8 +290,10 @@ html.labaya-v2-root .lbv2.lbv2 main :is(section.intro, .pro-intro, .family-intro
     grid-column: 6 / span 7;
     width: calc(100% + var(--gutter) * 0.6);
     max-width: none;
-    max-height: none;
+    max-height: calc(var(--hero-h) - 2 * var(--s-7));
     height: auto;
+    object-fit: contain;
+    object-position: left center;
     justify-self: start;
   }
 }
