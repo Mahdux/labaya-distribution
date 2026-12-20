@@ -396,6 +396,10 @@ function Questions() {
         <h2>
           Questions <em>fréquentes</em>
         </h2>
+        <p className="faq-intro">
+          Une question sur nos produits ou nos livraisons&nbsp;? Vous trouverez sans doute la
+          réponse ici.
+        </p>
       </div>
       <div className="questions">
         <details>
