@@ -2,6 +2,7 @@
 import { LaBayaHero } from '../../../../components/labaya-hero/LaBayaHero'
 import { packs } from './packs'
 import { Frame } from '../shared/Frame'
+import { Newsletter } from './Newsletter'
 export function Accueil({ plate = 0 }: { plate?: 0 | 1 | 2 }) {
   return (
     <Frame
@@ -26,6 +27,7 @@ export function Accueil({ plate = 0 }: { plate?: 0 | 1 | 2 }) {
         <Logistique />
         <Partenaires />
         <Questions />
+        <Newsletter />
         <Contact />
       </main>
     </Frame>
