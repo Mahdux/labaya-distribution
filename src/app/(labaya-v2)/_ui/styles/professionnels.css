@@ -274,3 +274,18 @@
     aspect-ratio: 1.04;
   }
 }
+
+/* Titre : « Le surgelé au service » sur une ligne, « de votre métier » à la ligne */
+html.labaya-v2-root .lbv2.business .pro-intro h1 .h1-line {
+  white-space: nowrap;
+}
+html.labaya-v2-root .lbv2.business .pro-intro h1 em {
+  display: block;
+}
+/* La première ligne ne dépasse jamais sa colonne : la taille suit la largeur du bloc texte */
+html.labaya-v2-root .lbv2.business .pro-intro > div:first-child {
+  container-type: inline-size;
+}
+html.labaya-v2-root .lbv2.business main .pro-intro h1 {
+  font-size: min(var(--t-h1), 11.6cqi);
+}

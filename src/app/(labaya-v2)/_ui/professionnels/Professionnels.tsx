@@ -18,7 +18,8 @@ function Introduction() {
       <div>
         <div className="label">Espace professionnels</div>
         <h1>
-          Le surgelé au service <em>de&nbsp;votre métier</em>
+          <span className="h1-line">Le surgelé au service</span>{' '}
+          <em>de&nbsp;votre métier</em>
         </h1>
         <p>
           Au buffet, à la carte ou en rayon… Nos fruits et légumes surgelés
