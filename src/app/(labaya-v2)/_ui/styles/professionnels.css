@@ -298,3 +298,20 @@ html.labaya-v2-root .lbv2.business main .pro-intro img {
   object-fit: contain;
   border-radius: 0;
 }
+
+/* Haut de page : fond vert uni (le vert de l'en-tête), texte ivoire, accents dorés */
+html.labaya-v2-root .lbv2.business main .pro-intro {
+  background: var(--green);
+  box-shadow: 0 0 0 100vmax var(--green);
+  clip-path: inset(0 -100vmax);
+  color: var(--ivory);
+}
+html.labaya-v2-root .lbv2.business main .pro-intro :is(h1, p) { color: var(--ivory); }
+html.labaya-v2-root .lbv2.business main .pro-intro :is(h1 em, .label) { color: var(--gold); }
+html.labaya-v2-root .lbv2.business main .pro-intro .btn { background: var(--gold); color: var(--green); }
+html.labaya-v2-root .lbv2.business main .pro-intro .pro-actions a:not(.btn) {
+  color: var(--ivory);
+  text-decoration-color: var(--gold);
+  border-color: var(--gold);
+}
+html.labaya-v2-root .lbv2.business main .pro-intro img { filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.35)); }
