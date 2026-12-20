@@ -3031,3 +3031,19 @@
 @media (max-width: 760px) {
   :where(html.labaya-v2-root) .faq-intro { margin-top: var(--s-3); max-width: none; }
 }
+
+/* Logistique : photo du quai, un peu moins haute (environ -10 %) */
+html.labaya-v2-root .lbv2 main #logistique .truck-photo { height: auto; align-self: center; }
+html.labaya-v2-root .lbv2 main #logistique .truck-photo img { object-position: 40% 60%; }
+@media (min-width: 1200px) {
+  html.labaya-v2-root .lbv2 main #logistique .truck-photo { aspect-ratio: 1.26; }
+}
+@media (min-width: 1001px) and (max-width: 1199px) {
+  html.labaya-v2-root .lbv2 main #logistique .truck-photo { aspect-ratio: 1.02; }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  html.labaya-v2-root .lbv2 main #logistique .truck-photo { aspect-ratio: 0.77; }
+}
+@media (max-width: 760px) {
+  html.labaya-v2-root .lbv2 main #logistique .truck-photo { aspect-ratio: 1.5; }
+}
