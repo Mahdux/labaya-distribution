@@ -36,10 +36,12 @@ function Introduction() {
         </div>
       </div>
       <img
-        src="/labaya-v2/assets/chef.webp"
+        src="/labaya-v2/assets/chef-poele-1254.webp"
+        srcSet="/labaya-v2/assets/chef-poele-640.webp 640w, /labaya-v2/assets/chef-poele-1254.webp 1254w"
+        sizes="(max-width: 760px) 90vw, 44vw"
         alt="Un chef prépare une poêlée de légumes"
-        width="623"
-        height="623"
+        width="1254"
+        height="1254"
         fetchPriority="high"
       />
     </section>
