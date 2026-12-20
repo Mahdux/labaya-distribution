@@ -3018,3 +3018,16 @@
 
 /* Cartes « Nos gammes » : photos en cuisine, l'assiette est un peu sous le centre */
 :where(html.labaya-v2-root) #produits .crop img { object-position: 50% 62%; }
+
+/* FAQ de l'accueil : petite description sous le titre, même style que l'intro « Nos quatre gammes » */
+:where(html.labaya-v2-root) .faq-intro {
+  margin-top: var(--s-4);
+  max-width: 30ch;
+  color: var(--ink);
+  font-size: var(--fs-3);
+  line-height: 1.56;
+  text-wrap: pretty;
+}
+@media (max-width: 760px) {
+  :where(html.labaya-v2-root) .faq-intro { margin-top: var(--s-3); max-width: none; }
+}
