@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 import { Frame } from '../shared/Frame'
+import { DemandeForm } from './DemandeForm'
 
 /*
  * COORDONNÉES FACTICES (maquette) : téléphone, WhatsApp, adresse, horaires et position de la carte
@@ -164,84 +165,7 @@ function Formulaire() {
             contact@labaya.tn
           </a>
         </div>
-        <form id="request">
-          <div className="pair">
-            <label>
-              Nom ou société
-              <input required name="nom" maxLength={80} placeholder="Votre nom" autoComplete="name" />
-            </label>
-            <label>
-              Adresse e-mail
-              <input
-                type="email"
-                required
-                name="email"
-                maxLength={150}
-                autoComplete="email"
-                inputMode="email"
-                placeholder="vous@exemple.tn"
-              />
-            </label>
-          </div>
-          <label>
-            Téléphone <span className="optional">(facultatif)</span>
-            <input name="telephone" type="tel" maxLength={40} autoComplete="tel" dir="ltr" />
-          </label>
-          <label>
-            Objet de la demande
-            <span className="select">
-              <select name="sujet">
-                <option>Renseignement produit</option>
-                <option>Devis professionnel</option>
-                <option>Point de vente</option>
-                <option>Autre demande</option>
-              </select>
-              <svg className="ico" aria-hidden="true">
-                <use href="#chevron" />
-              </svg>
-            </span>
-          </label>
-          <div className="locality" hidden>
-            <label>
-              Votre ville
-              <input name="ville" autoComplete="address-level2" maxLength={80} placeholder="Votre ville" />
-            </label>
-            <label>
-              Quantités souhaitées
-              <input maxLength={140} name="volumes" placeholder="Ex. 5 cartons de chaque" />
-            </label>
-          </div>
-          <label>
-            Message
-            <textarea
-              required
-              rows={4}
-              name="message"
-              maxLength={2500}
-              placeholder="Quels produits vous intéressent ?"
-            />
-          </label>
-          <button type="button" className="btn primary">
-            <svg className="ico" aria-hidden="true">
-              <use href="#mail" />
-            </svg>
-            Préparer mon e-mail
-          </button>
-          <p className="help">Vous pourrez relire et envoyer la demande depuis votre messagerie.</p>
-          <div id="draft" hidden>
-            <p role="status">
-              Votre e-mail est prêt. Si votre messagerie ne s’ouvre pas, copiez la demande et
-              envoyez-la à contact@labaya.tn.
-            </p>
-            <button className="copy" type="button">
-              <svg className="ico" aria-hidden="true">
-                <use href="#copy" />
-              </svg>
-              <span>Copier la demande</span>
-            </button>
-            <textarea hidden readOnly id="copy-field" aria-label="Demande à copier" />
-          </div>
-        </form>
+        <DemandeForm />
       </div>
     </section>
   )
@@ -261,7 +185,7 @@ function Questions() {
           <summary>LaBaya Distribution livre-t-elle dans ma ville ?</summary>
           <p>
             Indiquez votre ville et les produits souhaités dans{' '}
-            <a href="#formulaire" data-subject="Devis professionnel">
+            <a href="#formulaire" data-demande="devis">
               votre demande
             </a>
             . L’équipe vous précisera si votre établissement peut être livré et selon quelles
@@ -272,7 +196,7 @@ function Questions() {
           <summary>Où acheter les produits The Nile en Tunisie ?</summary>
           <p>
             Précisez le produit et votre ville dans{' '}
-            <a href="#formulaire" data-subject="Point de vente">
+            <a href="#formulaire" data-demande="question">
               une demande de point de vente
             </a>
             . L’équipe vous orientera vers les magasins selon les informations disponibles.
@@ -282,7 +206,7 @@ function Questions() {
           <summary>Comment obtenir un devis professionnel ?</summary>
           <p>
             Indiquez votre établissement, les produits et les quantités dans{' '}
-            <a href="#formulaire" data-subject="Devis professionnel">
+            <a href="#formulaire" data-demande="devis">
               votre demande de devis
             </a>
             . L’équipe vous répondra par e-mail ou par téléphone. Découvrez aussi{' '}

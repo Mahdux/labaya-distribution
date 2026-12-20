@@ -113,7 +113,7 @@ function Header({ active }: Pick<FrameProps, 'active'>) {
             Contact
           </a>
           <div className="nav-foot">
-            <a className="nav-foot-cta" href="/labaya-v2.preview/contact?sujet=Devis%20professionnel#formulaire">
+            <a className="nav-foot-cta" href="/labaya-v2.preview/contact?demande=devis#formulaire">
               Demander un devis
             </a>
             <div className="nav-foot-row">
@@ -153,7 +153,7 @@ function Header({ active }: Pick<FrameProps, 'active'>) {
           >
             العربية
           </button>
-          <a className="nav-cta" href="/labaya-v2.preview/contact?sujet=Devis%20professionnel#formulaire">
+          <a className="nav-cta" href="/labaya-v2.preview/contact?demande=devis#formulaire">
             <span className="nav-cta-long">Demander un devis</span>
             <span className="nav-cta-short">Devis</span>
           </a>
