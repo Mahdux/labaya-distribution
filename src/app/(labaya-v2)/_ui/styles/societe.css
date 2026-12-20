@@ -123,7 +123,7 @@
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .fleet img {
   width: 100%;
-  border-radius: var(--corners);
+  height: auto;
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .year {
   position: absolute;
@@ -689,5 +689,21 @@
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .certificate small {
     margin-top: var(--s-2);
+  }
+}
+
+/* Illustration détourée des quais : le badge 2015 se place dans le blanc en haut à gauche,
+   sans cacher les camions */
+html.labaya-v2-root .lbv2.company .fleet .year {
+  top: 2%;
+  bottom: auto;
+  left: 2%;
+  width: clamp(86px, 17%, 132px);
+}
+@media (max-width: 760px) {
+  html.labaya-v2-root .lbv2.company .fleet .year {
+    top: 0;
+    left: 0;
+    width: 72px;
   }
 }

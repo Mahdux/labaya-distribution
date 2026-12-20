@@ -40,12 +40,12 @@ function Introduction() {
       <div className="fleet">
         <img
           fetchPriority="high"
-          src="/labaya-v2/assets/distribution-1536.webp"
-          srcSet="/labaya-v2/assets/distribution-768.webp 768w, /labaya-v2/assets/distribution-1536.webp 1536w"
+          src="/labaya-v2/assets/entrepot-quais-1536.webp"
+          srcSet="/labaya-v2/assets/entrepot-quais-768.webp 768w, /labaya-v2/assets/entrepot-quais-1536.webp 1536w"
           sizes="(max-width: 740px) 90vw, (max-width: 1632px) 49vw, 788px"
-          alt="Illustration de la flotte frigorifique devant l’entrepôt LaBaya Distribution"
+          alt="Camions frigorifiques LaBaya Distribution devant les quais de l’entrepôt"
           width="1536"
-          height="1024"
+          height="768"
         />
         <svg className="year" viewBox="0 0 140 140" aria-hidden="true">
           <defs>
