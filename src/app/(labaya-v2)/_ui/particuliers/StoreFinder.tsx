@@ -1,6 +1,6 @@
 'use client'
 import { useMemo, useRef, useState } from 'react'
-import { stores, zones } from './stores'
+import { stores, zones, type Store } from './stores'
 
 // Recherche sans accents ni majuscules : « menzeh », « Ménzah » et « MENZAH » se valent.
 const norm = (s: string) =>
@@ -10,6 +10,42 @@ const norm = (s: string) =>
     .toLowerCase()
     .trim()
 
+// Villes sans magasin pour l'instant : on oriente vers la région la plus proche.
+// EXEMPLE à reprendre dans le back-office avec les vraies zones.
+const villesProches: { ville: string; zone: string }[] = [
+  { ville: 'Bizerte', zone: 'Grand Tunis' },
+  { ville: 'Zaghouan', zone: 'Grand Tunis' },
+  { ville: 'Manouba', zone: 'Grand Tunis' },
+  { ville: 'Béja', zone: 'Grand Tunis' },
+  { ville: 'Jendouba', zone: 'Grand Tunis' },
+  { ville: 'Le Kef', zone: 'Grand Tunis' },
+  { ville: 'Siliana', zone: 'Grand Tunis' },
+  { ville: 'Kélibia', zone: 'Cap Bon' },
+  { ville: 'Korba', zone: 'Cap Bon' },
+  { ville: 'Menzel Temime', zone: 'Cap Bon' },
+  { ville: 'Kairouan', zone: 'Sahel' },
+  { ville: 'Mahdia', zone: 'Sahel' },
+  { ville: 'Msaken', zone: 'Sahel' },
+  { ville: 'Gabès', zone: 'Sfax' },
+  { ville: 'Gafsa', zone: 'Sfax' },
+  { ville: 'Djerba', zone: 'Sfax' },
+  { ville: 'Médenine', zone: 'Sfax' },
+  { ville: 'Sidi Bouzid', zone: 'Sfax' },
+  { ville: 'Tozeur', zone: 'Sfax' },
+  { ville: 'Tataouine', zone: 'Sfax' },
+  { ville: 'Kébili', zone: 'Sfax' },
+  { ville: 'Kasserine', zone: 'Sfax' },
+]
+
+const matches = (s: Store, q: string) =>
+  !q || [s.name, s.city, s.district, s.zone].some((f) => norm(f).includes(q))
+
+const plural = (n: number) => (n === 1 ? '1 magasin' : `${n} magasins`)
+
+const itineraire = (s: Store) =>
+  'https://www.google.com/maps/search/?api=1&query=' +
+  encodeURIComponent(`${s.name}, ${s.address}, ${s.city}, Tunisie`)
+
 export function StoreFinder() {
   const [query, setQuery] = useState('')
   const [zone, setZone] = useState<string>('Toutes')
@@ -17,12 +53,30 @@ export function StoreFinder() {
 
   const results = useMemo(() => {
     const q = norm(query)
-    return stores.filter((s) => {
-      if (zone !== 'Toutes' && s.zone !== zone) return false
-      if (!q) return true
-      return [s.name, s.city, s.district, s.zone].some((f) => norm(f).includes(q))
-    })
+    return stores.filter((s) => (zone === 'Toutes' || s.zone === zone) && matches(s, q))
   }, [query, zone])
+
+  // Ce qu'on propose quand la liste est vide.
+  const suggestion = useMemo(() => {
+    if (results.length > 0) return null
+    const q = norm(query)
+    const ailleurs = stores.filter((s) => matches(s, q)).length
+    if (zone !== 'Toutes' && ailleurs > 0) return { type: 'ailleurs' as const, n: ailleurs }
+    const proche =
+      q.length >= 3
+        ? villesProches.find((v) => norm(v.ville).startsWith(q) || q.includes(norm(v.ville)))
+        : undefined
+    if (proche) {
+      const n = stores.filter((s) => s.zone === proche.zone).length
+      return { type: 'proche' as const, ville: proche.ville, zone: proche.zone, n }
+    }
+    return { type: 'regions' as const }
+  }, [results.length, query, zone])
+
+  const voirRegion = (z: string) => {
+    setZone(z)
+    setQuery('')
+  }
 
   const count =
     results.length === 0
@@ -95,17 +149,68 @@ export function StoreFinder() {
                     {s.district}, {s.city} · {s.address}
                   </span>
                 </div>
-                <ul className="sf-products" aria-label="Produits disponibles">
-                  {s.products.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
+                <div className="sf-side">
+                  <ul className="sf-products" aria-label="Produits disponibles">
+                    {s.products.map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                  <a
+                    className="sf-route"
+                    href={itineraire(s)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Itinéraire vers ${s.name} (nouvel onglet)`}
+                  >
+                    Itinéraire
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 17 17 7M9 7h8v8" />
+                    </svg>
+                  </a>
+                </div>
               </li>
             ))}
           </ul>
         ) : (
           <div className="sf-empty">
-            <p>Pas encore de point de vente trouvé ici.</p>
+            {suggestion?.type === 'ailleurs' && (
+              <>
+                <p>
+                  Aucun magasin dans la région {zone} pour « {query.trim()} », mais {plural(suggestion.n)}{' '}
+                  {suggestion.n === 1 ? 'correspond' : 'correspondent'} dans une autre région.
+                </p>
+                <div className="sf-suggest">
+                  <button type="button" className="sf-chip" onClick={() => setZone('Toutes')}>
+                    Chercher dans toutes les régions
+                  </button>
+                </div>
+              </>
+            )}
+            {suggestion?.type === 'proche' && (
+              <>
+                <p>
+                  Pas encore de point de vente à {suggestion.ville}. La région la plus proche&nbsp;:{' '}
+                  {suggestion.zone}.
+                </p>
+                <div className="sf-suggest">
+                  <button type="button" className="sf-chip" onClick={() => voirRegion(suggestion.zone)}>
+                    Voir les {plural(suggestion.n)} de {suggestion.zone}
+                  </button>
+                </div>
+              </>
+            )}
+            {suggestion?.type === 'regions' && (
+              <>
+                <p>Pas encore de point de vente trouvé ici. Essayez une région&nbsp;:</p>
+                <div className="sf-suggest">
+                  {zones.map((z) => (
+                    <button key={z} type="button" className="sf-chip" onClick={() => voirRegion(z)}>
+                      {z} · {stores.filter((s) => s.zone === z).length}
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
             <a href="/labaya-v2.preview/contact">Demandez-nous le plus proche</a>
           </div>
         )}
