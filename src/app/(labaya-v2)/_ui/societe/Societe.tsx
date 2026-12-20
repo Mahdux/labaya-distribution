@@ -25,10 +25,8 @@ function Introduction() {
           Distributeur de surgelés <em>en&nbsp;Tunisie</em>
         </h1>
         <p>
-          Depuis 2015, nous stockons des frites, des fruits et des légumes
-          surgelés dans notre entrepôt frigorifique. Nos camions réfrigérés les
-          livrent aux professionnels et aux magasins, où les particuliers les
-          retrouvent.
+          Depuis 2015, nous distribuons des frites, des fruits et des légumes
+          surgelés aux particuliers comme aux professionnels.
         </p>
         <a className="story-link" href="#qui-sommes-nous">
           <span>
