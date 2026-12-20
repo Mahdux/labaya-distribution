@@ -98,6 +98,13 @@
       "source": "jakubkrehel/skills",
       "sourceType": "github"
     },
+    "ogilvy": {
+      "commit": "ad0e3ac51f7d16faf6db74e3cce251815753640f",
+      "computedHash": "ffbf45c7119e0a96690461e25e9e86427f42814a620a39bdf4837d8e793a489d",
+      "skillPath": "ogilvy/SKILL.md",
+      "source": "boraoztunc/skills",
+      "sourceType": "github"
+    },
     "state-machine": {
       "commit": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
       "computedHash": "7324fcb44963a15e2e0fea41c249433bd097b393c5f3a07cba84be9dd37a4110",
