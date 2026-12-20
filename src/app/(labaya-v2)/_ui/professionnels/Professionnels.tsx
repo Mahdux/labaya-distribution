@@ -36,10 +36,10 @@ function Introduction() {
         </div>
       </div>
       <img
-        src="/labaya-v2/assets/chef-poele-1254.webp"
-        srcSet="/labaya-v2/assets/chef-poele-640.webp 640w, /labaya-v2/assets/chef-poele-1254.webp 1254w"
+        src="/labaya-v2/assets/assiette-legumes-1254.webp"
+        srcSet="/labaya-v2/assets/assiette-legumes-640.webp 640w, /labaya-v2/assets/assiette-legumes-1254.webp 1254w"
         sizes="(max-width: 760px) 90vw, 44vw"
-        alt="Un chef prépare une poêlée de légumes"
+        alt="Assiette de brocolis, petits pois, carottes et champignons"
         width="1254"
         height="1254"
         fetchPriority="high"
