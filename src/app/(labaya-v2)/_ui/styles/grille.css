@@ -190,7 +190,8 @@ html.labaya-v2-root .lbv2 main :is(
     .trust .trust-window,
     .sectors ul,
     .values .principles,
-    .ideas .idea-grid
+    .ideas .idea-grid,
+    .ideas .idea-cards
   ) {
   margin-top: var(--s-7);
 }

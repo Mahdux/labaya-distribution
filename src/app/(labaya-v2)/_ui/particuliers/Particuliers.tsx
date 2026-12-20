@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
+import { recipes } from '../recettes/recipes'
 import { Frame } from '../shared/Frame'
 import { frites, fruits, legumes } from '../catalogue/products'
 export function Particuliers() {
@@ -75,6 +76,9 @@ function Familles() {
     </section>
   )
 }
+const idees = ['recipe-brocolis', 'recipe-wedges', 'recipe-carottes', 'recipe-myrtilles']
+  .map((id) => recipes.find((r) => r.id === id))
+  .filter((r): r is (typeof recipes)[number] => Boolean(r))
 function Idees() {
   return (
     <section className="ideas wrap">
@@ -82,39 +86,25 @@ function Idees() {
       <h2>
         Nos idées <em>recettes</em>
       </h2>
-      <p>Deux idées simples pour varier les repas, du plat au dessert.</p>
-      <div className="idea-grid">
-        <article>
-          <img
-            loading="lazy"
-            src="/labaya-v2/assets/brocolis-citron.webp"
-            alt="Brocolis poêlés aux amandes et au citron"
-          />
-          <div>
-            <span>Accompagnement</span>
-            <h3>Brocolis au citron et aux amandes</h3>
-            <p>
-              Faites revenir les fleurettes cuites avec un filet d’huile
-              d’olive. Ajoutez les amandes grillées et un peu de zeste de
-              citron.
-            </p>
-          </div>
-        </article>
-        <article>
-          <img
-            loading="lazy"
-            src="/labaya-v2/assets/recettes/myrtilles.webp"
-            alt="Myrtilles surgelées"
-          />
-          <div>
-            <span>Dessert</span>
-            <h3>Compotée de myrtilles au yaourt</h3>
-            <p>
-              Faites compoter les myrtilles avec une pointe de miel. Laissez
-              refroidir, puis répartissez la compotée sur du yaourt nature.
-            </p>
-          </div>
-        </article>
+      <p>Quatre idées simples pour varier les repas, du plat au dessert.</p>
+      <div className="idea-cards">
+        {idees.map((r) => (
+          <a key={r.id} className="idea-card" href="/labaya-v2.preview/recettes">
+            <span className="idea-photo">
+              <img src={r.image} width={950} height={712} alt="" loading="lazy" />
+            </span>
+            <span className="idea-meta">
+              <span>
+                <svg className="ico" aria-hidden="true">
+                  <use href="#clock" />
+                </svg>
+                {r.time}
+              </span>
+              <span>{r.category}</span>
+            </span>
+            <span className="idea-name">{r.title}</span>
+          </a>
+        ))}
       </div>
       <a className="btn" href="/labaya-v2.preview/recettes">
         Toutes les recettes{' '}

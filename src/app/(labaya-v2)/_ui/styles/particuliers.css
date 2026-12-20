@@ -298,3 +298,64 @@ html.labaya-v2-root .lbv2.families main .family-intro .btn { padding-inline: var
 @media (max-width: 760px) {
   html.labaya-v2-root .lbv2.families main .family-intro .btn { width: 100%; justify-content: center; }
 }
+
+/* Nos idées recettes : 4 petites cartes (au lieu de 2 grandes) */
+html.labaya-v2-root .lbv2.families main .ideas .idea-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s-5);
+}
+html.labaya-v2-root .lbv2.families main .ideas .idea-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  color: var(--green);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+html.labaya-v2-root .lbv2.families main .ideas .idea-card::before { content: none; }
+html.labaya-v2-root .lbv2.families main .ideas .idea-photo {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--corners);
+  aspect-ratio: 4 / 3;
+}
+html.labaya-v2-root .lbv2.families main .ideas .idea-photo img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  border-radius: 0;
+  transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+html.labaya-v2-root .lbv2.families main .ideas .idea-meta {
+  display: flex;
+  gap: var(--s-4);
+  font-size: var(--fs-1);
+  color: var(--bronze);
+}
+html.labaya-v2-root .lbv2.families main .ideas .idea-meta > span { display: inline-flex; align-items: center; gap: var(--s-1); }
+html.labaya-v2-root .lbv2.families main .ideas .idea-meta .ico { width: 16px; height: 16px; }
+html.labaya-v2-root .lbv2.families main .ideas .idea-name {
+  font-family: var(--serif, inherit);
+  font-size: var(--fs-3);
+  line-height: 1.25;
+}
+@media (hover: hover) and (pointer: fine) {
+  html.labaya-v2-root .lbv2.families main .ideas .idea-card:hover { transform: translateY(-2px); }
+  html.labaya-v2-root .lbv2.families main .ideas .idea-card:hover .idea-photo img { transform: scale(1.03); }
+}
+html.labaya-v2-root .lbv2.families main .ideas .idea-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  html.labaya-v2-root .lbv2.families main .ideas :is(.idea-card, .idea-photo img) { transition: none; }
+}
+@media (max-width: 1000px) {
+  html.labaya-v2-root .lbv2.families main .ideas .idea-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  html.labaya-v2-root .lbv2.families main .ideas .idea-cards { gap: var(--s-5) var(--s-4); }
+  html.labaya-v2-root .lbv2.families main .ideas .idea-name { font-size: var(--fs-2); }
+}
