@@ -95,9 +95,9 @@ function Gammes() {
           <span className="caption">
             <span className="kicker">Crown</span>
             <span className="name">Potato Wedges</span>
-            <span className="plus">
+            <span className="plus" aria-hidden="true">
               <svg className="ico">
-                <use href="#cross" />
+                <use href="#go" />
               </svg>
             </span>
           </span>
@@ -115,9 +115,9 @@ function Gammes() {
           <span className="caption">
             <span className="kicker">Hot &amp; Crispy</span>
             <span className="name">Frites allumettes</span>
-            <span className="plus">
+            <span className="plus" aria-hidden="true">
               <svg className="ico">
-                <use href="#cross" />
+                <use href="#go" />
               </svg>
             </span>
           </span>
@@ -135,9 +135,9 @@ function Gammes() {
           <span className="caption">
             <span className="kicker">The Nile</span>
             <span className="name">Fruits surgelés</span>
-            <span className="plus">
+            <span className="plus" aria-hidden="true">
               <svg className="ico">
-                <use href="#cross" />
+                <use href="#go" />
               </svg>
             </span>
           </span>
@@ -155,9 +155,9 @@ function Gammes() {
           <span className="caption">
             <span className="kicker">The Nile</span>
             <span className="name">Légumes surgelés</span>
-            <span className="plus">
+            <span className="plus" aria-hidden="true">
               <svg className="ico">
-                <use href="#cross" />
+                <use href="#go" />
               </svg>
             </span>
           </span>
