@@ -3015,3 +3015,6 @@
 @media (prefers-reduced-motion: reduce) {
   :where(html.labaya-v2-root) .newsletter .btn { transition: none; }
 }
+
+/* Cartes « Nos gammes » : photos en cuisine, l'assiette est un peu sous le centre */
+:where(html.labaya-v2-root) #produits .crop img { object-position: 50% 62%; }
