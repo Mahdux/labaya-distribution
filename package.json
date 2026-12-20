@@ -22,6 +22,7 @@
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts"
   },
   "dependencies": {
+    "@base-ui/react": "1.10.0",
     "@fontsource-variable/cairo": "^5.3.0",
     "@fontsource-variable/inter": "^5.3.0",
     "@hookform/resolvers": "^7.0.10",
