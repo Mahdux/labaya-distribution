@@ -426,14 +426,14 @@ export function Behaviors() {
       if (y <= top) setHead('static')
       else if (headState === 'static') {
         if (y > bottom) setHead('hidden')
-      } else if (y < lastY - 6) setHead('shown')
+      } else if (y < lastY - 8) setHead('shown')
       else if (
-        y > lastY + 6 &&
+        y > lastY + 8 &&
         !head.contains(document.activeElement) &&
         document.getElementById('subnav')?.hidden !== false
       )
         setHead('hidden')
-      if (Math.abs(y - lastY) > 6 || y <= top) lastY = y
+      if (Math.abs(y - lastY) > 8 || y <= top) lastY = y
     }
     window.addEventListener('scroll', onHeadScroll, { passive: true })
     cleanups.push(() => {

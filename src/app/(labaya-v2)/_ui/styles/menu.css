@@ -351,15 +351,21 @@
   z-index: 60;
   background: var(--green);
   box-shadow: 0 8px 24px color-mix(in srgb, var(--green) 16%, transparent);
-  transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1);
+  /* Retour : glisse vite puis se pose en douceur */
+  transition:
+    transform 320ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 320ms ease;
 }
 :where(html.labaya-v2-root) .lbv2 header.is-pinned .header-row {
   border-bottom-color: transparent;
 }
 :where(html.labaya-v2-root) .lbv2 header.is-pinned.is-hidden {
-  transform: translateY(-100%);
-  box-shadow: none;
-  transition-duration: 200ms;
+  transform: translate3d(0, -100%, 0);
+  box-shadow: 0 8px 24px transparent;
+  /* Départ : démarre et s'arrête en douceur, sans à-coup */
+  transition:
+    transform 380ms cubic-bezier(0.65, 0, 0.35, 1),
+    box-shadow 200ms ease;
 }
 :where(html.labaya-v2-root:has(#navigation.open)) .lbv2 header.is-pinned {
   transform: none;
@@ -601,5 +607,24 @@
 @media (prefers-reduced-motion: reduce) {
   :where(html.labaya-v2-root) :is(.lang-link, .nav-social a) {
     transition: none;
+  }
+}
+
+/* Ordinateur : aucun trait dans l'en-tête ; la page en cours est en doré et plus appuyée */
+@media (min-width: 1001px) {
+  html.labaya-v2-root .lbv2 .header-row,
+  html.labaya-v2-root .lbv2 .mast .header-row {
+    border-bottom: 0;
+  }
+  html.labaya-v2-root .lbv2 #navigation a::after,
+  html.labaya-v2-root .lbv2 #navigation .range-link::after,
+  html.labaya-v2-root .lbv2 #navigation .nav-products::after {
+    content: none;
+  }
+  html.labaya-v2-root .lbv2 #navigation > a[aria-current='page'],
+  html.labaya-v2-root .lbv2 #navigation .range-link[aria-current='page'],
+  html.labaya-v2-root .lbv2 #navigation .submenu:has([aria-current='page']) .range-link {
+    color: var(--gold);
+    font-weight: 600;
   }
 }
