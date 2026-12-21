@@ -86,13 +86,13 @@ function Gammes() {
         <a className="tile" href="/labaya-v2.preview/produits/wedges">
           <span className="crop">
             <img
-              src="/labaya-v2/assets/gamme-wedges-993.webp"
-              srcSet="/labaya-v2/assets/gamme-wedges-480.webp 480w, /labaya-v2/assets/gamme-wedges-993.webp 993w"
+              src="/labaya-v2/assets/gamme-wedges-cuisine-993.webp"
+              srcSet="/labaya-v2/assets/gamme-wedges-cuisine-480.webp 480w, /labaya-v2/assets/gamme-wedges-cuisine-993.webp 993w"
               sizes="(max-width: 1000px) 50vw, 25vw"
               loading="lazy"
               width="993"
               height="1092"
-              alt="Quartiers de pommes de terre épicés sur une planche en bois"
+              alt="Quartiers de pommes de terre épicés et romarin sur une planche en bois"
             />
           </span>
           <span className="caption">
@@ -108,13 +108,13 @@ function Gammes() {
         <a className="tile" href="/labaya-v2.preview/produits/allumettes">
           <span className="crop">
             <img
-              src="/labaya-v2/assets/gamme-frites-993.webp"
-              srcSet="/labaya-v2/assets/gamme-frites-480.webp 480w, /labaya-v2/assets/gamme-frites-993.webp 993w"
+              src="/labaya-v2/assets/gamme-frites-cuisine-993.webp"
+              srcSet="/labaya-v2/assets/gamme-frites-cuisine-480.webp 480w, /labaya-v2/assets/gamme-frites-cuisine-993.webp 993w"
               sizes="(max-width: 1000px) 50vw, 25vw"
               loading="lazy"
               width="993"
               height="1092"
-              alt="Assiette de frites dorées avec du ketchup"
+              alt="Assiette de frites dorées et coupelle de ketchup"
             />
           </span>
           <span className="caption">
@@ -130,13 +130,13 @@ function Gammes() {
         <a className="tile" href="/labaya-v2.preview/produits#fruits">
           <span className="crop">
             <img
-              src="/labaya-v2/assets/gamme-fruits-993.webp"
-              srcSet="/labaya-v2/assets/gamme-fruits-480.webp 480w, /labaya-v2/assets/gamme-fruits-993.webp 993w"
+              src="/labaya-v2/assets/gamme-fruits-cuisine-993.webp"
+              srcSet="/labaya-v2/assets/gamme-fruits-cuisine-480.webp 480w, /labaya-v2/assets/gamme-fruits-cuisine-993.webp 993w"
               sizes="(max-width: 1000px) 50vw, 25vw"
               loading="lazy"
               width="993"
               height="1092"
-              alt="Saladier de fraises, framboises, myrtilles et mûres"
+              alt="Saladier en verre rempli de fraises, framboises, myrtilles et mûres"
             />
           </span>
           <span className="caption">
@@ -152,8 +152,8 @@ function Gammes() {
         <a className="tile" href="/labaya-v2.preview/produits/macedoine">
           <span className="crop">
             <img
-              src="/labaya-v2/assets/gamme-legumes-993.webp"
-              srcSet="/labaya-v2/assets/gamme-legumes-480.webp 480w, /labaya-v2/assets/gamme-legumes-993.webp 993w"
+              src="/labaya-v2/assets/gamme-legumes-cuisine-993.webp"
+              srcSet="/labaya-v2/assets/gamme-legumes-cuisine-480.webp 480w, /labaya-v2/assets/gamme-legumes-cuisine-993.webp 993w"
               sizes="(max-width: 1000px) 50vw, 25vw"
               loading="lazy"
               width="993"
