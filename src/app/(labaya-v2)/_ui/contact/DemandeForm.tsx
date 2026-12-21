@@ -7,13 +7,12 @@
 // Composants Base UI (accessibles, sans style) : onglets, formulaire avec erreurs par champ,
 // cases à cocher pour les produits et boutons radio pour le type de collaboration.
 
-import { Checkbox } from '@base-ui/react/checkbox'
-import { CheckboxGroup } from '@base-ui/react/checkbox-group'
 import { Field } from '@base-ui/react/field'
 import { Fieldset } from '@base-ui/react/fieldset'
 import { Form } from '@base-ui/react/form'
 import { Radio } from '@base-ui/react/radio'
 import { RadioGroup } from '@base-ui/react/radio-group'
+import { Select } from '@base-ui/react/select'
 import { Tabs } from '@base-ui/react/tabs'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { frites, fruits, legumes } from '../catalogue/products'
@@ -68,6 +67,13 @@ const ENVOYER: Record<Mode, string> = {
   devis: 'Envoyer ma demande de devis',
   collaboration: 'Envoyer ma demande',
   question: 'Envoyer ma question',
+}
+
+// Texte du bouton de la liste : rien, un ou deux noms, ou le nombre de produits.
+function resumeChoix(ids: string[]) {
+  if (!ids.length) return 'Choisir des produits'
+  const noms = ids.map((id) => TOUS.find((p) => p.id === id)?.name ?? id)
+  return noms.length <= 2 ? noms.join(', ') : `${noms.length} produits choisis`
 }
 
 const estMode = (v: unknown): v is Mode => v === 'devis' || v === 'collaboration' || v === 'question'
@@ -304,45 +310,50 @@ export function DemandeForm() {
                 className="demande-produits"
                 validate={(v) => (Array.isArray(v) && v.length ? null : 'Choisissez au moins un produit.')}
               >
-                <Fieldset.Root render={<CheckboxGroup value={choix} onValueChange={setChoix} />}>
-                  <Fieldset.Legend className="demande-legend">Produits souhaités</Fieldset.Legend>
-                  <p className="demande-aide">Choisissez un ou plusieurs produits, puis indiquez les quantités.</p>
-                  {FAMILLES.map((f) => (
-                    <div key={f.titre} className="demande-famille" role="group" aria-label={f.titre}>
-                      <span className="demande-famille-titre" aria-hidden="true">
-                        {f.titre}
-                      </span>
-                      <div className="demande-chips">
-                        {f.items.map((p) => (
-                          <Checkbox.Root
-                            key={p.id}
-                            value={p.id}
-                            className="demande-chip"
-                            nativeButton
-                            render={<button type="button" />}
-                          >
-                            <span className="demande-chip-mark" aria-hidden="true">
-                              <svg className="ico">
-                                <use href="#cross" />
-                              </svg>
-                              <svg className="ico">
-                                <use href="#ok" />
-                              </svg>
-                            </span>
-                            {p.name}
-                          </Checkbox.Root>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </Fieldset.Root>
+                <Field.Label className="demande-label">Produits souhaités</Field.Label>
+                <Select.Root multiple value={choix} onValueChange={(v) => setChoix(v as string[])}>
+                  <Select.Trigger className="demande-input demande-select">
+                    <Select.Value className="demande-select-value">{resumeChoix}</Select.Value>
+                    <Select.Icon className="demande-select-icon">
+                      <svg className="ico" aria-hidden="true">
+                        <use href="#chevron" />
+                      </svg>
+                    </Select.Icon>
+                  </Select.Trigger>
+                  <Select.Portal>
+                    <Select.Positioner className="demande-positioner" sideOffset={6} alignItemWithTrigger={false}>
+                      <Select.Popup className="demande-popup">
+                        <Select.List className="demande-list">
+                          {FAMILLES.map((f) => (
+                            <Select.Group key={f.titre} className="demande-group">
+                              <Select.GroupLabel className="demande-group-label">{f.titre}</Select.GroupLabel>
+                              {f.items.map((p) => (
+                                <Select.Item key={p.id} value={p.id} className="demande-option">
+                                  <span className="demande-box" aria-hidden="true">
+                                    <Select.ItemIndicator className="demande-box-check" keepMounted>
+                                      <svg className="ico">
+                                        <use href="#ok" />
+                                      </svg>
+                                    </Select.ItemIndicator>
+                                  </span>
+                                  <Select.ItemText className="demande-option-text">{p.name}</Select.ItemText>
+                                  <span className="demande-option-meta">{p.format}</span>
+                                </Select.Item>
+                              ))}
+                            </Select.Group>
+                          ))}
+                        </Select.List>
+                      </Select.Popup>
+                    </Select.Positioner>
+                  </Select.Portal>
+                </Select.Root>
+                <Field.Description className="demande-aide">
+                  Plusieurs choix possibles. Indiquez ensuite les quantités.
+                </Field.Description>
                 <Field.Error className="demande-field-error" />
 
                 {choix.length > 0 && (
                   <div className="demande-selection">
-                    <p className="demande-compte" aria-live="polite">
-                      {choix.length} produit{choix.length > 1 ? 's' : ''} sélectionné{choix.length > 1 ? 's' : ''}
-                    </p>
                     <ul>
                       {choix.map((id) => {
                         const p = produit(id)
