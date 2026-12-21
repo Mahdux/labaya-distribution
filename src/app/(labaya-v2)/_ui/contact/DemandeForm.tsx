@@ -3,8 +3,19 @@
 // Formulaire « Demande » de la V2 : maquette d'interface à valider avec le client.
 // Rien n'est envoyé ni enregistré : la validation affiche seulement un message de confirmation.
 // Le branchement vers /forms/quote, /forms/partnership et /forms/contact viendra après validation.
+//
+// Composants Base UI (accessibles, sans style) : onglets, formulaire avec erreurs par champ,
+// cases à cocher pour les produits et boutons radio pour le type de collaboration.
 
-import { useEffect, useId, useState, type FormEvent } from 'react'
+import { Checkbox } from '@base-ui/react/checkbox'
+import { CheckboxGroup } from '@base-ui/react/checkbox-group'
+import { Field } from '@base-ui/react/field'
+import { Fieldset } from '@base-ui/react/fieldset'
+import { Form } from '@base-ui/react/form'
+import { Radio } from '@base-ui/react/radio'
+import { RadioGroup } from '@base-ui/react/radio-group'
+import { Tabs } from '@base-ui/react/tabs'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { frites, fruits, legumes } from '../catalogue/products'
 
 type Mode = 'devis' | 'collaboration' | 'question'
@@ -21,7 +32,6 @@ const FAMILLES = [
   { titre: 'Frites', items: frites },
 ]
 const TOUS = FAMILLES.flatMap((f) => f.items)
-const MAX_PRODUITS = 25
 
 const ACTIVITES = [
   'Restauration / hôtellerie',
@@ -39,47 +49,105 @@ const COLLABORATIONS = [
   { id: 'autre', titre: 'Autre partenariat', detail: 'Dites-nous en plus' },
 ]
 
-const MERCI: Record<Mode, string> = {
-  devis: 'Merci ! Votre demande de devis est bien reçue. Nous revenons vers vous sous 48 h ouvrées.',
-  collaboration: 'Merci ! Votre demande de collaboration est bien reçue. Notre équipe commerciale vous recontacte.',
-  question: 'Merci ! Votre question est bien reçue. Nous vous répondons par e-mail.',
+const MERCI: Record<Mode, { titre: string; texte: string }> = {
+  devis: {
+    titre: 'Demande de devis reçue',
+    texte: 'Merci ! Nous revenons vers vous sous 48 h ouvrées avec nos prix et nos délais.',
+  },
+  collaboration: {
+    titre: 'Demande de collaboration reçue',
+    texte: 'Merci ! Notre équipe commerciale étudie votre demande et vous recontacte.',
+  },
+  question: {
+    titre: 'Question reçue',
+    texte: 'Merci ! Nous vous répondons par e-mail.',
+  },
 }
+
+const ENVOYER: Record<Mode, string> = {
+  devis: 'Envoyer ma demande de devis',
+  collaboration: 'Envoyer ma demande',
+  question: 'Envoyer ma question',
+}
+
+const estMode = (v: unknown): v is Mode => v === 'devis' || v === 'collaboration' || v === 'question'
 
 function lireAdresse(): { mode: Mode | null; produits: string[] } {
   const q = new URLSearchParams(window.location.search)
   const d = q.get('demande')
-  let mode: Mode | null = d === 'devis' || d === 'collaboration' || d === 'question' ? d : null
+  let mode: Mode | null = estMode(d) ? d : null
   if (!mode && /devis/i.test(q.get('sujet') ?? '')) mode = 'devis'
   const ids = new Set(TOUS.map((p) => p.id))
-  const produits = (q.get('produits') ?? '')
-    .split(',')
-    .map((s) => s.trim())
-    .filter((s) => ids.has(s))
+  const produits = [
+    ...new Set(
+      (q.get('produits') ?? '')
+        .split(',')
+        .map((s) => s.trim())
+        .filter((s) => ids.has(s)),
+    ),
+  ]
   return { mode: mode ?? (produits.length ? 'devis' : null), produits }
 }
 
+/* ---------- Petits blocs réutilisés ---------- */
+
+function Optionnel() {
+  return <span className="optional">(facultatif)</span>
+}
+
+type ChampProps = {
+  name: string
+  label: ReactNode
+  required?: boolean
+  manquant?: string
+  format?: string
+  children: ReactNode
+}
+
+// Un champ : libellé, contrôle et messages d'erreur en français (pas ceux du navigateur).
+function Champ({ name, label, required, manquant, format, children }: ChampProps) {
+  return (
+    <Field.Root name={name} className="demande-field">
+      <Field.Label className="demande-label">
+        {label} {!required && <Optionnel />}
+      </Field.Label>
+      {children}
+      {manquant && (
+        <Field.Error className="demande-field-error" match="valueMissing">
+          {manquant}
+        </Field.Error>
+      )}
+      {format && (
+        <Field.Error className="demande-field-error" match="typeMismatch">
+          {format}
+        </Field.Error>
+      )}
+    </Field.Root>
+  )
+}
+
+/* ---------- Formulaire ---------- */
+
 export function DemandeForm() {
-  const uid = useId()
   const [mode, setMode] = useState<Mode>('devis')
   const [choix, setChoix] = useState<string[]>([])
   const [quantites, setQuantites] = useState<Record<string, string>>({})
   const [type, setType] = useState('revendeur')
-  const [erreur, setErreur] = useState('')
   const [envoye, setEnvoye] = useState<Mode | null>(null)
+  const merciRef = useRef<HTMLDivElement>(null)
 
   // Préremplissage depuis l'adresse : ?demande=devis&produits=wedges,petits-pois
   useEffect(() => {
     const { mode: m, produits } = lireAdresse()
     if (m) setMode(m)
-    if (produits.length) setChoix([...new Set(produits)].slice(0, MAX_PRODUITS))
+    if (produits.length) setChoix(produits)
   }, [])
 
   // Liens de la même page : <a href="#formulaire" data-demande="devis">
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
-      const a = (e.target as Element | null)?.closest<HTMLElement>('[data-demande]')
-      const m = a?.dataset.demande
-      if (m === 'devis' || m === 'collaboration' || m === 'question') {
+      const m = (e.target as Element | null)?.closest<HTMLElement>('[data-demande]')?.dataset.demande
+      if (estMode(m)) {
         setMode(m)
         setEnvoye(null)
       }
@@ -88,31 +156,13 @@ export function DemandeForm() {
     return () => document.removeEventListener('click', onClick)
   }, [])
 
-  const basculer = (id: string) => {
-    setErreur('')
-    setChoix((c) => {
-      if (c.includes(id)) return c.filter((x) => x !== id)
-      if (c.length >= MAX_PRODUITS) return c
-      return [...c, id]
-    })
-  }
+  // Après l'envoi, le focus va sur la confirmation pour que tout le monde la voie (et l'entende).
+  useEffect(() => {
+    if (envoye) merciRef.current?.focus()
+  }, [envoye])
 
-  const changerMode = (m: Mode) => {
-    setMode(m)
-    setErreur('')
+  const recommencer = () => {
     setEnvoye(null)
-  }
-
-  const valider = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    if (mode === 'devis' && choix.length === 0) {
-      setErreur('Choisissez au moins un produit.')
-      document.getElementById(`${uid}-produits`)?.scrollIntoView({ block: 'center' })
-      return
-    }
-    setErreur('')
-    setEnvoye(mode)
-    e.currentTarget.reset()
     setChoix([])
     setQuantites({})
   }
@@ -120,222 +170,245 @@ export function DemandeForm() {
   const produit = (id: string) => TOUS.find((p) => p.id === id)!
 
   return (
-    <div className="demande">
-      <div className="demande-tabs" role="tablist" aria-label="Type de demande">
+    <Tabs.Root
+      className="demande"
+      value={mode}
+      onValueChange={(v) => {
+        if (!estMode(v)) return
+        setMode(v)
+        setEnvoye(null)
+      }}
+    >
+      <Tabs.List className="demande-tabs" aria-label="Type de demande">
         {MODES.map((m) => (
-          <button
-            key={m.id}
-            type="button"
-            role="tab"
-            id={`${uid}-tab-${m.id}`}
-            aria-selected={mode === m.id}
-            aria-controls={`${uid}-panel`}
-            tabIndex={mode === m.id ? 0 : -1}
-            onClick={() => changerMode(m.id)}
-            onKeyDown={(e) => {
-              if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
-              const i = MODES.findIndex((x) => x.id === mode)
-              const n = MODES[(i + (e.key === 'ArrowRight' ? 1 : MODES.length - 1)) % MODES.length]
-              changerMode(n.id)
-              document.getElementById(`${uid}-tab-${n.id}`)?.focus()
-            }}
-          >
+          <Tabs.Tab key={m.id} value={m.id} className="demande-tab">
             {m.label}
-          </button>
+          </Tabs.Tab>
         ))}
-      </div>
+        <Tabs.Indicator className="demande-tab-indicator" />
+      </Tabs.List>
 
-      <form
-        id={`${uid}-panel`}
-        className="demande-form"
-        role="tabpanel"
-        aria-labelledby={`${uid}-tab-${mode}`}
-        onSubmit={valider}
-      >
-        {mode === 'collaboration' && (
-          <fieldset className="demande-types">
-            <legend>Vous souhaitez</legend>
-            <div className="demande-type-grid">
-              {COLLABORATIONS.map((c) => (
-                <label key={c.id} className="demande-type">
-                  <input
-                    type="radio"
-                    name="type"
-                    value={c.id}
-                    checked={type === c.id}
-                    onChange={() => setType(c.id)}
-                  />
-                  <span>
-                    <strong>{c.titre}</strong>
-                    <small>{c.detail}</small>
-                  </span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-        )}
-
-        <div className="pair">
-          {mode !== 'question' && (
-            <label>
-              Société
-              <input required name="societe" maxLength={120} autoComplete="organization" placeholder="Nom de la société" />
-            </label>
-          )}
-          <label>
-            Nom et prénom
-            <input required name="nom" maxLength={100} autoComplete="name" placeholder="Votre nom" />
-          </label>
-          <label>
-            Adresse e-mail
-            <input
-              type="email"
-              required
-              name="email"
-              maxLength={150}
-              autoComplete="email"
-              inputMode="email"
-              placeholder="vous@exemple.tn"
-            />
-          </label>
-          <label>
-            Téléphone <span className="optional">(facultatif)</span>
-            <input name="telephone" type="tel" maxLength={40} autoComplete="tel" dir="ltr" />
-          </label>
-          {mode === 'devis' && (
-            <>
-              <label>
-                Ville <span className="optional">(facultatif)</span>
-                <input name="ville" maxLength={80} autoComplete="address-level2" placeholder="Votre ville" />
-              </label>
-              <label>
-                Type d’activité <span className="optional">(facultatif)</span>
-                <span className="select">
-                  <select name="activite" defaultValue="">
-                    <option value="" disabled>
-                      Choisir
-                    </option>
-                    {ACTIVITES.map((a) => (
-                      <option key={a}>{a}</option>
+      <Tabs.Panel value={mode} className="demande-panel">
+        {envoye ? (
+          <div className="demande-merci" ref={merciRef} tabIndex={-1} role="status">
+            <span className="demande-merci-ico" aria-hidden="true">
+              <svg className="ico">
+                <use href="#ok" />
+              </svg>
+            </span>
+            <strong>{MERCI[envoye].titre}</strong>
+            <p>{MERCI[envoye].texte}</p>
+            <button type="button" className="demande-encore" onClick={recommencer}>
+              Faire une autre demande
+            </button>
+          </div>
+        ) : (
+          <Form
+            className="demande-form"
+            onFormSubmit={() => setEnvoye(mode)}
+          >
+            {mode === 'collaboration' && (
+              <Field.Root name="type">
+                <Fieldset.Root
+                  className="demande-types"
+                  render={<RadioGroup value={type} onValueChange={(v) => setType(String(v))} />}
+                >
+                  <Fieldset.Legend className="demande-legend">Vous souhaitez</Fieldset.Legend>
+                  <div className="demande-type-grid">
+                    {COLLABORATIONS.map((c) => (
+                      <Radio.Root key={c.id} value={c.id} className="demande-type" nativeButton render={<button type="button" />}>
+                        <strong>{c.titre}</strong>
+                        <small>{c.detail}</small>
+                      </Radio.Root>
                     ))}
-                  </select>
-                  <svg className="ico" aria-hidden="true">
-                    <use href="#chevron" />
-                  </svg>
-                </span>
-              </label>
-            </>
-          )}
-          {mode === 'collaboration' && (
-            <label>
-              Site web <span className="optional">(facultatif)</span>
-              <input name="site" type="url" maxLength={200} dir="ltr" placeholder="https://" />
-            </label>
-          )}
-        </div>
-
-        {mode === 'devis' && (
-          <fieldset className="demande-produits" id={`${uid}-produits`} aria-describedby={`${uid}-aide`}>
-            <legend>Produits souhaités</legend>
-            <p className="demande-aide" id={`${uid}-aide`}>
-              Choisissez un ou plusieurs produits, puis indiquez les quantités.
-            </p>
-            {FAMILLES.map((f) => (
-              <div key={f.titre} className="demande-famille">
-                <span className="demande-famille-titre">{f.titre}</span>
-                <div className="demande-chips">
-                  {f.items.map((p) => (
-                    <button
-                      key={p.id}
-                      type="button"
-                      className="demande-chip"
-                      aria-pressed={choix.includes(p.id)}
-                      onClick={() => basculer(p.id)}
-                    >
-                      <svg className="ico" aria-hidden="true">
-                        <use href={choix.includes(p.id) ? '#ok' : '#cross'} />
-                      </svg>
-                      {p.name}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ))}
-
-            {choix.length > 0 && (
-              <div className="demande-selection">
-                <p className="demande-compte" aria-live="polite">
-                  {choix.length} produit{choix.length > 1 ? 's' : ''} sélectionné{choix.length > 1 ? 's' : ''}
-                </p>
-                <ul>
-                  {choix.map((id) => {
-                    const p = produit(id)
-                    return (
-                      <li key={id}>
-                        <span className="demande-nom">
-                          <strong>{p.name}</strong>
-                          <small>
-                            {p.brand} · {p.format}
-                          </small>
-                        </span>
-                        <label className="demande-qte">
-                          <span className="demande-sr">Quantité pour {p.name}</span>
-                          <input
-                            name={`quantite-${id}`}
-                            maxLength={60}
-                            placeholder="Quantité (ex. 10 cartons)"
-                            value={quantites[id] ?? ''}
-                            onChange={(e) => setQuantites((q) => ({ ...q, [id]: e.target.value }))}
-                          />
-                        </label>
-                        <button
-                          type="button"
-                          className="demande-retirer"
-                          aria-label={`Retirer ${p.name}`}
-                          onClick={() => basculer(id)}
-                        >
-                          <svg className="ico" aria-hidden="true">
-                            <use href="#cross" />
-                          </svg>
-                        </button>
-                      </li>
-                    )
-                  })}
-                </ul>
-              </div>
+                  </div>
+                </Fieldset.Root>
+              </Field.Root>
             )}
-          </fieldset>
+
+            <div className="pair">
+              {mode !== 'question' && (
+                <Champ name="societe" label="Société" required manquant="Indiquez le nom de votre société.">
+                  <Field.Control
+                    required
+                    maxLength={120}
+                    autoComplete="organization"
+                    placeholder="Nom de la société"
+                    className="demande-input"
+                  />
+                </Champ>
+              )}
+              <Champ name="nom" label="Nom et prénom" required manquant="Indiquez votre nom.">
+                <Field.Control required maxLength={100} autoComplete="name" placeholder="Votre nom" className="demande-input" />
+              </Champ>
+              <Champ
+                name="email"
+                label="Adresse e-mail"
+                required
+                manquant="Indiquez votre adresse e-mail."
+                format="Vérifiez l’adresse e-mail, par exemple nom@societe.tn."
+              >
+                <Field.Control
+                  type="email"
+                  required
+                  maxLength={150}
+                  autoComplete="email"
+                  inputMode="email"
+                  spellCheck={false}
+                  dir="ltr"
+                  placeholder="vous@exemple.tn"
+                  className="demande-input"
+                />
+              </Champ>
+              <Champ name="telephone" label="Téléphone">
+                <Field.Control type="tel" maxLength={40} autoComplete="tel" dir="ltr" className="demande-input" />
+              </Champ>
+              {mode === 'devis' && (
+                <>
+                  <Champ name="ville" label="Ville">
+                    <Field.Control
+                      maxLength={80}
+                      autoComplete="address-level2"
+                      placeholder="Votre ville"
+                      className="demande-input"
+                    />
+                  </Champ>
+                  <label className="demande-field">
+                    <span className="demande-label">
+                      Type d’activité <Optionnel />
+                    </span>
+                    <span className="select">
+                      <select name="activite" defaultValue="" className="demande-input">
+                        <option value="">Choisir</option>
+                        {ACTIVITES.map((a) => (
+                          <option key={a}>{a}</option>
+                        ))}
+                      </select>
+                      <svg className="ico" aria-hidden="true">
+                        <use href="#chevron" />
+                      </svg>
+                    </span>
+                  </label>
+                </>
+              )}
+              {mode === 'collaboration' && (
+                <Champ name="site" label="Site web" format="Indiquez une adresse complète, par exemple https://societe.tn.">
+                  <Field.Control type="url" maxLength={200} dir="ltr" placeholder="https://" className="demande-input" />
+                </Champ>
+              )}
+            </div>
+
+            {mode === 'devis' && (
+              <Field.Root
+                name="produits"
+                className="demande-produits"
+                validate={(v) => (Array.isArray(v) && v.length ? null : 'Choisissez au moins un produit.')}
+              >
+                <Fieldset.Root render={<CheckboxGroup value={choix} onValueChange={setChoix} />}>
+                  <Fieldset.Legend className="demande-legend">Produits souhaités</Fieldset.Legend>
+                  <p className="demande-aide">Choisissez un ou plusieurs produits, puis indiquez les quantités.</p>
+                  {FAMILLES.map((f) => (
+                    <div key={f.titre} className="demande-famille" role="group" aria-label={f.titre}>
+                      <span className="demande-famille-titre" aria-hidden="true">
+                        {f.titre}
+                      </span>
+                      <div className="demande-chips">
+                        {f.items.map((p) => (
+                          <Checkbox.Root
+                            key={p.id}
+                            value={p.id}
+                            className="demande-chip"
+                            nativeButton
+                            render={<button type="button" />}
+                          >
+                            <span className="demande-chip-mark" aria-hidden="true">
+                              <svg className="ico">
+                                <use href="#cross" />
+                              </svg>
+                              <svg className="ico">
+                                <use href="#ok" />
+                              </svg>
+                            </span>
+                            {p.name}
+                          </Checkbox.Root>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </Fieldset.Root>
+                <Field.Error className="demande-field-error" />
+
+                {choix.length > 0 && (
+                  <div className="demande-selection">
+                    <p className="demande-compte" aria-live="polite">
+                      {choix.length} produit{choix.length > 1 ? 's' : ''} sélectionné{choix.length > 1 ? 's' : ''}
+                    </p>
+                    <ul>
+                      {choix.map((id) => {
+                        const p = produit(id)
+                        return (
+                          <li key={id}>
+                            <span className="demande-nom">
+                              <strong>{p.name}</strong>
+                              <small>
+                                {p.brand} · {p.format}
+                              </small>
+                            </span>
+                            <input
+                              className="demande-input demande-qte"
+                              name={`quantite-${id}`}
+                              maxLength={60}
+                              aria-label={`Quantité pour ${p.name}`}
+                              placeholder="Quantité (ex. 10 cartons)"
+                              value={quantites[id] ?? ''}
+                              onChange={(e) => setQuantites((q) => ({ ...q, [id]: e.target.value }))}
+                            />
+                            <button
+                              type="button"
+                              className="demande-retirer"
+                              aria-label={`Retirer ${p.name}`}
+                              onClick={() => setChoix((c) => c.filter((x) => x !== id))}
+                            >
+                              <svg className="ico" aria-hidden="true">
+                                <use href="#cross" />
+                              </svg>
+                            </button>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  </div>
+                )}
+              </Field.Root>
+            )}
+
+            <Champ
+              name="message"
+              label="Message"
+              required={mode !== 'devis'}
+              manquant={mode === 'collaboration' ? 'Présentez votre activité en quelques mots.' : 'Écrivez votre question.'}
+            >
+              <Field.Control
+                required={mode !== 'devis'}
+                maxLength={3000}
+                className="demande-input demande-textarea"
+                placeholder={
+                  mode === 'devis'
+                    ? 'Fréquence de livraison, conditionnement, délais…'
+                    : mode === 'collaboration'
+                      ? 'Présentez votre activité et votre projet.'
+                      : 'Votre question'
+                }
+                render={<textarea rows={4} />}
+              />
+            </Champ>
+
+            <button type="submit" className="btn primary demande-envoyer">
+              {ENVOYER[mode]}
+            </button>
+          </Form>
         )}
-
-        <label>
-          Message {mode === 'devis' && <span className="optional">(facultatif)</span>}
-          <textarea
-            required={mode !== 'devis'}
-            rows={4}
-            name="message"
-            maxLength={3000}
-            placeholder={
-              mode === 'devis'
-                ? 'Fréquence de livraison, conditionnement, délais…'
-                : mode === 'collaboration'
-                  ? 'Présentez votre activité et votre projet.'
-                  : 'Votre question'
-            }
-          />
-        </label>
-
-        <p className="demande-erreur" role="alert">
-          {erreur}
-        </p>
-
-        <button type="submit" className="btn primary">
-          {mode === 'devis' ? 'Envoyer ma demande de devis' : mode === 'collaboration' ? 'Envoyer ma demande' : 'Envoyer ma question'}
-        </button>
-
-        <p className="demande-merci" role="status">
-          {envoye ? MERCI[envoye] : ''}
-        </p>
-      </form>
-    </div>
+      </Tabs.Panel>
+    </Tabs.Root>
   )
 }

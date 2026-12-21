@@ -222,23 +222,31 @@
   }
 }
 
-/* ---------- Formulaire « Demande » : devis multi-produits, collaboration, question ---------- */
+
+/* ---------- Formulaire « Demande » (Base UI) : devis multi-produits, collaboration, question ---------- */
 :where(html.labaya-v2-root) .demande {
+  --demande-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --demande-line: color-mix(in srgb, var(--ivory) 34%, transparent);
+  --demande-soft: color-mix(in srgb, var(--ivory) 76%, transparent);
+  --demande-error: #f5c6b3;
   container-type: inline-size;
   display: grid;
   gap: var(--s-6);
   min-width: 0;
 }
+
+/* Onglets : une pastille dorée glisse sous l'onglet actif */
 :where(html.labaya-v2-root) .demande-tabs {
+  position: relative;
+  z-index: 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
   padding: 4px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--ivory) 8%, transparent);
   border: 1px solid color-mix(in srgb, var(--ivory) 20%, transparent);
 }
-:where(html.labaya-v2-root) .demande-tabs button {
+:where(html.labaya-v2-root) .demande-tab {
   min-height: 44px;
   padding-inline: var(--s-3);
   border: 0;
@@ -248,69 +256,129 @@
   font: inherit;
   font-size: var(--fs-2);
   font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
-  transition: background-color 180ms ease, color 180ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: color 200ms ease;
 }
-:where(html.labaya-v2-root) .demande-tabs button[aria-selected='true'] {
-  background: var(--gold);
+:where(html.labaya-v2-root) .demande-tab[data-active] {
   color: var(--green);
 }
 @media (hover: hover) and (pointer: fine) {
-  :where(html.labaya-v2-root) .demande-tabs button:not([aria-selected='true']):hover {
-    background: color-mix(in srgb, var(--ivory) 10%, transparent);
+  :where(html.labaya-v2-root) .demande-tab:not([data-active]):hover {
+    color: var(--gold);
   }
 }
-:where(html.labaya-v2-root) .demande-tabs button:active {
-  transform: scale(0.97);
+:where(html.labaya-v2-root) .demande-tab-indicator {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: var(--active-tab-width);
+  height: var(--active-tab-height);
+  translate: var(--active-tab-left) var(--active-tab-top);
+  border-radius: 999px;
+  background: var(--gold);
+  transition: translate 240ms var(--demande-ease), width 240ms var(--demande-ease), height 240ms var(--demande-ease);
 }
+
+/* Focus visible partout, au clavier seulement */
 :where(html.labaya-v2-root) .demande :is(button, input, select, textarea):focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
-:where(html.labaya-v2-root) .demande-form fieldset {
+
+/* Champs */
+:where(html.labaya-v2-root) .demande-form {
+  display: grid;
+  gap: var(--s-5);
+}
+:where(html.labaya-v2-root) .demande-field {
+  display: grid;
+  gap: var(--s-2);
+  min-width: 0;
+  align-content: start;
+}
+:where(html.labaya-v2-root) .demande-label,
+:where(html.labaya-v2-root) .demande-legend {
+  padding: 0;
+  font-size: var(--fs-2);
+  font-weight: 500;
+}
+:where(html.labaya-v2-root) .demande .optional {
+  font-weight: 400;
+  color: var(--demande-soft);
+}
+:where(html.labaya-v2-root) .demande .demande-input {
+  margin-top: 0;
+  min-height: 48px;
+  border-color: var(--demande-line);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+:where(html.labaya-v2-root) .demande .demande-input:focus {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--ivory) 12%, transparent);
+}
+:where(html.labaya-v2-root) .demande .demande-input[data-invalid] {
+  border-color: var(--demande-error);
+  box-shadow: inset 0 0 0 1px var(--demande-error);
+}
+:where(html.labaya-v2-root) .demande .demande-textarea {
+  min-height: 120px;
+}
+:where(html.labaya-v2-root) .demande-field-error {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: var(--fs-1);
+  font-weight: 500;
+  color: var(--demande-error);
+}
+:where(html.labaya-v2-root) .demande-field-error::before {
+  content: '!';
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--demande-error);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+}
+:where(html.labaya-v2-root) .demande fieldset {
   margin: 0;
   padding: 0;
   border: 0;
   min-width: 0;
 }
-:where(html.labaya-v2-root) .demande-form legend {
-  padding: 0;
-  font-size: var(--fs-2);
-  font-weight: 500;
+
+/* Types de collaboration : cartes radio */
+:where(html.labaya-v2-root) .demande-types .demande-legend {
   margin-bottom: var(--s-3);
 }
-:where(html.labaya-v2-root) .demande-form .optional {
-  font-weight: 400;
-  opacity: 0.7;
+:where(html.labaya-v2-root) .demande-produits .demande-legend {
+  margin-bottom: var(--s-1);
 }
-
-/* Types de collaboration : cartes à cocher */
 :where(html.labaya-v2-root) .demande-type-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: var(--s-3);
 }
 :where(html.labaya-v2-root) .demande-type {
-  position: relative;
-  display: block;
-  cursor: pointer;
-}
-:where(html.labaya-v2-root) .demande-type input {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-:where(html.labaya-v2-root) .demande-type > span {
   display: grid;
   gap: 2px;
-  height: 100%;
+  align-content: start;
+  min-height: 72px;
   padding: var(--s-3) var(--s-4);
   border-radius: 12px;
-  border: 1px solid color-mix(in srgb, var(--ivory) 30%, transparent);
+  border: 1px solid var(--demande-line);
   background: color-mix(in srgb, var(--ivory) 6%, transparent);
-  transition: border-color 150ms ease, background-color 150ms ease;
+  color: var(--ivory);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease, transform 160ms var(--demande-ease);
 }
 :where(html.labaya-v2-root) .demande-type strong {
   font-size: var(--fs-2);
@@ -318,32 +386,36 @@
 }
 :where(html.labaya-v2-root) .demande-type small {
   font-size: var(--fs-1);
-  color: color-mix(in srgb, var(--ivory) 78%, transparent);
+  color: var(--demande-soft);
 }
-:where(html.labaya-v2-root) .demande-type input:checked + span {
+:where(html.labaya-v2-root) .demande-type[data-checked] {
   border-color: var(--gold);
   background: color-mix(in srgb, var(--gold) 16%, transparent);
   box-shadow: inset 0 0 0 1px var(--gold);
 }
-:where(html.labaya-v2-root) .demande-type input:focus-visible + span {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
-}
 @media (hover: hover) and (pointer: fine) {
-  :where(html.labaya-v2-root) .demande-type:hover input:not(:checked) + span {
+  :where(html.labaya-v2-root) .demande-type:not([data-checked]):hover {
     border-color: color-mix(in srgb, var(--gold) 70%, transparent);
   }
 }
+:where(html.labaya-v2-root) .demande-type:active {
+  transform: scale(0.98);
+}
 
-/* Choix des produits */
+/* Produits : cases à cocher en pastilles */
 :where(html.labaya-v2-root) .demande-produits {
+  display: grid;
+  gap: var(--s-3);
+}
+:where(html.labaya-v2-root) .demande-produits > fieldset {
   display: grid;
   gap: var(--s-4);
 }
-:where(html.labaya-v2-root) .demande-aide {
-  margin: calc(-1 * var(--s-2)) 0 0;
+:where(html.labaya-v2-root) .contact .demande .demande-aide {
+  max-width: none;
+  margin: 0;
   font-size: var(--fs-1);
-  color: color-mix(in srgb, var(--ivory) 78%, transparent);
+  color: var(--demande-soft);
 }
 :where(html.labaya-v2-root) .demande-famille {
   display: grid;
@@ -365,50 +437,74 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 40px;
+  min-height: 44px;
   padding-inline: var(--s-3) var(--s-4);
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--ivory) 35%, transparent);
+  border: 1px solid var(--demande-line);
   background: transparent;
   color: var(--ivory);
   font: inherit;
   font-size: var(--fs-1);
   cursor: pointer;
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 160ms var(--demande-ease);
 }
-:where(html.labaya-v2-root) .demande-chip .ico {
-  width: 14px;
-  height: 14px;
-  flex: none;
-}
-:where(html.labaya-v2-root) .demande-chip[aria-pressed='true'] {
+:where(html.labaya-v2-root) .demande-chip[data-checked] {
   background: var(--gold);
   border-color: var(--gold);
   color: var(--green);
   font-weight: 600;
 }
 @media (hover: hover) and (pointer: fine) {
-  :where(html.labaya-v2-root) .demande-chip:not([aria-pressed='true']):hover {
+  :where(html.labaya-v2-root) .demande-chip:not([data-checked]):hover {
     border-color: var(--gold);
   }
 }
 :where(html.labaya-v2-root) .demande-chip:active {
   transform: scale(0.97);
 }
+/* Le « + » devient une coche : fondu croisé avec un léger flou */
+:where(html.labaya-v2-root) .demande-chip-mark {
+  display: grid;
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+:where(html.labaya-v2-root) .demande-chip-mark .ico {
+  grid-area: 1 / 1;
+  width: 14px;
+  height: 14px;
+  transition: opacity 150ms ease, scale 150ms var(--demande-ease), filter 150ms ease;
+}
+:where(html.labaya-v2-root) .demande-chip-mark .ico:last-child,
+:where(html.labaya-v2-root) .demande-chip[data-checked] .demande-chip-mark .ico:first-child {
+  opacity: 0;
+  scale: 0.6;
+  filter: blur(2px);
+}
+:where(html.labaya-v2-root) .demande-chip[data-checked] .demande-chip-mark .ico:last-child {
+  opacity: 1;
+  scale: 1;
+  filter: none;
+}
+:where(html.labaya-v2-root) .demande-produits[data-invalid] .demande-chip:not([data-checked]) {
+  border-color: color-mix(in srgb, var(--demande-error) 70%, transparent);
+}
 
 /* Liste des produits choisis, avec quantité */
 :where(html.labaya-v2-root) .demande-selection {
-  margin-top: var(--s-2);
-  padding: var(--s-4);
+  margin-top: var(--s-1);
+  padding: var(--s-3) var(--s-4);
   border-radius: 12px;
   border: 1px solid color-mix(in srgb, var(--ivory) 24%, transparent);
   background: color-mix(in srgb, var(--ivory) 5%, transparent);
 }
-:where(html.labaya-v2-root) .demande-compte {
-  margin: 0 0 var(--s-2);
+:where(html.labaya-v2-root) .contact .demande .demande-compte {
+  max-width: none;
+  margin: 0 0 var(--s-1);
   font-size: var(--fs-1);
   font-weight: 600;
   color: var(--gold);
+  font-variant-numeric: tabular-nums;
 }
 :where(html.labaya-v2-root) .demande-selection ul {
   margin: 0;
@@ -422,6 +518,13 @@
   align-items: center;
   padding: var(--s-2) 0;
   border-top: 1px solid color-mix(in srgb, var(--ivory) 14%, transparent);
+  transition: opacity 200ms var(--demande-ease), translate 200ms var(--demande-ease);
+}
+@starting-style {
+  :where(html.labaya-v2-root) .demande-selection li {
+    opacity: 0;
+    translate: 0 -4px;
+  }
 }
 :where(html.labaya-v2-root) .demande-selection li:first-child {
   border-top: 0;
@@ -436,10 +539,10 @@
 }
 :where(html.labaya-v2-root) .demande-nom small {
   font-size: var(--fs-1);
-  color: color-mix(in srgb, var(--ivory) 72%, transparent);
+  color: var(--demande-soft);
 }
-:where(html.labaya-v2-root) .demande-qte input {
-  margin-top: 0;
+:where(html.labaya-v2-root) .demande .demande-qte {
+  min-height: 44px;
   padding-block: var(--s-2);
 }
 :where(html.labaya-v2-root) .demande-retirer {
@@ -452,12 +555,12 @@
   background: transparent;
   color: var(--ivory);
   cursor: pointer;
-  transition: background-color 150ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: background-color 150ms ease, transform 160ms var(--demande-ease);
 }
 :where(html.labaya-v2-root) .demande-retirer .ico {
   width: 18px;
   height: 18px;
-  transform: rotate(45deg);
+  rotate: 45deg;
 }
 @media (hover: hover) and (pointer: fine) {
   :where(html.labaya-v2-root) .demande-retirer:hover {
@@ -467,69 +570,100 @@
 :where(html.labaya-v2-root) .demande-retirer:active {
   transform: scale(0.94);
 }
-:where(html.labaya-v2-root) .demande-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+
+/* Bouton d'envoi */
+:where(html.labaya-v2-root) .demande .demande-envoyer {
+  justify-self: start;
+  margin-top: var(--s-2);
 }
-:where(html.labaya-v2-root) .demande-erreur,
+
+/* Confirmation */
 :where(html.labaya-v2-root) .demande-merci {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-2);
+  padding: var(--s-6);
+  border-radius: 16px;
+  border: 1px solid var(--gold);
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
+  transition: opacity 250ms var(--demande-ease), translate 250ms var(--demande-ease);
+}
+@starting-style {
+  :where(html.labaya-v2-root) .demande-merci {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+:where(html.labaya-v2-root) .demande-merci:focus {
+  outline: none;
+}
+:where(html.labaya-v2-root) .demande-merci:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+:where(html.labaya-v2-root) .demande-merci-ico {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--s-2);
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--green);
+}
+:where(html.labaya-v2-root) .demande-merci strong {
+  font-size: var(--fs-3);
+  font-weight: 600;
+}
+:where(html.labaya-v2-root) .contact .demande .demande-merci p {
+  max-width: 40ch;
   margin: 0;
   font-size: var(--fs-2);
+  color: var(--demande-soft);
 }
-:where(html.labaya-v2-root) .demande-erreur:empty,
-:where(html.labaya-v2-root) .demande-merci:empty {
-  display: none;
+:where(html.labaya-v2-root) .demande-encore {
+  min-height: 44px;
+  margin-top: var(--s-3);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gold);
+  font: inherit;
+  font-size: var(--fs-2);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
 }
-:where(html.labaya-v2-root) .demande-erreur {
-  color: #f3c8b4;
-}
-:where(html.labaya-v2-root) .demande-merci {
-  padding: var(--s-4);
-  border-radius: 12px;
-  border: 1px solid var(--gold);
-  color: var(--ivory);
-}
+
+/* Colonne étroite (tablette, mobile) */
 @container (max-width: 480px) {
   :where(html.labaya-v2-root) .demande-tabs {
-    border-radius: 16px;
     grid-template-columns: 1fr;
+    border-radius: 16px;
   }
-  :where(html.labaya-v2-root) .demande-tabs button {
+  :where(html.labaya-v2-root) .demande-tab,
+  :where(html.labaya-v2-root) .demande-tab-indicator {
     border-radius: 12px;
+  }
+  :where(html.labaya-v2-root) .demande-form > .pair {
+    grid-template-columns: 1fr;
   }
   :where(html.labaya-v2-root) .demande-selection li {
     grid-template-columns: minmax(0, 1fr) 44px;
   }
-  :where(html.labaya-v2-root) .demande-qte {
+  :where(html.labaya-v2-root) .demande .demande-qte {
     grid-column: 1;
     grid-row: 2;
   }
-  :where(html.labaya-v2-root) .demande-form .btn {
-    width: 100%;
+  :where(html.labaya-v2-root) .demande .demande-envoyer {
+    justify-self: stretch;
     justify-content: center;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  :where(html.labaya-v2-root) :is(.demande-tabs button, .demande-chip, .demande-retirer, .demande-type > span) {
+  :where(html.labaya-v2-root) .demande :is(.demande-tab-indicator, .demande-chip, .demande-type, .demande-retirer, .demande-selection li, .demande-merci, .demande-chip-mark .ico) {
     transition: none;
   }
-}
-/* La règle des paragraphes de la colonne de gauche (.contact .wrap > div p) ne s'applique pas ici */
-:where(html.labaya-v2-root) .contact .demande :is(.demande-aide, .demande-compte, .demande-erreur, .demande-merci) {
-  max-width: none;
-  font-size: var(--fs-1);
-}
-:where(html.labaya-v2-root) .contact .demande .demande-aide {
-  margin: calc(-1 * var(--s-2)) 0 0;
-}
-:where(html.labaya-v2-root) .contact .demande .demande-compte {
-  margin: 0 0 var(--s-2);
-}
-:where(html.labaya-v2-root) .contact .demande :is(.demande-erreur, .demande-merci) {
-  margin: 0;
-  font-size: var(--fs-2);
 }
