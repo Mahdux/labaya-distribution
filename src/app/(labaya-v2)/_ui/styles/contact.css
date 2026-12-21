@@ -228,7 +228,7 @@
   --demande-ease: cubic-bezier(0.23, 1, 0.32, 1);
   --demande-line: color-mix(in srgb, var(--ivory) 34%, transparent);
   --demande-soft: color-mix(in srgb, var(--ivory) 76%, transparent);
-  --demande-error: #f5c6b3;
+  --demande-error: color-mix(in srgb, var(--bronze) 28%, var(--white));
   container-type: inline-size;
   display: grid;
   gap: var(--s-6);
@@ -353,63 +353,50 @@
   min-width: 0;
 }
 
-/* Types de collaboration : cartes radio */
-:where(html.labaya-v2-root) .demande-types .demande-legend {
-  margin-bottom: var(--s-3);
-}
-:where(html.labaya-v2-root) .demande-produits .demande-legend {
-  margin-bottom: var(--s-1);
-}
-:where(html.labaya-v2-root) .demande-type-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: var(--s-3);
-}
-:where(html.labaya-v2-root) .demande-type {
-  display: grid;
-  gap: 2px;
-  align-content: start;
-  min-height: 72px;
-  padding: var(--s-3) var(--s-4);
-  border-radius: 12px;
-  border: 1px solid var(--demande-line);
-  background: color-mix(in srgb, var(--ivory) 6%, transparent);
-  color: var(--ivory);
-  font: inherit;
-  text-align: start;
-  cursor: pointer;
-  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease, transform 160ms var(--demande-ease);
-}
-:where(html.labaya-v2-root) .demande-type strong {
-  font-size: var(--fs-2);
-  font-weight: 600;
-}
-:where(html.labaya-v2-root) .demande-type small {
-  font-size: var(--fs-1);
-  color: var(--demande-soft);
-}
-:where(html.labaya-v2-root) .demande-type[data-checked] {
-  border-color: var(--gold);
-  background: color-mix(in srgb, var(--gold) 16%, transparent);
-  box-shadow: inset 0 0 0 1px var(--gold);
-}
-@media (hover: hover) and (pointer: fine) {
-  :where(html.labaya-v2-root) .demande-type:not([data-checked]):hover {
-    border-color: color-mix(in srgb, var(--gold) 70%, transparent);
-  }
-}
-:where(html.labaya-v2-root) .demande-type:active {
-  transform: scale(0.98);
-}
-
 /* Produits : cases à cocher en pastilles */
 :where(html.labaya-v2-root) .demande-produits {
   display: grid;
   gap: var(--s-3);
 }
-:where(html.labaya-v2-root) .demande-produits > fieldset {
+/* Produits : liste déroulante à cases à cocher (Base UI Select, choix multiple) */
+:where(html.labaya-v2-root) .demande-produits {
+  gap: var(--s-2);
+}
+:where(html.labaya-v2-root) .demande .demande-select {
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--demande-line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ivory) 8%, transparent);
+  color: var(--ivory);
+  line-height: 1.45;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  width: 100%;
+  text-align: start;
+  font: inherit;
+  font-size: var(--fs-2);
+  cursor: pointer;
+}
+:where(html.labaya-v2-root) .demande-select-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:where(html.labaya-v2-root) .demande-select-value[data-placeholder] {
+  color: color-mix(in srgb, var(--ivory) 64%, transparent);
+}
+:where(html.labaya-v2-root) .demande .demande-select[data-popup-open] {
+  border-color: var(--gold);
+}
+:where(html.labaya-v2-root) .demande-select-icon {
   display: grid;
-  gap: var(--s-4);
+  flex: none;
+  transition: rotate 200ms var(--demande-ease);
+}
+:where(html.labaya-v2-root) .demande-select[data-popup-open] .demande-select-icon {
+  rotate: 180deg;
 }
 :where(html.labaya-v2-root) .contact .demande .demande-aide {
   max-width: none;
@@ -417,77 +404,126 @@
   font-size: var(--fs-1);
   color: var(--demande-soft);
 }
-:where(html.labaya-v2-root) .demande-famille {
-  display: grid;
-  gap: var(--s-2);
+/* La liste s'ouvre dans un portail (hors du formulaire) : styles autonomes */
+:where(html.labaya-v2-root) .demande-positioner {
+  z-index: 50;
+  outline: 0;
 }
-:where(html.labaya-v2-root) .demande-famille-titre {
+:where(html.labaya-v2-root) .demande-popup {
+  --demande-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  min-width: var(--anchor-width);
+  max-height: min(var(--available-height), 420px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--s-2) 0;
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--green);
+  box-shadow:
+    0 16px 40px color-mix(in srgb, var(--green) 28%, transparent),
+    0 2px 6px color-mix(in srgb, var(--green) 12%, transparent);
+  transform-origin: var(--transform-origin);
+  outline: 0;
+  transition: opacity 150ms var(--demande-ease), scale 150ms var(--demande-ease);
+}
+:where(html.labaya-v2-root) .demande-popup[data-starting-style],
+:where(html.labaya-v2-root) .demande-popup[data-ending-style] {
+  opacity: 0;
+  scale: 0.97;
+}
+:where(html.labaya-v2-root) .demande-popup[data-ending-style] {
+  transition-duration: 100ms;
+}
+:where(html.labaya-v2-root) .demande-list {
+  outline: 0;
+  scroll-padding-block: var(--s-6);
+}
+:where(html.labaya-v2-root) .demande-group + .demande-group {
+  margin-top: var(--s-1);
+  padding-top: var(--s-1);
+  border-top: 1px solid color-mix(in srgb, var(--green) 10%, transparent);
+}
+:where(html.labaya-v2-root) .demande-group-label {
+  padding: var(--s-2) var(--s-4) var(--s-1);
   font-size: var(--fs-1);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--bronze);
 }
-:where(html.labaya-v2-root) .demande-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-2);
-}
-:where(html.labaya-v2-root) .demande-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding-inline: var(--s-3) var(--s-4);
-  border-radius: 999px;
-  border: 1px solid var(--demande-line);
-  background: transparent;
-  color: var(--ivory);
-  font: inherit;
-  font-size: var(--fs-1);
-  cursor: pointer;
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 160ms var(--demande-ease);
-}
-:where(html.labaya-v2-root) .demande-chip[data-checked] {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--green);
-  font-weight: 600;
-}
-@media (hover: hover) and (pointer: fine) {
-  :where(html.labaya-v2-root) .demande-chip:not([data-checked]):hover {
-    border-color: var(--gold);
-  }
-}
-:where(html.labaya-v2-root) .demande-chip:active {
-  transform: scale(0.97);
-}
-/* Le « + » devient une coche : fondu croisé avec un léger flou */
-:where(html.labaya-v2-root) .demande-chip-mark {
+:where(html.labaya-v2-root) .demande-option {
   display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: var(--s-3);
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  font-size: var(--fs-2);
+  cursor: pointer;
+  outline: 0;
+  user-select: none;
+}
+:where(html.labaya-v2-root) .demande-option[data-highlighted] {
+  background: color-mix(in srgb, var(--gold) 18%, transparent);
+}
+:where(html.labaya-v2-root) .demande-option-meta {
+  font-size: var(--fs-1);
+  color: color-mix(in srgb, var(--green) 62%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+:where(html.labaya-v2-root) .demande-box {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 1.5px solid color-mix(in srgb, var(--green) 45%, transparent);
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+:where(html.labaya-v2-root) .demande-option[data-selected] .demande-box {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--white);
+}
+:where(html.labaya-v2-root) .demande-box-check {
+  display: grid;
+}
+:where(html.labaya-v2-root) .demande-box-check .ico {
   width: 14px;
   height: 14px;
-  flex: none;
 }
-:where(html.labaya-v2-root) .demande-chip-mark .ico {
-  grid-area: 1 / 1;
-  width: 14px;
-  height: 14px;
-  transition: opacity 150ms ease, scale 150ms var(--demande-ease), filter 150ms ease;
+:where(html.labaya-v2-root) .demande-option:not([data-selected]) .demande-box-check {
+  visibility: hidden;
 }
-:where(html.labaya-v2-root) .demande-chip-mark .ico:last-child,
-:where(html.labaya-v2-root) .demande-chip[data-checked] .demande-chip-mark .ico:first-child {
-  opacity: 0;
-  scale: 0.6;
-  filter: blur(2px);
+
+/* Type de collaboration : choix unique, pastille radio */
+:where(html.labaya-v2-root) .demande-option-type {
+  grid-template-columns: 20px minmax(0, 1fr);
+  min-height: 56px;
+  padding-block: var(--s-2);
 }
-:where(html.labaya-v2-root) .demande-chip[data-checked] .demande-chip-mark .ico:last-child {
-  opacity: 1;
-  scale: 1;
-  filter: none;
+:where(html.labaya-v2-root) .demande-option-one {
+  min-height: 44px;
+  padding-block: var(--s-2);
+  line-height: 1.3;
 }
-:where(html.labaya-v2-root) .demande-produits[data-invalid] .demande-chip:not([data-checked]) {
-  border-color: color-mix(in srgb, var(--demande-error) 70%, transparent);
+/* Liste aussi large que son champ : les libellés longs passent à la ligne */
+:where(html.labaya-v2-root) .demande-popup-fit {
+  width: var(--anchor-width);
+}
+:where(html.labaya-v2-root) .demande-option-stack {
+  display: grid;
+  gap: 2px;
+}
+:where(html.labaya-v2-root) .demande-radio {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--green) 45%, transparent);
+  transition: border-width 120ms ease, border-color 120ms ease;
+}
+:where(html.labaya-v2-root) .demande-option[data-selected] .demande-radio {
+  border: 6px solid var(--green);
 }
 
 /* Liste des produits choisis, avec quantité */
@@ -663,7 +699,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :where(html.labaya-v2-root) .demande :is(.demande-tab-indicator, .demande-chip, .demande-type, .demande-retirer, .demande-selection li, .demande-merci, .demande-chip-mark .ico) {
+  :where(html.labaya-v2-root) :is(.demande-tab-indicator, .demande-radio, .demande-retirer, .demande-selection li, .demande-merci, .demande-popup, .demande-select-icon, .demande-box) {
     transition: none;
   }
 }
