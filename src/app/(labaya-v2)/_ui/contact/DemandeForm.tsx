@@ -8,10 +8,7 @@
 // cases à cocher pour les produits et boutons radio pour le type de collaboration.
 
 import { Field } from '@base-ui/react/field'
-import { Fieldset } from '@base-ui/react/fieldset'
 import { Form } from '@base-ui/react/form'
-import { Radio } from '@base-ui/react/radio'
-import { RadioGroup } from '@base-ui/react/radio-group'
 import { Select } from '@base-ui/react/select'
 import { Tabs } from '@base-ui/react/tabs'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
@@ -214,21 +211,37 @@ export function DemandeForm() {
             onFormSubmit={() => setEnvoye(mode)}
           >
             {mode === 'collaboration' && (
-              <Field.Root name="type">
-                <Fieldset.Root
-                  className="demande-types"
-                  render={<RadioGroup value={type} onValueChange={(v) => setType(String(v))} />}
-                >
-                  <Fieldset.Legend className="demande-legend">Vous souhaitez</Fieldset.Legend>
-                  <div className="demande-type-grid">
-                    {COLLABORATIONS.map((c) => (
-                      <Radio.Root key={c.id} value={c.id} className="demande-type" nativeButton render={<button type="button" />}>
-                        <strong>{c.titre}</strong>
-                        <small>{c.detail}</small>
-                      </Radio.Root>
-                    ))}
-                  </div>
-                </Fieldset.Root>
+              <Field.Root name="type" className="demande-field">
+                <Field.Label className="demande-label">Vous souhaitez</Field.Label>
+                <Select.Root value={type} onValueChange={(v) => setType(String(v))}>
+                  <Select.Trigger className="demande-input demande-select">
+                    <Select.Value className="demande-select-value">
+                      {(v: string) => COLLABORATIONS.find((c) => c.id === v)?.titre ?? 'Choisir'}
+                    </Select.Value>
+                    <Select.Icon className="demande-select-icon">
+                      <svg className="ico" aria-hidden="true">
+                        <use href="#chevron" />
+                      </svg>
+                    </Select.Icon>
+                  </Select.Trigger>
+                  <Select.Portal>
+                    <Select.Positioner className="demande-positioner" sideOffset={6} alignItemWithTrigger={false}>
+                      <Select.Popup className="demande-popup">
+                        <Select.List className="demande-list">
+                          {COLLABORATIONS.map((c) => (
+                            <Select.Item key={c.id} value={c.id} className="demande-option demande-option-type">
+                              <span className="demande-radio" aria-hidden="true" />
+                              <span className="demande-option-stack">
+                                <Select.ItemText className="demande-option-text">{c.titre}</Select.ItemText>
+                                <span className="demande-option-meta">{c.detail}</span>
+                              </span>
+                            </Select.Item>
+                          ))}
+                        </Select.List>
+                      </Select.Popup>
+                    </Select.Positioner>
+                  </Select.Portal>
+                </Select.Root>
               </Field.Root>
             )}
 

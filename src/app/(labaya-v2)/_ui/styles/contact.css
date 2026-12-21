@@ -353,52 +353,6 @@
   min-width: 0;
 }
 
-/* Types de collaboration : cartes radio */
-:where(html.labaya-v2-root) .demande-types .demande-legend {
-  margin-bottom: var(--s-3);
-}
-:where(html.labaya-v2-root) .demande-type-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: var(--s-3);
-}
-:where(html.labaya-v2-root) .demande-type {
-  display: grid;
-  gap: 2px;
-  align-content: start;
-  min-height: 72px;
-  padding: var(--s-3) var(--s-4);
-  border-radius: 12px;
-  border: 1px solid var(--demande-line);
-  background: color-mix(in srgb, var(--ivory) 6%, transparent);
-  color: var(--ivory);
-  font: inherit;
-  text-align: start;
-  cursor: pointer;
-  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease, transform 160ms var(--demande-ease);
-}
-:where(html.labaya-v2-root) .demande-type strong {
-  font-size: var(--fs-2);
-  font-weight: 600;
-}
-:where(html.labaya-v2-root) .demande-type small {
-  font-size: var(--fs-1);
-  color: var(--demande-soft);
-}
-:where(html.labaya-v2-root) .demande-type[data-checked] {
-  border-color: var(--gold);
-  background: color-mix(in srgb, var(--gold) 16%, transparent);
-  box-shadow: inset 0 0 0 1px var(--gold);
-}
-@media (hover: hover) and (pointer: fine) {
-  :where(html.labaya-v2-root) .demande-type:not([data-checked]):hover {
-    border-color: color-mix(in srgb, var(--gold) 70%, transparent);
-  }
-}
-:where(html.labaya-v2-root) .demande-type:active {
-  transform: scale(0.98);
-}
-
 /* Produits : cases à cocher en pastilles */
 :where(html.labaya-v2-root) .demande-produits {
   display: grid;
@@ -540,6 +494,27 @@
 }
 :where(html.labaya-v2-root) .demande-option:not([data-selected]) .demande-box-check {
   visibility: hidden;
+}
+
+/* Type de collaboration : choix unique, pastille radio */
+:where(html.labaya-v2-root) .demande-option-type {
+  grid-template-columns: 20px minmax(0, 1fr);
+  min-height: 56px;
+  padding-block: var(--s-2);
+}
+:where(html.labaya-v2-root) .demande-option-stack {
+  display: grid;
+  gap: 2px;
+}
+:where(html.labaya-v2-root) .demande-radio {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--green) 45%, transparent);
+  transition: border-width 120ms ease, border-color 120ms ease;
+}
+:where(html.labaya-v2-root) .demande-option[data-selected] .demande-radio {
+  border: 6px solid var(--green);
 }
 
 /* Liste des produits choisis, avec quantité */
@@ -715,7 +690,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :where(html.labaya-v2-root) :is(.demande-tab-indicator, .demande-type, .demande-retirer, .demande-selection li, .demande-merci, .demande-popup, .demande-select-icon, .demande-box) {
+  :where(html.labaya-v2-root) :is(.demande-tab-indicator, .demande-radio, .demande-retirer, .demande-selection li, .demande-merci, .demande-popup, .demande-select-icon, .demande-box) {
     transition: none;
   }
 }
