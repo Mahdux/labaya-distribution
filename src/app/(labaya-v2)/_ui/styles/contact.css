@@ -502,6 +502,15 @@
   min-height: 56px;
   padding-block: var(--s-2);
 }
+:where(html.labaya-v2-root) .demande-option-one {
+  min-height: 44px;
+  padding-block: var(--s-2);
+  line-height: 1.3;
+}
+/* Liste aussi large que son champ : les libellés longs passent à la ligne */
+:where(html.labaya-v2-root) .demande-popup-fit {
+  width: var(--anchor-width);
+}
 :where(html.labaya-v2-root) .demande-option-stack {
   display: grid;
   gap: 2px;

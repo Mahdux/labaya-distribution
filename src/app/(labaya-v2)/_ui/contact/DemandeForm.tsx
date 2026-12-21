@@ -292,22 +292,35 @@ export function DemandeForm() {
                       className="demande-input"
                     />
                   </Champ>
-                  <label className="demande-field">
-                    <span className="demande-label">
+                  <Field.Root name="activite" className="demande-field">
+                    <Field.Label className="demande-label">
                       Type d’activité <Optionnel />
-                    </span>
-                    <span className="select">
-                      <select name="activite" defaultValue="" className="demande-input">
-                        <option value="">Choisir</option>
-                        {ACTIVITES.map((a) => (
-                          <option key={a}>{a}</option>
-                        ))}
-                      </select>
-                      <svg className="ico" aria-hidden="true">
-                        <use href="#chevron" />
-                      </svg>
-                    </span>
-                  </label>
+                    </Field.Label>
+                    <Select.Root<string | null> defaultValue={null}>
+                      <Select.Trigger className="demande-input demande-select">
+                        <Select.Value className="demande-select-value" placeholder="Choisir" />
+                        <Select.Icon className="demande-select-icon">
+                          <svg className="ico" aria-hidden="true">
+                            <use href="#chevron" />
+                          </svg>
+                        </Select.Icon>
+                      </Select.Trigger>
+                      <Select.Portal>
+                        <Select.Positioner className="demande-positioner" sideOffset={6} alignItemWithTrigger={false}>
+                          <Select.Popup className="demande-popup demande-popup-fit">
+                            <Select.List className="demande-list">
+                              {ACTIVITES.map((a) => (
+                                <Select.Item key={a} value={a} className="demande-option demande-option-type demande-option-one">
+                                  <span className="demande-radio" aria-hidden="true" />
+                                  <Select.ItemText className="demande-option-text">{a}</Select.ItemText>
+                                </Select.Item>
+                              ))}
+                            </Select.List>
+                          </Select.Popup>
+                        </Select.Positioner>
+                      </Select.Portal>
+                    </Select.Root>
+                  </Field.Root>
                 </>
               )}
               {mode === 'collaboration' && (
