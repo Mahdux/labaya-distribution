@@ -187,10 +187,12 @@ function Publics() {
       <article>
         <img
           loading="lazy"
-          width="623"
-          height="623"
-          src="/labaya-v2/assets/chef.webp"
-          alt="Un chef prépare une poêlée de légumes"
+          width="1360"
+          height="850"
+          src="/labaya-v2/assets/profil-pro-1360.webp"
+          srcSet="/labaya-v2/assets/profil-pro-680.webp 680w, /labaya-v2/assets/profil-pro-1360.webp 1360w"
+          sizes="(max-width: 760px) 100vw, 50vw"
+          alt="Un chef en tablier vert fait sauter une poêlée de légumes dans une cuisine professionnelle"
         />
         <div>
           <h2>
@@ -208,10 +210,12 @@ function Publics() {
       <article>
         <img
           loading="lazy"
-          width="623"
-          height="623"
-          src="/labaya-v2/assets/famille.webp"
-          alt="Une mère et sa fille préparent une tarte aux fruits rouges"
+          width="1360"
+          height="850"
+          src="/labaya-v2/assets/profil-famille-1360.webp"
+          srcSet="/labaya-v2/assets/profil-famille-680.webp 680w, /labaya-v2/assets/profil-famille-1360.webp 1360w"
+          sizes="(max-width: 760px) 100vw, 50vw"
+          alt="Une mère et sa fille décorent une tarte aux fruits rouges dans leur cuisine"
         />
         <div>
           <h2>
