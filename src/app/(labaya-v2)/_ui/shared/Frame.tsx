@@ -113,9 +113,6 @@ function Header({ active }: Pick<FrameProps, 'active'>) {
             Contact
           </a>
           <div className="nav-foot">
-            <a className="nav-foot-cta" href="/labaya-v2.preview/contact?demande=devis#formulaire">
-              Demander un devis
-            </a>
             <div className="nav-foot-row">
               <span className="nav-foot-label">Suivez-nous</span>
               <Networks />
@@ -143,20 +140,24 @@ function Header({ active }: Pick<FrameProps, 'active'>) {
               AR
             </button>
           </div>
-          <button
-            className="lang-switch"
+          {/* Maquette : le lien arabe et les réseaux ne mènent encore nulle part */}
+          <a
+            className="lang-link"
+            href="#"
             lang="ar"
-            aria-label="العربية (bientôt disponible)"
+            hrefLang="ar"
             aria-disabled="true"
             title="Version arabe bientôt disponible"
-            type="button"
           >
             العربية
-          </button>
-          <a className="nav-cta" href="/labaya-v2.preview/contact?demande=devis#formulaire">
-            <span className="nav-cta-long">Demander un devis</span>
-            <span className="nav-cta-short">Devis</span>
           </a>
+          <div className="nav-social" role="group" aria-label="Réseaux sociaux">
+            {RESEAUX.map((r) => (
+              <a key={r.nom} href="#" aria-label={r.nom} aria-disabled="true">
+                {r.icone}
+              </a>
+            ))}
+          </div>
         </div>
         <button
           className="menu-toggle"
@@ -175,6 +176,36 @@ function Header({ active }: Pick<FrameProps, 'active'>) {
     </header>
   )
 }
+const RESEAUX = [
+  {
+    nom: 'Facebook',
+    icone: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M14 22V13h3.1l.48-3.6H14V7.1c0-1.1.3-1.8 1.82-1.8h1.95V2.12A24 24 0 0 0 14.94 2c-3.05 0-5.12 1.86-5.12 5.25V9.4H6.5V13h3.32v9Z" />
+      </svg>
+    ),
+  },
+  {
+    nom: 'Instagram',
+    icone: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <g fill="none" stroke="currentColor" strokeWidth="2">
+          <rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.4" />
+          <circle cx="12" cy="12" r="4.35" />
+        </g>
+        <circle cx="17.65" cy="6.4" r="1.25" />
+      </svg>
+    ),
+  },
+  {
+    nom: 'TikTok',
+    icone: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M13 2h3.5A5.55 5.55 0 0 0 22 7.5V11a9 9 0 0 1-5.5-1.86v6.25a6.65 6.65 0 1 1-7.7-6.56v3.63a3.12 3.12 0 1 0 4.2 2.93Z" />
+      </svg>
+    ),
+  },
+]
 function Networks() {
   return (
     <div className="networks">
