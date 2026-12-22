@@ -14,6 +14,43 @@ html.labaya-v2-root[lang='ar'] *::after {
 html.labaya-v2-root[lang='ar'],
 html.labaya-v2-root[lang='ar'] .lbh-root {
   --serif: LBV2Outfit, LBV2Arabe, Arial, sans-serif;
+  --texte: LBV2Outfit, LBV2Texte, LBV2TexteSecours, LBV2Arabe, Arial, sans-serif;
+}
+
+/* Descriptions en Readex Pro, la plus lisible en petit. Les titres, même dans une liste, les boutons et les liens hors d'une phrase restent en Cairo. */
+html.labaya-v2-root[lang='ar'] :is(.lbv2, dialog) :is(p, li, th, td, dt, dd, address),
+html.labaya-v2-root[lang='ar'] :is(.dish-meta, .recipe-meta, .idea-meta, .food-count, .pack-format, .feature-label, .feature-value, .sf-place, .channel-note, .channel-value, .certificate > span, .demande-option-meta, .demande-field-error) {
+  font-family: var(--texte);
+}
+html.labaya-v2-root[lang='ar'] :is(h1, h2, h3, h4, li > a, li > button, li > input, [role='option'], .sf-name, .sf-route, .sf-products li, address > strong, .trail li, .recipe-trail li, .viewer-bar > p, .certificate small, .demande-nom > strong) {
+  font-family: var(--serif);
+}
+/* Sur deux lignes, les points de Readex se toucheraient. */
+html.labaya-v2-root[lang='ar'] .feature-value {
+  line-height: 1.4;
+}
+html.labaya-v2-root[lang='ar'] .lbh-is-sheet .lbh-fiche-body p {
+  line-height: 1.7;
+}
+/* Pas de mot seul sur la dernière ligne. */
+html.labaya-v2-root[lang='ar'] :is(.why p, .profiles p, .contact-copy > p, .collection > .range-intro-home) {
+  text-wrap: pretty;
+}
+@media (max-width: 740px) {
+  html.labaya-v2-root[lang='ar'] .certificate > span {
+    font-size: var(--fs-2);
+  }
+}
+@media (max-width: 1000px) {
+  /* Les étiquettes passent à la ligne au lieu de pousser la liste hors de l'écran. */
+  html.labaya-v2-root[lang='ar'] .lbv2.families main .store-finder .sf-products {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+}
+/* Une marque ne se coupe pas en deux. */
+html.labaya-v2-root[lang='ar'] .growth .company-copy strong {
+  white-space: nowrap;
 }
 html.labaya-v2-root[lang='ar'] :is(h1, h2) {
   line-height: 1.32 !important;
