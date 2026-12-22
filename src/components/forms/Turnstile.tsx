@@ -29,7 +29,7 @@ export function Turnstile({ locale }: { locale: string }) {
         strategy="afterInteractive"
         onReady={() => {
           const el = ref.current
-          if (el && !el.hasChildNodes()) 
+          if (el && !el.hasChildNodes())
             api()?.render(el, {
               sitekey: SITE_KEY,
               language: locale,
