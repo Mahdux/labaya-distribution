@@ -2,6 +2,8 @@ import type { ServerProps, Where } from 'payload'
 
 import type { PartnershipRequest, QuoteRequest } from '@/payload-types'
 
+import { ACCUEIL } from '@/v2/adresses'
+
 import { nf } from './format'
 import { KeyStats } from './KeyStats'
 
@@ -46,7 +48,7 @@ export async function Dashboard({ payload, user }: ServerProps) {
   monthStart.setHours(0, 0, 0, 0)
 
   // Le rôle est vérifié ci-dessus : seuls les chiffres autorisés pour ce rôle sont calculés.
-  const count = async (collection: 'quote-requests' | 'partnership-requests' | 'products' | 'recipes', where?: Where) =>
+  const count = async (collection: 'quote-requests' | 'partnership-requests' | 'contact-messages' | 'products' | 'recipes', where?: Where) =>
     (await payload.count({ collection, where, overrideAccess: true })).totalDocs
 
   const [leads, content] = await Promise.all([
@@ -58,6 +60,7 @@ export async function Dashboard({ payload, user }: ServerProps) {
           count('partnership-requests', { status: { equals: 'new' } }),
           payload.find({ collection: 'quote-requests', limit: 5, sort: '-createdAt', depth: 0, overrideAccess: true }),
           payload.find({ collection: 'partnership-requests', limit: 5, sort: '-createdAt', depth: 0, overrideAccess: true }),
+          count('contact-messages', { status: { equals: 'new' } }),
         ])
       : null,
     seesContent
@@ -83,7 +86,7 @@ export async function Dashboard({ payload, user }: ServerProps) {
           </h2>
           <p>Bienvenue dans le back-office de Labaya Distribution.</p>
         </div>
-        <a href="/fr" target="_blank" rel="noopener noreferrer">
+        <a href={ACCUEIL} target="_blank" rel="noopener noreferrer">
           Voir le site ↗
         </a>
       </div>
@@ -92,7 +95,7 @@ export async function Dashboard({ payload, user }: ServerProps) {
 
       {leads ? (
         <div>
-          <h2 className="labaya-dash__section-title">Espace pro</h2>
+          <h2 className="labaya-dash__section-title">Demandes reçues</h2>
           <div className="labaya-dash__kpis">
             <Kpi
               value={leads[0]}
@@ -107,6 +110,12 @@ export async function Dashboard({ payload, user }: ServerProps) {
               label="Nouveaux partenariats"
               href={listUrl('partnership-requests', '?where[status][equals]=new')}
               alert={leads[3] > 0}
+            />
+            <Kpi
+              value={leads[6]}
+              label="Nouveaux messages"
+              href={listUrl('contact-messages', '?where[status][equals]=new')}
+              alert={leads[6] > 0}
             />
           </div>
         </div>

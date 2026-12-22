@@ -1,11 +1,12 @@
 'use client'
 import { useId, useState } from 'react'
+import { Piege } from '../contact/Piege'
 import { readTurnstileToken, resetTurnstile, Turnstile } from '@/components/forms/Turnstile'
 
 type Status = 'idle' | 'sending' | 'success' | 'invalid' | 'error'
 
-// Copie de la section « Restez informé » de la V1 : même texte, même envoi (/forms/newsletter).
-export function Newsletter() {
+// Même envoi que la V1 (/forms/newsletter). Titre et texte : back-office, page Accueil.
+export function Newsletter({ titre, texte }: { titre: string; texte: string }) {
   const id = useId()
   const [status, setStatus] = useState<Status>('idle')
 
@@ -33,7 +34,7 @@ export function Newsletter() {
     } catch {
       setStatus('error')
     }
-    resetTurnstile()
+    resetTurnstile(form)
   }
 
   const invalid = status === 'invalid'
@@ -50,10 +51,8 @@ export function Newsletter() {
     <section className="newsletter wrap" aria-labelledby={`${id}-title`}>
       <div className="newsletter-panel">
         <div>
-          <h2 id={`${id}-title`}>Restez informé</h2>
-          <p>
-            Recevez par e-mail nos nouveautés produits, nos recettes et les actualités de LaBaya.
-          </p>
+          <h2 id={`${id}-title`}>{titre}</h2>
+          <p>{texte}</p>
         </div>
         <form className="newsletter-form" onSubmit={onSubmit} noValidate>
           <label htmlFor={`${id}-email`}>Votre adresse e-mail</label>
@@ -74,14 +73,7 @@ export function Newsletter() {
               {status === 'sending' ? 'Inscription…' : 'S’inscrire'}
             </button>
           </div>
-          <input
-            type="text"
-            name="hp"
-            tabIndex={-1}
-            autoComplete="off"
-            aria-hidden="true"
-            className="newsletter-hp"
-          />
+          <Piege />
           <Turnstile locale="fr" />
           <p
             id={`${id}-msg`}

@@ -3,11 +3,11 @@ import type { GlobalConfig } from 'payload'
 import { isAdminOrEditor } from '../access'
 import { revalidateGlobal } from '../hooks/revalidateSite'
 
-/** Contenus de la page d'accueil gérés dans le back-office. */
+/** Accueil de la V1, débranchée : masqué dans le back-office, données conservées. La V2 utilise src/v2/pages. */
 export const HomePage: GlobalConfig = {
   slug: 'home-page',
-  label: "Page d'accueil",
-  admin: { group: 'Contenu' },
+  label: "Page d'accueil (ancien site)",
+  admin: { group: 'Contenu', hidden: true },
   access: { read: () => true, update: isAdminOrEditor },
   hooks: { afterChange: [revalidateGlobal] },
   fields: [

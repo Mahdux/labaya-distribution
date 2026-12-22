@@ -3,15 +3,24 @@ import type { CollectionConfig } from 'payload'
 import { isAdminOrEditor, publishedOrLoggedIn } from '../access'
 import { slugField } from '../fields/slug'
 import { revalidateAfterChange, revalidateAfterDelete } from '../hooks/revalidateSite'
+import { productHref } from '../v2/adresses'
+import { ICONES_CONSEIL } from '../v2/pages/ficheProduit'
+
+/*
+ * Champs `hidden: true` : utilisés seulement par la V1, débranchée. Masqués, jamais supprimés,
+ * pour garder les données déjà saisies.
+ */
 
 export const Products: CollectionConfig = {
   slug: 'products',
   labels: { singular: 'Produit', plural: 'Produits' },
   admin: {
+    preview: (doc) => (doc.slug ? productHref(String(doc.slug)) : null),
     useAsTitle: 'name',
-    defaultColumns: ['name', 'brand', 'category', 'featured', '_status', 'updatedAt'],
+    defaultColumns: ['name', 'brand', 'category', 'format', '_status', 'updatedAt'],
     group: 'Catalogue',
   },
+  defaultSort: 'ordre',
   versions: { drafts: true, maxPerDoc: 10 },
   access: {
     read: publishedOrLoggedIn,
@@ -51,7 +60,14 @@ export const Products: CollectionConfig = {
       type: 'checkbox',
       label: "Mettre en avant sur l'accueil",
       defaultValue: false,
-      admin: { position: 'sidebar' },
+      admin: { hidden: true },
+    },
+    {
+      name: 'ordre',
+      type: 'number',
+      label: 'Ordre d’affichage',
+      defaultValue: 100,
+      admin: { position: 'sidebar', description: 'Dans sa famille, sur la page Nos produits. Le plus petit en premier.' },
     },
     {
       type: 'tabs',
@@ -68,6 +84,48 @@ export const Products: CollectionConfig = {
               maxLength: 240,
             },
             {
+              type: 'row',
+              fields: [
+                {
+                  name: 'format',
+                  type: 'text',
+                  label: 'Format',
+                  localized: true,
+                  maxLength: 60,
+                  admin: { description: 'Ex. : 400 g · En sachet · 7 × 7 mm · 2,5 kg' },
+                },
+                {
+                  name: 'preparation',
+                  type: 'text',
+                  label: 'Préparation',
+                  localized: true,
+                  maxLength: 60,
+                  admin: { description: 'Ex. : À cuire · Au four ou en friteuse' },
+                },
+              ],
+            },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'article',
+                  type: 'text',
+                  label: 'Nom avec son article',
+                  localized: true,
+                  maxLength: 80,
+                  admin: { description: 'Ex. : les brocolis · la macédoine. Sert aux phrases : « Conserver les brocolis ».' },
+                },
+                {
+                  name: 'accord',
+                  type: 'text',
+                  label: 'Mot après le nom, accordé',
+                  localized: true,
+                  maxLength: 30,
+                  admin: { description: 'Ex. : surgelés · surgelée. Affiché en italique doré dans le titre.' },
+                },
+              ],
+            },
+            {
               name: 'description',
               type: 'richText',
               label: 'Description complète',
@@ -75,36 +133,36 @@ export const Products: CollectionConfig = {
               // Plus affichée sur le site : masquée dans l'admin, les textes déjà saisis sont conservés.
               admin: { hidden: true },
             },
-            // Trois photos, trois emplacements du site : chacune se choisit séparément.
             {
               name: 'homeImage',
               type: 'upload',
               relationTo: 'media',
-              label: '1. Photo du carrousel de l’accueil',
+              label: 'Photo du sachet (facultatif)',
               admin: {
                 description:
-                  'Photo qui défile dans le carrousel The Nile de la page d’accueil (et dans les produits en vedette). Idéal : sachet détouré sur fond transparent. Vide = photo de la carte (2).',
+                  'Sachet détouré sur fond transparent, carré. Affiché dans la galerie de la fiche. Pour le carrousel de l’accueil, ajoutez aussi le produit dans Accueil › Gamme The Nile.',
               },
             },
             {
               name: 'image',
               type: 'upload',
               relationTo: 'media',
-              label: '2. Photo de la carte produit',
+              label: 'Photo du produit',
               required: true,
               admin: {
                 description:
-                  'Carte du produit sur les pages Nos produits et Catégories (format carré). Sert aussi de photo de secours aux deux autres emplacements.',
+                  'Le produit seul, en gros plan, sans texte. En hauteur de préférence (800 × 1200 px ou plus). Affichée sur la carte, la fiche et le PDF.',
               },
             },
             {
               name: 'gallery',
               type: 'array',
-              label: '3. Galerie de la fiche produit',
+              label: 'Autres photos de la fiche (facultatif)',
               labels: { singular: 'photo', plural: 'photos' },
+              maxRows: 6,
               admin: {
                 description:
-                  'Photos montrées sur la page détaillée du produit, dans cet ordre (la première est la grande). Vide = photo de la carte (2).',
+                  'Ajoutées dans la galerie, après la photo du produit et le sachet.',
               },
               fields: [{ name: 'image', type: 'upload', relationTo: 'media', required: true }],
             },
@@ -118,10 +176,7 @@ export const Products: CollectionConfig = {
               type: 'array',
               label: 'Conditionnements disponibles',
               labels: { singular: 'conditionnement', plural: 'conditionnements' },
-              admin: {
-                description:
-                  'Les 2 premières tailles apparaissent en capsules sur la carte produit (au-delà : « +2 »). Le libellé complet reste sur la fiche produit.',
-              },
+              admin: { hidden: true },
               fields: [
                 {
                   type: 'row',
@@ -141,21 +196,21 @@ export const Products: CollectionConfig = {
                 },
               ],
             },
-            { name: 'origin', type: 'text', label: 'Origine', localized: true },
-            { name: 'storage', type: 'text', label: 'Conservation', localized: true, defaultValue: '-18 °C' },
-            { name: 'shelfLife', type: 'text', label: 'Durée de conservation', localized: true },
+            { name: 'origin', type: 'text', label: 'Origine', localized: true, admin: { description: 'Vide : « Voir le sachet ».' } },
+            { name: 'storage', type: 'text', label: 'Conservation', localized: true, defaultValue: '−18 °C' },
+            { name: 'shelfLife', type: 'text', label: 'Durée de conservation', localized: true, admin: { hidden: true } },
             {
               name: 'datasheet',
               type: 'upload',
               relationTo: 'media',
-              label: 'Fiche technique (PDF)',
+              label: 'Fiche produit (PDF)',
+              admin: { description: 'Facultatif. Vide : le site crée lui-même le PDF à partir de cette fiche.' },
             },
           ],
         },
         {
-          label: 'Tout savoir',
-          description:
-            'Section dépliante sur la fiche produit (fond beige). Une rubrique vide n’apparaît pas sur le site.',
+          label: 'Nutrition',
+          description: 'Ingrédients et tableau de la fiche produit. Recopiez les valeurs de l’étiquette du sachet.',
           fields: [
             { name: 'ingredients', type: 'textarea', label: 'Ingrédients', localized: true },
             {
@@ -167,16 +222,54 @@ export const Products: CollectionConfig = {
                 { name: 'nutrient', type: 'text', label: 'Élément (ex. Énergie)', localized: true },
                 // Même chiffre dans les deux langues : saisi une seule fois.
                 { name: 'value', type: 'text', label: 'Valeur (ex. 32 kcal)' },
+                { name: 'detail', type: 'checkbox', label: 'Ligne de détail (« dont sucres »)', defaultValue: false },
               ],
             },
-            { name: 'provenance', type: 'textarea', label: 'D’où vient ce produit ?', localized: true },
-            { name: 'cooking', type: 'textarea', label: 'Cuisson', localized: true },
-            { name: 'storageTips', type: 'textarea', label: 'Conservation (conseils)', localized: true },
+            { name: 'provenance', type: 'textarea', label: 'D’où vient ce produit ?', localized: true, admin: { hidden: true } },
+            { name: 'cooking', type: 'textarea', label: 'Cuisson', localized: true, admin: { hidden: true } },
+            { name: 'storageTips', type: 'textarea', label: 'Conservation (conseils)', localized: true, admin: { hidden: true } },
           ],
         },
         {
-          label: 'Recettes liées',
+          label: 'Conseils',
+          description: 'Vide : les conseils communs à la famille sont affichés (Pages du site › Fiche produit).',
           fields: [
+            {
+              name: 'conseils',
+              type: 'array',
+              label: 'Conseils propres à ce produit',
+              labels: { singular: 'conseil', plural: 'conseils' },
+              maxRows: 3,
+              admin: { components: { RowLabel: '/components/admin/LigneLabel#LigneLabel' } },
+              fields: [
+                {
+                  name: 'icone',
+                  type: 'select',
+                  label: 'Icône',
+                  defaultValue: 'pot',
+                  options: Object.entries(ICONES_CONSEIL).map(([value, label]) => ({ value, label })),
+                },
+                { name: 'titre', type: 'text', label: 'Titre', localized: true, maxLength: 40 },
+                { name: 'texte', type: 'textarea', label: 'Texte', localized: true, maxLength: 260 },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Idée recette',
+          description:
+            'La fiche affiche la première recette qui utilise ce produit (Contenu › Recettes). Sans recette, elle affiche l’idée saisie ici. Sans les deux, la section n’apparaît pas.',
+          fields: [
+            { name: 'ideeTitre', type: 'text', label: 'Titre', localized: true, maxLength: 120 },
+            {
+              type: 'row',
+              fields: [
+                { name: 'ideeTemps', type: 'text', label: 'Temps (ex. 15 min)', localized: true, maxLength: 30 },
+                { name: 'ideePortions', type: 'text', label: 'Portions (ex. 4 personnes)', localized: true, maxLength: 40 },
+              ],
+            },
+            { name: 'ideeIngredients', type: 'textarea', label: 'Ingrédients', localized: true, admin: { description: 'Un ingrédient par ligne.' } },
+            { name: 'ideeEtapes', type: 'textarea', label: 'Étapes', localized: true, admin: { description: 'Une étape par ligne.' } },
             {
               name: 'recipes',
               type: 'join',

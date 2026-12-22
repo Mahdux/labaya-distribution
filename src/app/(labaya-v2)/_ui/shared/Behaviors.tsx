@@ -200,6 +200,14 @@ export function Behaviors() {
       }
       main?.removeAttribute('srcset')
       list.forEach((b, j) => b.setAttribute('aria-pressed', String(j === photo)))
+      // Beaucoup de photos : la vignette choisie reste visible, sans faire bouger la page.
+      const bande = t.closest<HTMLElement>('.thumbs')
+      if (bande) {
+        const a = t.getBoundingClientRect()
+        const b = bande.getBoundingClientRect()
+        if (a.left < b.left) bande.scrollLeft += a.left - b.left
+        else if (a.right > b.right) bande.scrollLeft += a.right - b.right
+      }
       const label = t.getAttribute('aria-label') ?? ''
       const title = document.getElementById('viewer-title')
       if (title) title.textContent = label
@@ -454,23 +462,6 @@ export function Behaviors() {
         search.removeEventListener('input', runSearch)
         window.removeEventListener('pageshow', onShow)
       })
-    }
-
-    /* ---------- Formulaires : préparer l'e-mail ---------- */
-    const prepareMail = (form: HTMLFormElement) => {
-      if (!form.reportValidity()) return
-      const data = new FormData(form)
-      const lines: string[] = []
-      data.forEach((value, key) => {
-        if (String(value).trim()) lines.push(`${key} : ${value}`)
-      })
-      const subject = String(data.get('sujet') ?? data.get('Secteur') ?? 'Demande')
-      const body = lines.join('\n')
-      const copy = form.querySelector<HTMLTextAreaElement>('#copy-field, #pro-copy textarea')
-      if (copy) copy.value = body
-      const draft = form.querySelector<HTMLElement>('#draft, #pro-copy')
-      if (draft) draft.hidden = false
-      window.location.href = `mailto:contact@labaya.tn?subject=${encodeURIComponent('LaBaya · ' + subject)}&body=${encodeURIComponent(body)}`
     }
 
     /* ---------- En-tête : partiellement fixe (caché en descendant, revient en remontant) ---------- */
@@ -750,27 +741,6 @@ export function Behaviors() {
       if (closer) return closeDialog(closer.closest('dialog'))
       // Clic sur le fond flouté
       if (t instanceof Element && t.classList.contains('lb-sheet-shade')) return closeDialog(t.closest('dialog'))
-
-      // Formulaires
-      const mailBtn = el('form:not(.newsletter-form):not(.demande-form) .btn')
-      if (mailBtn) {
-        e.preventDefault()
-        return prepareMail(mailBtn.closest('form')!)
-      }
-      const copyBtn = el('.copy')
-      if (copyBtn) {
-        const field = copyBtn.closest('form')?.querySelector<HTMLTextAreaElement>('#copy-field')
-        const status = copyBtn.closest('#draft')?.querySelector('[role="status"]')
-        if (!field) return
-        const fail = () => {
-          field.hidden = false
-          field.select()
-        }
-        if (!navigator.clipboard) return fail()
-        navigator.clipboard.writeText(field.value).then(() => {
-          if (status) status.textContent = 'Demande copiée. Collez-la dans un e-mail à contact@labaya.tn.'
-        }, fail)
-      }
     })
 
     // Échap : même sortie animée que le bouton Fermer (la fiche du Hero gère la sienne)
@@ -819,13 +789,6 @@ export function Behaviors() {
         np?.setAttribute('aria-expanded', 'false')
         if (inside) np?.focus()
       }
-    })
-
-    on('submit', (e) => {
-      // La newsletter envoie elle-même son inscription.
-      if ((e.target as HTMLElement).matches('.newsletter-form, .demande-form')) return
-      e.preventDefault()
-      prepareMail(e.target as HTMLFormElement)
     })
 
     // Formulaire catalogue : afficher ville et quantités pour un devis

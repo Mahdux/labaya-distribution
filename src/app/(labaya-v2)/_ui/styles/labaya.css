@@ -727,7 +727,7 @@
 }
 :where(html.labaya-v2-root) .caption {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--s-2) var(--s-1);
   margin-top: var(--s-5);
@@ -1008,8 +1008,7 @@
   max-width: 20em;
   font-weight: 400;
 }
-:where(html.labaya-v2-root) .mail,
-:where(html.labaya-v2-root) .copy {
+:where(html.labaya-v2-root) .mail {
   display: inline-flex;
   gap: var(--s-3);
   align-items: center;
@@ -1077,23 +1076,108 @@
 :where(html.labaya-v2-root) form .btn {
   justify-self: start;
 }
-:where(html.labaya-v2-root) .help,
-:where(html.labaya-v2-root) #draft {
+/* Réponse des formulaires courts (fiche produit, Nos produits, Professionnels) : fond clair */
+:where(html.labaya-v2-root) .envoi-merci {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-2);
+  padding: var(--s-6);
+  border: 1px solid var(--gold);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--gold) 12%, var(--white));
+  color: var(--green);
+  transition: opacity 250ms cubic-bezier(0.23, 1, 0.32, 1), translate 250ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@starting-style {
+  :where(html.labaya-v2-root) .envoi-merci {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+:where(html.labaya-v2-root) .envoi-merci:focus {
+  outline: none;
+}
+:where(html.labaya-v2-root) .envoi-merci:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+html.labaya-v2-root .lbv2 .envoi-merci .ico {
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--s-2);
+  padding: 11px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+:where(html.labaya-v2-root) .envoi-merci strong {
+  font-size: var(--fs-3);
+  font-weight: 600;
+}
+html.labaya-v2-root .lbv2 div.envoi-merci p {
+  max-width: 40ch;
+  margin: 0;
   font-size: var(--fs-2);
-  color: color-mix(in srgb, var(--ivory) 80%, transparent);
-  line-height: 1.5;
+  color: var(--ink);
 }
-:where(html.labaya-v2-root) .help {
-  margin-top: calc(-1 * var(--s-3));
+html.labaya-v2-root .lbv2 .envoi-merci .demande-encore {
+  color: var(--green);
 }
-:where(html.labaya-v2-root) #draft {
-  padding: var(--s-4);
-  border: 1px solid color-mix(in srgb, var(--ivory) 24%, transparent);
-  border-radius: 12px;
+html.labaya-v2-root .lbv2 .envoi-erreur {
+  display: flex;
+  gap: var(--s-2);
+  align-items: baseline;
+  margin: 0;
+  font-size: var(--fs-2);
+  font-weight: 500;
+  color: #9b2c1f;
+  scroll-margin-block: var(--s-6);
 }
-:where(html.labaya-v2-root) .copy {
-  margin-top: var(--s-4);
-  color: var(--gold);
+/* La place du message est réservée : le bouton ne bouge pas quand il apparaît */
+html.labaya-v2-root .lbv2 .envoi-form .envoi-erreur {
+  min-height: 1.5em;
+}
+@media (max-width: 760px) {
+  html.labaya-v2-root .lbv2 .envoi-form .envoi-erreur {
+    min-height: 3em;
+  }
+}
+:where(html.labaya-v2-root) .envoi-erreur:not(:empty)::before {
+  content: '!';
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #9b2c1f;
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+}
+/* Même largeur pour « Envoyer ma demande » et « Envoi en cours… » */
+:where(html.labaya-v2-root) .envoi-form .btn {
+  min-width: 236px;
+}
+html.labaya-v2-root .lbv2 .envoi-form .btn[aria-disabled] {
+  opacity: 0.7;
+  pointer-events: none;
+  transform: none;
+}
+:where(html.labaya-v2-root) .envoi-form[aria-busy='true'] {
+  cursor: progress;
+}
+/* La confirmation garde la hauteur du formulaire : la page ne remonte pas d'un coup */
+@media (min-width: 761px) {
+  :where(html.labaya-v2-root) .envoi-merci {
+    min-height: var(--hauteur-formulaire);
+    align-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(html.labaya-v2-root) .envoi-merci {
+    transition: opacity 200ms ease !important;
+    translate: none;
+  }
 }
 :where(html.labaya-v2-root) footer {
   background: var(--ivory);
@@ -1670,9 +1754,6 @@
   }
   :where(html.labaya-v2-root) .pair {
     grid-template-columns: 1fr 1fr;
-  }
-  :where(html.labaya-v2-root) .help {
-    margin-top: 0;
   }
   :where(html.labaya-v2-root) footer .wrap {
     flex-wrap: wrap;
@@ -2762,7 +2843,7 @@
   font-size: var(--fs-3);
   font-weight: 700;
   line-height: 1.2;
-  white-space: nowrap;
+  text-align: center;
   color: var(--green);
 }
 @media (prefers-reduced-motion: no-preference) {

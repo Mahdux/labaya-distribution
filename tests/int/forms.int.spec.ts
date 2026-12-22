@@ -32,6 +32,10 @@ describe('quoteSchema', () => {
     expect(quoteSchema.safeParse({ ...valid, items: [] }).success).toBe(false)
   })
 
+  it('accepte une demande sans produit quand un message l’explique (page Professionnels)', () => {
+    expect(quoteSchema.safeParse({ ...valid, items: [], message: '30 kg de brocolis par semaine' }).success).toBe(true)
+  })
+
   it('refuse plus de 25 lignes produits', () => {
     const items = Array.from({ length: 26 }, () => ({ productName: 'x' }))
     expect(quoteSchema.safeParse({ ...valid, items }).success).toBe(false)

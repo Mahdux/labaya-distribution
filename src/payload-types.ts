@@ -71,6 +71,8 @@ export interface Config {
     categories: Category;
     brands: Brand;
     recipes: Recipe;
+    stores: Store;
+    regions: Region;
     'quote-requests': QuoteRequest;
     'partnership-requests': PartnershipRequest;
     'contact-messages': ContactMessage;
@@ -92,6 +94,8 @@ export interface Config {
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     brands: BrandsSelect<false> | BrandsSelect<true>;
     recipes: RecipesSelect<false> | RecipesSelect<true>;
+    stores: StoresSelect<false> | StoresSelect<true>;
+    regions: RegionsSelect<false> | RegionsSelect<true>;
     'quote-requests': QuoteRequestsSelect<false> | QuoteRequestsSelect<true>;
     'partnership-requests': PartnershipRequestsSelect<false> | PartnershipRequestsSelect<true>;
     'contact-messages': ContactMessagesSelect<false> | ContactMessagesSelect<true>;
@@ -108,10 +112,28 @@ export interface Config {
   };
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('fr' | 'ar') | ('fr' | 'ar')[];
   globals: {
+    'page-accueil': PageAccueil;
+    'page-societe': PageSociete;
+    'page-produits': PageProduit;
+    'page-fiche-produit': PageFicheProduit;
+    'page-recettes': PageRecette;
+    'page-professionnels': PageProfessionnel;
+    'page-particuliers': PageParticulier;
+    'page-contact': PageContact;
+    'page-introuvable': PageIntrouvable;
     'home-page': HomePage;
     'site-settings': SiteSetting;
   };
   globalsSelect: {
+    'page-accueil': PageAccueilSelect<false> | PageAccueilSelect<true>;
+    'page-societe': PageSocieteSelect<false> | PageSocieteSelect<true>;
+    'page-produits': PageProduitsSelect<false> | PageProduitsSelect<true>;
+    'page-fiche-produit': PageFicheProduitSelect<false> | PageFicheProduitSelect<true>;
+    'page-recettes': PageRecettesSelect<false> | PageRecettesSelect<true>;
+    'page-professionnels': PageProfessionnelsSelect<false> | PageProfessionnelsSelect<true>;
+    'page-particuliers': PageParticuliersSelect<false> | PageParticuliersSelect<true>;
+    'page-contact': PageContactSelect<false> | PageContactSelect<true>;
+    'page-introuvable': PageIntrouvableSelect<false> | PageIntrouvableSelect<true>;
     'home-page': HomePageSelect<false> | HomePageSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
   };
@@ -161,8 +183,32 @@ export interface Product {
    */
   brand?: (number | null) | Brand;
   featured?: boolean | null;
+  /**
+   * Dans sa famille, sur la page Nos produits. Le plus petit en premier.
+   */
+  ordre?: number | null;
   shortDescription: string;
   shortDescriptionAr?: string | null;
+  /**
+   * Ex. : 400 g · En sachet · 7 × 7 mm · 2,5 kg
+   */
+  format?: string | null;
+  /**
+   * Ex. : À cuire · Au four ou en friteuse
+   */
+  preparation?: string | null;
+  formatAr?: string | null;
+  preparationAr?: string | null;
+  /**
+   * Ex. : les brocolis · la macédoine. Sert aux phrases : « Conserver les brocolis ».
+   */
+  article?: string | null;
+  /**
+   * Ex. : surgelés · surgelée. Affiché en italique doré dans le titre.
+   */
+  accord?: string | null;
+  articleAr?: string | null;
+  accordAr?: string | null;
   description?: {
     root: {
       type: string;
@@ -179,15 +225,15 @@ export interface Product {
     [k: string]: unknown;
   } | null;
   /**
-   * Photo qui défile dans le carrousel The Nile de la page d’accueil (et dans les produits en vedette). Idéal : sachet détouré sur fond transparent. Vide = photo de la carte (2).
+   * Sachet détouré sur fond transparent, carré. Affiché dans la galerie de la fiche. Pour le carrousel de l’accueil, ajoutez aussi le produit dans Accueil › Gamme The Nile.
    */
   homeImage?: (number | null) | Media;
   /**
-   * Carte du produit sur les pages Nos produits et Catégories (format carré). Sert aussi de photo de secours aux deux autres emplacements.
+   * Le produit seul, en gros plan, sans texte. En hauteur de préférence (800 × 1200 px ou plus). Affichée sur la carte, la fiche et le PDF.
    */
   image: number | Media;
   /**
-   * Photos montrées sur la page détaillée du produit, dans cet ordre (la première est la grande). Vide = photo de la carte (2).
+   * Ajoutées dans la galerie, après la photo du produit et le sachet.
    */
   gallery?:
     | {
@@ -195,9 +241,6 @@ export interface Product {
         id?: string | null;
       }[]
     | null;
-  /**
-   * Les 2 premières tailles apparaissent en capsules sur la carte produit (au-delà : « +2 »). Le libellé complet reste sur la fiche produit.
-   */
   packaging?:
     | {
         label: string;
@@ -210,12 +253,17 @@ export interface Product {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Vide : « Voir le sachet ».
+   */
   origin?: string | null;
   originAr?: string | null;
   storage?: string | null;
   storageAr?: string | null;
   shelfLife?: string | null;
-  shelfLifeAr?: string | null;
+  /**
+   * Facultatif. Vide : le site crée lui-même le PDF à partir de cette fiche.
+   */
   datasheet?: (number | null) | Media;
   ingredients?: string | null;
   ingredientsAr?: string | null;
@@ -224,15 +272,39 @@ export interface Product {
         nutrient?: string | null;
         nutrientAr?: string | null;
         value?: string | null;
+        detail?: boolean | null;
         id?: string | null;
       }[]
     | null;
   provenance?: string | null;
-  provenanceAr?: string | null;
   cooking?: string | null;
-  cookingAr?: string | null;
   storageTips?: string | null;
-  storageTipsAr?: string | null;
+  conseils?:
+    | {
+        icone?: ('pot' | 'steam' | 'pan' | 'cold') | null;
+        titre?: string | null;
+        titreAr?: string | null;
+        texte?: string | null;
+        texteAr?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  ideeTitre?: string | null;
+  ideeTitreAr?: string | null;
+  ideeTemps?: string | null;
+  ideePortions?: string | null;
+  ideeTempsAr?: string | null;
+  ideePortionsAr?: string | null;
+  /**
+   * Un ingrédient par ligne.
+   */
+  ideeIngredients?: string | null;
+  ideeIngredientsAr?: string | null;
+  /**
+   * Une étape par ligne.
+   */
+  ideeEtapes?: string | null;
+  ideeEtapesAr?: string | null;
   /**
    * Rempli automatiquement depuis les recettes.
    */
@@ -256,6 +328,8 @@ export interface Product {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Une catégorie par famille suffit. Les textes et photos des familles se modifient dans Pages du site › Nos produits.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "categories".
  */
@@ -268,15 +342,11 @@ export interface Category {
    */
   slug: string;
   /**
-   * Range la catégorie dans son rayon : Légumes, Fruits, Frites, puis Mélanges.
+   * Le rayon de la page Nos produits où ces produits s’affichent.
    */
   type: 'legumes' | 'fruits' | 'frites' | 'autres';
   description?: string | null;
-  descriptionAr?: string | null;
   image?: (number | null) | Media;
-  /**
-   * Ordre à l’intérieur d’un même rayon (le plus petit en premier).
-   */
   order?: number | null;
   updatedAt: string;
   createdAt: string;
@@ -292,6 +362,15 @@ export interface Media {
    */
   alt: string;
   altAr?: string | null;
+  origine?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -313,6 +392,22 @@ export interface Media {
       filename?: string | null;
     };
     card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    petit?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    moyen?: {
       url?: string | null;
       width?: number | null;
       height?: number | null;
@@ -360,11 +455,22 @@ export interface Recipe {
    */
   slug: string;
   featured?: boolean | null;
+  /**
+   * Le plus petit en premier.
+   */
+  ordre?: number | null;
   difficulty?: ('easy' | 'medium' | 'hard') | null;
   mealType?: ('starter' | 'main' | 'dessert' | 'drink' | 'side')[] | null;
-  intro: string;
-  introAr?: string | null;
+  /**
+   * Recopiez la fin du titre. Ex. : « au citron et aux amandes » pour « Brocolis poêlés au citron et aux amandes ».
+   */
+  accent?: string | null;
+  accentAr?: string | null;
+  intro?: string | null;
   image: number | Media;
+  /**
+   * Le site affiche préparation + cuisson.
+   */
   prepTime: number;
   cookTime?: number | null;
   servings: number;
@@ -380,6 +486,9 @@ export interface Recipe {
     textAr?: string | null;
     id?: string | null;
   }[];
+  /**
+   * Le premier donne la famille de la recette et le bouton « Voir la fiche ».
+   */
   relatedProducts?: (number | Product)[] | null;
   meta?: {
     title?: string | null;
@@ -394,6 +503,57 @@ export interface Recipe {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * Les magasins de la page Particuliers. Le bouton « Itinéraire » est créé à partir du nom, de l’adresse et de la ville.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "stores".
+ */
+export interface Store {
+  id: number;
+  /**
+   * Ex. : Carrefour Market La Marsa
+   */
+  nom: string;
+  nomAr?: string | null;
+  ville: string;
+  quartier?: string | null;
+  villeAr?: string | null;
+  quartierAr?: string | null;
+  adresse?: string | null;
+  adresseAr?: string | null;
+  produits?: ('legumes' | 'fruits' | 'frites')[] | null;
+  region: number | Region;
+  visible?: boolean | null;
+  /**
+   * Le plus petit en premier.
+   */
+  ordre?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Les boutons de la recherche de magasins. Chaque point de vente appartient à une région.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "regions".
+ */
+export interface Region {
+  id: number;
+  nom: string;
+  nomAr?: string | null;
+  /**
+   * Une ville par ligne. Un visiteur qui cherche « Bizerte » se voit proposer la région la plus proche.
+   */
+  villesProches?: string | null;
+  villesProchesAr?: string | null;
+  /**
+   * Le plus petit en premier.
+   */
+  ordre?: number | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -438,7 +598,7 @@ export interface PartnershipRequest {
   email: string;
   phone?: string | null;
   website?: string | null;
-  partnershipType: 'distribution' | 'supplier' | 'export' | 'other';
+  partnershipType: 'reseller' | 'distribution' | 'supplier' | 'export' | 'other';
   message: string;
   /**
    * Visibles uniquement par l’équipe.
@@ -458,6 +618,7 @@ export interface ContactMessage {
   contactName: string;
   email: string;
   phone?: string | null;
+  subject?: string | null;
   message: string;
   /**
    * Visibles uniquement par l’équipe.
@@ -549,6 +710,14 @@ export interface PayloadLockedDocument {
         value: number | Recipe;
       } | null)
     | ({
+        relationTo: 'stores';
+        value: number | Store;
+      } | null)
+    | ({
+        relationTo: 'regions';
+        value: number | Region;
+      } | null)
+    | ({
         relationTo: 'quote-requests';
         value: number | QuoteRequest;
       } | null)
@@ -625,8 +794,17 @@ export interface ProductsSelect<T extends boolean = true> {
   category?: T;
   brand?: T;
   featured?: T;
+  ordre?: T;
   shortDescription?: T;
   shortDescriptionAr?: T;
+  format?: T;
+  preparation?: T;
+  formatAr?: T;
+  preparationAr?: T;
+  article?: T;
+  accord?: T;
+  articleAr?: T;
+  accordAr?: T;
   description?: T;
   homeImage?: T;
   image?: T;
@@ -650,7 +828,6 @@ export interface ProductsSelect<T extends boolean = true> {
   storage?: T;
   storageAr?: T;
   shelfLife?: T;
-  shelfLifeAr?: T;
   datasheet?: T;
   ingredients?: T;
   ingredientsAr?: T;
@@ -660,14 +837,32 @@ export interface ProductsSelect<T extends boolean = true> {
         nutrient?: T;
         nutrientAr?: T;
         value?: T;
+        detail?: T;
         id?: T;
       };
   provenance?: T;
-  provenanceAr?: T;
   cooking?: T;
-  cookingAr?: T;
   storageTips?: T;
-  storageTipsAr?: T;
+  conseils?:
+    | T
+    | {
+        icone?: T;
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+        id?: T;
+      };
+  ideeTitre?: T;
+  ideeTitreAr?: T;
+  ideeTemps?: T;
+  ideePortions?: T;
+  ideeTempsAr?: T;
+  ideePortionsAr?: T;
+  ideeIngredients?: T;
+  ideeIngredientsAr?: T;
+  ideeEtapes?: T;
+  ideeEtapesAr?: T;
   recipes?: T;
   meta?:
     | T
@@ -692,7 +887,6 @@ export interface CategoriesSelect<T extends boolean = true> {
   slug?: T;
   type?: T;
   description?: T;
-  descriptionAr?: T;
   image?: T;
   order?: T;
   updatedAt?: T;
@@ -718,10 +912,12 @@ export interface RecipesSelect<T extends boolean = true> {
   titleAr?: T;
   slug?: T;
   featured?: T;
+  ordre?: T;
   difficulty?: T;
   mealType?: T;
+  accent?: T;
+  accentAr?: T;
   intro?: T;
-  introAr?: T;
   image?: T;
   prepTime?: T;
   cookTime?: T;
@@ -755,6 +951,39 @@ export interface RecipesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "stores_select".
+ */
+export interface StoresSelect<T extends boolean = true> {
+  nom?: T;
+  nomAr?: T;
+  ville?: T;
+  quartier?: T;
+  villeAr?: T;
+  quartierAr?: T;
+  adresse?: T;
+  adresseAr?: T;
+  produits?: T;
+  region?: T;
+  visible?: T;
+  ordre?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "regions_select".
+ */
+export interface RegionsSelect<T extends boolean = true> {
+  nom?: T;
+  nomAr?: T;
+  villesProches?: T;
+  villesProchesAr?: T;
+  ordre?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -810,6 +1039,7 @@ export interface ContactMessagesSelect<T extends boolean = true> {
   contactName?: T;
   email?: T;
   phone?: T;
+  subject?: T;
   message?: T;
   internalNotes?: T;
   updatedAt?: T;
@@ -835,6 +1065,7 @@ export interface NewsletterSubscribersSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   altAr?: T;
+  origine?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -860,6 +1091,26 @@ export interface MediaSelect<T extends boolean = true> {
               filename?: T;
             };
         card?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        petit?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        moyen?:
           | T
           | {
               url?: T;
@@ -945,6 +1196,1125 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Chaque onglet est une partie de la page. Un champ vide garde le contenu d’origine du site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-accueil".
+ */
+export interface PageAccueil {
+  id: number;
+  hero?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*. Un retour à la ligne est gardé.
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+    bouton?: string | null;
+    boutonAr?: string | null;
+  };
+  heroFrites?: {
+    nom?: string | null;
+    nomAr?: string | null;
+    /**
+     * Plat vu du dessus, détouré sur fond transparent. Image conseillée : 1254 × 1254 px ou plus, même forme.
+     */
+    photo?: (number | null) | Media;
+    /**
+     * Chaque point ouvre une petite fiche : présentation, idée en cuisine et lien vers le produit.
+     */
+    points?:
+      | {
+          produit?: (number | null) | Product;
+          /**
+           * 0 : bord gauche · 100 : bord droit
+           */
+          x?: number | null;
+          /**
+           * 0 : haut · 100 : bas
+           */
+          y?: number | null;
+          texte?: string | null;
+          texteAr?: string | null;
+          idee?: string | null;
+          ideeAr?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  heroLegumes?: {
+    nom?: string | null;
+    nomAr?: string | null;
+    /**
+     * Plat vu du dessus, détouré sur fond transparent. Image conseillée : 1254 × 1254 px ou plus, même forme.
+     */
+    photo?: (number | null) | Media;
+    /**
+     * Chaque point ouvre une petite fiche : présentation, idée en cuisine et lien vers le produit.
+     */
+    points?:
+      | {
+          produit?: (number | null) | Product;
+          /**
+           * 0 : bord gauche · 100 : bord droit
+           */
+          x?: number | null;
+          /**
+           * 0 : haut · 100 : bas
+           */
+          y?: number | null;
+          texte?: string | null;
+          texteAr?: string | null;
+          idee?: string | null;
+          ideeAr?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  heroFruits?: {
+    nom?: string | null;
+    nomAr?: string | null;
+    /**
+     * Plat vu du dessus, détouré sur fond transparent. Image conseillée : 1254 × 1254 px ou plus, même forme.
+     */
+    photo?: (number | null) | Media;
+    /**
+     * Chaque point ouvre une petite fiche : présentation, idée en cuisine et lien vers le produit.
+     */
+    points?:
+      | {
+          produit?: (number | null) | Product;
+          /**
+           * 0 : bord gauche · 100 : bord droit
+           */
+          x?: number | null;
+          /**
+           * 0 : haut · 100 : bas
+           */
+          y?: number | null;
+          texte?: string | null;
+          texteAr?: string | null;
+          idee?: string | null;
+          ideeAr?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  atouts?: {
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    /**
+     * Affichés dans cet ordre. Glissez une ligne pour la déplacer.
+     */
+    liste?:
+      | {
+          icone?: ('field' | 'cold' | 'dish') | null;
+          titre?: string | null;
+          titreAr?: string | null;
+          texte?: string | null;
+          texteAr?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  gammes?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+    /**
+     * Affichés dans cet ordre. Glissez une ligne pour la déplacer.
+     */
+    liste?:
+      | {
+          nom?: string | null;
+          nomAr?: string | null;
+          marque?: string | null;
+          marqueAr?: string | null;
+          /**
+           * Image conseillée : 993 × 1092 px ou plus, même forme.
+           */
+          photo: number | Media;
+          /**
+           * Page du site, à partir du premier « / ». Ex. : /produits#fruits ou /produits/brocolis-surgeles
+           */
+          lien?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    bouton?: string | null;
+    boutonAr?: string | null;
+  };
+  publics?: {
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    proTitre?: string | null;
+    proTitreAr?: string | null;
+    proTexte?: string | null;
+    proTexteAr?: string | null;
+    proBouton?: string | null;
+    proBoutonAr?: string | null;
+    /**
+     * Image conseillée : 1360 × 850 px ou plus, même forme.
+     */
+    proPhoto?: (number | null) | Media;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    maisonTitre?: string | null;
+    maisonTitreAr?: string | null;
+    maisonTexte?: string | null;
+    maisonTexteAr?: string | null;
+    maisonBouton?: string | null;
+    maisonBoutonAr?: string | null;
+    /**
+     * Image conseillée : 1360 × 850 px ou plus, même forme.
+     */
+    maisonPhoto?: (number | null) | Media;
+  };
+  nile?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+    /**
+     * Le nom et la photo du sachet viennent de la fiche du produit.
+     */
+    produits?:
+      | {
+          produit?: (number | null) | Product;
+          id?: string | null;
+        }[]
+      | null;
+    note?: string | null;
+    noteAr?: string | null;
+  };
+  logistique?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+    /**
+     * Image conseillée : 1440 × 1072 px ou plus, même forme.
+     */
+    photo?: (number | null) | Media;
+    /**
+     * Affichés dans cet ordre. Glissez une ligne pour la déplacer.
+     */
+    liste?:
+      | {
+          icone?: ('snow' | 'truck' | 'pin') | null;
+          texte?: string | null;
+          texteAr?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  enseignes?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+    /**
+     * Affichés dans cet ordre. Glissez une ligne pour la déplacer.
+     */
+    liste?:
+      | {
+          nom?: string | null;
+          nomAr?: string | null;
+          /**
+           * Fond blanc ou transparent. Sans logo, le nom s’affiche en toutes lettres.
+           */
+          logo?: (number | null) | Media;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  faq?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+    /**
+     * {produits}, {legumes}, {fruits} et {frites} sont remplacés par le nombre de produits du catalogue.
+     */
+    liste?:
+      | {
+          question?: string | null;
+          questionAr?: string | null;
+          /**
+           * Pour un lien : [texte du lien](/contact). Pour du gras : **texte**.
+           */
+          reponse?: string | null;
+          reponseAr?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  newsletter?: {
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+  };
+  seo?: {
+    /**
+     * 60 caractères environ.
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    /**
+     * 160 caractères environ.
+     */
+    description?: string | null;
+    descriptionAr?: string | null;
+    /**
+     * Image conseillée : 1200 × 630 px ou plus, même forme.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Chaque onglet est une partie de la page. Un champ vide garde le contenu d’origine du site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-societe".
+ */
+export interface PageSociete {
+  id: number;
+  intro?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*. Un retour à la ligne est gardé.
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+    lien?: string | null;
+    lienAr?: string | null;
+    /**
+     * Image conseillée : 1536 × 711 px ou plus, même forme.
+     */
+    photo?: (number | null) | Media;
+  };
+  histoire?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*. Un retour à la ligne est gardé.
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    /**
+     * Une ligne vide sépare deux paragraphes.
+     */
+    texte?: string | null;
+    texteAr?: string | null;
+  };
+  metier?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+    /**
+     * Image conseillée : 623 × 623 px ou plus, même forme.
+     */
+    photo?: (number | null) | Media;
+    /**
+     * Affichés dans cet ordre. Glissez une ligne pour la déplacer.
+     */
+    liste?:
+      | {
+          icone?: ('magasin' | 'cloche' | 'maison') | null;
+          titre?: string | null;
+          titreAr?: string | null;
+          texte?: string | null;
+          texteAr?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  evolution?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    /**
+     * Une ligne vide sépare deux paragraphes. Pour du gras : **texte**.
+     */
+    texte?: string | null;
+    texteAr?: string | null;
+    lien?: string | null;
+    lienAr?: string | null;
+    /**
+     * Sachet détouré. Image conseillée : 660 × 660 px ou plus, même forme.
+     */
+    photo1?: (number | null) | Media;
+    /**
+     * Sachet détouré. Image conseillée : 660 × 660 px ou plus, même forme.
+     */
+    photo2?: (number | null) | Media;
+  };
+  engagements?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+    /**
+     * Affichés dans cet ordre. Glissez une ligne pour la déplacer.
+     */
+    liste?:
+      | {
+          icone?: ('feuille' | 'bouclier' | 'horloge' | 'equipe') | null;
+          titre?: string | null;
+          titreAr?: string | null;
+          texte?: string | null;
+          texteAr?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  certifications?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    /**
+     * Une ligne vide sépare deux paragraphes. Pour du gras : **texte**.
+     */
+    texte?: string | null;
+    texteAr?: string | null;
+    /**
+     * Affichés dans cet ordre. Glissez une ligne pour la déplacer.
+     */
+    liste?:
+      | {
+          nom?: string | null;
+          nomAr?: string | null;
+          texte?: string | null;
+          texteAr?: string | null;
+          /**
+           * Image conseillée : 1456 × 2104 px ou plus, même forme.
+           */
+          image: number | Media;
+          id?: string | null;
+        }[]
+      | null;
+    lien?: string | null;
+    lienAr?: string | null;
+  };
+  contact?: {
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+    bouton?: string | null;
+    boutonAr?: string | null;
+    /**
+     * Image conseillée : 2172 × 724 px ou plus, même forme.
+     */
+    photo?: (number | null) | Media;
+  };
+  seo?: {
+    /**
+     * 60 caractères environ.
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    /**
+     * 160 caractères environ.
+     */
+    description?: string | null;
+    descriptionAr?: string | null;
+    /**
+     * Image conseillée : 1200 × 630 px ou plus, même forme.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Chaque onglet est une partie de la page. Un champ vide garde le contenu d’origine du site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-produits".
+ */
+export interface PageProduit {
+  id: number;
+  intro?: {
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+    /**
+     * Plat détouré. Image conseillée : 720 × 720 px ou plus, même forme.
+     */
+    photo1?: (number | null) | Media;
+    /**
+     * Plat détouré. Image conseillée : 720 × 720 px ou plus, même forme.
+     */
+    photo2?: (number | null) | Media;
+    /**
+     * Plat détouré. Image conseillée : 720 × 720 px ou plus, même forme.
+     */
+    photo3?: (number | null) | Media;
+  };
+  familles?: {
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    legumesTitre?: string | null;
+    legumesTitreAr?: string | null;
+    legumesTexte?: string | null;
+    legumesTexteAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    fruitsTitre?: string | null;
+    fruitsTitreAr?: string | null;
+    fruitsTexte?: string | null;
+    fruitsTexteAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    fritesTitre?: string | null;
+    fritesTitreAr?: string | null;
+    fritesTexte?: string | null;
+    fritesTexteAr?: string | null;
+    note?: string | null;
+    noteAr?: string | null;
+  };
+  contact?: {
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+    bouton?: string | null;
+    boutonAr?: string | null;
+  };
+  seo?: {
+    /**
+     * 60 caractères environ.
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    /**
+     * 160 caractères environ.
+     */
+    description?: string | null;
+    descriptionAr?: string | null;
+    /**
+     * Image conseillée : 1200 × 630 px ou plus, même forme.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Chaque onglet est une partie de la page. Un champ vide garde le contenu d’origine du site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-fiche-produit".
+ */
+export interface PageFicheProduit {
+  id: number;
+  conservation?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    /**
+     * Affichés dans cet ordre. Glissez une ligne pour la déplacer.
+     */
+    liste?:
+      | {
+          icone?: ('storage-date' | 'cold' | 'storage-bag') | null;
+          titre?: string | null;
+          titreAr?: string | null;
+          texte?: string | null;
+          texteAr?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  cuisson?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titreFruits?: string | null;
+    titreFruitsAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+    /**
+     * Affichés dans cet ordre. Glissez une ligne pour la déplacer.
+     */
+    legumes?:
+      | {
+          icone?: ('pot' | 'steam' | 'pan' | 'cold') | null;
+          titre?: string | null;
+          titreAr?: string | null;
+          texte?: string | null;
+          texteAr?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Affichés dans cet ordre. Glissez une ligne pour la déplacer.
+     */
+    fruits?:
+      | {
+          icone?: ('pot' | 'steam' | 'pan' | 'cold') | null;
+          titre?: string | null;
+          titreAr?: string | null;
+          texte?: string | null;
+          texteAr?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Affichés dans cet ordre. Glissez une ligne pour la déplacer.
+     */
+    frites?:
+      | {
+          icone?: ('pot' | 'steam' | 'pan' | 'cold') | null;
+          titre?: string | null;
+          titreAr?: string | null;
+          texte?: string | null;
+          texteAr?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  nutrition?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    /**
+     * Pour un lien : [texte du lien](/contact). Pour du gras : **texte**.
+     */
+    source?: string | null;
+    sourceAr?: string | null;
+  };
+  faq?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    lien?: string | null;
+    lienAr?: string | null;
+    /**
+     * Une question qui contient {format} n’apparaît que si le produit a un poids ou un sachet.
+     */
+    liste?:
+      | {
+          question?: string | null;
+          questionAr?: string | null;
+          /**
+           * Texte simple.
+           */
+          reponse?: string | null;
+          reponseAr?: string | null;
+          pour?: ('tous' | 'fruits' | 'cuisson') | null;
+          bouton?: string | null;
+          boutonAr?: string | null;
+          sujet?: ('renseignement' | 'magasin' | 'devis') | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  contact?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+  };
+  associes?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    lien?: string | null;
+    lienAr?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Chaque onglet est une partie de la page. Un champ vide garde le contenu d’origine du site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-recettes".
+ */
+export interface PageRecette {
+  id: number;
+  une?: {
+    label?: string | null;
+    labelAr?: string | null;
+    recette?: (number | null) | Recipe;
+    texte?: string | null;
+    texteAr?: string | null;
+    /**
+     * Image conseillée : 1240 × 827 px ou plus, même forme.
+     */
+    photo?: (number | null) | Media;
+    bouton?: string | null;
+    boutonAr?: string | null;
+  };
+  carnet?: {
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+  };
+  cuisine?: {
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+    bouton?: string | null;
+    boutonAr?: string | null;
+    lien?: string | null;
+    lienAr?: string | null;
+    /**
+     * Image conseillée : 623 × 623 px ou plus, même forme.
+     */
+    photo?: (number | null) | Media;
+  };
+  seo?: {
+    /**
+     * 60 caractères environ.
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    /**
+     * 160 caractères environ.
+     */
+    description?: string | null;
+    descriptionAr?: string | null;
+    /**
+     * Image conseillée : 1200 × 630 px ou plus, même forme.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Chaque onglet est une partie de la page. Un champ vide garde le contenu d’origine du site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-professionnels".
+ */
+export interface PageProfessionnel {
+  id: number;
+  intro?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*. Un retour à la ligne est gardé.
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+    bouton?: string | null;
+    boutonAr?: string | null;
+    lien?: string | null;
+    lienAr?: string | null;
+    /**
+     * Image conseillée : 1254 × 1254 px ou plus, même forme.
+     */
+    photo?: (number | null) | Media;
+  };
+  secteurs?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+    /**
+     * Affichés dans cet ordre. Glissez une ligne pour la déplacer.
+     */
+    liste?:
+      | {
+          icone?: ('hotel' | 'couverts' | 'frites' | 'cloche2' | 'magasin2') | null;
+          titre?: string | null;
+          titreAr?: string | null;
+          texte?: string | null;
+          texteAr?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  atouts?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+    /**
+     * Image conseillée : 1536 × 1024 px ou plus, même forme.
+     */
+    photo?: (number | null) | Media;
+    /**
+     * Affichés dans cet ordre. Glissez une ligne pour la déplacer.
+     */
+    liste?:
+      | {
+          icone?: ('conseil' | 'camion') | null;
+          titre?: string | null;
+          titreAr?: string | null;
+          texte?: string | null;
+          texteAr?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  devis?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+  };
+  seo?: {
+    /**
+     * 60 caractères environ.
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    /**
+     * 160 caractères environ.
+     */
+    description?: string | null;
+    descriptionAr?: string | null;
+    /**
+     * Image conseillée : 1200 × 630 px ou plus, même forme.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Chaque onglet est une partie de la page. Un champ vide garde le contenu d’origine du site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-particuliers".
+ */
+export interface PageParticulier {
+  id: number;
+  intro?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+    bouton?: string | null;
+    boutonAr?: string | null;
+    /**
+     * Image conseillée : 1440 × 1019 px ou plus, même forme.
+     */
+    photo?: (number | null) | Media;
+  };
+  familles?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+    /**
+     * Plat détouré. Image conseillée : 720 × 720 px ou plus, même forme.
+     */
+    legumes?: (number | null) | Media;
+    /**
+     * Plat détouré. Image conseillée : 720 × 720 px ou plus, même forme.
+     */
+    fruits?: (number | null) | Media;
+    /**
+     * Plat détouré. Image conseillée : 720 × 720 px ou plus, même forme.
+     */
+    frites?: (number | null) | Media;
+  };
+  idees?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+    /**
+     * Affichés dans cet ordre. Glissez une ligne pour la déplacer.
+     */
+    recettes?:
+      | {
+          recette?: (number | null) | Recipe;
+          id?: string | null;
+        }[]
+      | null;
+    bouton?: string | null;
+    boutonAr?: string | null;
+  };
+  magasins?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+  };
+  reseaux?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+  };
+  seo?: {
+    /**
+     * 60 caractères environ.
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    /**
+     * 160 caractères environ.
+     */
+    description?: string | null;
+    descriptionAr?: string | null;
+    /**
+     * Image conseillée : 1200 × 630 px ou plus, même forme.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Chaque onglet est une partie de la page. Un champ vide garde le contenu d’origine du site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-contact".
+ */
+export interface PageContact {
+  id: number;
+  intro?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+    noteWhatsapp?: string | null;
+    noteWhatsappAr?: string | null;
+    noteItineraire?: string | null;
+    noteItineraireAr?: string | null;
+  };
+  formulaire?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+  };
+  faq?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    /**
+     * Affichés dans cet ordre. Glissez une ligne pour la déplacer.
+     */
+    liste?:
+      | {
+          question?: string | null;
+          questionAr?: string | null;
+          /**
+           * Pour un lien : [texte du lien](/contact). Pour du gras : **texte**.
+           */
+          reponse?: string | null;
+          reponseAr?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  seo?: {
+    /**
+     * 60 caractères environ.
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    /**
+     * 160 caractères environ.
+     */
+    description?: string | null;
+    descriptionAr?: string | null;
+    /**
+     * Image conseillée : 1200 × 630 px ou plus, même forme.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Chaque onglet est une partie de la page. Un champ vide garde le contenu d’origine du site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-introuvable".
+ */
+export interface PageIntrouvable {
+  id: number;
+  message?: {
+    label?: string | null;
+    labelAr?: string | null;
+    /**
+     * Mettez entre *étoiles* les mots en italique doré. Ex. : Nos *points forts*
+     */
+    titre?: string | null;
+    titreAr?: string | null;
+    texte?: string | null;
+    texteAr?: string | null;
+    bouton?: string | null;
+    boutonAr?: string | null;
+    lien?: string | null;
+    lienAr?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1161,47 +2531,891 @@ export interface HomePage {
 export interface SiteSetting {
   id: number;
   companyName?: string | null;
-  companyNameAr?: string | null;
   tagline?: string | null;
-  taglineAr?: string | null;
+  /**
+   * Vide : un numéro d’exemple est affiché (+216 71 000 000).
+   */
   phone?: string | null;
+  /**
+   * Affiché sur tout le site et dans les fiches PDF.
+   */
   email?: string | null;
+  /**
+   * Vide : une adresse d’exemple est affichée.
+   */
   address?: string | null;
   addressAr?: string | null;
   /**
-   * Affichés sous le téléphone, page Contact. Ex. : « Lundi – samedi, 8 h – 17 h ». Vide : rien n’est affiché.
+   * Page Contact, une ligne par horaire. Ex. : « Lundi – vendredi : 8 h – 17 h ». Vide : des horaires d’exemple sont affichés.
    */
   openingHours?: string | null;
   openingHoursAr?: string | null;
   /**
-   * Carte OpenStreetMap en haut de la page Contact. Pour trouver les coordonnées : sur openstreetmap.org ou Google Maps, clic droit sur l’emplacement, puis copier les deux nombres (latitude, longitude). Sans coordonnées, la carte n’est pas affichée.
+   * Carte OpenStreetMap en haut de la page Contact. Pour trouver les coordonnées : sur openstreetmap.org ou Google Maps, clic droit sur l’emplacement, puis copier les deux nombres (latitude, longitude). Sans coordonnées, la carte montre un lieu d’exemple.
    */
   map?: {
     latitude?: number | null;
     longitude?: number | null;
-    /**
-     * 5 : pays · 12 : ville · 15 : quartier · 18 : rue
-     */
     zoom?: number | null;
     /**
-     * Ex. : « Dépôt LaBaya Distribution ». Vide : nom de l’entreprise.
+     * Ex. : « Dépôt LaBaya Distribution ». Vide : LaBaya Distribution.
      */
     label?: string | null;
     labelAr?: string | null;
   };
   social?: {
+    /**
+     * Adresse complète, avec https://. Vide : l’icône est visible mais ne s’ouvre pas.
+     */
     facebook?: string | null;
+    /**
+     * Adresse complète, avec https://
+     */
     instagram?: string | null;
+    /**
+     * Adresse complète, avec https://
+     */
     tiktok?: string | null;
     linkedin?: string | null;
     /**
-     * Avec l’indicatif du pays (+216 pour la Tunisie). Affiché sur la page Contact et dans le pied de page ; un clic ouvre la conversation WhatsApp. Vide : le bouton WhatsApp est masqué.
+     * Avec l’indicatif du pays (+216 pour la Tunisie). Affiché sur la page Contact ; un clic ouvre la conversation. Vide : un numéro d’exemple est affiché.
      */
     whatsapp?: string | null;
   };
   defaultOgImage?: (number | null) | Media;
   updatedAt?: string | null;
   createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-accueil_select".
+ */
+export interface PageAccueilSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+        bouton?: T;
+        boutonAr?: T;
+      };
+  heroFrites?:
+    | T
+    | {
+        nom?: T;
+        nomAr?: T;
+        photo?: T;
+        points?:
+          | T
+          | {
+              produit?: T;
+              x?: T;
+              y?: T;
+              texte?: T;
+              texteAr?: T;
+              idee?: T;
+              ideeAr?: T;
+              id?: T;
+            };
+      };
+  heroLegumes?:
+    | T
+    | {
+        nom?: T;
+        nomAr?: T;
+        photo?: T;
+        points?:
+          | T
+          | {
+              produit?: T;
+              x?: T;
+              y?: T;
+              texte?: T;
+              texteAr?: T;
+              idee?: T;
+              ideeAr?: T;
+              id?: T;
+            };
+      };
+  heroFruits?:
+    | T
+    | {
+        nom?: T;
+        nomAr?: T;
+        photo?: T;
+        points?:
+          | T
+          | {
+              produit?: T;
+              x?: T;
+              y?: T;
+              texte?: T;
+              texteAr?: T;
+              idee?: T;
+              ideeAr?: T;
+              id?: T;
+            };
+      };
+  atouts?:
+    | T
+    | {
+        titre?: T;
+        titreAr?: T;
+        liste?:
+          | T
+          | {
+              icone?: T;
+              titre?: T;
+              titreAr?: T;
+              texte?: T;
+              texteAr?: T;
+              id?: T;
+            };
+      };
+  gammes?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+        liste?:
+          | T
+          | {
+              nom?: T;
+              nomAr?: T;
+              marque?: T;
+              marqueAr?: T;
+              photo?: T;
+              lien?: T;
+              id?: T;
+            };
+        bouton?: T;
+        boutonAr?: T;
+      };
+  publics?:
+    | T
+    | {
+        proTitre?: T;
+        proTitreAr?: T;
+        proTexte?: T;
+        proTexteAr?: T;
+        proBouton?: T;
+        proBoutonAr?: T;
+        proPhoto?: T;
+        maisonTitre?: T;
+        maisonTitreAr?: T;
+        maisonTexte?: T;
+        maisonTexteAr?: T;
+        maisonBouton?: T;
+        maisonBoutonAr?: T;
+        maisonPhoto?: T;
+      };
+  nile?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+        produits?:
+          | T
+          | {
+              produit?: T;
+              id?: T;
+            };
+        note?: T;
+        noteAr?: T;
+      };
+  logistique?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+        photo?: T;
+        liste?:
+          | T
+          | {
+              icone?: T;
+              texte?: T;
+              texteAr?: T;
+              id?: T;
+            };
+      };
+  enseignes?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+        liste?:
+          | T
+          | {
+              nom?: T;
+              nomAr?: T;
+              logo?: T;
+              id?: T;
+            };
+      };
+  faq?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+        liste?:
+          | T
+          | {
+              question?: T;
+              questionAr?: T;
+              reponse?: T;
+              reponseAr?: T;
+              id?: T;
+            };
+      };
+  newsletter?:
+    | T
+    | {
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+      };
+  seo?:
+    | T
+    | {
+        titre?: T;
+        titreAr?: T;
+        description?: T;
+        descriptionAr?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-societe_select".
+ */
+export interface PageSocieteSelect<T extends boolean = true> {
+  intro?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+        lien?: T;
+        lienAr?: T;
+        photo?: T;
+      };
+  histoire?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+      };
+  metier?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+        photo?: T;
+        liste?:
+          | T
+          | {
+              icone?: T;
+              titre?: T;
+              titreAr?: T;
+              texte?: T;
+              texteAr?: T;
+              id?: T;
+            };
+      };
+  evolution?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+        lien?: T;
+        lienAr?: T;
+        photo1?: T;
+        photo2?: T;
+      };
+  engagements?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+        liste?:
+          | T
+          | {
+              icone?: T;
+              titre?: T;
+              titreAr?: T;
+              texte?: T;
+              texteAr?: T;
+              id?: T;
+            };
+      };
+  certifications?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+        liste?:
+          | T
+          | {
+              nom?: T;
+              nomAr?: T;
+              texte?: T;
+              texteAr?: T;
+              image?: T;
+              id?: T;
+            };
+        lien?: T;
+        lienAr?: T;
+      };
+  contact?:
+    | T
+    | {
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+        bouton?: T;
+        boutonAr?: T;
+        photo?: T;
+      };
+  seo?:
+    | T
+    | {
+        titre?: T;
+        titreAr?: T;
+        description?: T;
+        descriptionAr?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-produits_select".
+ */
+export interface PageProduitsSelect<T extends boolean = true> {
+  intro?:
+    | T
+    | {
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+        photo1?: T;
+        photo2?: T;
+        photo3?: T;
+      };
+  familles?:
+    | T
+    | {
+        legumesTitre?: T;
+        legumesTitreAr?: T;
+        legumesTexte?: T;
+        legumesTexteAr?: T;
+        fruitsTitre?: T;
+        fruitsTitreAr?: T;
+        fruitsTexte?: T;
+        fruitsTexteAr?: T;
+        fritesTitre?: T;
+        fritesTitreAr?: T;
+        fritesTexte?: T;
+        fritesTexteAr?: T;
+        note?: T;
+        noteAr?: T;
+      };
+  contact?:
+    | T
+    | {
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+        bouton?: T;
+        boutonAr?: T;
+      };
+  seo?:
+    | T
+    | {
+        titre?: T;
+        titreAr?: T;
+        description?: T;
+        descriptionAr?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-fiche-produit_select".
+ */
+export interface PageFicheProduitSelect<T extends boolean = true> {
+  conservation?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        liste?:
+          | T
+          | {
+              icone?: T;
+              titre?: T;
+              titreAr?: T;
+              texte?: T;
+              texteAr?: T;
+              id?: T;
+            };
+      };
+  cuisson?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        titreFruits?: T;
+        titreFruitsAr?: T;
+        texte?: T;
+        texteAr?: T;
+        legumes?:
+          | T
+          | {
+              icone?: T;
+              titre?: T;
+              titreAr?: T;
+              texte?: T;
+              texteAr?: T;
+              id?: T;
+            };
+        fruits?:
+          | T
+          | {
+              icone?: T;
+              titre?: T;
+              titreAr?: T;
+              texte?: T;
+              texteAr?: T;
+              id?: T;
+            };
+        frites?:
+          | T
+          | {
+              icone?: T;
+              titre?: T;
+              titreAr?: T;
+              texte?: T;
+              texteAr?: T;
+              id?: T;
+            };
+      };
+  nutrition?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        source?: T;
+        sourceAr?: T;
+      };
+  faq?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        lien?: T;
+        lienAr?: T;
+        liste?:
+          | T
+          | {
+              question?: T;
+              questionAr?: T;
+              reponse?: T;
+              reponseAr?: T;
+              pour?: T;
+              bouton?: T;
+              boutonAr?: T;
+              sujet?: T;
+              id?: T;
+            };
+      };
+  contact?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+      };
+  associes?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        lien?: T;
+        lienAr?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-recettes_select".
+ */
+export interface PageRecettesSelect<T extends boolean = true> {
+  une?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        recette?: T;
+        texte?: T;
+        texteAr?: T;
+        photo?: T;
+        bouton?: T;
+        boutonAr?: T;
+      };
+  carnet?:
+    | T
+    | {
+        titre?: T;
+        titreAr?: T;
+      };
+  cuisine?:
+    | T
+    | {
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+        bouton?: T;
+        boutonAr?: T;
+        lien?: T;
+        lienAr?: T;
+        photo?: T;
+      };
+  seo?:
+    | T
+    | {
+        titre?: T;
+        titreAr?: T;
+        description?: T;
+        descriptionAr?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-professionnels_select".
+ */
+export interface PageProfessionnelsSelect<T extends boolean = true> {
+  intro?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+        bouton?: T;
+        boutonAr?: T;
+        lien?: T;
+        lienAr?: T;
+        photo?: T;
+      };
+  secteurs?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+        liste?:
+          | T
+          | {
+              icone?: T;
+              titre?: T;
+              titreAr?: T;
+              texte?: T;
+              texteAr?: T;
+              id?: T;
+            };
+      };
+  atouts?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+        photo?: T;
+        liste?:
+          | T
+          | {
+              icone?: T;
+              titre?: T;
+              titreAr?: T;
+              texte?: T;
+              texteAr?: T;
+              id?: T;
+            };
+      };
+  devis?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+      };
+  seo?:
+    | T
+    | {
+        titre?: T;
+        titreAr?: T;
+        description?: T;
+        descriptionAr?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-particuliers_select".
+ */
+export interface PageParticuliersSelect<T extends boolean = true> {
+  intro?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+        bouton?: T;
+        boutonAr?: T;
+        photo?: T;
+      };
+  familles?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+        legumes?: T;
+        fruits?: T;
+        frites?: T;
+      };
+  idees?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+        recettes?:
+          | T
+          | {
+              recette?: T;
+              id?: T;
+            };
+        bouton?: T;
+        boutonAr?: T;
+      };
+  magasins?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+      };
+  reseaux?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+      };
+  seo?:
+    | T
+    | {
+        titre?: T;
+        titreAr?: T;
+        description?: T;
+        descriptionAr?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-contact_select".
+ */
+export interface PageContactSelect<T extends boolean = true> {
+  intro?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+        noteWhatsapp?: T;
+        noteWhatsappAr?: T;
+        noteItineraire?: T;
+        noteItineraireAr?: T;
+      };
+  formulaire?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+      };
+  faq?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        liste?:
+          | T
+          | {
+              question?: T;
+              questionAr?: T;
+              reponse?: T;
+              reponseAr?: T;
+              id?: T;
+            };
+      };
+  seo?:
+    | T
+    | {
+        titre?: T;
+        titreAr?: T;
+        description?: T;
+        descriptionAr?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-introuvable_select".
+ */
+export interface PageIntrouvableSelect<T extends boolean = true> {
+  message?:
+    | T
+    | {
+        label?: T;
+        labelAr?: T;
+        titre?: T;
+        titreAr?: T;
+        texte?: T;
+        texteAr?: T;
+        bouton?: T;
+        boutonAr?: T;
+        lien?: T;
+        lienAr?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1361,9 +3575,7 @@ export interface HomePageSelect<T extends boolean = true> {
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
   companyName?: T;
-  companyNameAr?: T;
   tagline?: T;
-  taglineAr?: T;
   phone?: T;
   email?: T;
   address?: T;

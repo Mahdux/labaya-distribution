@@ -1,5 +1,7 @@
 import type { ServerProps } from 'payload'
 
+import { pages } from '@/v2/pages'
+
 import type { IconName } from './icons'
 import { LabayaNavClient } from './LabayaNavClient'
 
@@ -17,6 +19,18 @@ const ROLE_LABELS: Record<string, string> = {
   sales: 'Commercial',
 }
 
+const PAGE_ICONS: Record<keyof typeof pages, IconName> = {
+  accueil: 'dashboard',
+  societe: 'company',
+  produits: 'categories',
+  ficheProduit: 'products',
+  recettes: 'recipes',
+  professionnels: 'partnerships',
+  particuliers: 'users',
+  contact: 'messages',
+  introuvable: 'notfound',
+}
+
 export async function LabayaNav({ payload, user, permissions }: ServerProps) {
   if (!user) return null
 
@@ -32,13 +46,14 @@ export async function LabayaNav({ payload, user, permissions }: ServerProps) {
   const seesContent = isAdmin || roles.includes('editor')
 
   // Pastilles : nombre de demandes « Nouveau » à traiter.
-  const countNew = async (collection: 'quote-requests' | 'partnership-requests') =>
+  const countNew = async (collection: 'quote-requests' | 'partnership-requests' | 'contact-messages') =>
     canRead(collection)
       ? (await payload.count({ collection, where: { status: { equals: 'new' } }, overrideAccess: true })).totalDocs
       : 0
-  const [newQuotes, newPartnerships] = await Promise.all([
+  const [newQuotes, newPartnerships, newMessages] = await Promise.all([
     countNew('quote-requests'),
     countNew('partnership-requests'),
+    countNew('contact-messages'),
   ])
 
   // Rôle + permission : les produits sont lisibles par tous (site public), il faut donc aussi le rôle.
@@ -51,24 +66,34 @@ export async function LabayaNav({ payload, user, permissions }: ServerProps) {
   const sections: NavSection[] = [
     { title: 'Principal', items: main },
     {
+      title: 'Demandes reçues',
+      items: [
+        ...col('quote-requests', 'Demandes de devis', 'quotes', newQuotes, seesLeads),
+        ...col('partnership-requests', 'Partenariats', 'partnerships', newPartnerships, seesLeads),
+        ...col('contact-messages', 'Messages de contact', 'messages', newMessages, seesLeads),
+        ...col('newsletter-subscribers', 'Newsletter', 'newsletter', undefined, seesLeads),
+      ],
+    },
+    {
       title: 'Catalogue',
       items: [...col('products', 'Produits', 'products', undefined, seesContent), ...col('categories', 'Catégories', 'categories', undefined, seesContent), ...col('brands', 'Marques', 'brands', undefined, seesContent)],
     },
     {
-      title: 'Contenu',
-      items: [
-        ...(seesContent && canReadGlobal('home-page')
-          ? [{ label: "Page d'accueil", href: `${admin}/globals/home-page`, icon: 'site' as IconName }]
-          : []),
-        ...col('recipes', 'Recettes', 'recipes', undefined, seesContent),
-        ...col('media', 'Médias', 'media', undefined, seesContent),
-      ],
+      // Sans la précision entre parenthèses : le menu est étroit.
+      title: 'Pages du site',
+      items: Object.entries(pages).flatMap(([cle, { slug, label }]) =>
+        seesContent && canReadGlobal(slug)
+          ? [{ label: label.replace(/ \(.*\)$/, ''), href: `${admin}/globals/${slug}`, icon: PAGE_ICONS[cle as keyof typeof pages] }]
+          : [],
+      ),
     },
     {
-      title: 'Espace pro',
+      title: 'Contenu',
       items: [
-        ...col('quote-requests', 'Demandes de devis', 'quotes', newQuotes, seesLeads),
-        ...col('partnership-requests', 'Partenariats', 'partnerships', newPartnerships, seesLeads),
+        ...col('recipes', 'Recettes', 'recipes', undefined, seesContent),
+        ...col('stores', 'Points de vente', 'stores', undefined, seesContent),
+        ...col('regions', 'Régions', 'regions', undefined, seesContent),
+        ...col('media', 'Médias', 'media', undefined, seesContent),
       ],
     },
   ].filter((s) => s.items.length > 0)

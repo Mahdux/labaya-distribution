@@ -1,11 +1,24 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
-import { LaBayaHero } from '../../../../components/labaya-hero/LaBayaHero'
-import { packs } from './packs'
-import { fiches, productHref, type Fiche } from '../produit/fiches'
+import type { CSSProperties } from 'react'
+import { LaBayaHero, type FamilleHero } from '@/components/labaya-hero/LaBayaHero'
+import { slugify } from '@/lib/slugify'
+import { lienSite, productHref } from '@/v2/adresses'
+import type { Catalogue, Fiche } from '@/v2/catalogue'
+import type { Contenu } from '@/v2/champs'
+import { getCatalogue, getPage } from '@/v2/lire'
+import type { pages } from '@/v2/pages'
+import { remplacer } from '@/v2/produit'
 import { Frame } from '../shared/Frame'
-import type { QuestionReponse } from '../shared/seo'
+import { Icone } from '../shared/Icone'
+import { Image } from '../shared/Image'
+import { Riche, Titre } from '../shared/Texte'
 import { Newsletter } from './Newsletter'
-export function Accueil({ plate = 0 }: { plate?: 0 | 1 | 2 }) {
+
+type Textes = Contenu<typeof pages.accueil>
+type Partie<K extends keyof Textes> = { t: Textes[K] }
+
+export async function Accueil({ plate = 0 }: { plate?: 0 | 1 | 2 }) {
+  const [t, { fiches }] = await Promise.all([getPage('accueil'), getCatalogue()])
   return (
     <Frame
       active="Accueil"
@@ -14,226 +27,134 @@ export function Accueil({ plate = 0 }: { plate?: 0 | 1 | 2 }) {
         <LaBayaHero
           embedded
           initialPlate={plate}
+          label={t.hero.label}
+          titre={<Titre texte={t.hero.titre} />}
+          texte={t.hero.texte}
+          bouton={t.hero.bouton}
+          familles={[t.heroFrites, t.heroLegumes, t.heroFruits].map((f) => familleHero(f, fiches))}
           productsHref="/labaya-v2.preview/produits"
           contactHref="/labaya-v2.preview/contact"
         />
       }
     >
       <main className="content">
-        <PourquoiLaBaya />
-        <Gammes />
-        <Publics />
-        <CollectionNile />
-        <Logistique />
-        <Partenaires />
-        <Questions />
-        <Newsletter />
+        <PointsForts t={t.atouts} />
+        <Gammes t={t.gammes} />
+        <Publics t={t.publics} />
+        <CollectionNile t={t.nile} fiches={fiches} />
+        <Logistique t={t.logistique} />
+        <Partenaires t={t.enseignes} />
+        <Questions t={t.faq} questions={questionsAccueil(t, fiches)} />
+        <Newsletter titre={t.newsletter.titre} texte={t.newsletter.texte} />
       </main>
     </Frame>
   )
 }
-function PourquoiLaBaya() {
+
+/** Points du hero : un produit retiré du catalogue n'a plus de point. */
+const familleHero = (f: Textes['heroFrites'], fiches: Fiche[]): FamilleHero => ({
+  nom: f.nom,
+  photo: f.photo,
+  points: f.points.flatMap((p) => {
+    const fiche = fiches.find((x) => x.slug === p.produit)
+    if (!fiche) return []
+    return [{ x: p.x, y: p.y, slug: fiche.slug, nom: fiche.name, marque: fiche.brand, image: fiche.photo.src, texte: p.texte || fiche.lead, idee: p.idee }]
+  }),
+})
+
+/** Compté dans le catalogue : la réponse reste juste quand un produit est ajouté ou retiré. */
+export const questionsAccueil = (t: Textes, fiches: Catalogue['fiches']) => {
+  const n = (famille: Fiche['family']) => fiches.filter((f) => f.family === famille).length
+  const nombres = { produits: fiches.length, legumes: n('legumes'), fruits: n('fruits'), frites: n('frites') }
+  return t.faq.liste.map((x) => ({ question: remplacer(x.question, nombres), reponse: remplacer(x.reponse, nombres) }))
+}
+
+function PointsForts({ t }: Partie<'atouts'>) {
   return (
     <section id="labaya" className="why">
       <div className="wrap why-inner">
         <h2>
-          Nos <em>points forts</em>
+          <Titre texte={t.titre} />
         </h2>
-        <div>
-          <svg className="engraving">
-            <use href="#field" />
-          </svg>
-          <h3>Une offre variée</h3>
-          <p>
-            Des fruits rouges aux frites allumettes, de quoi composer un menu de l’entrée au
-            dessert.
-          </p>
-        </div>
-        <div>
-          <svg className="engraving">
-            <use href="#cold" />
-          </svg>
-          <h3>Le froid maîtrisé</h3>
-          <p>
-            LaBaya assure le stockage et le transport des surgelés dans ses propres équipements.
-          </p>
-        </div>
-        <div>
-          <svg className="engraving">
-            <use href="#dish" />
-          </svg>
-          <h3>Pour toutes les tables</h3>
-          <p>Des produits faciles à portionner pour un service en salle ou un repas en famille.</p>
-        </div>
+        {t.liste.map((a, i) => (
+          <div key={i}>
+            <svg className="engraving">
+              <use href={'#' + a.icone} />
+            </svg>
+            <h3>{a.titre}</h3>
+            <p>{a.texte}</p>
+          </div>
+        ))}
       </div>
     </section>
   )
 }
-function Gammes() {
+function Gammes({ t }: Partie<'gammes'>) {
   return (
     <section id="produits" className="products space wrap">
       <div className="heading">
-        <div className="label">Nos produits</div>
+        <div className="label">{t.label}</div>
         <h2>
-          Nos quatre <em>gammes</em>
+          <Titre texte={t.titre} />
         </h2>
-        <p className="range-intro-home">
-          Chaque marque couvre un usage précis en cuisine, du légume prêt à mijoter aux fruits
-          surgelés et pommes de terre calibrées.
-        </p>
+        <p className="range-intro-home">{t.texte}</p>
       </div>
       <div className="product-grid">
-        <a className="tile" href={productHref('wedges')}>
-          <span className="crop">
-            <img
-              src="/labaya-v2/assets/gamme-wedges-cuisine-993.webp"
-              srcSet="/labaya-v2/assets/gamme-wedges-cuisine-480.webp 480w, /labaya-v2/assets/gamme-wedges-cuisine-993.webp 993w"
-              sizes="(max-width: 1000px) 50vw, 25vw"
-              loading="lazy"
-              width="993"
-              height="1092"
-              alt="Quartiers de pommes de terre épicés et romarin sur une planche en bois"
-            />
-          </span>
-          <span className="caption">
-            <span className="kicker">Crown</span>
-            <span className="name">Potato Wedges</span>
-            <span className="plus" aria-hidden="true">
-              <svg className="ico">
-                <use href="#go" />
-              </svg>
+        {t.liste.map((g, i) => (
+          <a key={i} className="tile" href={lienSite(g.lien)}>
+            <span className="crop">
+              <Image photo={g.photo} sizes="(max-width: 1000px) 50vw, 25vw" />
             </span>
-          </span>
-        </a>
-        <a className="tile" href={productHref('allumettes')}>
-          <span className="crop">
-            <img
-              src="/labaya-v2/assets/gamme-frites-cuisine-993.webp"
-              srcSet="/labaya-v2/assets/gamme-frites-cuisine-480.webp 480w, /labaya-v2/assets/gamme-frites-cuisine-993.webp 993w"
-              sizes="(max-width: 1000px) 50vw, 25vw"
-              loading="lazy"
-              width="993"
-              height="1092"
-              alt="Assiette de frites dorées et coupelle de ketchup"
-            />
-          </span>
-          <span className="caption">
-            <span className="kicker">Hot &amp; Crispy</span>
-            <span className="name">Frites allumettes</span>
-            <span className="plus" aria-hidden="true">
-              <svg className="ico">
-                <use href="#go" />
-              </svg>
+            <span className="caption">
+              <span className="kicker">{g.marque}</span>
+              <span className="name">{g.nom}</span>
+              <span className="plus" aria-hidden="true">
+                <Icone id="go" />
+              </span>
             </span>
-          </span>
-        </a>
-        <a className="tile" href="/labaya-v2.preview/produits#fruits">
-          <span className="crop">
-            <img
-              src="/labaya-v2/assets/gamme-fruits-cuisine-993.webp"
-              srcSet="/labaya-v2/assets/gamme-fruits-cuisine-480.webp 480w, /labaya-v2/assets/gamme-fruits-cuisine-993.webp 993w"
-              sizes="(max-width: 1000px) 50vw, 25vw"
-              loading="lazy"
-              width="993"
-              height="1092"
-              alt="Saladier en verre rempli de fraises, framboises, myrtilles et mûres"
-            />
-          </span>
-          <span className="caption">
-            <span className="kicker">The Nile</span>
-            <span className="name">Fruits surgelés</span>
-            <span className="plus" aria-hidden="true">
-              <svg className="ico">
-                <use href="#go" />
-              </svg>
-            </span>
-          </span>
-        </a>
-        <a className="tile" href="/labaya-v2.preview/produits#legumes">
-          <span className="crop">
-            <img
-              src="/labaya-v2/assets/gamme-legumes-cuisine-993.webp"
-              srcSet="/labaya-v2/assets/gamme-legumes-cuisine-480.webp 480w, /labaya-v2/assets/gamme-legumes-cuisine-993.webp 993w"
-              sizes="(max-width: 1000px) 50vw, 25vw"
-              loading="lazy"
-              width="993"
-              height="1092"
-              alt="Assiette de brocolis, haricots verts, petits pois et carottes"
-            />
-          </span>
-          <span className="caption">
-            <span className="kicker">The Nile</span>
-            <span className="name">Légumes surgelés</span>
-            <span className="plus" aria-hidden="true">
-              <svg className="ico">
-                <use href="#go" />
-              </svg>
-            </span>
-          </span>
-        </a>
+          </a>
+        ))}
       </div>
       <a className="explore-all" href="/labaya-v2.preview/produits">
-        Voir tous les produits{' '}
-        <svg className="ico" aria-hidden="true">
-          <use href="#go" />
-        </svg>
+        {t.bouton} <Icone id="go" />
       </a>
     </section>
   )
 }
-function Publics() {
+function Publics({ t }: Partie<'publics'>) {
+  const sizes = '(max-width: 760px) 100vw, 50vw'
   return (
     <section id="profils" className="profiles wrap" aria-label="Professionnels et particuliers">
       <article>
-        <img
-          loading="lazy"
-          width="1360"
-          height="850"
-          src="/labaya-v2/assets/profil-pro-1360.webp"
-          srcSet="/labaya-v2/assets/profil-pro-680.webp 680w, /labaya-v2/assets/profil-pro-1360.webp 1360w"
-          sizes="(max-width: 760px) 100vw, 50vw"
-          alt="Un chef en tablier vert fait sauter une poêlée de légumes dans une cuisine professionnelle"
-        />
+        <Image photo={t.proPhoto} sizes={sizes} />
         <div>
           <h2>
-            Je suis <em>professionnel</em>
+            <Titre texte={t.proTitre} />
           </h2>
-          <p>
-            Pour votre restaurant ou votre commerce, précisez les références et les volumes
-            souhaités.
-          </p>
+          <p>{t.proTexte}</p>
           <a className="btn light" href="/labaya-v2.preview/professionnels">
-            Espace professionnel
+            {t.proBouton}
           </a>
         </div>
       </article>
       <article>
-        <img
-          loading="lazy"
-          width="1360"
-          height="850"
-          src="/labaya-v2/assets/profil-famille-1360.webp"
-          srcSet="/labaya-v2/assets/profil-famille-680.webp 680w, /labaya-v2/assets/profil-famille-1360.webp 1360w"
-          sizes="(max-width: 760px) 100vw, 50vw"
-          alt="Une mère et sa fille décorent une tarte aux fruits rouges dans leur cuisine"
-        />
+        <Image photo={t.maisonPhoto} sizes={sizes} />
         <div>
           <h2>
-            Je cuisine <em>chez moi</em>
+            <Titre texte={t.maisonTitre} />
           </h2>
-          <p>Indiquez-nous votre ville et le produit recherché pour savoir où le trouver.</p>
+          <p>{t.maisonTexte}</p>
           <a className="btn light" href="/labaya-v2.preview/particuliers">
-            Espace particuliers{' '}
-            <svg className="ico" aria-hidden="true">
-              <use href="#go" />
-            </svg>
+            {t.maisonBouton} <Icone id="go" />
           </a>
         </div>
       </article>
     </section>
   )
 }
-function CollectionNile() {
+function CollectionNile({ t, fiches }: Partie<'nile'> & { fiches: Fiche[] }) {
+  const sachets = t.produits.flatMap((x) => fiches.find((f) => f.slug === x.produit) ?? [])
+  if (!sachets.length) return null
   return (
     <section
       id="the-nile"
@@ -243,9 +164,9 @@ function CollectionNile() {
     >
       <div className="collection-top">
         <div>
-          <div className="label">Fruits et légumes surgelés</div>
+          <div className="label">{t.label}</div>
           <h2>
-            La gamme <em>The Nile</em>
+            <Titre texte={t.titre} />
           </h2>
         </div>
         <div className="controls">
@@ -283,229 +204,120 @@ function CollectionNile() {
         </div>
       </div>
       <p className="range-intro-home">
-        Une sélection de fruits et légumes surgelés, choisis avec soin pour répondre aux besoins des
-        professionnels et simplifier la cuisine au quotidien des particuliers.
+        {t.texte}
       </p>
       <div className="shelf" id="catalogue">
-        {packs.map(({ id, image, name }) => (
-          <a
-            key={id}
-            className="pack"
-            href={productHref(id)}
-          >
+        {sachets.map((f) => (
+          <a key={f.slug} className="pack" href={productHref(f.slug)}>
             <span className="pack-art">
-              <img width={500} height={500} src={image} alt="" loading="lazy" />
+              <img width={500} height={500} src={(f.sachet ?? f.photo).src} alt="" loading="lazy" />
             </span>
-            <span>{name}</span>
+            <span>{f.name}</span>
           </a>
         ))}
       </div>
       <div className="meter" aria-hidden="true">
         <span />
       </div>
-      <p className="note">Visuels des emballages non contractuels.</p>
+      <p className="note">{t.note}</p>
     </section>
   )
 }
-function Logistique() {
+function Logistique({ t }: Partie<'logistique'>) {
   return (
     <section id="logistique" className="logistics">
       <div className="wrap">
         <div className="truck-photo">
-          <img
-            loading="lazy"
-            src="/labaya-v2/assets/logistique-quai-1440.webp"
-            srcSet="/labaya-v2/assets/logistique-quai-720.webp 720w, /labaya-v2/assets/logistique-quai-1440.webp 1440w"
-            sizes="(max-width: 760px) 90vw, 45vw"
-            alt="Camion frigorifique LaBaya devant les quais de chargement de l’entrepôt"
-            width="1440"
-            height="1072"
-          />
+          <Image photo={t.photo} sizes="(max-width: 760px) 90vw, 45vw" />
         </div>
         <div className="log-copy">
-          <div className="label">Chaîne du froid</div>
+          <div className="label">{t.label}</div>
           <h2>
-            Une logistique au service de <em>nos clients</em>
+            <Titre texte={t.titre} />
           </h2>
-          <p>
-            LaBaya Distribution dispose de ses propres installations frigorifiques et d’une flotte
-            de camions réfrigérés pour maintenir la chaîne du froid du stockage à la livraison.
-          </p>
+          <p>{t.texte}</p>
           <ul>
-            <li>
-              <svg className="ico">
-                <use href="#snow" />
-              </svg>
-              Stockage frigorifique
-            </li>
-            <li>
-              <svg className="ico">
-                <use href="#truck" />
-              </svg>
-              Camions réfrigérés
-            </li>
-            <li>
-              <svg className="ico">
-                <use href="#pin" />
-              </svg>
-              Livraison en Tunisie
-            </li>
+            {t.liste.map((a, i) => (
+              <li key={i}>
+                <Icone id={a.icone} />
+                {a.texte}
+              </li>
+            ))}
           </ul>
         </div>
       </div>
     </section>
   )
 }
-function Partenaires() {
+function Partenaires({ t }: Partie<'enseignes'>) {
+  // Les logos défilent à partir de 3 : en dessous, leurs copies ne remplissent pas la largeur.
+  const defile = t.liste.length >= 3
   return (
-    <section className="trust wrap running" id="partenaires" aria-labelledby="trust-title">
-      <div className="label">Grande distribution</div>
+    <section className={defile ? 'trust wrap running' : 'trust wrap'} id="partenaires" aria-labelledby="trust-title">
+      <div className="label">{t.label}</div>
       <div className="trust-heading">
         <h2 id="trust-title">
-          Nos enseignes <em>partenaires</em>
+          <Titre texte={t.titre} />
         </h2>
-        <button
-          type="button"
-          aria-label="Suspendre le défilement des logos"
-          aria-controls="logo-track"
-        >
+        {defile && <button type="button" aria-label="Suspendre le défilement des logos" aria-controls="logo-track">
           <svg viewBox="0 0 24 24" className="ico" aria-hidden="true">
             <path d="M9 6v12m6-12v12" />
             <path d="M8 5l11 7-11 7Z" />
           </svg>
-        </button>
+        </button>}
       </div>
-      <p className="trust-intro">
-        Nous travaillons dans la durée avec ces enseignes&nbsp;: vous trouvez nos produits dans leur
-        rayon surgelés.
-      </p>
+      <p className="trust-intro">{t.texte}</p>
       <div className="trust-window">
-        <div id="logo-track">
-          <PartnerLogos />
-          <PartnerLogos duplicate />
-          <PartnerLogos duplicate />
+        <div id="logo-track" style={{ '--period': `${t.liste.length * 6}s` } as CSSProperties}>
+          <Enseignes liste={t.liste} />
+          {defile && (
+            <>
+              <Enseignes liste={t.liste} copie />
+              <Enseignes liste={t.liste} copie />
+            </>
+          )}
         </div>
       </div>
     </section>
   )
 }
-// Compté dans le catalogue : la réponse reste juste quand un produit est ajouté ou retiré.
-const nombre = (family: Fiche['family']) => fiches.filter((f) => f.family === family).length
-
-export const questionsAccueil: QuestionReponse[] = [
-  {
-    q: 'Quels produits distribue LaBaya ?',
-    a: (
-      <>
-        LaBaya distribue {fiches.length} produits surgelés en Tunisie : {nombre('legumes')} légumes et{' '}
-        {nombre('fruits')} fruits The Nile, et {nombre('frites')} frites Crown et Hot &amp; Crispy.{' '}
-        <a href="/labaya-v2.preview/produits">Voir tous les produits</a>.
-      </>
-    ),
-  },
-  {
-    q: 'Où acheter vos surgelés en Tunisie ?',
-    a: (
-      <>
-        Dans le rayon surgelés de nos enseignes partenaires : Carrefour, Géant, MG et Cash &amp;
-        Carry. Tapez votre ville dans{' '}
-        <a href="/labaya-v2.preview/particuliers#recherche-magasin">la recherche de magasins</a> pour trouver le
-        plus proche.
-      </>
-    ),
-  },
-  {
-    q: 'Comment obtenir un devis professionnel ?',
-    a: (
-      <>
-        Remplissez <a href="/labaya-v2.preview/contact?demande=devis#formulaire">la demande de devis</a> avec votre
-        activité, les produits, les quantités et la ville de livraison. Notre équipe vous répond par
-        e-mail ou par téléphone.
-      </>
-    ),
-  },
-  {
-    q: 'Comment assurez-vous la chaîne du froid ?',
-    a: (
-      <>
-        Nos produits restent à −18 °C du stockage à la livraison. LaBaya a ses propres{' '}
-        <a href="#logistique">installations frigorifiques</a> et sa flotte de camions réfrigérés.
-      </>
-    ),
-  },
-  {
-    q: 'Quels formats sont disponibles ?',
-    a: (
-      <>
-        Nos légumes et nos fruits sont en sachets, de 400 g pour la plupart. Les frites Hot &amp;
-        Crispy existent en 450 g et en 2,5 kg. Pour les autres produits, demandez-nous le format.
-      </>
-    ),
-  },
-]
-
-function Questions() {
+/** Logos des enseignes, aussi affichés sur la page Particuliers. `copie` : répétés pour le défilement. */
+export function Enseignes({ liste, copie = false }: { liste: Textes['enseignes']['liste']; copie?: boolean }) {
+  return (
+    <ul aria-hidden={copie || undefined}>
+      {liste.map((e, i) => (
+        <li key={i}>
+          {e.logo ? (
+            // La classe règle la taille des logos connus : « Géant » → geant.
+            <Image className={slugify(e.nom)} photo={e.logo} alt={e.nom} />
+          ) : (
+            <span className="wordmark">{e.nom}</span>
+          )}
+        </li>
+      ))}
+    </ul>
+  )
+}
+function Questions({ t, questions }: Partie<'faq'> & { questions: ReturnType<typeof questionsAccueil> }) {
   return (
     <section id="faq" className="faq wrap space">
       <div>
-        <div className="label">FAQ</div>
+        <div className="label">{t.label}</div>
         <h2>
-          Questions <em>fréquentes</em>
+          <Titre texte={t.titre} />
         </h2>
-        <p className="faq-intro">
-          Une question sur nos produits ou nos livraisons&nbsp;? Vous trouverez sans doute la
-          réponse ici.
-        </p>
+        <p className="faq-intro">{t.texte}</p>
       </div>
       <div className="questions">
-        {questionsAccueil.map(({ q, a }) => (
-          <details key={q}>
-            <summary>{q}</summary>
-            <p>{a}</p>
+        {questions.map((x) => (
+          <details key={x.question}>
+            <summary>{x.question}</summary>
+            <p>
+              <Riche texte={x.reponse} />
+            </p>
           </details>
         ))}
       </div>
     </section>
-  )
-}
-const P = '/labaya-v2.preview/produits'
-function PartnerLogos({ duplicate = false }: { duplicate?: boolean }) {
-  return (
-    <ul aria-hidden={duplicate || undefined}>
-      <li>
-        <img
-          className="carrefour"
-          loading="lazy"
-          src="/labaya-v2/assets/partenaires/carrefour-400.webp"
-          alt="Carrefour"
-          width="2000"
-          height="2000"
-        />
-      </li>
-      <li>
-        <img
-          className="geant"
-          loading="lazy"
-          src="/labaya-v2/assets/partenaires/geant-400.webp"
-          alt="Géant"
-          width="900"
-          height="900"
-        />
-      </li>
-      <li>
-        <img
-          className="mg"
-          loading="lazy"
-          src="/labaya-v2/assets/partenaires/mg.jpg"
-          alt="MG"
-          width="154"
-          height="71"
-        />
-      </li>
-      <li>
-        {/* Logo officiel à fournir : le nom en toutes lettres en attendant. */}
-        <span className="wordmark">Cash &amp; Carry</span>
-      </li>
-    </ul>
   )
 }

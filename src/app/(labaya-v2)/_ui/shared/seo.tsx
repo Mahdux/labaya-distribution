@@ -1,9 +1,12 @@
-import { Children, isValidElement, type ReactNode } from 'react'
 import type { Metadata, MetadataRoute } from 'next'
 import { absoluteUrl } from '@/lib/media'
 import { jsonLd } from '@/lib/seo'
-import { familyLabel, fiches, packLabel, productHref, type Fiche } from '../produit/fiches'
-import { recipeHref, recipes } from '../recettes/recipes'
+import { ACCUEIL, productHref, recipeHref } from '@/v2/adresses'
+import type { Catalogue, Fiche, Reglages } from '@/v2/catalogue'
+import { getCatalogue, getPage, getReglages } from '@/v2/lire'
+import { pages } from '@/v2/pages'
+import { FAMILLE, nomComplet, packLabel, remplacer } from '@/v2/produit'
+import { sansMarques } from './Texte'
 
 /**
  * Interrupteur de mise en ligne. `false` : aperçu, caché de Google et absent du sitemap.
@@ -11,70 +14,20 @@ import { recipeHref, recipes } from '../recettes/recipes'
  */
 export const V2_PUBLIQUE = false
 
-export const ACCUEIL = '/labaya-v2.preview'
 const abs = (path: string) => absoluteUrl(path)!
-const PARTAGE = { width: 1200, height: 630 }
 
-type Page = { path: string; title: string; description: string; image: string }
+/** Pages qui ont un onglet « Google et partage » dans le back-office. */
+type PageSeo = Exclude<keyof typeof pages, 'ficheProduit' | 'introuvable'>
 
-/** Titres et descriptions affichés par Google et lors d'un partage. */
-export const pages = {
-  accueil: {
-    path: '',
-    title: 'LaBaya · Distributeur de surgelés en Tunisie',
-    description:
-      'Des légumes, des fruits et des frites surgelés pour les professionnels et les familles en Tunisie. Marques The Nile, Hot & Crispy et Crown.',
-    image: 'accueil',
-  },
-  societe: {
-    path: '/societe',
-    title: 'La société · LaBaya, surgelés en Tunisie depuis 2015',
-    description:
-      'Depuis 2015, LaBaya distribue des frites, des fruits et des légumes surgelés en Tunisie, aux particuliers comme aux professionnels.',
-    image: 'societe',
-  },
-  produits: {
-    path: '/produits',
-    title: 'Légumes, fruits et frites surgelés · Produits LaBaya',
-    description: `${fiches.length} produits surgelés pour les professionnels et les familles : légumes et fruits The Nile, frites Hot & Crispy et Crown.`,
-    image: 'produits',
-  },
-  professionnels: {
-    path: '/professionnels',
-    title: 'Surgelés pour professionnels en Tunisie · LaBaya',
-    description:
-      'Au buffet, à la carte ou en rayon : des frites, des fruits et des légumes surgelés adaptés à votre métier. Demandez votre devis.',
-    image: 'professionnels',
-  },
-  particuliers: {
-    path: '/particuliers',
-    title: 'Fruits et légumes surgelés pour la maison · LaBaya',
-    description:
-      'Une poêlée, une tarte en famille… Découvrez nos fruits et légumes surgelés, des idées de recettes et où trouver nos produits.',
-    image: 'particuliers',
-  },
-  recettes: {
-    path: '/recettes',
-    title: 'Recettes avec des légumes et fruits surgelés · LaBaya',
-    description: `${recipes.length} recettes simples avec des légumes, des fruits et des frites surgelés : ingrédients, étapes et temps de préparation.`,
-    image: 'recettes',
-  },
-  contact: {
-    path: '/contact',
-    title: 'Contact et demande de devis · LaBaya Distribution',
-    description:
-      'Une question sur nos gammes, un devis ou un point de vente à trouver : contactez l’équipe LaBaya Distribution.',
-    image: 'contact',
-  },
-} satisfies Record<string, Page>
-
-export function metaPage(key: keyof typeof pages): Metadata {
-  const { path, title, description, image } = pages[key]
+export async function metaPage(cle: PageSeo): Promise<Metadata> {
+  const [{ seo }, { fiches, recettes }] = await Promise.all([getPage(cle), getCatalogue()])
+  const nombres = { produits: fiches.length, recettes: recettes.length }
+  const { src, width, height } = seo.image
   return meta({
-    href: ACCUEIL + path,
-    title,
-    description,
-    image: { url: `/labaya-v2/partage/${image}-v1.jpg`, ...PARTAGE },
+    href: ACCUEIL + pages[cle].chemin,
+    title: remplacer(seo.titre, nombres),
+    description: remplacer(seo.description, nombres),
+    image: { url: src, width, height },
   })
 }
 
@@ -108,21 +61,15 @@ export function meta({
   }
 }
 
-/** « Brocolis surgelés », « Grains de grenade surgelés » : accordé, contrairement au nom seul. */
-export const nomComplet = (f: Fiche) => {
-  const nom = f.the.replace(/^(les |la |le |l’)/, '')
-  return `${nom[0].toUpperCase()}${nom.slice(1)} ${f.frozen}`
-}
-
 export function metaProduit(f: Fiche): Metadata {
   const pack = packLabel(f)
   return meta({
-    href: productHref(f.id),
+    href: productHref(f.slug),
     title: `${nomComplet(f)} ${f.brand} · LaBaya`,
     description:
       f.description ??
       (pack ? `${f.lead} Conditionnement : ${pack.toLowerCase()}.` : f.lead),
-    image: { url: f.photo, width: f.photoWidth, height: f.photoHeight, alt: f.alt },
+    image: { url: f.photo.src, width: f.photo.width, height: f.photo.height, alt: f.photo.alt },
   })
 }
 
@@ -140,30 +87,47 @@ export const JsonLd = ({ graph }: { graph: Noeud[] }) => (
 const ORGANISATION = `${abs(ACCUEIL)}#organisation`
 
 /**
- * L'entreprise et le site. Téléphone, adresse, horaires et réseaux sociaux sont absents exprès :
- * ceux de la maquette sont fictifs. À ajouter ici avec les vraies données.
+ * L'entreprise et le site. Téléphone, adresse et réseaux sociaux viennent de « Réglages du site » ;
+ * ils sont absents tant que l'équipe ne les a pas remplis, car ceux de la maquette sont fictifs.
  */
-export const organisation = (): Noeud[] => [
-  {
-    '@type': 'Organization',
-    '@id': ORGANISATION,
-    name: 'LaBaya Distribution',
-    alternateName: 'LaBaya',
-    url: abs(ACCUEIL),
-    logo: abs('/labaya-v2/partage/logo-v1.png'),
-    description: pages.accueil.description,
-    foundingDate: '2015',
-    areaServed: { '@type': 'Country', name: 'Tunisie' },
-  },
-  {
-    '@type': 'WebSite',
-    '@id': `${abs(ACCUEIL)}#site`,
-    name: 'LaBaya Distribution',
-    url: abs(ACCUEIL),
-    inLanguage: 'fr',
-    publisher: { '@id': ORGANISATION },
-  },
-]
+export async function organisation(): Promise<Noeud[]> {
+  const [{ seo }, r] = await Promise.all([getPage('accueil'), getReglages()])
+  return [
+    {
+      '@type': 'Organization',
+      '@id': ORGANISATION,
+      name: 'LaBaya Distribution',
+      alternateName: 'LaBaya',
+      url: abs(ACCUEIL),
+      logo: abs('/labaya-v2/partage/logo-v1.png'),
+      description: seo.description,
+      foundingDate: '2015',
+      areaServed: { '@type': 'Country', name: 'Tunisie' },
+      ...coordonnees(r),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${abs(ACCUEIL)}#site`,
+      name: 'LaBaya Distribution',
+      url: abs(ACCUEIL),
+      inLanguage: 'fr',
+      publisher: { '@id': ORGANISATION },
+    },
+  ]
+}
+const coordonnees = (r: Reglages): Noeud => {
+  const reseaux = [r.facebook, r.instagram, r.tiktok].filter(Boolean)
+  return {
+    ...(r.exemple
+      ? {}
+      : {
+          telephone: r.phone,
+          email: r.email,
+          address: { '@type': 'PostalAddress', streetAddress: r.adresse, addressCountry: 'TN' },
+        }),
+    ...(reseaux.length ? { sameAs: reseaux } : {}),
+  }
+}
 
 export const filAriane = (etapes: Array<[string, string]>): Noeud => ({
   '@type': 'BreadcrumbList',
@@ -187,15 +151,15 @@ export const liste = (name: string, items: Array<[string, string]>): Noeud => ({
   })),
 })
 
-export const listeProduits = () =>
+export const listeProduits = ({ fiches }: Catalogue) =>
   liste(
     'Produits surgelés LaBaya',
-    fiches.map((f) => [`${nomComplet(f)} ${f.brand}`, productHref(f.id)]),
+    fiches.map((f) => [`${nomComplet(f)} ${f.brand}`, productHref(f.slug)]),
   )
-export const listeRecettes = () =>
+export const listeRecettes = ({ recettes }: Catalogue) =>
   liste(
     'Recettes LaBaya',
-    recipes.map((r) => [r.title, recipeHref(r)]),
+    recettes.map((r) => [r.title, recipeHref(r)]),
   )
 
 /** Sans prix ni avis : le site n'en affiche pas, on n'en invente pas. */
@@ -203,41 +167,36 @@ export const produit = (f: Fiche): Noeud => {
   const pack = packLabel(f)
   return {
     '@type': 'Product',
-    '@id': `${abs(productHref(f.id))}#produit`,
+    '@id': `${abs(productHref(f.slug))}#produit`,
     name: `${nomComplet(f)} ${f.brand}`,
     description: f.lead,
-    category: familyLabel[f.family],
-    brand: { '@type': 'Brand', name: f.brand },
-    url: abs(productHref(f.id)),
-    image: [f.photo, ...(f.sachet ? [f.sachet] : [])].map(abs),
+    category: FAMILLE[f.family],
+    ...(f.brand ? { brand: { '@type': 'Brand', name: f.brand } } : {}),
+    url: abs(productHref(f.slug)),
+    image: [f.photo, ...(f.sachet ? [f.sachet] : [])].map((p) => abs(p.src)),
     ...(pack
       ? { additionalProperty: { '@type': 'PropertyValue', name: 'Conditionnement', value: pack } }
       : {}),
   }
 }
 
-/** Texte seul d'une réponse écrite en JSX : la page et les données disent la même chose. */
-const texte = (node: ReactNode): string =>
-  Children.toArray(node)
-    .map((n) => (isValidElement<{ children?: ReactNode }>(n) ? texte(n.props.children) : String(n)))
-    .join('')
-
-export type QuestionReponse = { q: string; a: ReactNode }
-export const faq = (questions: readonly QuestionReponse[]): Noeud => ({
+/** Le même texte que sur la page, sans la mise en forme. */
+export const faq = (questions: ReadonlyArray<{ question: string; reponse: string }>): Noeud => ({
   '@type': 'FAQPage',
-  mainEntity: questions.map(({ q, a }) => ({
+  mainEntity: questions.map(({ question, reponse }) => ({
     '@type': 'Question',
-    name: q,
-    acceptedAnswer: { '@type': 'Answer', text: texte(a).replace(/\s+/g, ' ').trim() },
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: sansMarques(reponse) },
   })),
 })
 
 /** Adresses V2 pour le sitemap : aucune tant que la V2 est un aperçu. */
-export const sitemapV2 = (): MetadataRoute.Sitemap =>
-  V2_PUBLIQUE
-    ? [
-        ...Object.values(pages).map((p) => ACCUEIL + p.path),
-        ...fiches.map((f) => productHref(f.id)),
-        ...recipes.map(recipeHref),
-      ].map((href) => ({ url: abs(href) }))
-    : []
+export async function sitemapV2(): Promise<MetadataRoute.Sitemap> {
+  if (!V2_PUBLIQUE) return []
+  const { fiches, recettes } = await getCatalogue()
+  return [
+    ...Object.values(pages).flatMap((p) => ('seo' in p.sections ? [ACCUEIL + p.chemin] : [])),
+    ...fiches.map((f) => productHref(f.slug)),
+    ...recettes.map(recipeHref),
+  ].map((href) => ({ url: abs(href) }))
+}

@@ -3,6 +3,8 @@
 import { Link, NavToggler, useNav } from '@payloadcms/ui'
 import { usePathname } from 'next/navigation'
 
+import { ACCUEIL } from '@/v2/adresses'
+
 import { initials as toInitials, nf } from '../format'
 import { NavIcon } from './icons'
 import type { NavItem, NavSection } from './LabayaNav'
@@ -53,7 +55,7 @@ export function LabayaNavClient({ sections, account, user, accountHref, logoutHr
           {account.length > 0 ? (
             <Section section={{ title: 'Compte', items: account }} isActive={isActive} />
           ) : null}
-          <a className="lnav__link" href="/fr" target="_blank" rel="noopener noreferrer">
+          <a className="lnav__link" href={ACCUEIL} target="_blank" rel="noopener noreferrer">
             <NavIcon name="site" />
             <span className="lnav__label">Voir le site</span>
           </a>

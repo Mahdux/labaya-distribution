@@ -1,22 +1,22 @@
 'use client'
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { mountHero } from './controller'
-import { products, slides } from './products'
+import type { Photo } from '@/v2/champs'
 import './hero.css'
 
-const families = [
-  [
-    'frites',
-    'Frites',
-    'Frites allumettes et quartiers de pommes de terre après cuisson',
-  ],
-  [
-    'legumes',
-    'Légumes',
-    'Bol de légumes surgelés aux brocolis, petits pois et haricots verts',
-  ],
-  ['fruits', 'Fruits', 'Fruits surgelés, fraises, framboises et myrtilles'],
-]
+export type PointHero = {
+  /** Position sur la photo, en %. */
+  x: number
+  y: number
+  slug: string
+  nom: string
+  marque: string
+  image: string
+  texte: string
+  idee: string
+}
+export type FamilleHero = { nom: string; photo: Photo; points: PointHero[] }
+
 function Cross() {
   return (
     <svg className="lbh-ico" aria-hidden="true" viewBox="0 0 24 24">
@@ -27,9 +27,23 @@ function Cross() {
 /** Attribut d'image normal, ou mis de côté dans data-* pour un chargement différé. */
 const later = (wait: boolean, name: 'src' | 'srcSet', value: string) =>
   wait ? { ['data-' + name.toLowerCase()]: value } : { [name]: value }
+/** Sur mobile : le plus petit fichier d'au moins 720 px de large, à défaut le plus grand. */
+const pourMobile = (srcSet: string) => {
+  const fichiers = srcSet
+    .split(', ')
+    .map((f) => f.split(' '))
+    .sort((a, b) => parseInt(a[1], 10) - parseInt(b[1], 10))
+  return (fichiers.find((f) => parseInt(f[1], 10) >= 720) ?? fichiers[fichiers.length - 1])[0]
+}
 export type LaBayaHeroProps = {
   initialPlate?: 0 | 1 | 2
   embedded?: boolean
+  label: string
+  titre: ReactNode
+  texte: string
+  bouton: string
+  /** Trois familles : une photo, un onglet et des points cliquables chacune. */
+  familles: FamilleHero[]
   productsHref: string
   contactHref?: string
   id?: string
@@ -37,14 +51,18 @@ export type LaBayaHeroProps = {
 export function LaBayaHero({
   initialPlate = 0,
   embedded = false,
+  label,
+  titre,
+  texte,
+  bouton,
+  familles,
   productsHref,
   contactHref = '#contact',
   id = 'contenu',
 }: LaBayaHeroProps) {
   const ref = useRef<HTMLDivElement>(null)
   const uid = useId()
-  const base = '/labaya-hero'
-  useEffect(() => mountHero(ref.current!, initialPlate, base), [initialPlate])
+  useEffect(() => mountHero(ref.current!, initialPlate), [initialPlate])
   return (
     <div
       ref={ref}
@@ -53,18 +71,11 @@ export function LaBayaHero({
     >
       <section className="lbh-hero lbh-wrap" aria-label="Les surgelés LaBaya">
         <div className="lbh-hero-copy">
-          <div className="lbh-label">Distributeur de surgelés</div>
-          <h1>
-            Le goût du frais,
-            <br />
-            <em>toute l’année.</em>
-          </h1>
-          <p>
-            Des légumes, des fruits et des frites surgelés pour les
-            professionnels et les familles en Tunisie.
-          </p>
+          <div className="lbh-label">{label}</div>
+          <h1>{titre}</h1>
+          <p>{texte}</p>
           <a className="lbh-btn lbh-primary" href={productsHref}>
-            Découvrir nos produits
+            {bouton}
           </a>
         </div>
         <div
@@ -73,9 +84,9 @@ export function LaBayaHero({
           aria-label="Explorer les produits sur la photo"
         >
           <div className="lbh-photos">
-            {families.map(([slug, , alt], i) => (
+            {familles.map(({ photo }, i) => (
               <picture
-                key={slug}
+                key={i}
                 className={
                   i === initialPlate ? 'lbh-plate lbh-current' : 'lbh-plate'
                 }
@@ -83,42 +94,45 @@ export function LaBayaHero({
               >
                 {/* Seule la première photo est chargée tout de suite ; le contrôleur
                     demande les autres (data-*) une fois la page affichée. */}
-                <source
-                  media="(max-width: 720px)"
-                  {...later(i !== initialPlate, 'srcSet', `${base}/${slug}-sm.webp`)}
-                />
+                {photo.srcSet && (
+                  <source
+                    media="(max-width: 720px)"
+                    {...later(i !== initialPlate, 'srcSet', pourMobile(photo.srcSet))}
+                  />
+                )}
                 <img
                   sizes="50vw"
-                  {...later(
-                    i !== initialPlate,
-                    'srcSet',
-                    `${base}/${slug}-sm.webp 720w, ${base}/${slug}.webp 1254w`,
-                  )}
-                  {...later(i !== initialPlate, 'src', `${base}/${slug}.webp`)}
-                  alt={alt}
-                  width={1254}
-                  height={1254}
+                  {...(photo.srcSet && later(i !== initialPlate, 'srcSet', photo.srcSet))}
+                  {...later(i !== initialPlate, 'src', photo.src)}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
                   fetchPriority={i === initialPlate ? 'high' : 'low'}
                 />
               </picture>
             ))}
           </div>
           <div className="lbh-spots">
-            {slides.map((items, i) => (
+            {familles.map(({ points }, i) => (
               <div key={i} data-layer="" hidden={i !== initialPlate}>
-                {items.map(([key, x, y]) => (
+                {points.map((p, k) => (
                   <button
                     type="button"
-                    key={key}
+                    key={k}
                     className="lbh-spot"
-                    data-product={key}
-                    aria-label={'Voir la fiche · ' + products[key].title}
+                    data-slug={p.slug}
+                    data-nom={p.nom}
+                    data-marque={p.marque}
+                    data-image={p.image}
+                    data-texte={p.texte}
+                    data-idee={p.idee}
+                    aria-label={'Voir la fiche · ' + p.nom}
                     aria-haspopup="dialog"
                     aria-controls={uid}
-                    style={{ left: x + '%', top: y + '%' }}
+                    style={{ left: p.x + '%', top: p.y + '%' }}
                   >
                     <Cross />
-                    <span className="lbh-tooltip">{products[key].title}</span>
+                    <span className="lbh-tooltip">{p.nom}</span>
                   </button>
                 ))}
               </div>
@@ -141,17 +155,17 @@ export function LaBayaHero({
           role="group"
           aria-label="Choisir une famille de produits"
         >
-          {families.map(([slug, label], i) => (
+          {familles.map(({ nom, photo }, i) => (
             <button
               type="button"
-              key={slug}
+              key={i}
               data-slide={i}
               aria-pressed={i === initialPlate}
             >
               <span>
-                <img src={base + '/' + slug + '-mini.webp'} alt="" />
+                <img src={(photo.mini ?? photo).src} alt="" />
               </span>
-              {label}
+              {nom}
             </button>
           ))}
         </div>
@@ -180,7 +194,7 @@ export function LaBayaHero({
               <div className="lbh-label"></div>
               <h2 className="lbh-title" id={uid + '-title'}></h2>
               <p className="lbh-intro" id={uid + '-intro'}></p>
-              <h3>
+              <h3 className="lbh-idea-title">
                 <svg
                   className="lbh-ico lbh-idea-icon"
                   aria-hidden="true"

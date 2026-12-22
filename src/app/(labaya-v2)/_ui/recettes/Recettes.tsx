@@ -1,68 +1,65 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
+import { recipeHref } from '@/v2/adresses'
+import type { Recette } from '@/v2/catalogue'
+import type { Contenu } from '@/v2/champs'
+import { getCatalogue, getPage } from '@/v2/lire'
+import type { pages } from '@/v2/pages'
 import { Frame } from '../shared/Frame'
-import { RecipeCard } from './RecipeCard'
-import { recipeHref, recipes } from './recipes'
-export function Recettes() {
+import { Icone } from '../shared/Icone'
+import { Image } from '../shared/Image'
+import { Titre } from '../shared/Texte'
+import { RecipeCard, TitreRecette } from './RecipeCard'
+
+type Textes = Contenu<typeof pages.recettes>
+type Partie<K extends keyof Textes> = { t: Textes[K] }
+
+export async function Recettes() {
+  const [t, { recettes }] = await Promise.all([getPage('recettes'), getCatalogue()])
+  const une = recettes.find((r) => r.slug === t.une.recette) ?? recettes[0]
   return (
     <Frame active="Recettes" className="company cookbook">
       <main id="contenu">
-        <AlaUne />
-        <Carnet />
-        <Cuisine />
+        {une && <AlaUne t={t.une} r={une} />}
+        <Carnet t={t.carnet} recettes={recettes.filter((r) => r !== une)} />
+        <Cuisine t={t.cuisine} />
       </main>
     </Frame>
   )
 }
-function AlaUne() {
+function AlaUne({ t, r }: Partie<'une'> & { r: Recette }) {
   return (
     <section className="special wrap">
       <div>
-        <div className="label">Nos idées recettes</div>
+        <div className="label">{t.label}</div>
         <h1>
-          Brocolis poêlés <em>au citron et aux amandes</em>
+          <TitreRecette r={r} />
         </h1>
         <span className="dish-meta">
           <span>
-            <svg className="ico" aria-hidden="true">
-              <use href="#clock" />
-            </svg>
-            20 min
+            <Icone id="clock" />
+            {r.time}
           </span>
           <span>
-            <svg className="ico" aria-hidden="true">
-              <use href="#people" />
-            </svg>
-            4 personnes
+            <Icone id="people" />
+            {r.portions}
           </span>
         </span>
-        <p>
-          Un filet d’huile d’olive, du zeste de citron et des amandes effilées
-          pour donner du croquant aux fleurettes dorées à la poêle.
-        </p>
-        <a className="btn" href={recipeHref(recipes[0])}>
-          Voir la recette{' '}
-          <svg className="ico" aria-hidden="true">
-            <use href="#go" />
-          </svg>
+        <p>{t.texte}</p>
+        <a className="btn" href={recipeHref(r)}>
+          {t.bouton} <Icone id="go" />
         </a>
       </div>
-      <img
-        src="/labaya-v2/assets/brocolis-citron.webp"
-        width="1240"
-        height="827"
-        fetchPriority="high"
-        alt="Poêlée de brocolis aux amandes et au citron"
-      />
+      <Image photo={t.photo} prioritaire sizes="(max-width: 760px) 90vw, 48vw" />
     </section>
   )
 }
-function Carnet() {
+function Carnet({ t, recettes }: Partie<'carnet'> & { recettes: Recette[] }) {
   return (
     <section className="collection">
       <div className="wrap">
         <div className="dish-bar">
           <h2>
-            Le carnet <em>de recettes</em>
+            <Titre texte={t.titre} />
           </h2>
           <div
             className="dish-filters"
@@ -85,45 +82,33 @@ function Carnet() {
         </div>
         <p className="dish-status" role="status" />
         <div className="dishes">
-          {recipes.slice(1).map((recipe) => (
-            <RecipeCard key={recipe.id} recipe={recipe} />
+          {recettes.map((recipe) => (
+            <RecipeCard key={recipe.slug} recipe={recipe} />
           ))}
         </div>
       </div>
     </section>
   )
 }
-function Cuisine() {
+function Cuisine({ t }: Partie<'cuisine'>) {
   return (
     <section className="recipe-kitchen wrap" aria-labelledby="kitchen-title">
-      <img
-        loading="lazy"
-        src="/labaya-v2/assets/famille.webp"
-        width="623"
-        height="623"
-        alt="Une mère et sa fille préparent une tarte aux fruits rouges"
-      />
+      <Image photo={t.photo} sizes="(max-width: 760px) 90vw, 40vw" />
       <div>
         <h2 id="kitchen-title">
-          À vous <em>de cuisiner</em>
+          <Titre texte={t.titre} />
         </h2>
-        <p>
-          Une recette vous tente ? Choisissez vos ingrédients et retrouvez-les
-          au rayon surgelés de nos enseignes partenaires.
-        </p>
+        <p>{t.texte}</p>
         <div className="kitchen-links">
           <a className="btn" href="/labaya-v2.preview/produits">
-            Découvrir nos produits{' '}
-            <svg className="ico" aria-hidden="true">
-              <use href="#go" />
-            </svg>
+            {t.bouton} <Icone id="go" />
           </a>
           <a href="/labaya-v2.preview/particuliers#points-de-vente">
             <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z" />
               <circle cx="12" cy="10" r="3" />
             </svg>
-            Où acheter ?
+            {t.lien}
           </a>
         </div>
       </div>

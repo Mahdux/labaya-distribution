@@ -1,5 +1,8 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 import type { ReactNode } from 'react'
+import { getReglages } from '@/v2/lire'
+import { Reseaux } from './Reseaux'
+import type { Reglages } from '@/v2/catalogue'
 import { Symbols } from './Symbols'
 type FrameProps = {
   /** Page du menu à mettre en avant ; aucune sur la page 404. */
@@ -15,7 +18,8 @@ type FrameProps = {
   banner?: ReactNode
   children: ReactNode
 }
-export function Frame({ active, className, banner, children }: FrameProps) {
+export async function Frame({ active, className, banner, children }: FrameProps) {
+  const reglages = await getReglages()
   return (
     <div className={`lbv2 ${className}`}>
       <Symbols />
@@ -24,16 +28,17 @@ export function Frame({ active, className, banner, children }: FrameProps) {
       </a>
       <div className="mast" id="accueil">
         <div className="header-slot">
-          <Header active={active} />
+          <Header active={active} reglages={reglages} />
         </div>
         {banner}
       </div>
       {children}
-      <Footer active={active} />
+      <Footer active={active} reglages={reglages} />
     </div>
   )
 }
-function Header({ active }: Pick<FrameProps, 'active'>) {
+type BarreProps = Pick<FrameProps, 'active'> & { reglages: Reglages }
+function Header({ active, reglages }: BarreProps) {
   return (
     <header>
       <div className="wrap header-row">
@@ -116,7 +121,9 @@ function Header({ active }: Pick<FrameProps, 'active'>) {
           <div className="nav-foot">
             <div className="nav-foot-row">
               <span className="nav-foot-label">Suivez-nous</span>
-              <Networks />
+              <div className="networks">
+<Reseaux reglages={reglages} />
+</div>
             </div>
           </div>
         </nav>
@@ -141,7 +148,7 @@ function Header({ active }: Pick<FrameProps, 'active'>) {
               AR
             </button>
           </div>
-          {/* Maquette : le lien arabe et les réseaux ne mènent encore nulle part */}
+          {/* La version arabe de la V2 n'existe pas encore : le lien ne mène nulle part. */}
           <a
             className="lang-link"
             href="#"
@@ -153,11 +160,7 @@ function Header({ active }: Pick<FrameProps, 'active'>) {
             العربية
           </a>
           <div className="nav-social" role="group" aria-label="Réseaux sociaux">
-            {RESEAUX.map((r) => (
-              <a key={r.nom} href="#" aria-label={r.nom} aria-disabled="true">
-                {r.icone}
-              </a>
-            ))}
+            <Reseaux reglages={reglages} />
           </div>
         </div>
         <button
@@ -177,62 +180,7 @@ function Header({ active }: Pick<FrameProps, 'active'>) {
     </header>
   )
 }
-const RESEAUX = [
-  {
-    nom: 'Facebook',
-    icone: (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M14 22V13h3.1l.48-3.6H14V7.1c0-1.1.3-1.8 1.82-1.8h1.95V2.12A24 24 0 0 0 14.94 2c-3.05 0-5.12 1.86-5.12 5.25V9.4H6.5V13h3.32v9Z" />
-      </svg>
-    ),
-  },
-  {
-    nom: 'Instagram',
-    icone: (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <g fill="none" stroke="currentColor" strokeWidth="2">
-          <rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.4" />
-          <circle cx="12" cy="12" r="4.35" />
-        </g>
-        <circle cx="17.65" cy="6.4" r="1.25" />
-      </svg>
-    ),
-  },
-  {
-    nom: 'TikTok',
-    icone: (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M13 2h3.5A5.55 5.55 0 0 0 22 7.5V11a9 9 0 0 1-5.5-1.86v6.25a6.65 6.65 0 1 1-7.7-6.56v3.63a3.12 3.12 0 1 0 4.2 2.93Z" />
-      </svg>
-    ),
-  },
-]
-function Networks() {
-  return (
-    <div className="networks">
-      <a aria-label="Facebook" aria-disabled="true">
-        <svg viewBox="0 0 24 24">
-          <path d="M14 22V13h3.1l.48-3.6H14V7.1c0-1.1.3-1.8 1.82-1.8h1.95V2.12A24 24 0 0 0 14.94 2c-3.05 0-5.12 1.86-5.12 5.25V9.4H6.5V13h3.32v9Z" />
-        </svg>
-      </a>
-      <a aria-label="Instagram" aria-disabled="true">
-        <svg viewBox="0 0 24 24">
-          <g fill="none" stroke="currentColor" strokeWidth="2">
-            <rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.4" />
-            <circle cx="12" cy="12" r="4.35" />
-          </g>
-          <circle cx="17.65" cy="6.4" r="1.25" />
-        </svg>
-      </a>
-      <a aria-label="TikTok" aria-disabled="true">
-        <svg viewBox="0 0 24 24">
-          <path d="M13 2h3.5A5.55 5.55 0 0 0 22 7.5V11a9 9 0 0 1-5.5-1.86v6.25a6.65 6.65 0 1 1-7.7-6.56v3.63a3.12 3.12 0 1 0 4.2 2.93Z" />
-        </svg>
-      </a>
-    </div>
-  )
-}
-function Footer({ active }: Pick<FrameProps, 'active'>) {
+function Footer({ active, reglages }: BarreProps) {
   return (
     <footer>
       <div className="wrap">
@@ -244,7 +192,7 @@ function Footer({ active }: Pick<FrameProps, 'active'>) {
             alt="LaBaya Distribution, retour à l’accueil"
           />
         </a>
-        <span>© LaBaya Distribution 2026</span>
+        <span>© LaBaya Distribution {new Date().getFullYear()}</span>
         <a
           aria-current={active === 'Catalogue' ? 'page' : undefined}
           href="/labaya-v2.preview/produits"
@@ -264,7 +212,9 @@ function Footer({ active }: Pick<FrameProps, 'active'>) {
         >
           Contact
         </a>
-        <Networks />
+        <div className="networks">
+<Reseaux reglages={reglages} />
+</div>
       </div>
     </footer>
   )

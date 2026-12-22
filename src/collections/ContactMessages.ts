@@ -9,7 +9,7 @@ export const ContactMessages: CollectionConfig = {
   labels: { singular: 'Message de contact', plural: 'Messages de contact' },
   admin: {
     useAsTitle: 'contactName',
-    defaultColumns: ['contactName', 'email', 'status', 'createdAt'],
+    defaultColumns: ['contactName', 'subject', 'email', 'status', 'createdAt'],
     group: 'Espace pro',
     listSearchableFields: ['contactName', 'email', 'phone'],
   },
@@ -34,6 +34,7 @@ export const ContactMessages: CollectionConfig = {
             ['Nom', doc.contactName],
             ['Email', doc.email],
             ['Téléphone', doc.phone],
+            ['Objet', doc.subject],
             ['Message', doc.message],
           ],
         })
@@ -78,6 +79,7 @@ export const ContactMessages: CollectionConfig = {
         { name: 'phone', type: 'text', label: 'Téléphone' },
       ],
     },
+    { name: 'subject', type: 'text', label: 'Objet' },
     { name: 'message', type: 'textarea', label: 'Message', required: true },
     {
       name: 'internalNotes',

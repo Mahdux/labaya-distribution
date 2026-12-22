@@ -30,7 +30,8 @@ Ouvrir http://localhost:3000/admin : le premier compte créé devient administra
 | Commande | Rôle |
 |---|---|
 | `pnpm dev` | Serveur de développement (met d'abord la base à jour, une seule fois : voir `db:sync`) |
-| `pnpm db:sync` | Aligne la base SQLite sur le code, en un seul processus (lancé avant `pnpm dev`) |
+| `pnpm db:sync` | Aligne la base SQLite sur le code, en une seule transaction (lancé avant `pnpm dev`) |
+| `pnpm contenu:v2` | Remplit le back-office avec les contenus d'origine du site V2 (voir plus bas) |
 | `pnpm db:repair` | Répare la base de la page d'accueil après une mise à jour interrompue (sauvegarde la base avant toute correction) |
 | `pnpm build` / `pnpm start` | Build et serveur de production |
 | `pnpm generate:types` | Régénère `src/payload-types.ts` après un changement de collection |
@@ -39,21 +40,43 @@ Ouvrir http://localhost:3000/admin : le premier compte créé devient administra
 | `pnpm lint` | ESLint |
 | `pnpm test:e2e` | Tests navigateur (Playwright) |
 
+## Mettre la V2 en service dans le back-office
+
+À faire une fois, serveur arrêté :
+
+1. Copier les dossiers `data/` et `media/` (sauvegarde).
+2. `pnpm db:sync` : ajoute les nouvelles tables.
+3. `pnpm contenu:v2` : crée les pages, produits, recettes, points de vente et photos de la V2.
+   Rien de ce qui est déjà saisi n'est remplacé ; la commande peut être relancée.
+
+Tant qu'un champ est vide, le site affiche son texte ou sa photo d'origine (`src/v2/pages`, `src/v2/origine`).
+
+En production, les formulaires sont refusés sans les clés Cloudflare Turnstile
+(`NEXT_PUBLIC_TURNSTILE_SITE_KEY` au moment du build, `TURNSTILE_SECRET_KEY` au démarrage).
+
+### V1
+
+La V1 (`src/app/(frontend)`) est débranchée : ses adresses mènent à la page V2 correspondante.
+Pour la rebrancher : `V1_DEBRANCHEE = false` dans `src/v2/adresses.ts`.
+
 ## Image Docker
 
 L'adresse publique est figée dans les pages pendant le build ; sans elle, le build s'arrête.
 
 ```bash
-docker build --build-arg NEXT_PUBLIC_SITE_URL=https://votre-domaine.tn -t labaya .
+docker build --build-arg NEXT_PUBLIC_SITE_URL=https://votre-domaine.tn \
+  --build-arg NEXT_PUBLIC_TURNSTILE_SITE_KEY=votre-cle -t labaya .
 ```
 
 ## Structure
 
 ```
 src/
-  app/(frontend)/[locale]/   Pages publiques FR/AR (accueil, produits, catégories, recettes,
+  v2/                        Site V2 : pages et champs du back-office, contenus d'origine, lecture
+  app/(labaya-v2)/           Site V2 : pages, composants et styles
+  app/(frontend)/[locale]/   V1 débranchée : pages publiques FR/AR (accueil, produits, catégories, recettes,
                              espace pro, à propos, contact, 404)
-  app/(frontend)/forms/      Endpoints POST /forms/quote et /forms/partnership
+  app/(frontend)/forms/      Endpoints POST /forms/quote, partnership, contact, newsletter
   app/(payload)/             Back-office et API Payload (généré)
   app/sitemap.ts, robots.ts  SEO
   components/layout/         En-tête, pied de page, logo, sélecteur de langue
@@ -62,7 +85,7 @@ src/
   components/ui/             Briques de mise en page
   i18n/                      Routage next-intl, langue de la requête
   messages/                  Textes de l'interface (fr.json, ar.json)
-  proxy.ts                   Redirection / → /fr et détection de langue
+  proxy.ts                   Adresses de la V1 → V2
   access/                    Règles d'accès par rôle
   collections/, globals/     Modèle de données Payload
   hooks/revalidateSite.ts    Vide le cache du site quand un contenu change
@@ -89,8 +112,8 @@ public/brand/                Logos (couleur et blanc)
 | Rôle | Accès |
 |---|---|
 | Administrateur | Tout, y compris les utilisateurs |
-| Éditeur média | Produits, catégories, recettes, médias, réglages |
-| Commercial | Demandes de devis et de partenariat |
+| Éditeur média | Pages du site, produits, catégories, recettes, points de vente, médias, réglages |
+| Commercial | Demandes de devis et de partenariat, messages de contact, newsletter |
 
 Le public lit uniquement le contenu publié. Il ne peut pas créer de devis via l'API :
 les demandes passent uniquement par les endpoints `/forms/*` (validation, honeypot,

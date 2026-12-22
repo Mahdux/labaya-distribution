@@ -200,7 +200,8 @@ html[data-theme='dark'] .template-minimal {
 }
 
 .labaya-dash__kpi--alert {
-  border-inline-start: 4px solid var(--labaya-gold);
+  border-color: var(--labaya-gold);
+  background: color-mix(in srgb, var(--labaya-gold) 12%, var(--theme-elevation-0));
 }
 
 .labaya-dash__kpi-value {
@@ -1147,4 +1148,25 @@ html[data-theme='dark'] .labaya-key__spark span:not(.is-zero) {
   .labaya-stats__card {
     border-color: var(--theme-elevation-500);
   }
+}
+
+/* Pages du site : jusqu'à 13 onglets, sur plusieurs lignes pour qu'aucun ne soit caché hors de l'écran. */
+.tabs-field:not(.tabs-field--within-collapsible) > .tabs-field__tabs-wrap > .tabs-field__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  padding-inline: var(--gutter-h);
+
+  &::before,
+  &::after {
+    display: none;
+  }
+}
+
+.tabs-field__tab-button:not(.tabs-field__tab-button--active) {
+  opacity: 0.8;
+}
+
+/* Une seule langue de saisie (le français et l’arabe sont côte à côte) : pas de sélecteur. */
+.localizer {
+  display: none;
 }

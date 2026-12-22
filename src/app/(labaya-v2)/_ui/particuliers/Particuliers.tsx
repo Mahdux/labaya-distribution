@@ -1,112 +1,118 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
-import { recipeHref, recipes } from '../recettes/recipes'
+import { recipeHref } from '@/v2/adresses'
+import { CATEGORIE, type Catalogue, type Reglages } from '@/v2/catalogue'
+import type { Contenu } from '@/v2/champs'
+import { getCatalogue, getMagasins, getPage, getReglages } from '@/v2/lire'
+import type { pages } from '@/v2/pages'
+import { Enseignes } from '../accueil/Accueil'
 import { Frame } from '../shared/Frame'
+import { Icone } from '../shared/Icone'
+import { Image } from '../shared/Image'
+import { Reseaux } from '../shared/Reseaux'
+import { Titre } from '../shared/Texte'
 import { StoreFinder } from './StoreFinder'
-import { frites, fruits, legumes } from '../catalogue/products'
-export function Particuliers() {
+
+type Textes = Contenu<typeof pages.particuliers>
+type Partie<K extends keyof Textes> = { t: Textes[K] }
+
+export async function Particuliers() {
+  const [t, accueil, catalogue, magasins, reglages] = await Promise.all([
+    getPage('particuliers'),
+    getPage('accueil'),
+    getCatalogue(),
+    getMagasins(),
+    getReglages(),
+  ])
   return (
     <Frame active="Particuliers" className="company families">
       <main id="contenu">
-        <Introduction />
-        <Familles />
-        <Idees />
-        <PointsDeVente />
-        <Actualites />
+        <Introduction t={t.intro} />
+        <Familles t={t.familles} fiches={catalogue.fiches} />
+        <Idees t={t.idees} recettes={catalogue.recettes} />
+        <section className="retail" id="points-de-vente">
+          <div className="wrap">
+            <div>
+              <div className="label">{t.magasins.label}</div>
+              <h2>
+                <Titre texte={t.magasins.titre} />
+              </h2>
+              <p>{t.magasins.texte}</p>
+              <Enseignes liste={accueil.enseignes.liste} />
+            </div>
+            <StoreFinder {...magasins} />
+          </div>
+        </section>
+        <Actualites t={t.reseaux} reglages={reglages} />
       </main>
     </Frame>
   )
 }
-function Introduction() {
+function Introduction({ t }: Partie<'intro'>) {
   return (
     <section className="family-intro wrap">
       <div>
-        <div className="label">Espace particuliers</div>
+        <div className="label">{t.label}</div>
         <h1>
-          Le plaisir du surgelé <em>au quotidien</em>
+          <Titre texte={t.titre} />
         </h1>
-        <p>
-          Une poêlée, une tarte en famille… Nos fruits et légumes surgelés
-          trouvent leur place chez vous.
-        </p>
+        <p>{t.texte}</p>
         <a className="btn" href="/labaya-v2.preview/produits">
-          Découvrir nos produits{' '}
-          <svg className="ico" aria-hidden="true">
-            <use href="#go" />
-          </svg>
+          {t.bouton} <Icone id="go" />
         </a>
       </div>
-      <img
-        src="/labaya-v2/assets/famille-gateau3-1440.webp"
-        srcSet="/labaya-v2/assets/famille-gateau3-720.webp 720w, /labaya-v2/assets/famille-gateau3-1440.webp 1440w"
-        sizes="(max-width: 760px) 90vw, 44vw"
-        alt="Une mère et sa fille décorent un gâteau aux fraises et aux myrtilles"
-        width="1440"
-        height="1019"
-        fetchPriority="high"
-      />
+      <Image photo={t.photo} prioritaire sizes="(max-width: 760px) 90vw, 44vw" />
     </section>
   )
 }
-const familles = [
-  { id: 'legumes', name: 'Légumes', count: legumes.length },
-  { id: 'fruits', name: 'Fruits', count: fruits.length },
-  { id: 'frites', name: 'Frites', count: frites.length },
-]
-function Familles() {
+function Familles({ t, fiches }: Partie<'familles'> & Pick<Catalogue, 'fiches'>) {
   return (
     <section className="home-range">
       <div className="wrap">
         <div>
-          <div className="label">Nos gammes</div>
+          <div className="label">{t.label}</div>
           <h2>
-            Légumes, fruits <em>et frites</em>
+            <Titre texte={t.titre} />
           </h2>
-          <p>Choisissez une famille pour voir ses produits et leurs formats.</p>
+          <p>{t.texte}</p>
         </div>
         <div className="food-links">
-          {familles.map((f) => (
-            <a key={f.id} href={`/labaya-v2.preview/produits#${f.id}`}>
-              <img
-                src={`/labaya-v2/assets/gammes/${f.id}-720.webp`}
-                srcSet={`/labaya-v2/assets/gammes/${f.id}-360.webp 360w, /labaya-v2/assets/gammes/${f.id}-720.webp 720w`}
-                sizes="(max-width: 760px) 26vw, 14vw"
-                width={720}
-                height={720}
-                loading="lazy"
-                alt=""
-              />
-              <span className="food-name">{f.name}</span>
-              {' '}
-              <span className="food-count">{f.count} produits</span>
-            </a>
-          ))}
+          {(['legumes', 'fruits', 'frites'] as const).map((id) => {
+            const n = fiches.filter((f) => f.family === id).length
+            if (!n) return null
+            return (
+              <a key={id} href={`/labaya-v2.preview/produits#${id}`}>
+                <Image photo={t[id]} alt="" sizes="(max-width: 760px) 26vw, 14vw" />
+                <span className="food-name">{CATEGORIE[id]}</span>{' '}
+                <span className="food-count">
+                  {n} produit{n > 1 && 's'}
+                </span>
+              </a>
+            )
+          })}
         </div>
       </div>
     </section>
   )
 }
-const idees = ['recipe-brocolis', 'recipe-wedges', 'recipe-carottes', 'recipe-myrtilles']
-  .map((id) => recipes.find((r) => r.id === id))
-  .filter((r): r is (typeof recipes)[number] => Boolean(r))
-function Idees() {
+function Idees({ t, recettes }: Partie<'idees'> & Pick<Catalogue, 'recettes'>) {
+  const choisies = t.recettes.flatMap((x) => recettes.find((r) => r.slug === x.recette) ?? [])
+  if (!choisies.length) return null
   return (
     <section className="ideas wrap">
-      <div className="label">En cuisine</div>
+      <div className="label">{t.label}</div>
       <h2>
-        Nos idées <em>recettes</em>
+        <Titre texte={t.titre} />
       </h2>
-      <p>Quatre idées simples pour varier les repas, du plat au dessert.</p>
+      <p>{t.texte}</p>
       <div className="idea-cards">
-        {idees.map((r) => (
-          <a key={r.id} className="idea-card" href={recipeHref(r)}>
+        {choisies.map((r) => (
+          <a key={r.slug} className="idea-card" href={recipeHref(r)}>
             <span className="idea-photo">
-              <img src={r.image} width={950} height={712} alt="" loading="lazy" />
+              <Image photo={r.image} alt="" sizes="(max-width: 760px) 46vw, 23vw" />
             </span>
             <span className="idea-meta">
               <span>
-                <svg className="ico" aria-hidden="true">
-                  <use href="#clock" />
-                </svg>
+                <Icone id="clock" />
                 {r.time}
               </span>
               <span>{r.category}</span>
@@ -116,104 +122,23 @@ function Idees() {
         ))}
       </div>
       <a className="btn" href="/labaya-v2.preview/recettes">
-        Toutes les recettes{' '}
-        <svg className="ico" aria-hidden="true">
-          <use href="#go" />
-        </svg>
+        {t.bouton} <Icone id="go" />
       </a>
     </section>
   )
 }
-function PointsDeVente() {
-  return (
-    <section className="retail" id="points-de-vente">
-      <div className="wrap">
-        <div>
-          <div className="label">En Tunisie</div>
-          <h2>
-            Où trouver <em>nos produits ?</em>
-          </h2>
-          <p>
-            Retrouvez nos surgelés dans les magasins de nos enseignes
-            partenaires. Tapez votre ville ou votre quartier pour voir les
-            points de vente les plus proches.
-          </p>
-
-          <ul>
-            <li>
-              <img
-                className="carrefour"
-                loading="lazy"
-                src="/labaya-v2/assets/partenaires/carrefour-400.webp"
-                alt="Carrefour"
-                width="2000"
-                height="2000"
-              />
-            </li>
-            <li>
-              <img
-                className="geant"
-                loading="lazy"
-                src="/labaya-v2/assets/partenaires/geant-400.webp"
-                alt="Géant"
-                width="900"
-                height="900"
-              />
-            </li>
-            <li>
-              <img
-                className="mg"
-                loading="lazy"
-                src="/labaya-v2/assets/partenaires/mg.jpg"
-                alt="MG"
-                width="154"
-                height="71"
-              />
-            </li>
-            <li>
-              {/* Logo officiel à fournir : le nom en toutes lettres en attendant. */}
-        <span className="wordmark">Cash &amp; Carry</span>
-            </li>
-          </ul>
-        </div>
-        <StoreFinder />
-      </div>
-    </section>
-  )
-}
-function Actualites() {
+function Actualites({ t, reglages }: Partie<'reseaux'> & { reglages: Reglages }) {
   return (
     <section className="updates wrap">
       <div>
-        <div className="label">Actualités</div>
+        <div className="label">{t.label}</div>
         <h2>
-          Suivez LaBaya <em>sur les réseaux</em>
+          <Titre texte={t.titre} />
         </h2>
-        <p>
-          Idées de plats, nouveautés, coulisses… tout se passe sur nos réseaux
-          sociaux.
-        </p>
+        <p>{t.texte}</p>
       </div>
       <div className="social-icons">
-        <a aria-label="LaBaya sur Facebook" aria-disabled="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M14 22V13h3.1l.48-3.6H14V7.1c0-1.1.3-1.8 1.82-1.8h1.95V2.12A24 24 0 0 0 14.94 2c-3.05 0-5.12 1.86-5.12 5.25V9.4H6.5V13h3.32v9Z" />
-          </svg>
-        </a>
-        <a aria-label="LaBaya sur Instagram" aria-disabled="true">
-          <svg viewBox="0 0 24 24">
-            <g fill="none" stroke="currentColor" strokeWidth="2">
-              <rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.4" />
-              <circle cx="12" cy="12" r="4.35" />
-            </g>
-            <circle cx="17.65" cy="6.4" r="1.25" />
-          </svg>
-        </a>
-        <a aria-label="LaBaya sur TikTok" aria-disabled="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M13 2h3.5A5.55 5.55 0 0 0 22 7.5V11a9 9 0 0 1-5.5-1.86v6.25a6.65 6.65 0 1 1-7.7-6.56v3.63a3.12 3.12 0 1 0 4.2 2.93Z" />
-          </svg>
-        </a>
+        <Reseaux reglages={reglages} prefixe="LaBaya sur " />
       </div>
     </section>
   )

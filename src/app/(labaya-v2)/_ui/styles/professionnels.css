@@ -90,6 +90,16 @@
 :where(html.labaya-v2-root:has(.lbv2.business)) .sectors li {
   padding-inline: var(--fl-3-5);
 }
+@media (min-width: 1101px) {
+  /* Autant de colonnes que de secteurs (6 : deux rangées de 3) */
+  :where(html.labaya-v2-root:has(.lbv2.business)) .sectors ul:not(:has(> :nth-child(5))) {
+    grid-template-columns: repeat(auto-fit, minmax(20%, 1fr));
+  }
+  :where(html.labaya-v2-root:has(.lbv2.business)) .sectors ul:has(> :nth-child(6)) {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: var(--s-7);
+  }
+}
 :where(html.labaya-v2-root:has(.lbv2.business)) .sectors li + li {
   border-inline-start: 1px solid var(--line);
 }
@@ -166,10 +176,6 @@
 }
 :where(html.labaya-v2-root:has(.lbv2.business)) .pro-quote textarea::placeholder {
   color: var(--ink);
-}
-:where(html.labaya-v2-root:has(.lbv2.business)) .business .pro-note {
-  font-size: var(--fs-2);
-  margin-top: var(--s-3);
 }
 @media (max-width: 1100px) {
   :where(html.labaya-v2-root:has(.lbv2.business)) .sectors .wrap {
@@ -322,5 +328,11 @@ html.labaya-v2-root .lbv2.business main .pro-intro img { filter: drop-shadow(0 3
     width: auto;
     max-width: 100%;
     justify-self: end;
+  }
+}
+
+@media (min-width: 1101px) {
+  :where(html.labaya-v2-root:has(.lbv2.business)) .sectors ul:has(> :nth-child(6)) > li:nth-child(4) {
+    border-inline-start: 0;
   }
 }

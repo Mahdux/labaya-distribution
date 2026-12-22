@@ -1,10 +1,14 @@
+import { getCatalogue } from '@/v2/lire'
 import { Catalogue } from '../../_ui/catalogue/Catalogue'
 import { JsonLd, listeProduits, metaPage } from '../../_ui/shared/seo'
-export const metadata = metaPage('produits')
-export default function Page() {
+
+// Page en cache, refaite dès qu'un contenu est enregistré dans le back-office, au plus tard toutes les heures.
+export const revalidate = 3600
+export const generateMetadata = () => metaPage('produits')
+export default async function Page() {
   return (
     <>
-      <JsonLd graph={[listeProduits()]} />
+      <JsonLd graph={[listeProduits(await getCatalogue())]} />
       <Catalogue />
     </>
   )

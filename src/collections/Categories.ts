@@ -9,8 +9,9 @@ export const Categories: CollectionConfig = {
   labels: { singular: 'Catégorie', plural: 'Catégories' },
   admin: {
     useAsTitle: 'name',
-    defaultColumns: ['name', 'type', 'order'],
+    defaultColumns: ['name', 'type'],
     group: 'Catalogue',
+    description: 'Une catégorie par famille suffit. Les textes et photos des familles se modifient dans Pages du site › Nos produits.',
   },
   defaultSort: 'order',
   access: {
@@ -32,26 +33,25 @@ export const Categories: CollectionConfig = {
       label: 'Famille',
       required: true,
       defaultValue: 'fruits',
-      // L'ordre de cette liste est celui des rayons sur la page Nos produits.
       options: [
         { label: 'Légumes surgelés', value: 'legumes' },
         { label: 'Fruits surgelés', value: 'fruits' },
         { label: 'Frites surgelées', value: 'frites' },
-        { label: 'Mélanges et autres', value: 'autres' },
+        { label: 'Mélanges et autres (affichés avec les légumes)', value: 'autres' },
       ],
       admin: {
         position: 'sidebar',
-        description: 'Range la catégorie dans son rayon : Légumes, Fruits, Frites, puis Mélanges.',
+        description: 'Le rayon de la page Nos produits où ces produits s’affichent.',
       },
     },
-    { name: 'description', type: 'textarea', label: 'Description', localized: true },
-    { name: 'image', type: 'upload', relationTo: 'media', label: 'Image' },
+    { name: 'description', type: 'textarea', label: 'Description', localized: true, admin: { hidden: true } },
+    { name: 'image', type: 'upload', relationTo: 'media', label: 'Image', admin: { hidden: true } },
     {
       name: 'order',
       type: 'number',
       label: "Ordre d'affichage",
       defaultValue: 100,
-      admin: { position: 'sidebar', description: 'Ordre à l’intérieur d’un même rayon (le plus petit en premier).' },
+      admin: { hidden: true },
     },
   ],
 }

@@ -3,7 +3,7 @@
  * À remplacer par la liste gérée dans le back-office (zone, ville, quartier,
  * magasin, adresse, produits disponibles), en français et en arabe.
  */
-export type Famille = 'Légumes' | 'Fruits' | 'Frites'
+export type Rayon = 'Légumes' | 'Fruits' | 'Frites'
 export type Store = {
   id: string
   name: string
@@ -11,7 +11,7 @@ export type Store = {
   city: string
   district: string
   address: string
-  products: readonly Famille[]
+  products: readonly Rayon[]
 }
 export const zones = ['Grand Tunis', 'Cap Bon', 'Sahel', 'Sfax'] as const
 export const stores: readonly Store[] = [
@@ -27,4 +27,31 @@ export const stores: readonly Store[] = [
   { id: 'monastir', name: 'Géant Monastir', zone: 'Sahel', city: 'Monastir', district: 'Skanes', address: 'Route de l’aéroport', products: ['Fruits', 'Frites'] },
   { id: 'sfax-centre', name: 'MG Sfax Centre', zone: 'Sfax', city: 'Sfax', district: 'Centre-ville', address: 'Avenue Hédi Chaker', products: ['Légumes', 'Fruits'] },
   { id: 'sfax-tunis', name: 'Carrefour Sfax', zone: 'Sfax', city: 'Sfax', district: 'Route de Tunis', address: 'Zone commerciale', products: ['Légumes', 'Fruits', 'Frites'] },
+]
+
+// Villes sans magasin pour l'instant : on oriente vers la région la plus proche.
+// EXEMPLE à reprendre dans le back-office avec les vraies zones.
+export const villesProches: { ville: string; zone: string }[] = [
+  { ville: 'Bizerte', zone: 'Grand Tunis' },
+  { ville: 'Zaghouan', zone: 'Grand Tunis' },
+  { ville: 'Manouba', zone: 'Grand Tunis' },
+  { ville: 'Béja', zone: 'Grand Tunis' },
+  { ville: 'Jendouba', zone: 'Grand Tunis' },
+  { ville: 'Le Kef', zone: 'Grand Tunis' },
+  { ville: 'Siliana', zone: 'Grand Tunis' },
+  { ville: 'Kélibia', zone: 'Cap Bon' },
+  { ville: 'Korba', zone: 'Cap Bon' },
+  { ville: 'Menzel Temime', zone: 'Cap Bon' },
+  { ville: 'Kairouan', zone: 'Sahel' },
+  { ville: 'Mahdia', zone: 'Sahel' },
+  { ville: 'Msaken', zone: 'Sahel' },
+  { ville: 'Gabès', zone: 'Sfax' },
+  { ville: 'Gafsa', zone: 'Sfax' },
+  { ville: 'Djerba', zone: 'Sfax' },
+  { ville: 'Médenine', zone: 'Sfax' },
+  { ville: 'Sidi Bouzid', zone: 'Sfax' },
+  { ville: 'Tozeur', zone: 'Sfax' },
+  { ville: 'Tataouine', zone: 'Sfax' },
+  { ville: 'Kébili', zone: 'Sfax' },
+  { ville: 'Kasserine', zone: 'Sfax' },
 ]

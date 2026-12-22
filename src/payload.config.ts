@@ -18,9 +18,13 @@ import { PartnershipRequests } from './collections/PartnershipRequests'
 import { Products } from './collections/Products'
 import { QuoteRequests } from './collections/QuoteRequests'
 import { Recipes } from './collections/Recipes'
+import { Regions } from './collections/Regions'
+import { Stores } from './collections/Stores'
 import { Users } from './collections/Users'
 import { HomePage } from './globals/HomePage'
 import { SiteSettings } from './globals/SiteSettings'
+import { globalDePage } from './v2/champs'
+import { pages } from './v2/pages'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -77,9 +81,12 @@ export default buildConfig({
     ],
     defaultLocale: 'fr',
     fallback: true,
+    // Le français et l'arabe sont déjà côte à côte à l'écran : un sélecteur de langue ferait perdre des textes.
+    filterAvailableLocales: ({ locales }) => locales.filter((l) => l.code === 'fr'),
   },
-  collections: [Products, Categories, Brands, Recipes, QuoteRequests, PartnershipRequests, ContactMessages, NewsletterSubscribers, Media, Users],
-  globals: [HomePage, SiteSettings],
+  collections: [Products, Categories, Brands, Recipes, Stores, Regions, QuoteRequests, PartnershipRequests, ContactMessages, NewsletterSubscribers, Media, Users],
+  // Pages du site V2 : chaque champ est déclaré dans src/v2/pages, avec son texte d'origine.
+  globals: [...Object.values(pages).map((p) => globalDePage(p)), HomePage, SiteSettings],
   editor: lexicalEditor(),
   email: emailAdapter,
   secret: process.env.PAYLOAD_SECRET || '',
@@ -101,7 +108,7 @@ export default buildConfig({
       collections: ['products', 'recipes'],
       uploadsCollection: 'media',
       generateTitle: ({ doc }) => `${doc?.name || doc?.title || ''} — Labaya Distribution`,
-      generateDescription: ({ doc }) => doc?.shortDescription || doc?.intro || '',
+      generateDescription: ({ doc }) => doc?.shortDescription || '',
     }),
     // RÈGLE : tout texte français a son champ arabe, sur le même écran (voir src/fields/arabic.ts).
     // Toujours en dernier : s'applique aussi aux champs des plugins et à tout champ ajouté plus tard.
