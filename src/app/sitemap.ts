@@ -3,6 +3,8 @@ import type { MetadataRoute } from 'next'
 import { routing } from '@/i18n/routing'
 import { getSitemapEntries } from '@/lib/data'
 
+import { sitemapV2 } from './(labaya-v2)/_ui/shared/seo'
+
 // Généré à la demande (la base n'existe pas pendant le build Docker), puis mis en cache par Cloudflare.
 export const dynamic = 'force-dynamic'
 
@@ -27,5 +29,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...categories.map((c) => entry(`/categories/${c.slug}`, c.updatedAt)),
     ...products.map((p) => entry(`/produits/${p.slug}`, p.updatedAt)),
     ...recipes.map((r) => entry(`/recettes/${r.slug}`, r.updatedAt)),
+    ...sitemapV2(),
   ]
 }

@@ -1,5 +1,11 @@
-import { ContactPage } from '../../_ui/contact/Contact'
-export const metadata = { title: 'LaBaya V2 · Contact' }
+import { ContactPage, questionsContact } from '../../_ui/contact/Contact'
+import { faq, JsonLd, metaPage } from '../../_ui/shared/seo'
+export const metadata = metaPage('contact')
 export default function Page() {
-  return <ContactPage />
+  return (
+    <>
+      <JsonLd graph={[faq(questionsContact)]} />
+      <ContactPage />
+    </>
+  )
 }

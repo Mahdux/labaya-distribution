@@ -1,5 +1,6 @@
 import { Particuliers } from '../../_ui/particuliers/Particuliers'
-export const metadata = { title: 'LaBaya V2 · Particuliers' }
+import { metaPage } from '../../_ui/shared/seo'
+export const metadata = metaPage('particuliers')
 export default function Page() {
   return <Particuliers />
 }

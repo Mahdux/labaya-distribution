@@ -247,6 +247,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
       'Content-Type': 'application/pdf',
       'Content-Disposition': `inline; filename="fiche-${f.id}-labaya.pdf"`,
       'Cache-Control': 'public, max-age=3600',
+      // Google doit proposer la page du produit, pas son PDF.
+      'X-Robots-Tag': 'noindex',
     },
   })
 }

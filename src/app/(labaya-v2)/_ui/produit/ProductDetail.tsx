@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 import { Frame } from '../shared/Frame'
+import { faq, filAriane, JsonLd, produit } from '../shared/seo'
 import { Sheet } from '../shared/Sheet'
 import { recipes } from '../recettes/recipes'
 import {
@@ -23,7 +24,15 @@ const Icon = ({ id }: { id: string }) => (
 )
 
 export function ProductDetail({ fiche }: { fiche: Fiche }) {
+  const questions = questionsProduit(fiche).map(([q, a]) => ({ q, a }))
+  const fil = filAriane([
+    ['Accueil', '/labaya-v2.preview'],
+    ['Nos produits', '/labaya-v2.preview/produits'],
+    [fiche.name, productHref(fiche.id)],
+  ])
   return (
+    <>
+    <JsonLd graph={[produit(fiche), fil, faq(questions)]} />
     <Frame active="Catalogue" className="product-page">
       <main id="contenu" className="pdp">
         <Presentation f={fiche} />
@@ -36,6 +45,7 @@ export function ProductDetail({ fiche }: { fiche: Fiche }) {
         <ProduitsAssocies f={fiche} />
       </main>
     </Frame>
+    </>
   )
 }
 
@@ -348,9 +358,9 @@ function IdeeRecette({ f }: { f: Fiche }) {
   )
 }
 
-function Questions({ f }: { f: Fiche }) {
+function questionsProduit(f: Fiche): Array<[string, string, string?, string?]> {
   const pack = packLabel(f)
-  const faq: Array<[string, string, string?, string?]> = [
+  return [
     [
       `Faut-il décongeler ${f.the} avant utilisation ?`,
       f.family === 'fruits'
@@ -377,6 +387,9 @@ function Questions({ f }: { f: Fiche }) {
       'Devis professionnel',
     ],
   ]
+}
+
+function Questions({ f }: { f: Fiche }) {
   return (
     <section id="zone-7" className="product-zone faq-zone" aria-labelledby="product-faq-title">
       <div className="wrap faq-layout">
@@ -390,7 +403,7 @@ function Questions({ f }: { f: Fiche }) {
           </a>
         </div>
         <div className="folds">
-          {faq.map(([q, a, link, subject], i) => (
+          {questionsProduit(f).map(([q, a, link, subject], i) => (
             <details key={q} open={i === 0}>
               <summary>{q}</summary>
               <div>

@@ -15,9 +15,11 @@ import './_ui/styles/harmonie.css'
 import './_ui/styles/sheet.css'
 import './_ui/styles/menu.css'
 import './_ui/styles/grille.css'
+import { V2_PUBLIQUE } from './_ui/shared/seo'
 import { Behaviors } from './_ui/shared/Behaviors'
 export const metadata: Metadata = {
-  robots: { index: false, follow: false },
+  // Aperçu caché de Google : se règle avec V2_PUBLIQUE, dans _ui/shared/seo.tsx.
+  robots: { index: V2_PUBLIQUE, follow: V2_PUBLIQUE },
   icons: { icon: '/labaya-v2/assets/icone.svg' },
 }
 // Plein écran sous l'encoche (les fenêtres compensent avec env(safe-area-inset-*)),

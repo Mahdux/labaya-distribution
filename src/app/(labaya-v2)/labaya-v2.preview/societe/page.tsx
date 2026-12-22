@@ -1,5 +1,11 @@
 import { Societe } from '../../_ui/societe/Societe'
-export const metadata = { title: 'LaBaya V2 · Societe' }
+import { JsonLd, organisation, metaPage } from '../../_ui/shared/seo'
+export const metadata = metaPage('societe')
 export default function Page() {
-  return <Societe />
+  return (
+    <>
+      <JsonLd graph={organisation()} />
+      <Societe />
+    </>
+  )
 }

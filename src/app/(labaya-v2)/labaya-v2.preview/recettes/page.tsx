@@ -1,5 +1,11 @@
 import { Recettes } from '../../_ui/recettes/Recettes'
-export const metadata = { title: 'LaBaya V2 · Recettes' }
+import { JsonLd, listeRecettes, metaPage } from '../../_ui/shared/seo'
+export const metadata = metaPage('recettes')
 export default function Page() {
-  return <Recettes />
+  return (
+    <>
+      <JsonLd graph={[listeRecettes()]} />
+      <Recettes />
+    </>
+  )
 }

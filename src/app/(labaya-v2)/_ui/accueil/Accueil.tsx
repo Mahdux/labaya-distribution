@@ -2,6 +2,7 @@
 import { LaBayaHero } from '../../../../components/labaya-hero/LaBayaHero'
 import { packs } from './packs'
 import { Frame } from '../shared/Frame'
+import type { QuestionReponse } from '../shared/seo'
 import { Newsletter } from './Newsletter'
 export function Accueil({ plate = 0 }: { plate?: 0 | 1 | 2 }) {
   return (
@@ -394,6 +395,58 @@ function Partenaires() {
     </section>
   )
 }
+export const questionsAccueil: QuestionReponse[] = [
+  {
+    q: 'Quels produits distribue LaBaya ?',
+    a: (
+      <>
+        LaBaya distribue les fruits et légumes surgelés The Nile, les frites allumettes Hot
+        &amp; Crispy et les quartiers de pommes de terre Crown. Consultez{' '}
+        <a href="/labaya-v2.preview/produits">les quatre gammes</a> pour découvrir leurs
+        utilisations en cuisine.
+      </>
+    ),
+  },
+  {
+    q: 'Où acheter vos surgelés en Tunisie ?',
+    a: (
+      <>
+        Indiquez votre ville ou votre quartier et le produit que vous cherchez dans votre{' '}
+        <a href="/labaya-v2.preview/contact?demande=question#formulaire">demande de point de vente</a>. Nous pourrons vous orienter vers un
+        distributeur.
+      </>
+    ),
+  },
+  {
+    q: 'Comment obtenir un devis professionnel ?',
+    a: (
+      <>
+        Précisez votre activité, les produits, les quantités et la ville de livraison dans votre{' '}
+        <a href="/labaya-v2.preview/contact?demande=devis#formulaire">demande de devis</a>. L’équipe pourra vous proposer des formats et
+        des conditions adaptés.
+      </>
+    ),
+  },
+  {
+    q: 'Comment assurez-vous la chaîne du froid ?',
+    a: (
+      <>
+        Les produits séjournent dans nos chambres froides avant d’être acheminés en camion
+        réfrigéré. Retrouvez les étapes de <a href="#logistique">notre logistique</a>.
+      </>
+    ),
+  },
+  {
+    q: 'Quels formats sont disponibles ?',
+    a: (
+      <>
+        Les conditionnements varient selon la référence. Sélectionnez un produit puis cliquez
+        sur « Demander les formats » pour préparer votre demande auprès de LaBaya.
+      </>
+    ),
+  },
+]
+
 function Questions() {
   return (
     <section id="faq" className="faq wrap space">
@@ -408,45 +461,12 @@ function Questions() {
         </p>
       </div>
       <div className="questions">
-        <details>
-          <summary>Quels produits distribue LaBaya ?</summary>
-          <p>
-            LaBaya distribue les fruits et légumes surgelés The Nile, les frites allumettes Hot
-            &amp; Crispy et les quartiers de pommes de terre Crown. Consultez{' '}
-            <a href="/labaya-v2.preview/produits">les quatre gammes</a> pour découvrir leurs
-            utilisations en cuisine.
-          </p>
-        </details>
-        <details>
-          <summary>Où acheter vos surgelés en Tunisie ?</summary>
-          <p>
-            Indiquez votre ville ou votre quartier et le produit que vous cherchez dans votre{' '}
-            <a href="/labaya-v2.preview/contact?demande=question#formulaire">demande de point de vente</a>. Nous pourrons vous orienter vers un
-            distributeur.
-          </p>
-        </details>
-        <details>
-          <summary>Comment obtenir un devis professionnel ?</summary>
-          <p>
-            Précisez votre activité, les produits, les quantités et la ville de livraison dans votre{' '}
-            <a href="/labaya-v2.preview/contact?demande=devis#formulaire">demande de devis</a>. L’équipe pourra vous proposer des formats et
-            des conditions adaptés.
-          </p>
-        </details>
-        <details>
-          <summary>Comment assurez-vous la chaîne du froid ?</summary>
-          <p>
-            Les produits séjournent dans nos chambres froides avant d’être acheminés en camion
-            réfrigéré. Retrouvez les étapes de <a href="#logistique">notre logistique</a>.
-          </p>
-        </details>
-        <details>
-          <summary>Quels formats sont disponibles ?</summary>
-          <p>
-            Les conditionnements varient selon la référence. Sélectionnez un produit puis cliquez
-            sur « Demander les formats » pour préparer votre demande auprès de LaBaya.
-          </p>
-        </details>
+        {questionsAccueil.map(({ q, a }) => (
+          <details key={q}>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
       </div>
     </section>
   )

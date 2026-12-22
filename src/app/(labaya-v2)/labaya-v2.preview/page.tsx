@@ -1,5 +1,11 @@
-import { Accueil } from '../_ui/accueil/Accueil'
-export const metadata = { title: 'LaBaya V2 · Accueil' }
+import { Accueil, questionsAccueil } from '../_ui/accueil/Accueil'
+import { faq, JsonLd, metaPage, organisation } from '../_ui/shared/seo'
+export const metadata = metaPage('accueil')
 export default function Page() {
-  return <Accueil />
+  return (
+    <>
+      <JsonLd graph={[...organisation(), faq(questionsAccueil)]} />
+      <Accueil />
+    </>
+  )
 }
