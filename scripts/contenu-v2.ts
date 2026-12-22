@@ -4,8 +4,9 @@
  *
  * Rien de ce que l'équipe a saisi n'est remplacé : seuls les champs vides sont complétés, et les
  * produits, recettes et photos déjà présents ne sont pas créés une deuxième fois. Le script peut
- * donc être relancé sans risque. Seule exception : un produit de la V1 (« fraises ») prend l'adresse
- * de sa page V2 (« fraises-surgelees »), sinon ses liens ne mèneraient nulle part.
+ * donc être relancé sans risque. Deux exceptions : un produit de la V1 (« fraises ») prend l'adresse
+ * de sa page V2 (« fraises-surgelees »), sinon ses liens ne mèneraient nulle part ; et trois poids
+ * d'abord saisis à 400 g sont remplacés par ceux des sachets (POIDS_CORRIGES).
  *
  * Un texte arabe n'est ajouté qu'à côté du texte français qu'il traduit : si l'équipe a réécrit le
  * français, le champ arabe reste vide et le bilan le signale.
@@ -77,7 +78,7 @@ async function completer(collection: 'products' | 'recipes', doc: Doc, data: Rec
 
 /* ---------- Arabe ---------- */
 /** Un texte français d'origine et sa traduction, une liste (une entrée par ligne) ou un groupe de champs. */
-type Texte = { fr?: string; ar?: string }
+type Texte = { fr?: string; ar?: string; /** Ancienne traduction, à remplacer. */ avant?: string }
 type Traduction = { [champ: string]: Texte | Traduction[] | { groupe: Traduction } }
 const t = (fr?: string, ar?: string): Texte => ({ fr, ar })
 
@@ -96,7 +97,7 @@ function traduire(traduction: Traduction, fr: Record<string, unknown>, ar: Recor
       const groupeAr = (ar[champ] ?? {}) as Record<string, unknown>
       const plus = traduire(texte.groupe, (fr[champ] ?? {}) as Record<string, unknown>, groupeAr, ecarts)
       if (plus) ajout[champ] = { ...groupeAr, ...plus }
-    } else if (texte.ar && vide(ar[champ])) {
+    } else if (texte.ar && (vide(ar[champ]) || (texte.avant && ar[champ] === texte.avant))) {
       if (fr[champ] === texte.fr) ajout[champ] = texte.ar
       else if (!vide(fr[champ])) ecarts.push(champ)
     }
@@ -167,12 +168,17 @@ const ids = { products: new Map<string, number>(), recipes: new Map<string, numb
 const ancienSlug = Object.fromEntries(Object.entries(adresses).map(([ancien, slug]) => [slug, ancien]))
 const compte = { produits: 0, recettes: 0, completes: 0 }
 
+/** Produits d'abord saisis à 400 g : leur sachet indique 1 kg, 2,5 kg et 300 g. */
+const POIDS_CORRIGES = new Set(['artichauts-surgeles', 'petits-pois-surgeles', 'myrtilles-surgelees'])
+const ANCIEN_POIDS = { fr: '400 g', ar: '400 غ' }
+
 const produitsConnus = await tous('products', true)
 for (const [i, f] of catalogueOrigine.fiches.entries()) {
   const data = await produit(f, (i + 1) * 10)
   const connu = produitsConnus.find((p) => p.slug === f.slug) ?? produitsConnus.find((p) => p.slug === ancienSlug[f.slug])
   if (connu) {
-    if (await completer('products', connu, data, { slug: f.slug })) compte.completes++
+    const poids = POIDS_CORRIGES.has(f.slug) && connu.format === ANCIEN_POIDS.fr ? { format: f.format } : {}
+    if (await completer('products', connu, data, { slug: f.slug, ...poids })) compte.completes++
     if (connu._status === 'draft') bilan.push(`À vérifier : « ${f.name} » est en brouillon, il n'est pas affiché sur le site.`)
     ids.products.set(f.slug, connu.id)
     continue
@@ -189,7 +195,7 @@ for (const f of catalogueOrigine.fiches) {
   await ajouterArabe('products', id, f.name, {
     name: t(f.name, a.name),
     shortDescription: t(f.lead, a.lead),
-    format: t(f.format, a.format),
+    format: { ...t(f.format, a.format), avant: POIDS_CORRIGES.has(f.slug) ? ANCIEN_POIDS.ar : undefined },
     preparation: t(f.prep, a.prep),
     article: t(f.the, a.the),
     accord: t(f.frozen, a.frozen),

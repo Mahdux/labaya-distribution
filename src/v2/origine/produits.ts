@@ -41,7 +41,7 @@ export const legumes: readonly ProductSample[] = [
     id: 'petits-pois',
     name: 'Petits pois',
     brand: 'The Nile',
-    format: '400 g',
+    format: '2,5 kg',
     src: '/labaya-v2/assets/details/petits-pois-400.webp',
     srcSet:
       '/labaya-v2/assets/details/petits-pois-240.webp 240w, /labaya-v2/assets/details/petits-pois-400.webp 400w, /labaya-v2/assets/details/petits-pois-800.webp 800w',
@@ -54,7 +54,7 @@ export const legumes: readonly ProductSample[] = [
     id: 'artichauts',
     name: 'Artichauts',
     brand: 'The Nile',
-    format: '400 g',
+    format: '1 kg',
     src: '/labaya-v2/assets/details/artichauts-400.webp',
     srcSet:
       '/labaya-v2/assets/details/artichauts-240.webp 240w, /labaya-v2/assets/details/artichauts-400.webp 400w, /labaya-v2/assets/details/artichauts-800.webp 800w',
@@ -160,7 +160,7 @@ export const fruits: readonly ProductSample[] = [
     id: 'myrtilles',
     name: 'Myrtilles',
     brand: 'The Nile',
-    format: '400 g',
+    format: '300 g',
     src: '/labaya-v2/assets/details/myrtilles-400.webp',
     srcSet:
       '/labaya-v2/assets/details/myrtilles-240.webp 240w, /labaya-v2/assets/details/myrtilles-400.webp 400w, /labaya-v2/assets/details/myrtilles-800.webp 800w',
