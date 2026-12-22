@@ -177,12 +177,12 @@ export const questionsContact: QuestionReponse[] = [
     q: 'LaBaya Distribution livre-t-elle dans ma ville ?',
     a: (
       <>
-        Indiquez votre ville et les produits souhaités dans{' '}
+        LaBaya livre en Tunisie avec ses propres camions réfrigérés. Indiquez votre ville et vos
+        produits dans{' '}
         <a href="#formulaire" data-demande="devis">
           votre demande
         </a>
-        . L’équipe vous précisera si votre établissement peut être livré et selon quelles
-        modalités.
+        {' : '}nous vous confirmons la livraison et ses modalités.
       </>
     ),
   },
@@ -190,11 +190,9 @@ export const questionsContact: QuestionReponse[] = [
     q: 'Où acheter les produits The Nile en Tunisie ?',
     a: (
       <>
-        Précisez le produit et votre ville dans{' '}
-        <a href="#formulaire" data-demande="question">
-          une demande de point de vente
-        </a>
-        . L’équipe vous orientera vers les magasins selon les informations disponibles.
+        Dans le rayon surgelés de Carrefour, Géant, MG et Cash &amp; Carry. Tapez votre ville dans{' '}
+        <a href="/labaya-v2.preview/particuliers#recherche-magasin">la recherche de magasins</a> pour trouver le
+        plus proche.
       </>
     ),
   },
@@ -202,11 +200,12 @@ export const questionsContact: QuestionReponse[] = [
     q: 'Comment obtenir un devis professionnel ?',
     a: (
       <>
-        Indiquez votre établissement, les produits et les quantités dans{' '}
+        Remplissez{' '}
         <a href="#formulaire" data-demande="devis">
           votre demande de devis
-        </a>
-        . L’équipe vous répondra par e-mail ou par téléphone. Découvrez aussi{' '}
+        </a>{' '}
+        avec votre établissement, les produits et les quantités. Notre équipe vous répond par e-mail
+        ou par téléphone. Découvrez aussi{' '}
         <a href="/labaya-v2.preview/professionnels">l’espace professionnel</a>.
       </>
     ),

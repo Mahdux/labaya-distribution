@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 import { LaBayaHero } from '../../../../components/labaya-hero/LaBayaHero'
 import { packs } from './packs'
-import { productHref } from '../produit/fiches'
+import { fiches, productHref, type Fiche } from '../produit/fiches'
 import { Frame } from '../shared/Frame'
 import type { QuestionReponse } from '../shared/seo'
 import { Newsletter } from './Newsletter'
@@ -391,15 +391,17 @@ function Partenaires() {
     </section>
   )
 }
+// Compté dans le catalogue : la réponse reste juste quand un produit est ajouté ou retiré.
+const nombre = (family: Fiche['family']) => fiches.filter((f) => f.family === family).length
+
 export const questionsAccueil: QuestionReponse[] = [
   {
     q: 'Quels produits distribue LaBaya ?',
     a: (
       <>
-        LaBaya distribue les fruits et légumes surgelés The Nile, les frites allumettes Hot
-        &amp; Crispy et les quartiers de pommes de terre Crown. Consultez{' '}
-        <a href="/labaya-v2.preview/produits">les quatre gammes</a> pour découvrir leurs
-        utilisations en cuisine.
+        LaBaya distribue {fiches.length} produits surgelés en Tunisie : {nombre('legumes')} légumes et{' '}
+        {nombre('fruits')} fruits The Nile, et {nombre('frites')} frites Crown et Hot &amp; Crispy.{' '}
+        <a href="/labaya-v2.preview/produits">Voir tous les produits</a>.
       </>
     ),
   },
@@ -407,9 +409,10 @@ export const questionsAccueil: QuestionReponse[] = [
     q: 'Où acheter vos surgelés en Tunisie ?',
     a: (
       <>
-        Indiquez votre ville ou votre quartier et le produit que vous cherchez dans votre{' '}
-        <a href="/labaya-v2.preview/contact?demande=question#formulaire">demande de point de vente</a>. Nous pourrons vous orienter vers un
-        distributeur.
+        Dans le rayon surgelés de nos enseignes partenaires : Carrefour, Géant, MG et Cash &amp;
+        Carry. Tapez votre ville dans{' '}
+        <a href="/labaya-v2.preview/particuliers#recherche-magasin">la recherche de magasins</a> pour trouver le
+        plus proche.
       </>
     ),
   },
@@ -417,9 +420,9 @@ export const questionsAccueil: QuestionReponse[] = [
     q: 'Comment obtenir un devis professionnel ?',
     a: (
       <>
-        Précisez votre activité, les produits, les quantités et la ville de livraison dans votre{' '}
-        <a href="/labaya-v2.preview/contact?demande=devis#formulaire">demande de devis</a>. L’équipe pourra vous proposer des formats et
-        des conditions adaptés.
+        Remplissez <a href="/labaya-v2.preview/contact?demande=devis#formulaire">la demande de devis</a> avec votre
+        activité, les produits, les quantités et la ville de livraison. Notre équipe vous répond par
+        e-mail ou par téléphone.
       </>
     ),
   },
@@ -427,8 +430,8 @@ export const questionsAccueil: QuestionReponse[] = [
     q: 'Comment assurez-vous la chaîne du froid ?',
     a: (
       <>
-        Les produits séjournent dans nos chambres froides avant d’être acheminés en camion
-        réfrigéré. Retrouvez les étapes de <a href="#logistique">notre logistique</a>.
+        Nos produits restent à −18 °C du stockage à la livraison. LaBaya a ses propres{' '}
+        <a href="#logistique">installations frigorifiques</a> et sa flotte de camions réfrigérés.
       </>
     ),
   },
@@ -436,8 +439,8 @@ export const questionsAccueil: QuestionReponse[] = [
     q: 'Quels formats sont disponibles ?',
     a: (
       <>
-        Les conditionnements varient selon la référence. Sélectionnez un produit puis cliquez
-        sur « Demander les formats » pour préparer votre demande auprès de LaBaya.
+        Nos légumes et nos fruits sont en sachets, de 400 g pour la plupart. Les frites Hot &amp;
+        Crispy existent en 450 g et en 2,5 kg. Pour les autres produits, demandez-nous le format.
       </>
     ),
   },

@@ -376,7 +376,7 @@ function questionsProduit(f: Fiche): Array<[string, string, string?, string?]> {
     ],
     [
       `Où acheter ${f.the} ${f.brand} en Tunisie ?`,
-      'Dans les rayons surgelés de nos enseignes partenaires. Indiquez votre ville à notre équipe pour trouver le point de vente le plus proche.',
+      'Dans le rayon surgelés de nos enseignes partenaires : Carrefour, Géant, MG et Cash & Carry. Indiquez votre ville à notre équipe pour trouver le point de vente le plus proche.',
       'Trouver un revendeur',
       'Point de vente',
     ],
