@@ -40,7 +40,7 @@ export const generateStaticParams = () => LANGUES.map((langue) => ({ langue }))
 // Polices visibles dès le premier écran : demandées avant la lecture du CSS.
 const POLICES: Record<Langue, string[]> = {
   fr: ['outfit-v1', 'spectral-v1', 'spectral-italic-v1'],
-  ar: ['cairo-arabe-v1', 'outfit-v1'],
+  ar: ['cairo-arabe-v1', 'readex-arabe-v1', 'outfit-v1'],
 }
 export default async function PreviewLayout({ children }: { children: ReactNode }) {
   const { langue, ui } = await contexte()
