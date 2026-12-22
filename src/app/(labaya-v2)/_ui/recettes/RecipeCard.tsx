@@ -1,13 +1,7 @@
-import type { RecipeSample } from './recipes'
+import { recipeHref, type RecipeSample } from './recipes'
 export function RecipeCard({ recipe }: { recipe: RecipeSample }) {
   return (
-    <button
-      type="button"
-      className="dish-card"
-      data-recipe={recipe.id}
-      data-cat={recipe.category}
-      aria-haspopup="dialog"
-    >
+    <a className="dish-card" href={recipeHref(recipe)} data-cat={recipe.category}>
       <span className="dish-photo">
         <img
           src={recipe.image}
@@ -35,7 +29,7 @@ export function RecipeCard({ recipe }: { recipe: RecipeSample }) {
       <svg className="ico" aria-hidden="true">
         <use href="#go" />
       </svg>
-    </button>
+    </a>
   )
 }
 

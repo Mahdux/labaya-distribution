@@ -261,11 +261,6 @@ html.labaya-v2-root .lb-sheet-body {
   }
 }
 
-/* ---------- Recette ---------- */
-html.labaya-v2-root .recipe-window .recipe-layout {
-  padding-top: var(--fl-7-8);
-}
-
 /* ---------- Contact du catalogue ---------- */
 html.labaya-v2-root #contact-dialog .lb-sheet-panel {
   background: var(--paper, var(--white));

@@ -106,7 +106,7 @@
   transition: none;
 }
 :where(html.labaya-v2-root)
-  :is(.tabs [data-plate], .thumbs [data-src], [data-recipe], [data-filter]):active {
+  :is(.tabs [data-plate], .thumbs [data-src], .dish-card, [data-filter]):active {
   transform: scale(0.97);
   transition: transform 100ms ease-out;
 }

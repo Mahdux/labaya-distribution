@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
-import { recipes } from '../recettes/recipes'
+import { recipeHref, recipes } from '../recettes/recipes'
 import { Frame } from '../shared/Frame'
 import { StoreFinder } from './StoreFinder'
 import { frites, fruits, legumes } from '../catalogue/products'
@@ -90,7 +90,7 @@ function Idees() {
       <p>Quatre idées simples pour varier les repas, du plat au dessert.</p>
       <div className="idea-cards">
         {idees.map((r) => (
-          <a key={r.id} className="idea-card" href="/labaya-v2.preview/recettes">
+          <a key={r.id} className="idea-card" href={recipeHref(r)}>
             <span className="idea-photo">
               <img src={r.image} width={950} height={712} alt="" loading="lazy" />
             </span>

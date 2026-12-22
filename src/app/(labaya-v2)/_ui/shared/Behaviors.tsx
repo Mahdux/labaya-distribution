@@ -224,7 +224,21 @@ export function Behaviors() {
       if (status)
         status.textContent =
           cat === 'Toutes' ? '' : `${shown} recette${shown > 1 ? 's' : ''} : ${cat.toLowerCase()}`
+      // Gardé dans l'adresse : le filtre est encore là au retour d'une recette.
+      history.replaceState(
+        history.state,
+        '',
+        location.pathname + (cat === 'Toutes' ? '' : `?categorie=${encodeURIComponent(cat)}`),
+      )
     }
+    const wanted = new URLSearchParams(location.search).get('categorie')
+    if (
+      wanted &&
+      Array.from(document.querySelectorAll<HTMLElement>('[data-filter]')).some(
+        (b) => b.dataset.filter === wanted,
+      )
+    )
+      filterRecipes(wanted)
     /* ---------- Fenêtres : même comportement que la fiche du Hero ---------- */
     // Montée en ressort (CSS .is-presented), descente à la fermeture, fond flouté,
     // poignée et tirer vers le bas sur mobile, retour du focus sur l'élément d'origine.
@@ -338,9 +352,6 @@ export function Behaviors() {
       scroll.addEventListener('touchend', (e) => end(e.timeStamp), o)
       scroll.addEventListener('touchcancel', (e) => end(e.timeStamp, true), o)
     }
-    const pending = document.querySelector<HTMLElement>('[data-open-on-load]')
-    if (pending)
-      openDialog(document.getElementById(pending.dataset.openOnLoad!) as HTMLDialogElement)
 
     /* ---------- Catalogue : recherche et sélection ---------- */
     const search = document.getElementById('recherche') as HTMLInputElement | null
@@ -611,9 +622,6 @@ export function Behaviors() {
       // Recettes
       const filter = el('[data-filter]')
       if (filter) return filterRecipes(filter.dataset.filter!)
-      const recipe = el('[data-recipe]')
-      if (recipe)
-        return openDialog(document.getElementById(recipe.dataset.recipe!) as HTMLDialogElement)
 
       // Catalogue
       const save = el('.save-ref')

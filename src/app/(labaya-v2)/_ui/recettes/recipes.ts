@@ -1,6 +1,10 @@
 export type RecipeSample = {
   id: string
+  /** Adresse de la page : /recettes/<slug>. Ne plus la changer une fois en ligne. */
+  slug: string
   title: string
+  /** Fin du titre, affichée en italique. */
+  accent: string
   image: string
   time: string
   portions: string
@@ -13,8 +17,10 @@ export type RecipeSample = {
 export const recipes = [
   {
     id: 'recipe-brocolis',
+    slug: 'brocolis-citron-amandes',
     title: 'Brocolis poêlés au citron et aux amandes',
-    image: '/labaya-v2/assets/brocolis-citron.webp',
+    accent: 'au citron et aux amandes',
+    image: '/labaya-v2/assets/recettes/brocolis.webp',
     time: '20 min',
     portions: '4 personnes',
     ingredients: [
@@ -36,7 +42,9 @@ export const recipes = [
   },
   {
     id: 'recipe-myrtilles',
+    slug: 'compotee-myrtilles-yaourt',
     title: 'Compotée de myrtilles au yaourt',
+    accent: 'au yaourt',
     image: '/labaya-v2/assets/recettes/myrtilles.webp',
     time: '15 min',
     portions: '2 personnes',
@@ -56,7 +64,9 @@ export const recipes = [
   },
   {
     id: 'recipe-wedges',
+    slug: 'wedges-paprika-sauce-citronnee',
     title: 'Wedges au paprika et sauce citronnée',
+    accent: 'et sauce citronnée',
     image: '/labaya-v2/assets/recettes/wedges.webp',
     time: '30 min',
     portions: '4 personnes',
@@ -77,7 +87,9 @@ export const recipes = [
   },
   {
     id: 'recipe-pois',
+    slug: 'veloute-petits-pois-menthe',
     title: 'Velouté de petits pois à la menthe',
+    accent: 'à la menthe',
     image: '/labaya-v2/assets/recettes/pois.webp',
     time: '20 min',
     portions: '4 personnes',
@@ -98,7 +110,9 @@ export const recipes = [
   },
   {
     id: 'recipe-carottes',
+    slug: 'carottes-fondantes-cumin',
     title: 'Carottes fondantes au cumin',
+    accent: 'au cumin',
     image: '/labaya-v2/assets/recettes/carottes.webp',
     time: '20 min',
     portions: '4 personnes',
@@ -119,7 +133,9 @@ export const recipes = [
   },
   {
     id: 'recipe-mangue',
+    slug: 'mangue-poelee-citron-vert',
     title: 'Mangue poêlée au citron vert',
+    accent: 'au citron vert',
     image: '/labaya-v2/assets/recettes/mangue.webp',
     time: '15 min',
     portions: '2 personnes',
@@ -140,7 +156,9 @@ export const recipes = [
   },
   {
     id: 'recipe-frites',
+    slug: 'frites-persillade',
     title: 'Frites dorées à la persillade',
+    accent: 'à la persillade',
     image: '/labaya-v2/assets/recettes/frites.webp',
     time: '25 min',
     portions: '4 personnes',
@@ -160,3 +178,7 @@ export const recipes = [
     category: 'Frites',
   },
 ] as const satisfies readonly RecipeSample[]
+
+export const recipeHref = (r: { slug: string }) => `/labaya-v2.preview/recettes/${r.slug}`
+export const recipeBySlug = (slug: string): RecipeSample | undefined =>
+  recipes.find((r) => r.slug === slug)
