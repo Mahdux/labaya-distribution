@@ -503,14 +503,8 @@ function PartnerLogos({ duplicate = false }: { duplicate?: boolean }) {
         />
       </li>
       <li>
-        <img
-          className="cash-carry"
-          loading="lazy"
-          src="/labaya-v2/assets/partenaires/cash-carry.jpg"
-          alt="Cash &amp; Carry"
-          width="640"
-          height="640"
-        />
+        {/* Logo officiel à fournir : le nom en toutes lettres en attendant. */}
+        <span className="wordmark">Cash &amp; Carry</span>
       </li>
     </ul>
   )

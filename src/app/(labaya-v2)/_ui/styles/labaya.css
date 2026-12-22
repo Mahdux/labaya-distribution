@@ -2758,8 +2758,12 @@
 :where(html.labaya-v2-root) #logo-track .mg {
   width: clamp(76px, 7.6cqw, 105px);
 }
-:where(html.labaya-v2-root) #logo-track .cash-carry {
-  width: clamp(53px, 5cqw, 70px);
+:where(html.labaya-v2-root) #logo-track .wordmark {
+  font-size: var(--fs-3);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--green);
 }
 @media (prefers-reduced-motion: no-preference) {
   :where(html.labaya-v2-root) .trust.running .trust-window {
