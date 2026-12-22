@@ -129,13 +129,13 @@
   position: absolute;
   width: 19%;
   bottom: 6%;
-  left: -8%;
+  inset-inline-start: -8%;
   display: block;
   filter: drop-shadow(0 3px 10px color-mix(in srgb, var(--green) 8%, transparent));
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .year text {
   font:
-    600 11.8px LBV2Outfit,
+    600 11.8px LBV2Outfit, LBV2Arabe,
     sans-serif;
   letter-spacing: 0.19em;
 }
@@ -289,7 +289,7 @@
   padding-inline: var(--fl-4-6);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .principles li + li {
-  border-left: 1px solid var(--line);
+  border-inline-start: 1px solid var(--line);
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .principles .ico {
   width: clamp(40px, 3.4vw, 54px);
@@ -380,7 +380,7 @@
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .year {
     width: 23%;
-    left: -9%;
+    inset-inline-start: -9%;
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .story-link {
     margin-top: var(--s-4);
@@ -399,7 +399,7 @@
     row-gap: var(--s-6);
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .principles li:nth-child(odd) {
-    border-left: none;
+    border-inline-start: none;
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .kitchen {
     object-position: 59% center;
@@ -439,7 +439,7 @@
   :where(html.labaya-v2-root:has(.lbv2.company)) .year {
     width: clamp(86px, 23vw, 118px);
     bottom: -22px;
-    left: 5%;
+    inset-inline-start: 5%;
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .story-link {
     margin-top: var(--s-4);
@@ -487,7 +487,7 @@
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .principles {
     gap: var(--s-5) var(--s-5);
-    text-align: left;
+    text-align: start;
   }
   :where(html.labaya-v2-root:has(.lbv2.company)) .principles li {
     padding: 0;
@@ -611,11 +611,12 @@
 :where(html.labaya-v2-root:has(.lbv2.company)) .doc-bar {
   display: flex;
   align-items: center;
-  padding: var(--s-2) var(--s-2) var(--s-2) var(--s-5);
+  padding-block: var(--s-2);
+  padding-inline: var(--s-5) var(--s-2);
   flex: none;
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .doc-bar strong {
-  margin-right: auto;
+  margin-inline-end: auto;
   font-weight: 600;
 }
 :where(html.labaya-v2-root:has(.lbv2.company)) .doc-bar :is(a, button) {

@@ -1,7 +1,10 @@
 'use client'
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { mountHero } from './controller'
+import { productHref } from '@/v2/adresses'
 import type { Photo } from '@/v2/champs'
+import { remplacer, type Langue } from '@/v2/langue'
+import type { Ui } from '@/v2/ui'
 import './hero.css'
 
 export type PointHero = {
@@ -38,6 +41,8 @@ const pourMobile = (srcSet: string) => {
 export type LaBayaHeroProps = {
   initialPlate?: 0 | 1 | 2
   embedded?: boolean
+  langue: Langue
+  ui: Ui['hero']
   label: string
   titre: ReactNode
   texte: string
@@ -51,6 +56,8 @@ export type LaBayaHeroProps = {
 export function LaBayaHero({
   initialPlate = 0,
   embedded = false,
+  langue,
+  ui,
   label,
   titre,
   texte,
@@ -62,14 +69,14 @@ export function LaBayaHero({
 }: LaBayaHeroProps) {
   const ref = useRef<HTMLDivElement>(null)
   const uid = useId()
-  useEffect(() => mountHero(ref.current!, initialPlate), [initialPlate])
+  useEffect(() => mountHero(ref.current!, initialPlate, ui), [initialPlate, ui])
   return (
     <div
       ref={ref}
       id={id}
       className={embedded ? 'lbh-root' : 'lbh-root lbh-bg'}
     >
-      <section className="lbh-hero lbh-wrap" aria-label="Les surgelés LaBaya">
+      <section className="lbh-hero lbh-wrap" aria-label={ui.titre}>
         <div className="lbh-hero-copy">
           <div className="lbh-label">{label}</div>
           <h1>{titre}</h1>
@@ -81,7 +88,7 @@ export function LaBayaHero({
         <div
           className="lbh-showcase"
           role="group"
-          aria-label="Explorer les produits sur la photo"
+          aria-label={ui.explorer}
         >
           <div className="lbh-photos">
             {familles.map(({ photo }, i) => (
@@ -120,13 +127,13 @@ export function LaBayaHero({
                     type="button"
                     key={k}
                     className="lbh-spot"
-                    data-slug={p.slug}
+                    data-href={productHref(p.slug, langue)}
                     data-nom={p.nom}
                     data-marque={p.marque}
                     data-image={p.image}
                     data-texte={p.texte}
                     data-idee={p.idee}
-                    aria-label={'Voir la fiche · ' + p.nom}
+                    aria-label={remplacer(ui.voir, { nom: p.nom })}
                     aria-haspopup="dialog"
                     aria-controls={uid}
                     style={{ left: p.x + '%', top: p.y + '%' }}
@@ -142,7 +149,7 @@ export function LaBayaHero({
           <button
             type="button"
             className="lbh-play"
-            aria-label="Suspendre la rotation des photos"
+            aria-label={ui.suspendre}
           >
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <path d="M9 6v12m6-12v12" />
@@ -153,7 +160,7 @@ export function LaBayaHero({
         <div
           className="lbh-tabs"
           role="group"
-          aria-label="Choisir une famille de produits"
+          aria-label={ui.choisir}
         >
           {familles.map(({ nom, photo }, i) => (
             <button
@@ -182,7 +189,7 @@ export function LaBayaHero({
           <button
             type="button"
             className="lbh-close lbh-circle"
-            aria-label="Fermer la fiche"
+            aria-label={ui.fermer}
           >
             <Cross />
           </button>
@@ -206,14 +213,14 @@ export function LaBayaHero({
                     d="M16 32a16 16 0 0 1 10-10M20 56h24"
                   />
                 </svg>
-                Idée en cuisine
+                {ui.idee}
               </h3>
               <p className="lbh-idea"></p>
               <a className="lbh-link-product" href={productsHref}>
-                Voir la fiche complète →
+                {ui.fiche} {langue === 'ar' ? '←' : '→'}
               </a>
               <a href={contactHref} className="lbh-formats lbh-btn lbh-primary">
-                Demander les formats
+                {ui.formats}
                 <svg
                   className="lbh-ico lbh-formats-icon"
                   aria-hidden="true"

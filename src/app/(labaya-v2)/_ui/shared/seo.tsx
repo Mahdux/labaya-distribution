@@ -1,12 +1,15 @@
 import type { Metadata, MetadataRoute } from 'next'
 import { absoluteUrl } from '@/lib/media'
 import { jsonLd } from '@/lib/seo'
-import { ACCUEIL, productHref, recipeHref } from '@/v2/adresses'
+import { ACCUEIL, lienSite, productHref, racine, recipeHref } from '@/v2/adresses'
 import type { Catalogue, Fiche, Reglages } from '@/v2/catalogue'
+import { autreLangue, LANGUES, remplacer } from '@/v2/langue'
 import { getCatalogue, getPage, getReglages } from '@/v2/lire'
 import { pages } from '@/v2/pages'
-import { FAMILLE, nomComplet, packLabel, remplacer } from '@/v2/produit'
-import { sansMarques } from './Texte'
+import { nomComplet, packLabel } from '@/v2/produit'
+import { sansMarques } from '@/v2/texte'
+import { UI } from '@/v2/ui'
+import { contexte } from './langue'
 
 /**
  * Interrupteur de mise en ligne. `false` : aperçu, caché de Google et absent du sitemap.
@@ -20,55 +23,61 @@ const abs = (path: string) => absoluteUrl(path)!
 type PageSeo = Exclude<keyof typeof pages, 'ficheProduit' | 'introuvable'>
 
 export async function metaPage(cle: PageSeo): Promise<Metadata> {
-  const [{ seo }, { fiches, recettes }] = await Promise.all([getPage(cle), getCatalogue()])
+  const { langue } = await contexte()
+  const [{ seo }, { fiches, recettes }] = await Promise.all([getPage(cle, langue), getCatalogue(langue)])
   const nombres = { produits: fiches.length, recettes: recettes.length }
   const { src, width, height } = seo.image
   return meta({
-    href: ACCUEIL + pages[cle].chemin,
+    chemin: pages[cle].chemin || '/',
     title: remplacer(seo.titre, nombres),
     description: remplacer(seo.description, nombres),
     image: { url: src, width, height },
   })
 }
 
-export function meta({
-  href,
+export async function meta({
+  chemin,
   title,
   description,
   image,
   type = 'website',
 }: {
-  href: string
+  /** Page du site, sans la langue : « /produits ». */
+  chemin: string
   title: string
   description: string
   image: { url: string; width?: number; height?: number; alt?: string }
   type?: 'website' | 'article'
-}): Metadata {
+}): Promise<Metadata> {
+  const { langue, ui, lien } = await contexte()
+  const url = abs(lien(chemin))
   return {
     title,
     description,
-    alternates: { canonical: abs(href) },
+    alternates: { canonical: url, languages: alternatives(chemin) },
     openGraph: {
       type,
       siteName: 'LaBaya Distribution',
-      locale: 'fr_TN',
+      locale: ui.seo.ogLocale,
+      alternateLocale: UI[autreLangue(langue)].seo.ogLocale,
       title,
       description,
-      url: abs(href),
+      url,
       images: [{ ...image, url: abs(image.url) }],
     },
     twitter: { card: 'summary_large_image' },
   }
 }
 
-export function metaProduit(f: Fiche): Metadata {
+export async function metaProduit(f: Fiche): Promise<Metadata> {
+  const { ui } = await contexte()
   const pack = packLabel(f)
   return meta({
-    href: productHref(f.slug),
-    title: `${nomComplet(f)} ${f.brand} · LaBaya`,
+    chemin: `/produits/${f.slug}`,
+    title: remplacer(ui.seo.produit, { nom: `${nomComplet(f)} ${f.brand}` }),
     description:
       f.description ??
-      (pack ? `${f.lead} Conditionnement : ${pack.toLowerCase()}.` : f.lead),
+      (pack ? remplacer(ui.seo.conditionnement, { accroche: f.lead, format: pack.toLowerCase() }) : f.lead),
     image: { url: f.photo.src, width: f.photo.width, height: f.photo.height, alt: f.photo.alt },
   })
 }
@@ -87,30 +96,31 @@ export const JsonLd = ({ graph }: { graph: Noeud[] }) => (
 const ORGANISATION = `${abs(ACCUEIL)}#organisation`
 
 /**
- * L'entreprise et le site. Téléphone, adresse et réseaux sociaux viennent de « Réglages du site » ;
+ * L'entreprise et le site, une seule entité pour les deux langues. Téléphone, adresse et réseaux sociaux viennent de « Réglages du site » ;
  * ils sont absents tant que l'équipe ne les a pas remplis, car ceux de la maquette sont fictifs.
  */
 export async function organisation(): Promise<Noeud[]> {
-  const [{ seo }, r] = await Promise.all([getPage('accueil'), getReglages()])
+  const { langue, ui } = await contexte()
+  const [{ seo }, r] = await Promise.all([getPage('accueil', langue), getReglages(langue)])
   return [
     {
       '@type': 'Organization',
       '@id': ORGANISATION,
       name: 'LaBaya Distribution',
-      alternateName: 'LaBaya',
+      alternateName: ['LaBaya', UI.ar.reglages.nom],
       url: abs(ACCUEIL),
       logo: abs('/labaya-v2/partage/logo-v1.png'),
       description: seo.description,
       foundingDate: '2015',
-      areaServed: { '@type': 'Country', name: 'Tunisie' },
+      areaServed: { '@type': 'Country', name: ui.seo.pays },
       ...coordonnees(r),
     },
     {
       '@type': 'WebSite',
-      '@id': `${abs(ACCUEIL)}#site`,
+      '@id': `${abs(racine(langue))}#site`,
       name: 'LaBaya Distribution',
-      url: abs(ACCUEIL),
-      inLanguage: 'fr',
+      url: abs(racine(langue)),
+      inLanguage: langue,
       publisher: { '@id': ORGANISATION },
     },
   ]
@@ -151,31 +161,37 @@ export const liste = (name: string, items: Array<[string, string]>): Noeud => ({
   })),
 })
 
-export const listeProduits = ({ fiches }: Catalogue) =>
-  liste(
-    'Produits surgelés LaBaya',
-    fiches.map((f) => [`${nomComplet(f)} ${f.brand}`, productHref(f.slug)]),
+export const listeProduits = async ({ fiches }: Catalogue) => {
+  const { langue, ui } = await contexte()
+  return liste(
+    ui.seo.produits,
+    fiches.map((f) => [`${nomComplet(f)} ${f.brand}`, productHref(f.slug, langue)]),
   )
-export const listeRecettes = ({ recettes }: Catalogue) =>
-  liste(
-    'Recettes LaBaya',
-    recettes.map((r) => [r.title, recipeHref(r)]),
+}
+export const listeRecettes = async ({ recettes }: Catalogue) => {
+  const { langue, ui } = await contexte()
+  return liste(
+    ui.seo.recettes,
+    recettes.map((r) => [r.title, recipeHref(r, langue)]),
   )
+}
 
 /** Sans prix ni avis : le site n'en affiche pas, on n'en invente pas. */
-export const produit = (f: Fiche): Noeud => {
+export const produit = async (f: Fiche): Promise<Noeud> => {
+  const { langue, ui } = await contexte()
+  const url = abs(productHref(f.slug, langue))
   const pack = packLabel(f)
   return {
     '@type': 'Product',
-    '@id': `${abs(productHref(f.slug))}#produit`,
+    '@id': `${url}#produit`,
     name: `${nomComplet(f)} ${f.brand}`,
     description: f.lead,
-    category: FAMILLE[f.family],
+    category: ui.famillesSurgelees[f.family],
     ...(f.brand ? { brand: { '@type': 'Brand', name: f.brand } } : {}),
-    url: abs(productHref(f.slug)),
+    url,
     image: [f.photo, ...(f.sachet ? [f.sachet] : [])].map((p) => abs(p.src)),
     ...(pack
-      ? { additionalProperty: { '@type': 'PropertyValue', name: 'Conditionnement', value: pack } }
+      ? { additionalProperty: { '@type': 'PropertyValue', name: ui.produit.conditionnement, value: pack } }
       : {}),
   }
 }
@@ -190,13 +206,22 @@ export const faq = (questions: ReadonlyArray<{ question: string; reponse: string
   })),
 })
 
+/** La même page dans chaque langue. Une langue inconnue de Google reçoit le français. */
+const alternatives = (chemin: string) => ({
+  ...Object.fromEntries(LANGUES.map((l) => [l, abs(lienSite(chemin, l))])),
+  'x-default': abs(lienSite(chemin, 'fr')),
+})
+
 /** Adresses V2 pour le sitemap : aucune tant que la V2 est un aperçu. */
 export async function sitemapV2(): Promise<MetadataRoute.Sitemap> {
   if (!V2_PUBLIQUE) return []
-  const { fiches, recettes } = await getCatalogue()
-  return [
-    ...Object.values(pages).flatMap((p) => ('seo' in p.sections ? [ACCUEIL + p.chemin] : [])),
-    ...fiches.map((f) => productHref(f.slug)),
-    ...recettes.map(recipeHref),
-  ].map((href) => ({ url: abs(href) }))
+  const { fiches, recettes } = await getCatalogue('fr')
+  const chemins = [
+    ...Object.values(pages).flatMap((p) => ('seo' in p.sections && p.chemin !== null ? [p.chemin || '/'] : [])),
+    ...fiches.map((f) => `/produits/${f.slug}`),
+    ...recettes.map((r) => `/recettes/${r.slug}`),
+  ]
+  return chemins.flatMap((chemin) =>
+    LANGUES.map((l) => ({ url: abs(lienSite(chemin, l)), alternates: { languages: alternatives(chemin) } })),
+  )
 }

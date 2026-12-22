@@ -218,7 +218,7 @@
   }
   :where(html.labaya-v2-root:has(.lbv2.families)) .tunisia {
     position: absolute;
-    right: 0;
+    inset-inline-end: 0;
     top: 30px;
     width: 28%;
     max-height: 112px;
@@ -507,7 +507,8 @@ html.labaya-v2-root .lbv2.families main .store-finder .sf-search {
   display: flex;
   align-items: center;
   height: 56px;
-  padding: 0 8px 0 20px;
+  padding-block: 0;
+  padding-inline: 20px 8px;
   gap: 12px;
   border-radius: 999px;
   background: var(--ivory);

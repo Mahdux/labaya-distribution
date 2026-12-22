@@ -375,5 +375,406 @@
     "unsubscribeInvalidTitle": "رابط إلغاء الاشتراك غير صالح",
     "unsubscribeInvalidText": "هذا الرابط غير مكتمل أو منتهي الصلاحية. راسلونا من صفحة الاتصال وسنلغي اشتراككم.",
     "backHome": "العودة إلى الصفحة الرئيسية"
+  },
+  "v2": {
+    "unites": {
+      "minutes": {
+        "one": "دقيقة واحدة",
+        "two": "دقيقتان",
+        "few": "{n} دقائق",
+        "many": "{n} دقيقة",
+        "other": "{n} دقيقة"
+      },
+      "personnes": {
+        "one": "شخص واحد",
+        "two": "شخصان",
+        "few": "{n} أشخاص",
+        "many": "{n} شخصًا",
+        "other": "{n} شخص"
+      },
+      "produits": {
+        "one": "منتج واحد",
+        "two": "منتجان",
+        "few": "{n} منتجات",
+        "many": "{n} منتجًا",
+        "other": "{n} منتج",
+        "zero": "لا منتجات"
+      },
+      "recettes": {
+        "one": "وصفة واحدة",
+        "two": "وصفتان",
+        "few": "{n} وصفات",
+        "many": "{n} وصفة",
+        "other": "{n} وصفة",
+        "zero": "لا وصفات"
+      },
+      "magasins": {
+        "one": "متجر واحد",
+        "two": "متجران",
+        "few": "{n} متاجر",
+        "many": "{n} متجرًا",
+        "other": "{n} متجر",
+        "zero": "لا متاجر"
+      }
+    },
+    "familles": {
+      "legumes": "خضروات",
+      "fruits": "فواكه",
+      "frites": "بطاطس مقلية"
+    },
+    "famillesSurgelees": {
+      "legumes": "خضروات مجمدة",
+      "fruits": "فواكه مجمدة",
+      "frites": "بطاطس مقلية مجمدة"
+    },
+    "autres": {
+      "legumes": "خضروات مجمدة أخرى",
+      "fruits": "فواكه مجمدة أخرى",
+      "frites": "بطاطس مقلية مجمدة أخرى"
+    },
+    "difficultes": {
+      "easy": "سهلة",
+      "medium": "متوسطة",
+      "hard": "متقدمة"
+    },
+    "reglages": {
+      "nom": "لبايا للتوزيع",
+      "adresse": "المنطقة الصناعية، بن عروس، تونس",
+      "horaires": "الاثنين – الجمعة: 8:00 – 17:00\nالسبت: 8:00 – 13:00"
+    },
+    "nav": {
+      "contenu": "الانتقال إلى المحتوى",
+      "logo": "لبايا للتوزيع، الصفحة الرئيسية",
+      "retour": "لبايا للتوزيع، العودة إلى الصفحة الرئيسية",
+      "principale": "القائمة الرئيسية",
+      "accueil": "الرئيسية",
+      "societe": "الشركة",
+      "produits": "منتجاتنا",
+      "gammes": "عرض التشكيلات",
+      "tous": "كل المنتجات",
+      "recettes": "وصفاتنا",
+      "professionnels": "المهنيون",
+      "particuliers": "العائلات",
+      "contact": "اتصلوا بنا",
+      "suivez": "تابعونا",
+      "reseaux": "الشبكات الاجتماعية",
+      "ouvrir": "فتح القائمة",
+      "fermer": "إغلاق القائمة",
+      "menu": "القائمة",
+      "fermerCourt": "إغلاق",
+      "recettesCourt": "وصفات",
+      "faq": "أسئلة شائعة",
+      "fil": "مسار التصفح"
+    },
+    "commun": {
+      "fermer": "إغلاق",
+      "ingredients": "المكونات",
+      "preparation": "التحضير",
+      "devis": "اطلبوا عرض أسعار",
+      "sachet": "كيس {format}",
+      "voirSachet": "انظروا الكيس",
+      "froid": "18 درجة مئوية تحت الصفر",
+      "effacer": "مسح البحث"
+    },
+    "hero": {
+      "titre": "منتجات لبايا المجمدة",
+      "explorer": "اكتشاف المنتجات على الصورة",
+      "voir": "عرض صفحة المنتج · {nom}",
+      "suspendre": "إيقاف تبديل الصور",
+      "relancer": "استئناف تبديل الصور",
+      "choisir": "اختيار فئة من المنتجات",
+      "fermer": "إغلاق صفحة المنتج",
+      "idee": "فكرة للمطبخ",
+      "fiche": "عرض صفحة المنتج",
+      "formats": "اسألوا عن الأحجام"
+    },
+    "accueil": {
+      "publics": "المهنيون والعائلات",
+      "sachets": "أكياس The Nile",
+      "carrousel": "شريط صور",
+      "suspendreSachets": "إيقاف تمرير الأكياس",
+      "relancerSachets": "استئناف تمرير الأكياس",
+      "precedents": "الأكياس السابقة",
+      "suivants": "الأكياس التالية",
+      "suspendreLogos": "إيقاف تمرير الشعارات",
+      "relancerLogos": "استئناف تمرير الشعارات"
+    },
+    "newsletter": {
+      "email": "بريدكم الإلكتروني",
+      "inscrire": "اشتركوا",
+      "envoi": "جارٍ التسجيل…",
+      "merci": "شكرًا، تم تسجيل اشتراككم.",
+      "invalide": "أدخلوا بريدًا إلكترونيًا صحيحًا، مثل ⁦nom@exemple.com⁩.",
+      "erreur": "لم يكتمل الاشتراك. أعيدوا المحاولة بعد قليل.",
+      "note": "يمكنكم إلغاء الاشتراك في أي وقت."
+    },
+    "catalogue": {
+      "titre": "كتالوج لبايا",
+      "acces": "الانتقال إلى التشكيلات",
+      "rechercher": "ابحثوا عن منتج",
+      "rechercherAide": "البحث عن منتج أو علامة",
+      "selection": "اختياراتي",
+      "afficher": "عرض الكل",
+      "aucun": "لم نجد أي منتج",
+      "essayez": "جرّبوا اسم منتج آخر أو علامة أخرى.",
+      "voirTous": "عرض كل المنتجات",
+      "haut": "أعلى الصفحة",
+      "selectionner": "اختيار {nom}"
+    },
+    "motsRecherche": {
+      "legumes": "خضروات خضار مجمدة légumes surgelés",
+      "fruits": "فواكه غلال مجمدة fruits surgelés",
+      "frites": "بطاطس بطاطا مقلية مجمدة frites surgelées pommes de terre patates"
+    },
+    "recherche": {
+      "selectionCompte": "اختياراتي، {produits}",
+      "aucunSelection": "لم نجد أي منتج في اختياراتكم",
+      "aucunPour": "لا يوجد منتج يطابق «{saisie}»",
+      "aucunSelectionPour": "لا يوجد في اختياراتكم منتج يطابق «{saisie}»",
+      "pour": "{produits} لـ«{saisie}»",
+      "dansSelection": "{produits} في اختياراتكم",
+      "dansSelectionPour": "{produits} في اختياراتكم لـ«{saisie}»",
+      "rien": "لم تختاروا أي منتج"
+    },
+    "produit": {
+      "pdf": "بطاقة المنتج",
+      "pdfAide": "بطاقة المنتج PDF، {nom} (تنزيل)",
+      "photos": "صور: {nom}",
+      "agrandir": "تكبير الصورة",
+      "vue": "اختيار صورة",
+      "photoPrecedente": "الصورة السابقة",
+      "photoSuivante": "الصورة التالية",
+      "photoRang": "الصورة {n} من {total}: {nom}",
+      "fermerPhoto": "إغلاق الصورة",
+      "leSachet": "كيس {nom}",
+      "sachetMarque": "كيس {marque}",
+      "suggestion": "اقتراح للتقديم",
+      "conditionnement": "التعبئة",
+      "conservation": "الحفظ",
+      "origine": "المنشأ",
+      "marque": "العلامة",
+      "ou": "أين تشترون؟",
+      "voirIdee": "عرض فكرة الوصفة",
+      "idee": "فكرة وصفة",
+      "valeurs": "القيم المتوسطة",
+      "pour100": "لكل 100 غ",
+      "tableau": "القيم المتوسطة لكل 100 غ: {nom}",
+      "question": "سؤالكم عن {produit}",
+      "deLaGamme": "{autres} من تشكيلة {marque}."
+    },
+    "recettes": {
+      "filtrer": "التصفية حسب المنتج",
+      "toutes": "الكل",
+      "compte": "{recettes}: {famille}",
+      "voirFiche": "عرض صفحة {produit}",
+      "autres": "وصفات *أخرى*",
+      "liste": "كل الوصفات"
+    },
+    "magasins": {
+      "placeholder": "مدينتكم أو حيّكم",
+      "rechercher": "البحث عن مدينة أو حي",
+      "filtrer": "التصفية حسب المنطقة",
+      "toutes": "الكل",
+      "aucun": "لا يوجد متجر",
+      "pour": "{magasins} لـ«{saisie}»",
+      "produits": "المنتجات المتوفرة",
+      "itineraire": "الطريق",
+      "itineraireVers": "الطريق إلى {nom} (نافذة جديدة)",
+      "ailleurs": {
+        "one": "لا يوجد متجر يطابق «{saisie}» في منطقة {zone}، لكن يوجد متجر واحد في منطقة أخرى.",
+        "two": "لا يوجد متجر يطابق «{saisie}» في منطقة {zone}، لكن يوجد متجران في منطقة أخرى.",
+        "few": "لا يوجد متجر يطابق «{saisie}» في منطقة {zone}، لكن توجد {n} متاجر في منطقة أخرى.",
+        "many": "لا يوجد متجر يطابق «{saisie}» في منطقة {zone}، لكن يوجد {n} متجرًا في منطقة أخرى.",
+        "other": "لا يوجد متجر يطابق «{saisie}» في منطقة {zone}، لكن يوجد {n} متجر في منطقة أخرى."
+      },
+      "chercherPartout": "البحث في كل المناطق",
+      "proche": "لا توجد نقطة بيع في {ville} بعد. أقرب منطقة: {zone}.",
+      "voirRegion": {
+        "one": "عرض متجر {zone}",
+        "two": "عرض متجري {zone}",
+        "few": "عرض {n} متاجر في {zone}",
+        "many": "عرض {n} متجرًا في {zone}",
+        "other": "عرض {n} متجر في {zone}"
+      },
+      "regions": "لم نجد نقطة بيع هنا بعد. جرّبوا إحدى المناطق:",
+      "demander": "اسألونا عن أقرب متجر",
+      "laBayaSur": "لبايا على {reseau}"
+    },
+    "societe": {
+      "fermer": "إغلاق الشهادة",
+      "certificat": "شهادة",
+      "telecharger": "تنزيل الشهادة"
+    },
+    "contact": {
+      "joindre": "طرق الاتصال بنا",
+      "telephone": "الهاتف",
+      "email": "البريد الإلكتروني",
+      "entrepot": "المستودع",
+      "carte": "خريطة: مستودع لبايا للتوزيع",
+      "itineraire": "الطريق",
+      "nous": "اتصلوا *بنا*"
+    },
+    "champs": {
+      "nomSociete": "الاسم أو الشركة",
+      "nomPlaceholder": "اسمكم",
+      "email": "البريد الإلكتروني",
+      "nom": "الاسم واللقب",
+      "entreprise": "اسم الشركة",
+      "telephone": "الهاتف (اختياري)",
+      "objet": "موضوع الطلب",
+      "ville": "مدينتكم",
+      "quantites": "الكميات المطلوبة",
+      "quantitesEx": "مثال: 5 كراتين من كل منتج",
+      "message": "الرسالة",
+      "interessent": "ما المنتجات التي تهمكم؟",
+      "secteur": "مجال النشاط",
+      "secteurChoisir": "اختاروا مجالًا",
+      "secteurAutre": "نشاط آخر",
+      "proEx": "مثال: 30 كغ من البروكلي أسبوعيًا في سوسة"
+    },
+    "sujets": {
+      "renseignement": "معلومات عن منتج",
+      "devis": "عرض أسعار للمهنيين",
+      "magasin": "نقطة بيع",
+      "technique": "بطاقة تقنية",
+      "autre": "طلب آخر"
+    },
+    "envoi": {
+      "envoyer": "إرسال الطلب",
+      "enCours": "جارٍ الإرسال…",
+      "encore": "إرسال طلب آخر",
+      "obligatoire": "املؤوا هذه الخانة.",
+      "erreurs": {
+        "invalid": "بعض الخانات غير صحيحة.",
+        "rate_limited": "أُرسلت طلبات كثيرة. أعيدوا المحاولة بعد بضع دقائق.",
+        "captcha_failed": "فشل التحقق من أنكم لستم روبوتًا. أعيدوا تحميل الصفحة وحاولوا من جديد.",
+        "generic": "حدث خطأ. أعيدوا المحاولة أو اتصلوا بنا بالهاتف."
+      },
+      "merci": {
+        "devis": {
+          "titre": "استلمنا طلب عرض الأسعار",
+          "texte": "شكرًا! نرد عليكم خلال 48 ساعة عمل بأسعارنا وآجال التسليم."
+        },
+        "collaboration": {
+          "titre": "استلمنا طلب التعاون",
+          "texte": "شكرًا! يدرس فريقنا التجاري طلبكم ويتصل بكم."
+        },
+        "demande": {
+          "titre": "استلمنا طلبكم",
+          "texte": "شكرًا! نجيبكم بالبريد الإلكتروني."
+        },
+        "question": {
+          "titre": "استلمنا سؤالكم",
+          "texte": "شكرًا! نجيبكم بالبريد الإلكتروني."
+        }
+      },
+      "refus": {
+        "company": "تحققوا من اسم الشركة.",
+        "contactName": "تحققوا من اسمكم.",
+        "email": "تحققوا من البريد الإلكتروني، مثل ⁦nom@societe.tn⁩.",
+        "phone": "تحققوا من رقم الهاتف.",
+        "city": "تحققوا من اسم المدينة.",
+        "website": "تحققوا من عنوان الموقع الإلكتروني.",
+        "message": "تحققوا من رسالتكم."
+      }
+    },
+    "demande": {
+      "type": "نوع الطلب",
+      "modes": {
+        "devis": "طلب عرض أسعار",
+        "collaboration": "تعاون",
+        "question": "سؤال آخر"
+      },
+      "envoyer": {
+        "devis": "إرسال طلب عرض الأسعار",
+        "collaboration": "إرسال الطلب",
+        "question": "إرسال السؤال"
+      },
+      "activites": {
+        "foodservice": "مطاعم / فنادق",
+        "retail": "تجارة التفصيل / مساحات تجارية كبرى",
+        "wholesale": "تاجر جملة",
+        "industry": "صناعات غذائية",
+        "other": "نشاط آخر"
+      },
+      "collaborations": {
+        "reseller": {
+          "titre": "بيع منتجاتكم",
+          "detail": "متجر، سوبرماركت صغير، بقالة"
+        },
+        "distribution": {
+          "titre": "توزيع منتجاتكم",
+          "detail": "تاجر جملة أو موزّع جهوي"
+        },
+        "supplier": {
+          "titre": "مورّد / منتِج",
+          "detail": "اعرضوا منتجاتكم"
+        },
+        "export": {
+          "titre": "تصدير / استيراد",
+          "detail": "شراكة دولية"
+        },
+        "other": {
+          "titre": "شراكة أخرى",
+          "detail": "أخبرونا بالمزيد"
+        }
+      },
+      "facultatif": "(اختياري)",
+      "souhaitez": "نوع التعاون",
+      "choisir": "اختاروا",
+      "societe": "الشركة",
+      "societeManque": "اذكروا اسم شركتكم.",
+      "societeEx": "اسم الشركة",
+      "nomManque": "اذكروا اسمكم.",
+      "emailManque": "اذكروا بريدكم الإلكتروني.",
+      "telephone": "الهاتف",
+      "ville": "المدينة",
+      "activite": "نوع النشاط",
+      "site": "الموقع الإلكتروني",
+      "siteFormat": "اذكروا عنوانًا كاملًا، مثل ⁦https://societe.tn⁩.",
+      "produits": "المنتجات المطلوبة",
+      "produitsManque": "اختاروا منتجًا واحدًا على الأقل.",
+      "produitsChoisir": "اختاروا المنتجات",
+      "produitsChoisis": {
+        "one": "منتج واحد مختار",
+        "two": "منتجان مختاران",
+        "few": "{n} منتجات مختارة",
+        "many": "{n} منتجًا مختارًا",
+        "other": "{n} منتج مختار"
+      },
+      "produitsAide": "يمكنكم اختيار عدة منتجات. ثم حدّدوا الكميات.",
+      "quantitePour": "الكمية: {nom}",
+      "quantiteEx": "الكمية (مثال: 10 كراتين)",
+      "retirer": "حذف {nom}",
+      "messageManque": {
+        "collaboration": "عرّفوا بنشاطكم في بضع كلمات.",
+        "question": "اكتبوا سؤالكم."
+      },
+      "messageEx": {
+        "devis": "عدد مرات التسليم، حجم العبوات، الآجال…",
+        "collaboration": "عرّفوا بنشاطكم ومشروعكم.",
+        "question": "سؤالكم"
+      }
+    },
+    "seo": {
+      "ogLocale": "ar_TN",
+      "pays": "تونس",
+      "produit": "{nom} · لبايا",
+      "conditionnement": "{accroche} التعبئة: {format}.",
+      "produits": "منتجات لبايا المجمدة",
+      "recettes": "وصفات لبايا",
+      "recette": "{titre} · وصفة لبايا",
+      "recetteTexte": "{titre}: {temps}، {portions}. المكونات: {ingredient}",
+      "virgule": "، ",
+      "introuvable": "{titre} · لبايا"
+    },
+    "fichePdf": {
+      "titre": "بطاقة المنتج",
+      "nutrition": "القيم الغذائية",
+      "pied": "لبايا للتوزيع  ·  ⁦{email}⁩  ·  تونس",
+      "note": "القيم الغذائية تقريبية (جدول Ciqual). المعلومات المكتوبة على الكيس هي المرجع. الصور غير تعاقدية.",
+      "edition": "تاريخ الإصدار {date}  ·  الصفحة {page} من {total}",
+      "document": "بطاقة المنتج · {nom}"
+    }
   }
 }

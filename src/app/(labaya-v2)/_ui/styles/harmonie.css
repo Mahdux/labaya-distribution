@@ -153,7 +153,7 @@ html.labaya-v2-root
 /* « Construisons ensemble » : la photo à droite, le texte sur le vert plein */
 @media (min-width: 741px) {
   html.labaya-v2-root .lbv2.company .connect > img {
-    left: 46%;
+    inset-inline-start: 46%;
     width: 54%;
   }
 }
@@ -211,7 +211,7 @@ html.labaya-v2-root .lbv2.company .connect .btn:focus-visible { outline: 3px sol
   }
 }
 @media (min-width: 741px) and (max-width: 1199px) {
-  html.labaya-v2-root .lbv2.company .connect > img { left: 50%; width: 50%; }
+  html.labaya-v2-root .lbv2.company .connect > img { inset-inline-start: 50%; width: 50%; }
   html.labaya-v2-root .lbv2.company .connect .wrap > :is(h2, p) {
     max-width: calc(50vw - var(--gutter) - var(--s-5));
   }

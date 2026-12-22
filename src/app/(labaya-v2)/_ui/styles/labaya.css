@@ -15,7 +15,7 @@
   margin: 0;
   color: var(--green);
   font:
-    400 var(--fs-2)/1.55 LBV2Outfit,
+    400 var(--fs-2)/1.55 LBV2Outfit, LBV2Arabe,
     Arial,
     sans-serif;
   background: var(--white);
@@ -105,7 +105,7 @@
 :where(html.labaya-v2-root) .skip:focus {
   position: fixed;
   top: 12px;
-  left: 12px;
+  inset-inline-start: 12px;
   z-index: 100;
   background: var(--white);
   padding: var(--s-3);
@@ -248,7 +248,7 @@
   content: '';
   position: absolute;
   bottom: 4px;
-  left: 1px;
+  inset-inline-start: 1px;
   width: 100%;
   height: 1.5px;
   background: var(--gold);
@@ -267,7 +267,7 @@
 }
 :where(html.labaya-v2-root) .subnav {
   position: absolute;
-  left: -24px;
+  inset-inline-start: -24px;
   top: 100%;
   min-width: 242px;
   background: var(--ivory);
@@ -345,7 +345,7 @@
   line-height: 1.035;
   letter-spacing: -0.062em;
   white-space: nowrap;
-  margin-left: 0;
+  margin-inline-start: 0;
 }
 :where(html.labaya-v2-root) h1 em {
   color: var(--gold);
@@ -374,7 +374,7 @@
   width: 105%;
   aspect-ratio: 1;
   justify-self: center;
-  margin-left: 4%;
+  margin-inline-start: 4%;
   align-self: center;
   touch-action: pan-y pinch-zoom;
   user-select: none;
@@ -660,10 +660,10 @@
 }
 :where(html.labaya-v2-root) .why-inner > div {
   padding-inline: var(--fl-5-7);
-  border-left: 1px solid color-mix(in srgb, var(--green) 16%, transparent);
+  border-inline-start: 1px solid color-mix(in srgb, var(--green) 16%, transparent);
 }
 :where(html.labaya-v2-root) .why-inner > div:last-child {
-  padding-right: 0;
+  padding-inline-end: 0;
 }
 :where(html.labaya-v2-root) .engraving {
   width: 54px;
@@ -949,7 +949,8 @@
   border-bottom: 1px solid var(--line);
 }
 :where(html.labaya-v2-root) summary {
-  padding: var(--s-5) var(--s-7) var(--s-5) 0;
+  padding-block: var(--s-5);
+  padding-inline: 0 var(--s-7);
   position: relative;
   list-style: none;
   font-size: var(--fs-3);
@@ -966,7 +967,7 @@
   height: 1.6px;
   position: absolute;
   top: 50%;
-  right: 8px;
+  inset-inline-end: 8px;
   background: currentColor;
   transition: transform 0.25s;
 }
@@ -977,7 +978,8 @@
   transform: rotate(0);
 }
 :where(html.labaya-v2-root) .questions p {
-  padding: 0 var(--s-6) var(--s-5) 0;
+  padding-block: 0 var(--s-5);
+  padding-inline: 0 var(--s-6);
   font-size: var(--fs-2);
 }
 :where(html.labaya-v2-root) .questions a,
@@ -1060,12 +1062,12 @@
 }
 :where(html.labaya-v2-root) select {
   appearance: none;
-  padding-right: var(--s-6);
+  padding-inline-end: var(--s-6);
 }
 :where(html.labaya-v2-root) .select .ico {
   position: absolute;
   top: 50%;
-  right: 15px;
+  inset-inline-end: 15px;
   transform: translateY(-50%);
   pointer-events: none;
 }
@@ -1190,7 +1192,7 @@ html.labaya-v2-root .lbv2 .envoi-form .btn[aria-disabled] {
   font-size: var(--fs-2);
 }
 :where(html.labaya-v2-root) footer span {
-  margin-right: auto;
+  margin-inline-end: auto;
 }
 :where(html.labaya-v2-root) footer .brand {
   width: 116px;
@@ -1219,7 +1221,7 @@ html.labaya-v2-root .lbv2 .envoi-form .btn[aria-disabled] {
 :where(html.labaya-v2-root) .close {
   position: absolute;
   top: 15px;
-  right: 15px;
+  inset-inline-end: 15px;
   background: var(--ivory);
   border: 0;
   z-index: 1;
@@ -1333,7 +1335,7 @@ html.labaya-v2-root .lbv2 .envoi-form .btn[aria-disabled] {
     align-items: center;
     justify-content: center;
     gap: var(--s-2);
-    margin-right: calc(-1 * var(--s-2));
+    margin-inline-end: calc(-1 * var(--s-2));
   }
   :where(html.labaya-v2-root) .menu-toggle span {
     background: currentColor;
@@ -1348,7 +1350,7 @@ html.labaya-v2-root .lbv2 .envoi-form .btn[aria-disabled] {
     transform: translateY(-4.3px) rotate(-45deg);
   }
   :where(html.labaya-v2-root) .header-btn {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
   :where(html.labaya-v2-root) nav {
     display: none;
@@ -1430,7 +1432,7 @@ html.labaya-v2-root .lbv2 .envoi-form .btn[aria-disabled] {
     grid-template-columns: repeat(3, 1fr);
   }
   :where(html.labaya-v2-root) .why-inner > div:nth-child(2) {
-    padding-left: 0;
+    padding-inline-start: 0;
     border: 0;
   }
   :where(html.labaya-v2-root) .why h2 {
@@ -1735,7 +1737,7 @@ html.labaya-v2-root .lbv2 .envoi-form .btn[aria-disabled] {
     padding-block: var(--s-4);
   }
   :where(html.labaya-v2-root) .questions p {
-    padding-right: var(--s-3);
+    padding-inline-end: var(--s-3);
     font-size: var(--fs-2);
   }
   :where(html.labaya-v2-root) .contact h2 {
@@ -1794,7 +1796,7 @@ html.labaya-v2-root .lbv2 .envoi-form .btn[aria-disabled] {
   }
   :where(html.labaya-v2-root) .close {
     top: 10px;
-    right: 10px;
+    inset-inline-end: 10px;
   }
 }
 @media (max-width: 520px) {
@@ -1852,7 +1854,7 @@ html.labaya-v2-root .lbv2 .envoi-form .btn[aria-disabled] {
   }
   :where(html.labaya-v2-root) .plus {
     position: absolute;
-    right: 9px;
+    inset-inline-end: 9px;
     top: 9px;
     background: var(--ivory);
     border: 0;
@@ -1887,7 +1889,7 @@ html.labaya-v2-root .lbv2 .envoi-form .btn[aria-disabled] {
   }
   :where(html.labaya-v2-root) .collection-top .controls {
     position: absolute;
-    right: 0;
+    inset-inline-end: 0;
     bottom: 0;
   }
   :where(html.labaya-v2-root) .pair {
@@ -2072,7 +2074,7 @@ html.labaya-v2-root .lbv2 .envoi-form .btn[aria-disabled] {
 }
 :where(html.labaya-v2-root) .is-sheet .close {
   top: 15px;
-  right: 15px;
+  inset-inline-end: 15px;
   z-index: 3;
   width: 44px;
   height: 44px;
@@ -2220,7 +2222,7 @@ html.labaya-v2-root .lbv2 .envoi-form .btn[aria-disabled] {
   }
   :where(html.labaya-v2-root) .is-sheet .close {
     top: 11px;
-    right: 11px;
+    inset-inline-end: 11px;
   }
   :where(html.labaya-v2-root) .is-sheet .close:before {
     background: color-mix(in srgb, var(--white) 92%, transparent);
@@ -2312,7 +2314,7 @@ html.labaya-v2-root .lbv2 .envoi-form .btn[aria-disabled] {
     padding: var(--s-3) var(--s-5);
   }
   :where(html.labaya-v2-root) .is-sheet .close {
-    right: 10px;
+    inset-inline-end: 10px;
     top: 8px;
   }
 }
@@ -2361,7 +2363,7 @@ html.labaya-v2-root .lbv2 .envoi-form .btn[aria-disabled] {
     grid-template-rows: auto auto;
     align-content: center;
     justify-items: start;
-    text-align: left;
+    text-align: start;
     min-height: 0;
     padding-block: var(--air) var(--base);
   }
@@ -2608,7 +2610,7 @@ html.labaya-v2-root .lbv2 .envoi-form .btn[aria-disabled] {
   width: 30px;
   min-height: 44px;
   justify-content: center;
-  margin-right: calc(-1 * var(--s-2));
+  margin-inline-end: calc(-1 * var(--s-2));
 }
 :where(html.labaya-v2-root) .product-page .submenu .nav-products:after {
   display: none;
@@ -2635,7 +2637,7 @@ html.labaya-v2-root .lbv2 .envoi-form .btn[aria-disabled] {
     border-bottom: 1px solid color-mix(in srgb, var(--ivory) 16%, transparent);
   }
   :where(html.labaya-v2-root) .submenu .nav-products {
-    margin-right: 0;
+    margin-inline-end: 0;
     width: 52px;
   }
   :where(html.labaya-v2-root) .submenu .subnav {
@@ -2658,45 +2660,28 @@ html.labaya-v2-root .lbv2 .envoi-form .btn[aria-disabled] {
 }
 /* Navigation commune */
 :where(html.labaya-v2-root) .utilities,
-:where(html.labaya-v2-root) .languages,
 :where(html.labaya-v2-root) .networks {
   display: flex;
   align-items: center;
   color: var(--white);
-  direction: ltr;
 }
 :where(html.labaya-v2-root) .utilities {
   gap: var(--s-3);
 }
-:where(html.labaya-v2-root) .languages button,
 :where(html.labaya-v2-root) .networks a {
   display: grid;
   place-items: center;
   width: 36px;
   height: 44px;
 }
-:where(html.labaya-v2-root) .languages button {
-  font-size: var(--fs-2);
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  position: relative;
-}
-:where(html.labaya-v2-root) .languages [aria-pressed='true']:after {
-  content: '';
-  position: absolute;
-  bottom: 6px;
-  width: 18px;
-  height: 2px;
-  background: var(--gold);
-}
 :where(html.labaya-v2-root) .networks {
   position: relative;
-  padding-left: var(--s-3);
+  padding-inline-start: var(--s-3);
 }
 :where(html.labaya-v2-root) .networks:before {
   content: '';
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   height: 19px;
   width: 1px;
   background: color-mix(in srgb, var(--white) 24%, transparent);
@@ -2709,20 +2694,8 @@ html.labaya-v2-root .lbv2 .envoi-form .btn[aria-disabled] {
 :where(html.labaya-v2-root) .networks [aria-disabled] {
   cursor: default;
 }
-:where(html.labaya-v2-root) .languages button:hover,
 :where(html.labaya-v2-root) .networks a[href]:hover {
   color: var(--gold);
-}
-:where(html.labaya-v2-root) #navigation[lang='ar'] {
-  font:
-    500 var(--fs-2)/1.5 Tahoma,
-    Arial,
-    sans-serif;
-  text-align: right;
-}
-:where(html.labaya-v2-root) #navigation[lang='ar'] .subnav {
-  left: auto;
-  right: 0;
 }
 @media (min-width: 1001px) {
   :where(html.labaya-v2-root) #navigation {
@@ -2734,7 +2707,7 @@ html.labaya-v2-root .lbv2 .envoi-form .btn[aria-disabled] {
 }
 @media (max-width: 1000px) {
   :where(html.labaya-v2-root) .utilities {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 }
 @media (max-width: 520px) {
@@ -2786,7 +2759,7 @@ html.labaya-v2-root .lbv2 .envoi-form .btn[aria-disabled] {
   display: grid;
   place-items: center;
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   width: 44px;
   height: 44px;
   border-radius: 50%;
@@ -2882,13 +2855,13 @@ html.labaya-v2-root .lbv2 .envoi-form .btn[aria-disabled] {
   }
   :where(html.labaya-v2-root) .trust-heading {
     justify-content: flex-start;
-    padding-right: var(--s-7);
+    padding-inline-end: var(--s-7);
   }
   :where(html.labaya-v2-root) .content .trust h2 {
     font-size: var(--fs-5);
   }
   :where(html.labaya-v2-root) .trust-intro {
-    text-align: left;
+    text-align: start;
     margin: var(--s-5) 0 0;
     text-wrap: pretty;
   }
@@ -2975,7 +2948,7 @@ html.labaya-v2-root .lbv2 .envoi-form .btn[aria-disabled] {
   :where(html.labaya-v2-root) .collection .controls {
     position: absolute;
     bottom: 0;
-    right: 0;
+    inset-inline-end: 0;
   }
 }
 @media (max-width: 365px) {

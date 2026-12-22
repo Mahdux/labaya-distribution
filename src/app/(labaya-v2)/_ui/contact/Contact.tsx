@@ -4,6 +4,7 @@ import { getCatalogue, getPage, getReglages } from '@/v2/lire'
 import type { pages } from '@/v2/pages'
 import { Frame } from '../shared/Frame'
 import { Icone } from '../shared/Icone'
+import { contexte } from '../shared/langue'
 import { Riche, Titre } from '../shared/Texte'
 import { DemandeForm } from './DemandeForm'
 
@@ -13,11 +14,20 @@ type Partie<K extends keyof Textes> = { t: Textes[K] }
 const chiffres = (numero: string) => numero.replace(/\D/g, '')
 
 export async function ContactPage() {
-  const [t, reglages, { fiches }] = await Promise.all([getPage('contact'), getReglages(), getCatalogue()])
+  const { langue, ui } = await contexte()
+  const [t, reglages, { fiches }, fr] = await Promise.all([
+    getPage('contact', langue),
+    getReglages(langue),
+    getCatalogue(langue),
+    getCatalogue('fr'),
+  ])
   // Seulement ce dont le formulaire a besoin : ces données partent dans le navigateur.
-  const produits = fiches.map(({ slug, dbId, name, brand, family, format }) => ({ id: slug, dbId, name, brand, family, format }))
+  const produits = fiches.map(({ slug, dbId, name, brand, family, format }) => {
+    const f = fr.fiches.find((x) => x.slug === slug)
+    return { id: slug, dbId, name, brand, family, format, equipe: `${f?.name ?? name} ${brand} (${f?.format ?? format})` }
+  })
   return (
-    <Frame active="Contact" className="contact-page">
+    <Frame active="Contact" chemin="/contact" className="contact-page">
       <main className="content" id="contenu">
         <Intro t={t.intro} r={reglages} />
         <section id="formulaire" className="contact" aria-labelledby="form-title">
@@ -33,7 +43,11 @@ export async function ContactPage() {
                 {reglages.email}
               </a>
             </div>
-            <DemandeForm produits={produits} />
+            <DemandeForm
+              produits={produits}
+              langue={langue}
+              ui={{ ...ui.demande, envoi: ui.envoi, champs: ui.champs, familles: ui.familles }}
+            />
           </div>
         </section>
         <Questions t={t.faq} />
@@ -42,7 +56,8 @@ export async function ContactPage() {
   )
 }
 
-function Intro({ t, r }: Partie<'intro'> & { r: Reglages }) {
+async function Intro({ t, r }: Partie<'intro'> & { r: Reglages }) {
+  const { ui } = await contexte()
   const marge = 0.012
   const carte = `https://www.openstreetmap.org/export/embed.html?bbox=${[
     r.lon - marge * 1.4,
@@ -52,10 +67,10 @@ function Intro({ t, r }: Partie<'intro'> & { r: Reglages }) {
   ].join(',')}&layer=mapnik&marker=${r.lat},${r.lon}`
   const itineraire = `https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lon}`
   const channels = [
-    { icon: 'phone', kind: 'Téléphone', value: r.phone, href: `tel:+${chiffres(r.phone)}` },
+    { icon: 'phone', kind: ui.contact.telephone, value: r.phone, href: `tel:+${chiffres(r.phone)}` },
     { icon: 'chat', kind: 'WhatsApp', value: r.whatsapp, note: t.noteWhatsapp, href: `https://wa.me/${chiffres(r.whatsapp)}` },
-    { icon: 'mail', kind: 'E-mail', value: r.email, href: `mailto:${r.email}` },
-    { icon: 'pin', kind: 'Entrepôt', value: r.adresse, note: t.noteItineraire, href: itineraire },
+    { icon: 'mail', kind: ui.contact.email, value: r.email, href: `mailto:${r.email}` },
+    { icon: 'pin', kind: ui.contact.entrepot, value: r.adresse, note: t.noteItineraire, href: itineraire },
   ]
   return (
     <section className="contact-intro wrap space" aria-labelledby="contact-title">
@@ -65,7 +80,7 @@ function Intro({ t, r }: Partie<'intro'> & { r: Reglages }) {
           <Titre texte={t.titre} />
         </h1>
         <p>{t.texte}</p>
-        <ul className="channels" aria-label="Nous joindre">
+        <ul className="channels" aria-label={ui.contact.joindre}>
           {channels.map((c) => (
             <li key={c.kind}>
               <a
@@ -80,7 +95,9 @@ function Intro({ t, r }: Partie<'intro'> & { r: Reglages }) {
                 </span>
                 <span className="channel-text">
                   <span className="channel-kind">{c.kind}</span>
-                  <span className="channel-value">{c.value}</span>
+                  <bdi className="channel-value" dir={c.icon === 'pin' ? undefined : 'ltr'}>
+                    {c.value}
+                  </bdi>
                   {c.note && <span className="channel-note">{c.note}</span>}
                 </span>
                 <svg className="ico channel-go" aria-hidden="true">
@@ -92,7 +109,7 @@ function Intro({ t, r }: Partie<'intro'> & { r: Reglages }) {
         </ul>
       </div>
       <div className="contact-map">
-        <iframe src={carte} title="Carte : entrepôt LaBaya Distribution" referrerPolicy="no-referrer" />
+        <iframe src={carte} title={ui.contact.carte} referrerPolicy="no-referrer" />
         <div className="map-card">
           <div className="map-card-head">
             <span className="channel-icon">
@@ -117,7 +134,7 @@ function Intro({ t, r }: Partie<'intro'> & { r: Reglages }) {
             <svg className="ico" aria-hidden="true">
               <use href="#go" />
             </svg>
-            Itinéraire
+            {ui.contact.itineraire}
           </a>
         </div>
       </div>

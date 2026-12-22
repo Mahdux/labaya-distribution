@@ -35,7 +35,7 @@
   gap: var(--s-5);
   color: var(--ink);
   font:
-    400 var(--fs-2)/1.45 LBV2Outfit,
+    400 var(--fs-2)/1.45 LBV2Outfit, LBV2Arabe,
     sans-serif;
   letter-spacing: normal;
   margin-top: var(--s-4);
@@ -135,9 +135,7 @@ html.labaya-v2-root .lbv2.cookbook main .btn:focus-visible {
 }
 :where(html.labaya-v2-root:has(.lbv2.cookbook)) .dish-name {
   display: block;
-  font:
-    400 var(--fs-4)/1.12 LBV2Spectral,
-    serif;
+  font: 400 var(--fs-4)/1.12 var(--serif);
   letter-spacing: -0.04em;
   margin-top: var(--s-3);
   padding-inline-end: var(--s-5);

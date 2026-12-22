@@ -375,5 +375,379 @@
     "unsubscribeInvalidTitle": "Lien de désinscription invalide",
     "unsubscribeInvalidText": "Ce lien est incomplet ou a expiré. Écrivez-nous depuis la page Contact et nous vous désinscrirons.",
     "backHome": "Retour à l’accueil"
+  },
+  "v2": {
+    "unites": {
+      "minutes": {
+        "one": "{n} min",
+        "other": "{n} min"
+      },
+      "personnes": {
+        "one": "{n} personne",
+        "other": "{n} personnes"
+      },
+      "produits": {
+        "one": "{n} produit",
+        "other": "{n} produits"
+      },
+      "recettes": {
+        "one": "{n} recette",
+        "other": "{n} recettes"
+      },
+      "magasins": {
+        "one": "{n} magasin",
+        "other": "{n} magasins"
+      }
+    },
+    "familles": {
+      "legumes": "Légumes",
+      "fruits": "Fruits",
+      "frites": "Frites"
+    },
+    "famillesSurgelees": {
+      "legumes": "Légumes surgelés",
+      "fruits": "Fruits surgelés",
+      "frites": "Frites surgelées"
+    },
+    "autres": {
+      "legumes": "D’autres légumes surgelés",
+      "fruits": "D’autres fruits surgelés",
+      "frites": "D’autres frites surgelées"
+    },
+    "difficultes": {
+      "easy": "Facile",
+      "medium": "Moyenne",
+      "hard": "Avancée"
+    },
+    "reglages": {
+      "nom": "LaBaya Distribution",
+      "adresse": "Zone industrielle, Ben Arous, Tunisie",
+      "horaires": "Lundi – vendredi : 8 h – 17 h\nSamedi : 8 h – 13 h"
+    },
+    "nav": {
+      "contenu": "Aller au contenu",
+      "logo": "LaBaya Distribution, accueil",
+      "retour": "LaBaya Distribution, retour à l’accueil",
+      "principale": "Navigation principale",
+      "accueil": "Accueil",
+      "societe": "La société",
+      "produits": "Nos produits",
+      "gammes": "Afficher les gammes",
+      "tous": "Tous les produits",
+      "recettes": "Nos recettes",
+      "professionnels": "Professionnels",
+      "particuliers": "Particuliers",
+      "contact": "Contact",
+      "suivez": "Suivez-nous",
+      "reseaux": "Réseaux sociaux",
+      "ouvrir": "Ouvrir le menu",
+      "fermer": "Fermer le menu",
+      "menu": "Menu",
+      "fermerCourt": "Fermer",
+      "recettesCourt": "Recettes",
+      "faq": "FAQ",
+      "fil": "Fil d’Ariane"
+    },
+    "commun": {
+      "fermer": "Fermer",
+      "ingredients": "Ingrédients",
+      "preparation": "Préparation",
+      "devis": "Demander un devis",
+      "sachet": "Sachet {format}",
+      "voirSachet": "Voir le sachet",
+      "froid": "−18 °C",
+      "effacer": "Effacer la recherche"
+    },
+    "hero": {
+      "titre": "Les surgelés LaBaya",
+      "explorer": "Explorer les produits sur la photo",
+      "voir": "Voir la fiche · {nom}",
+      "suspendre": "Suspendre la rotation des photos",
+      "relancer": "Relancer la rotation des photos",
+      "choisir": "Choisir une famille de produits",
+      "fermer": "Fermer la fiche",
+      "idee": "Idée en cuisine",
+      "fiche": "Voir la fiche complète",
+      "formats": "Demander les formats"
+    },
+    "accueil": {
+      "publics": "Professionnels et particuliers",
+      "sachets": "Les sachets The Nile",
+      "carrousel": "carrousel",
+      "suspendreSachets": "Suspendre le défilement des sachets",
+      "relancerSachets": "Relancer le défilement des sachets",
+      "precedents": "Sachets précédents",
+      "suivants": "Sachets suivants",
+      "suspendreLogos": "Suspendre le défilement des logos",
+      "relancerLogos": "Relancer le défilement des logos"
+    },
+    "newsletter": {
+      "email": "Votre adresse e-mail",
+      "inscrire": "S’inscrire",
+      "envoi": "Inscription…",
+      "merci": "Merci, votre inscription est enregistrée.",
+      "invalide": "Saisissez une adresse e-mail valide, par exemple nom@exemple.com.",
+      "erreur": "L’inscription n’a pas abouti. Réessayez dans un instant.",
+      "note": "Désinscription possible à tout moment."
+    },
+    "catalogue": {
+      "titre": "Catalogue LaBaya",
+      "acces": "Accès aux gammes",
+      "rechercher": "Rechercher un produit",
+      "rechercherAide": "Rechercher un produit ou une marque",
+      "selection": "Ma sélection",
+      "afficher": "Tout afficher",
+      "aucun": "Aucun produit trouvé",
+      "essayez": "Essayez un autre nom de produit ou de marque.",
+      "voirTous": "Voir tous les produits",
+      "haut": "Haut de page",
+      "selectionner": "Sélectionner {nom}"
+    },
+    "motsRecherche": {
+      "legumes": "légumes surgelés surgelées",
+      "fruits": "fruits surgelés surgelées",
+      "frites": "frites surgelés surgelées pommes de terre patates"
+    },
+    "recherche": {
+      "selectionCompte": "Ma sélection, {produits}",
+      "aucunSelection": "Aucun produit trouvé dans votre sélection",
+      "aucunPour": "Aucun produit pour « {saisie} »",
+      "aucunSelectionPour": "Aucun produit dans votre sélection pour « {saisie} »",
+      "pour": "{produits} pour « {saisie} »",
+      "dansSelection": "{produits} dans votre sélection",
+      "dansSelectionPour": "{produits} dans votre sélection pour « {saisie} »",
+      "rien": "Aucun produit sélectionné"
+    },
+    "produit": {
+      "pdf": "Fiche produit",
+      "pdfAide": "Fiche produit PDF, {nom} (téléchargement)",
+      "photos": "Photos : {nom}",
+      "agrandir": "Agrandir la photo",
+      "vue": "Choisir une vue",
+      "photoPrecedente": "Photo précédente",
+      "photoSuivante": "Photo suivante",
+      "photoRang": "Photo {n} sur {total} : {nom}",
+      "fermerPhoto": "Fermer la photo",
+      "leSachet": "Le sachet {nom}",
+      "sachetMarque": "Sachet {marque}",
+      "suggestion": "Suggestion de présentation",
+      "conditionnement": "Conditionnement",
+      "conservation": "Conservation",
+      "origine": "Origine",
+      "marque": "Marque",
+      "ou": "Où acheter ?",
+      "voirIdee": "Voir l’idée recette",
+      "idee": "L’idée recette",
+      "valeurs": "Valeurs moyennes",
+      "pour100": "Pour 100 g",
+      "tableau": "Valeurs moyennes pour 100 grammes : {nom}",
+      "question": "Votre question sur {produit}",
+      "deLaGamme": "{autres} de la gamme {marque}."
+    },
+    "recettes": {
+      "filtrer": "Filtrer par produit",
+      "toutes": "Toutes",
+      "compte": "{recettes} : {famille}",
+      "voirFiche": "Voir la fiche {produit}",
+      "autres": "Autres *recettes*",
+      "liste": "Toutes les recettes"
+    },
+    "magasins": {
+      "placeholder": "Votre ville ou votre quartier",
+      "rechercher": "Rechercher une ville ou un quartier",
+      "filtrer": "Filtrer par région",
+      "toutes": "Toutes",
+      "aucun": "Aucun magasin",
+      "pour": "{magasins} pour « {saisie} »",
+      "produits": "Produits disponibles",
+      "itineraire": "Itinéraire",
+      "itineraireVers": "Itinéraire vers {nom} (nouvel onglet)",
+      "ailleurs": {
+        "one": "Aucun magasin dans la région {zone} pour « {saisie} », mais 1 magasin correspond dans une autre région.",
+        "other": "Aucun magasin dans la région {zone} pour « {saisie} », mais {n} magasins correspondent dans une autre région."
+      },
+      "chercherPartout": "Chercher dans toutes les régions",
+      "proche": "Pas encore de point de vente à {ville}. La région la plus proche : {zone}.",
+      "voirRegion": {
+        "one": "Voir le magasin de {zone}",
+        "other": "Voir les {n} magasins de {zone}"
+      },
+      "regions": "Pas encore de point de vente trouvé ici. Essayez une région :",
+      "demander": "Demandez-nous le plus proche",
+      "laBayaSur": "LaBaya sur {reseau}"
+    },
+    "societe": {
+      "fermer": "Fermer le certificat",
+      "certificat": "Certificat",
+      "telecharger": "Télécharger le certificat"
+    },
+    "contact": {
+      "joindre": "Nous joindre",
+      "telephone": "Téléphone",
+      "email": "E-mail",
+      "entrepot": "Entrepôt",
+      "carte": "Carte : entrepôt LaBaya Distribution",
+      "itineraire": "Itinéraire",
+      "nous": "Nous *contacter*"
+    },
+    "champs": {
+      "nomSociete": "Nom ou société",
+      "nomPlaceholder": "Votre nom",
+      "email": "Adresse e-mail",
+      "nom": "Nom et prénom",
+      "entreprise": "Nom de l’entreprise",
+      "telephone": "Téléphone (facultatif)",
+      "objet": "Objet de la demande",
+      "ville": "Votre ville",
+      "quantites": "Quantités souhaitées",
+      "quantitesEx": "Ex. 5 cartons de chaque",
+      "message": "Message",
+      "interessent": "Quels produits vous intéressent ?",
+      "secteur": "Secteur d’activité",
+      "secteurChoisir": "Choisir un secteur",
+      "secteurAutre": "Autre activité",
+      "proEx": "Ex. 30 kg de brocolis par semaine à Sousse"
+    },
+    "sujets": {
+      "renseignement": "Renseignement produit",
+      "devis": "Devis professionnel",
+      "magasin": "Point de vente",
+      "technique": "Fiche technique",
+      "autre": "Autre demande"
+    },
+    "envoi": {
+      "envoyer": "Envoyer ma demande",
+      "enCours": "Envoi en cours…",
+      "encore": "Faire une autre demande",
+      "obligatoire": "Veuillez renseigner ce champ.",
+      "erreurs": {
+        "invalid": "Certains champs sont invalides.",
+        "rate_limited": "Trop de demandes envoyées. Réessayez dans quelques minutes.",
+        "captcha_failed": "La vérification anti-robot a échoué. Rechargez la page et réessayez.",
+        "generic": "Une erreur est survenue. Réessayez ou contactez-nous par téléphone."
+      },
+      "merci": {
+        "devis": {
+          "titre": "Demande de devis reçue",
+          "texte": "Merci ! Nous revenons vers vous sous 48 h ouvrées avec nos prix et nos délais."
+        },
+        "collaboration": {
+          "titre": "Demande de collaboration reçue",
+          "texte": "Merci ! Notre équipe commerciale étudie votre demande et vous recontacte."
+        },
+        "demande": {
+          "titre": "Demande reçue",
+          "texte": "Merci ! Nous vous répondons par e-mail."
+        },
+        "question": {
+          "titre": "Question reçue",
+          "texte": "Merci ! Nous vous répondons par e-mail."
+        }
+      },
+      "refus": {
+        "company": "Vérifiez le nom de la société.",
+        "contactName": "Vérifiez votre nom.",
+        "email": "Vérifiez l’adresse e-mail, par exemple nom@societe.tn.",
+        "phone": "Vérifiez le numéro de téléphone.",
+        "city": "Vérifiez le nom de la ville.",
+        "website": "Vérifiez l’adresse du site web.",
+        "message": "Vérifiez votre message."
+      }
+    },
+    "demande": {
+      "type": "Type de demande",
+      "modes": {
+        "devis": "Demande de devis",
+        "collaboration": "Collaboration",
+        "question": "Autre question"
+      },
+      "envoyer": {
+        "devis": "Envoyer ma demande de devis",
+        "collaboration": "Envoyer ma demande",
+        "question": "Envoyer ma question"
+      },
+      "activites": {
+        "foodservice": "Restauration / hôtellerie",
+        "retail": "Commerce de détail / grande distribution",
+        "wholesale": "Grossiste",
+        "industry": "Industrie agroalimentaire",
+        "other": "Autre"
+      },
+      "collaborations": {
+        "reseller": {
+          "titre": "Devenir revendeur",
+          "detail": "Magasin, supérette, épicerie"
+        },
+        "distribution": {
+          "titre": "Devenir distributeur",
+          "detail": "Grossiste ou distributeur régional"
+        },
+        "supplier": {
+          "titre": "Fournisseur / producteur",
+          "detail": "Proposer vos produits"
+        },
+        "export": {
+          "titre": "Export / import",
+          "detail": "Partenariat international"
+        },
+        "other": {
+          "titre": "Autre partenariat",
+          "detail": "Dites-nous en plus"
+        }
+      },
+      "facultatif": "(facultatif)",
+      "souhaitez": "Vous souhaitez",
+      "choisir": "Choisir",
+      "societe": "Société",
+      "societeManque": "Indiquez le nom de votre société.",
+      "societeEx": "Nom de la société",
+      "nomManque": "Indiquez votre nom.",
+      "emailManque": "Indiquez votre adresse e-mail.",
+      "telephone": "Téléphone",
+      "ville": "Ville",
+      "activite": "Type d’activité",
+      "site": "Site web",
+      "siteFormat": "Indiquez une adresse complète, par exemple https://societe.tn.",
+      "produits": "Produits souhaités",
+      "produitsManque": "Choisissez au moins un produit.",
+      "produitsChoisir": "Choisir des produits",
+      "produitsChoisis": {
+        "one": "{n} produit choisi",
+        "other": "{n} produits choisis"
+      },
+      "produitsAide": "Plusieurs choix possibles. Indiquez ensuite les quantités.",
+      "quantitePour": "Quantité pour {nom}",
+      "quantiteEx": "Quantité (ex. 10 cartons)",
+      "retirer": "Retirer {nom}",
+      "messageManque": {
+        "collaboration": "Présentez votre activité en quelques mots.",
+        "question": "Écrivez votre question."
+      },
+      "messageEx": {
+        "devis": "Fréquence de livraison, conditionnement, délais…",
+        "collaboration": "Présentez votre activité et votre projet.",
+        "question": "Votre question"
+      }
+    },
+    "seo": {
+      "ogLocale": "fr_TN",
+      "pays": "Tunisie",
+      "produit": "{nom} · LaBaya",
+      "conditionnement": "{accroche} Conditionnement : {format}.",
+      "produits": "Produits surgelés LaBaya",
+      "recettes": "Recettes LaBaya",
+      "recette": "{titre} · Recette LaBaya",
+      "recetteTexte": "{titre} : {temps}, {portions}. Ingrédients : {ingredient}",
+      "virgule": ", ",
+      "introuvable": "{titre} · LaBaya"
+    },
+    "fichePdf": {
+      "titre": "FICHE PRODUIT",
+      "nutrition": "Valeurs nutritionnelles",
+      "pied": "LaBaya Distribution  ·  {email}  ·  Tunisie",
+      "note": "Valeurs nutritionnelles indicatives (table Ciqual). L’étiquette du sachet fait foi. Visuels non contractuels.",
+      "edition": "Édition du {date}  ·  {page}/{total}",
+      "document": "Fiche produit · {nom}"
+    }
   }
 }

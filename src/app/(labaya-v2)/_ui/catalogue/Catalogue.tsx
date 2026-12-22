@@ -1,13 +1,15 @@
-/* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 import type { Famille, Fiche } from '@/v2/catalogue'
-import { CATEGORIE } from '@/v2/catalogue'
+import { FAMILLES } from '@/v2/catalogue'
 import type { Contenu } from '@/v2/champs'
+import { compter, remplacer } from '@/v2/langue'
 import { getCatalogue, getPage, getReglages } from '@/v2/lire'
 import type { pages } from '@/v2/pages'
+import { SUJETS } from '@/v2/produit'
 import { EnvoiForm } from '../contact/EnvoiForm'
 import { Frame } from '../shared/Frame'
 import { Icone } from '../shared/Icone'
 import { Image } from '../shared/Image'
+import { contexte } from '../shared/langue'
 import { Sheet } from '../shared/Sheet'
 import { Titre } from '../shared/Texte'
 import { ProductCard } from './ProductCard'
@@ -18,9 +20,10 @@ type Partie<K extends keyof Textes> = { t: Textes[K] }
 const ICONE: Record<Famille, string> = { legumes: 'carotte', fruits: 'fruit', frites: 'pomme' }
 
 export async function Catalogue() {
-  const [t, { fiches }, { email }] = await Promise.all([getPage('produits'), getCatalogue(), getReglages()])
+  const { langue } = await contexte()
+  const [t, { fiches }, { email }] = await Promise.all([getPage('produits', langue), getCatalogue(langue), getReglages(langue)])
   return (
-    <Frame active="Catalogue" className="catalog-page" banner={<Banner t={t.intro} />}>
+    <Frame active="Catalogue" chemin="/produits" className="catalog-page" banner={<Banner t={t.intro} />}>
       <main id="contenu">
         <CatalogueProduits t={t.familles} fiches={fiches} />
         <Contact t={t.contact} email={email} />
@@ -28,24 +31,26 @@ export async function Catalogue() {
     </Frame>
   )
 }
-function CatalogueProduits({ t, fiches }: Partie<'familles'> & { fiches: Fiche[] }) {
+async function CatalogueProduits({ t, fiches }: Partie<'familles'> & { fiches: Fiche[] }) {
+  const { langue, ui, lien } = await contexte()
+  // Sur le site arabe, on trouve aussi un produit par son nom français.
+  const francais = langue === 'ar' ? (await getCatalogue('fr')).fiches : []
   // Une famille sans produit publié n'est pas affichée.
-  const familles = (['legumes', 'fruits', 'frites'] as const)
-    .map((id) => ({ id, produits: fiches.filter((f) => f.family === id) }))
+  const familles = FAMILLES.map((id) => ({ id, produits: fiches.filter((f) => f.family === id) }))
     .filter((f) => f.produits.length)
   return (
-    <section aria-label="Catalogue LaBaya" className="range-list">
+    <section aria-label={ui.catalogue.titre} className="range-list">
       <div className="filters">
         <div className="wrap filters-inner">
           <div
             className="series"
             role="navigation"
-            aria-label="Accès aux gammes"
+            aria-label={ui.catalogue.acces}
           >
             {familles.map(({ id }) => (
               <a key={id} href={`#${id}`}>
                 <Icone id={ICONE[id]} />
-                {CATEGORIE[id]}
+                {ui.familles[id]}
               </a>
             ))}
           </div>
@@ -55,16 +60,16 @@ function CatalogueProduits({ t, fiches }: Partie<'familles'> & { fiches: Fiche[]
             </svg>
             <input
               type="search"
-              placeholder="Rechercher un produit"
+              placeholder={ui.catalogue.rechercher}
               id="recherche"
-              aria-label="Rechercher un produit ou une marque"
+              aria-label={ui.catalogue.rechercherAide}
               aria-controls="resultats"
               autoComplete="off"
               maxLength={80}
             />
             <button
               type="button"
-              aria-label="Effacer la recherche"
+              aria-label={ui.commun.effacer}
               id="effacer"
               hidden
             >
@@ -78,12 +83,12 @@ function CatalogueProduits({ t, fiches }: Partie<'familles'> & { fiches: Fiche[]
             className="selection-btn"
             type="button"
             aria-pressed="false"
-            aria-label="Ma sélection, 0 produit"
+            aria-label={remplacer(ui.recherche.selectionCompte, { produits: compter(langue, ui.unites.produits, 0) })}
           >
             <svg className="ico" aria-hidden="true">
               <use href="#favori" />
             </svg>
-            <span>Ma sélection</span>
+            <span>{ui.catalogue.selection}</span>
             <b>0</b>
           </button>
         </div>
@@ -92,11 +97,11 @@ function CatalogueProduits({ t, fiches }: Partie<'familles'> & { fiches: Fiche[]
         <p id="annonce" className="annonce" role="status" />
         <div className="result-meta" hidden>
           <p id="total" />
-          <a id="devis-selection" className="meta-devis" href="/labaya-v2.preview/contact?demande=devis#formulaire" hidden>
-            Demander un devis
+          <a id="devis-selection" className="meta-devis" href={lien('/contact?demande=devis#formulaire')} hidden>
+            {ui.commun.devis}
           </a>
           <button className="unfilter" type="button">
-            Tout afficher{' '}
+            {ui.catalogue.afficher}{' '}
             <svg className="ico" aria-hidden="true">
               <use href="#cross" />
             </svg>
@@ -113,17 +118,17 @@ function CatalogueProduits({ t, fiches }: Partie<'familles'> & { fiches: Fiche[]
               </div>
               <div className="references">
                 {produits.map((f, i) => (
-                  <ProductCard key={f.slug} fiche={f} eager={k === 0 && i < 6} />
+                  <ProductCard key={f.slug} fiche={f} alias={francais.find((x) => x.slug === f.slug)?.name} eager={k === 0 && i < 6} />
                 ))}
               </div>
             </section>
           ))}
         </div>
         <div className="nothing" hidden>
-          <h2>Aucun produit trouvé</h2>
-          <p>Essayez un autre nom de produit ou de marque.</p>
+          <h2>{ui.catalogue.aucun}</h2>
+          <p>{ui.catalogue.essayez}</p>
           <button className="btn unfilter" type="button">
-            Voir tous les produits{' '}
+            {ui.catalogue.voirTous}{' '}
             <svg className="ico" aria-hidden="true">
               <use href="#go" />
             </svg>
@@ -132,7 +137,7 @@ function CatalogueProduits({ t, fiches }: Partie<'familles'> & { fiches: Fiche[]
         <div className="ref-bottom">
           <p>{t.note}</p>
           <a href="#accueil" className="top-link">
-            Haut de page{' '}
+            {ui.catalogue.haut}{' '}
             <svg className="ico" aria-hidden="true">
               <use href="#go" />
             </svg>
@@ -142,7 +147,8 @@ function CatalogueProduits({ t, fiches }: Partie<'familles'> & { fiches: Fiche[]
     </section>
   )
 }
-function Contact({ t, email }: Partie<'contact'> & { email: string }) {
+async function Contact({ t, email }: Partie<'contact'> & { email: string }) {
+  const { langue, ui } = await contexte()
   return (
     <section
       id="contact"
@@ -163,30 +169,31 @@ function Contact({ t, email }: Partie<'contact'> & { email: string }) {
           {t.bouton}
         </button>
       </div>
-      <Sheet id="contact-dialog" labelledBy="contact-dialog-title" width={620}>
+      <Sheet id="contact-dialog" labelledBy="contact-dialog-title" closeLabel={ui.commun.fermer} width={620}>
         <div className="lb-sheet-body">
         <h2 id="contact-dialog-title">
-          Nous <em>contacter</em>
+          <Titre texte={ui.contact.nous} />
         </h2>
         <a className="mail" href={`mailto:${email}`}>
           {email}
         </a>
-        <EnvoiForm id="request">
+        <EnvoiForm id="request" langue={langue} ui={ui.envoi}>
           <div className="pair">
             <label>
-              Nom ou société
+              {ui.champs.nomSociete}
               <input
                 required
                 name="nom"
                 maxLength={80}
-                placeholder="Votre nom"
+                placeholder={ui.champs.nomPlaceholder}
                 autoComplete="name"
               />
             </label>
             <label>
-              Adresse e-mail
+              {ui.champs.email}
               <input
                 type="email"
+                dir="ltr"
                 required
                 name="email"
                 maxLength={150}
@@ -196,13 +203,14 @@ function Contact({ t, email }: Partie<'contact'> & { email: string }) {
             </label>
           </div>
           <label>
-            Objet de la demande
+            {ui.champs.objet}
             <span className="select">
               <select name="sujet">
-                <option>Renseignement produit</option>
-                <option>Devis professionnel</option>
-                <option>Point de vente</option>
-                <option>Autre demande</option>
+                {(['renseignement', 'devis', 'magasin', 'autre'] as const).map((s) => (
+                  <option key={s} value={SUJETS[s]}>
+                    {ui.sujets[s]}
+                  </option>
+                ))}
               </select>
               <svg className="ico">
                 <use href="#chevron" />
@@ -211,31 +219,31 @@ function Contact({ t, email }: Partie<'contact'> & { email: string }) {
           </label>
           <div className="locality" hidden>
             <label>
-              <span className="city-label">Votre ville</span>
+              <span className="city-label">{ui.champs.ville}</span>
               <input
                 name="ville"
                 autoComplete="address-level2"
                 maxLength={80}
-                placeholder="Votre ville"
+                placeholder={ui.champs.ville}
               />
             </label>
             <label className="quantities">
-              Quantités souhaitées
+              {ui.champs.quantites}
               <input
                 maxLength={140}
                 name="volumes"
-                placeholder="Ex. 5 cartons de chaque"
+                placeholder={ui.champs.quantitesEx}
               />
             </label>
           </div>
           <label>
-            Message
+            {ui.champs.message}
             <textarea
               required
               rows={3}
               name="message"
               maxLength={2500}
-              placeholder="Quels produits vous intéressent ?"
+              placeholder={ui.champs.interessent}
             />
           </label>
         </EnvoiForm>

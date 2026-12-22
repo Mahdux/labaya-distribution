@@ -4,7 +4,7 @@ import createNextIntlPlugin from 'next-intl/plugin'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
-import { redirectionsProduits } from './src/v2/adresses'
+import { redirectionsLangue, redirectionsProduits, reecrituresLangue } from './src/v2/adresses'
 
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
@@ -35,7 +35,11 @@ const nextConfig: NextConfig = {
     ],
   },
   async redirects() {
-    return redirectionsProduits()
+    return [...redirectionsLangue(), ...redirectionsProduits()]
+  },
+  async rewrites() {
+    // Avant la recherche des pages : sinon « produits » serait pris pour une langue.
+    return { beforeFiles: reecrituresLangue(), afterFiles: [], fallback: [] }
   },
   async headers() {
     const cache = (source: string, value: string) => ({

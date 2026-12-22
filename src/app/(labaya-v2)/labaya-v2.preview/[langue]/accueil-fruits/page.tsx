@@ -1,5 +1,5 @@
-import { Accueil } from '../../_ui/accueil/Accueil'
-import { metaPage } from '../../_ui/shared/seo'
+import { Accueil } from '../../../_ui/accueil/Accueil'
+import { metaPage } from '../../../_ui/shared/seo'
 
 // Page en cache, refaite dès qu'un contenu est enregistré dans le back-office, au plus tard toutes les heures.
 export const revalidate = 3600

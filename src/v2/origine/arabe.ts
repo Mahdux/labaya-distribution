@@ -20,6 +20,8 @@ export type ProduitArabe = {
   alt: string
   conseils?: Omit<Conseil, 'icone'>[]
   idee?: IdeeRecette
+  /** Anciennes traductions, que `pnpm contenu:v2` remplace dans le back-office. */
+  avant?: Partial<Record<'name' | 'the' | 'frozen' | 'lead' | 'description', string>>
 }
 export type RecetteArabe = { title: string; accent: string; ingredients: string[]; steps: string[] }
 
@@ -186,7 +188,8 @@ export const produitsArabe: Record<string, ProduitArabe> = {
     idee: smoothie('الفراولة', 'وهي مجمدة'),
   },
   mangues: {
-    name: 'مانجو شرائح',
+    name: 'شرائح مانجو',
+    avant: { name: 'مانجو شرائح' },
     the: 'شرائح المانجو',
     frozen: 'مجمدة',
     format: g(400),
@@ -229,10 +232,11 @@ export const produitsArabe: Record<string, ProduitArabe> = {
   },
   grenades: {
     name: 'رمان',
-    the: 'حبات الرمان',
-    frozen: 'مجمدة',
+    the: 'الرمان',
+    frozen: 'مجمد',
     format: g(400),
-    lead: 'حبات رمان مفرطة مسبقًا، للسلطات والحلويات والعصائر.',
+    lead: 'حبات رمان جاهزة دون تقشير، للسلطات والحلويات والعصائر.',
+    avant: { the: 'حبات الرمان', frozen: 'مجمدة', lead: 'حبات رمان مفرطة مسبقًا، للسلطات والحلويات والعصائر.' },
     ingredient: 'حبات رمان.',
     prep: 'يُذاب',
     alt: 'حبات رمان',
@@ -264,8 +268,12 @@ export const produitsArabe: Record<string, ProduitArabe> = {
     the: 'البطاطس المقلية',
     frozen: 'مجمدة',
     format: 'تقطيع كلاسيكي',
-    lead: 'التقطيع الكلاسيكي من Crown، طرية من الداخل وذهبية من الخارج.',
-    description: 'التقطيع الكلاسيكي من Crown، طرية من الداخل وذهبية من الخارج. بطاطس مقلية مجمدة، توزعها لبايا في تونس.',
+    lead: 'بطاطس مقلية بالتقطيع الكلاسيكي من Crown، طرية من الداخل وذهبية من الخارج.',
+    description: 'بطاطس مقلية بالتقطيع الكلاسيكي من Crown، طرية من الداخل وذهبية من الخارج. منتج مجمد توزعه لبايا في تونس.',
+    avant: {
+      lead: 'التقطيع الكلاسيكي من Crown، طرية من الداخل وذهبية من الخارج.',
+      description: 'التقطيع الكلاسيكي من Crown، طرية من الداخل وذهبية من الخارج. بطاطس مقلية مجمدة، توزعها لبايا في تونس.',
+    },
     ingredient: 'بطاطس، زيت نباتي.',
     prep: FOUR_OU_FRITEUSE,
     alt: 'بطاطس مقلية Crown',

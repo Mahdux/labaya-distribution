@@ -2,7 +2,9 @@ import type { Field, GlobalConfig, Tab } from 'payload'
 
 import { isAdminOrEditor } from '../access'
 import { revalidateGlobal } from '../hooks/revalidateSite'
-import { ACCUEIL } from './adresses'
+import { lienSite } from './adresses'
+import type { Langue } from './langue'
+import { textesArabes } from './origine/arabe-textes'
 
 /*
  * Pages du site V2 modifiables dans le back-office.
@@ -12,6 +14,8 @@ import { ACCUEIL } from './adresses'
  * - au back-office : le champ de saisie (français, et arabe grâce à `withArabicEverywhere`) ;
  * - au site : la valeur saisie, ou le contenu d'origine si le champ est vide ;
  * - à `pnpm contenu:v2`, qui remplit le back-office avec les contenus d'origine.
+ *
+ * L'arabe de chaque texte d'origine est dans src/v2/origine/arabe-textes.ts (vérifié par les tests).
  *
  * Fichier sans React : il est lu aussi par la configuration de Payload.
  */
@@ -26,8 +30,8 @@ export type Photo = {
   mini?: { src: string; width: number; height: number }
 }
 
-/** Ce dont la lecture a besoin et qui dépend de la base (voir lire.ts). */
-export type Outils = { photo: (media: unknown) => Photo | null }
+/** Ce dont la lecture a besoin et qui dépend de la base ou de la langue (voir lire.ts et `ecrire`). */
+export type Outils = { photo: (media: unknown) => Photo | null; texte: (t: string) => string }
 /** Ce dont le remplissage a besoin (voir scripts/contenu-v2.ts). */
 export type Semeur = {
   photo: (p: Photo) => Promise<number>
@@ -38,6 +42,8 @@ export type Champ<T> = {
   defaut: T
   field: (name: string) => Field
   lire: (valeur: unknown, o: Outils) => T
+  /** Champ traduit : `traduire` est appliqué à chacun de ses textes. */
+  adapter?: (valeur: T, traduire: (t: string) => string) => T
   semer: (defaut: T, s: Semeur) => Promise<unknown>
   /** Dans une liste : sans cette valeur, la ligne n'est pas affichée. */
   manque?: (valeur: unknown, o: Outils) => boolean
@@ -63,6 +69,17 @@ const typographie = (t: string) =>
     .replace(/« /g, '«\u00a0')
     .replace(/(\d) (?=(?:g|kg|cl|L|°C|mm|cm|min|h|%)(?![\p{L}\d]))/gu, '$1\u00a0')
 
+/** En arabe : un nombre et son unité, ou « 10 × 10 », restent sur la même ligne. */
+export const typographieArabe = (t: string) =>
+  t.replace(/(\d) × (?=\d)/g, '$1\u00a0×\u00a0').replace(/(\d) (?=(?:غ|كغ|مم|سم|سل|دقيقة|دقائق|درجة)(?!\p{L}))/gu, '$1\u00a0')
+
+/**
+ * Écrit un texte dans la langue de la page. En arabe, un champ resté vide dans le back-office arrive
+ * en français : si c'est le texte d'origine, sa traduction s'affiche ; sinon, le français de l'équipe.
+ */
+export const ecrire = (langue: Langue) => (t: string) =>
+  langue === 'fr' ? typographie(t) : typographieArabe(textesArabes[t] ?? t)
+
 /** Texte simple. Vide : le texte d'origine reste affiché. */
 export const texte = (label: string, defaut: string, { aide, max, long }: Options = {}): Champ<string> => ({
   defaut,
@@ -76,7 +93,8 @@ export const texte = (label: string, defaut: string, { aide, max, long }: Option
     } as const
     return long || defaut.length > 90 || defaut.includes('\n') ? { ...base, type: 'textarea' } : { ...base, type: 'text' }
   },
-  lire: (v) => typographie(typeof v === 'string' && v.trim() ? v : defaut),
+  lire: (v, o) => o.texte(typeof v === 'string' && v.trim() ? v : defaut),
+  adapter: (v, traduire) => traduire(v),
   semer: async (d) => d,
 })
 
@@ -86,6 +104,9 @@ export const titre = (defaut: string, label = 'Titre'): Champ<string> =>
 /** Texte long avec liens et gras. Une ligne vide sépare deux paragraphes. */
 export const riche = (label: string, defaut: string, aide = AIDE_LIEN): Champ<string> =>
   texte(label, defaut, { aide, long: true, max: 1200 })
+
+const avecAlt = <P extends Photo | null>(p: P, traduire: (t: string) => string): P =>
+  p?.alt ? { ...p, alt: traduire(p.alt) } : p
 
 export const photo = (label: string, defaut: Photo, aide?: string): Champ<Photo> => ({
   defaut,
@@ -98,7 +119,8 @@ export const photo = (label: string, defaut: Photo, aide?: string): Champ<Photo>
       description: `${aide ? `${aide} ` : ''}Image conseillée : ${defaut.width} × ${defaut.height} px ou plus, même forme.`,
     },
   }),
-  lire: (v, o) => o.photo(v) ?? defaut,
+  lire: (v, o) => avecAlt(o.photo(v) ?? defaut, o.texte),
+  adapter: avecAlt,
   semer: (d, s) => s.photo(d),
 })
 
@@ -116,19 +138,22 @@ export const photoDeLigne = (label: string, defaut: Photo, aide?: string): Champ
 export const logo = (label: string, aide: string): Champ<Photo | null> => ({
   defaut: null,
   field: (name) => ({ name, type: 'upload', relationTo: 'media', label, admin: { description: aide } }),
-  lire: (v, o) => o.photo(v) ?? null,
+  lire: (v, o) => avecAlt(o.photo(v) ?? null, o.texte),
+  adapter: avecAlt,
   semer: async (d, s) => (d ? s.photo(d) : undefined),
 })
 
 /** Adresse d'un lien du site : la même en français et en arabe. */
 export const adresse = (label: string, defaut: string): Champ<string> => ({
-  ...texte(label, defaut),
+  defaut,
   field: (name) => ({
     name,
     type: 'text',
     label,
     admin: { description: 'Page du site, à partir du premier « / ». Ex. : /produits#fruits ou /produits/brocolis-surgeles' },
   }),
+  lire: (v) => (typeof v === 'string' && v.trim() ? v.trim() : defaut),
+  semer: async (d) => d,
 })
 
 export const nombre = (label: string, defaut: number, aide?: string): Champ<number> => ({
@@ -199,8 +224,9 @@ export const liste = <F extends AnyChamps>(
     const lignes = (Array.isArray(v) ? (v as Array<Record<string, unknown>>) : []).filter(
       (ligne) => !Object.entries(champs as Champs).some(([n, c]) => c.manque?.(ligne[n], o)),
     )
-    return lignes.length ? lignes.map((ligne) => lireChamps(champs, ligne, o)) : defaut
+    return lignes.length ? lignes.map((ligne) => lireChamps(champs, ligne, o)) : defaut.map((l) => adapterChamps(champs, l, o.texte))
   },
+  adapter: (lignes, traduire) => lignes.map((l) => adapterChamps(champs, l, traduire)),
   semer: (lignes, s) => Promise.all(lignes.map((l) => semerChamps(champs, l, s))),
 })
 
@@ -213,6 +239,14 @@ export function lireChamps<F extends AnyChamps>(
     Object.entries(champs as Champs).map(([n, c]) => [n, c.lire(doc?.[n], o)]),
   ) as Valeurs<F>
 }
+
+const adapterChamps = <F extends AnyChamps>(champs: F, valeurs: Valeurs<F>, traduire: (t: string) => string) =>
+  Object.fromEntries(
+    Object.entries(champs as Champs).map(([n, c]) => {
+      const v = (valeurs as Record<string, unknown>)[n]
+      return [n, c.adapter ? c.adapter(v, traduire) : v]
+    }),
+  ) as Valeurs<F>
 
 async function semerChamps<F extends AnyChamps>(champs: F, valeurs: Valeurs<F>, s: Semeur) {
   const out: Record<string, unknown> = {}
@@ -287,7 +321,7 @@ export const globalDePage = (p: Page): GlobalConfig => ({
   label: p.label,
   admin: {
     group: 'Pages du site',
-    ...(p.chemin === null ? {} : { preview: () => ACCUEIL + p.chemin }),
+    ...(p.chemin === null ? {} : { preview: (_, { locale }) => lienSite(p.chemin || '/', locale === 'ar' ? 'ar' : 'fr') }),
     description: 'Chaque onglet est une partie de la page. Un champ vide garde le contenu d’origine du site.',
   },
   access: { read: () => true, update: isAdminOrEditor },

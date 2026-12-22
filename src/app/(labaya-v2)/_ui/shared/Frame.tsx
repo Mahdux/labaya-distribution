@@ -1,9 +1,14 @@
-/* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 import type { ReactNode } from 'react'
+import { lienSite } from '@/v2/adresses'
+import { autreLangue, type Langue } from '@/v2/langue'
 import { getReglages } from '@/v2/lire'
+import { contexte } from './langue'
 import { Reseaux } from './Reseaux'
 import type { Reglages } from '@/v2/catalogue'
 import { Symbols } from './Symbols'
+
+/** Chaque langue porte son propre nom, quelle que soit celle de la page. */
+const NOM_LANGUE: Record<Langue, string> = { fr: 'Français', ar: 'العربية' }
 type FrameProps = {
   /** Page du menu à mettre en avant ; aucune sur la page 404. */
   active?:
@@ -14,21 +19,24 @@ type FrameProps = {
     | 'Professionnels'
     | 'Recettes'
     | 'Contact'
+  /** Adresse de la page sur le site (« /produits »), pour la proposer dans l'autre langue. */
+  chemin?: string
   className: string
   banner?: ReactNode
   children: ReactNode
 }
-export async function Frame({ active, className, banner, children }: FrameProps) {
-  const reglages = await getReglages()
+export async function Frame({ active, chemin = '/', className, banner, children }: FrameProps) {
+  const { langue, ui } = await contexte()
+  const reglages = await getReglages(langue)
   return (
     <div className={`lbv2 ${className}`}>
       <Symbols />
       <a className="skip" href="#contenu">
-        Aller au contenu
+        {ui.nav.contenu}
       </a>
       <div className="mast" id="accueil">
         <div className="header-slot">
-          <Header active={active} reglages={reglages} />
+          <Header active={active} chemin={chemin} reglages={reglages} />
         </div>
         {banner}
       </div>
@@ -38,14 +46,16 @@ export async function Frame({ active, className, banner, children }: FrameProps)
   )
 }
 type BarreProps = Pick<FrameProps, 'active'> & { reglages: Reglages }
-function Header({ active, reglages }: BarreProps) {
+async function Header({ active, chemin, reglages }: BarreProps & { chemin: string }) {
+  const { langue, ui, lien } = await contexte()
+  const autre = autreLangue(langue)
   return (
     <header>
       <div className="wrap header-row">
         <a
-          href="/labaya-v2.preview#accueil"
+          href={lien('/#accueil')}
           className="brand"
-          aria-label="LaBaya Distribution, accueil"
+          aria-label={ui.nav.logo}
         >
           <img
             src="/labaya-v2/assets/labaya-blanc.svg"
@@ -54,32 +64,32 @@ function Header({ active, reglages }: BarreProps) {
             alt="LaBaya Distribution"
           />
         </a>
-        <nav id="navigation" aria-label="Navigation principale">
+        <nav id="navigation" aria-label={ui.nav.principale}>
           <a
             className="home-link"
             aria-current={active === 'Accueil' ? 'page' : undefined}
-            href="/labaya-v2.preview#accueil"
+            href={lien('/#accueil')}
           >
-            Accueil
+            {ui.nav.accueil}
           </a>
           <a
             aria-current={active === 'Societe' ? 'page' : undefined}
-            href="/labaya-v2.preview/societe"
+            href={lien('/societe')}
           >
-            La société
+            {ui.nav.societe}
           </a>
           <div className="submenu">
             <a
               className="range-link"
               aria-current={active === 'Catalogue' ? 'page' : undefined}
-              href="/labaya-v2.preview/produits"
+              href={lien('/produits')}
             >
-              Nos produits
+              {ui.nav.produits}
             </a>
             <button
               type="button"
               className="nav-products"
-              aria-label="Afficher les gammes"
+              aria-label={ui.nav.gammes}
               aria-controls="subnav"
               aria-expanded="false"
             >
@@ -88,78 +98,51 @@ function Header({ active, reglages }: BarreProps) {
               </svg>
             </button>
             <div className="subnav" id="subnav" hidden>
-              <a href="/labaya-v2.preview/produits">Tous les produits</a>
-              <a href="/labaya-v2.preview/produits#frites">Frites surgelées</a>
-              <a href="/labaya-v2.preview/produits#legumes">Légumes surgelés</a>
-              <a href="/labaya-v2.preview/produits#fruits">Fruits surgelés</a>
+              <a href={lien('/produits')}>{ui.nav.tous}</a>
+              <a href={lien('/produits#frites')}>{ui.famillesSurgelees.frites}</a>
+              <a href={lien('/produits#legumes')}>{ui.famillesSurgelees.legumes}</a>
+              <a href={lien('/produits#fruits')}>{ui.famillesSurgelees.fruits}</a>
               <a
                 aria-current={active === 'Recettes' ? 'page' : undefined}
-                href="/labaya-v2.preview/recettes"
+                href={lien('/recettes')}
               >
-                Nos recettes
+                {ui.nav.recettes}
               </a>
             </div>
           </div>
           <a
             aria-current={active === 'Professionnels' ? 'page' : undefined}
-            href="/labaya-v2.preview/professionnels"
+            href={lien('/professionnels')}
           >
-            Professionnels
+            {ui.nav.professionnels}
           </a>
           <a
             aria-current={active === 'Particuliers' ? 'page' : undefined}
-            href="/labaya-v2.preview/particuliers"
+            href={lien('/particuliers')}
           >
-            Particuliers
+            {ui.nav.particuliers}
           </a>
           <a
             aria-current={active === 'Contact' ? 'page' : undefined}
-            href="/labaya-v2.preview/contact"
+            href={lien('/contact')}
           >
-            Contact
+            {ui.nav.contact}
           </a>
           <div className="nav-foot">
             <div className="nav-foot-row">
-              <span className="nav-foot-label">Suivez-nous</span>
+              <span className="nav-foot-label">{ui.nav.suivez}</span>
               <div className="networks">
-<Reseaux reglages={reglages} />
-</div>
+                <Reseaux reglages={reglages} />
+              </div>
             </div>
           </div>
         </nav>
         <div className="utilities">
-          <div className="languages" role="group" aria-label="Langue du menu">
-            <button
-              lang="fr"
-              aria-label="Français"
-              aria-pressed="true"
-              type="button"
-            >
-              FR
-            </button>
-            <button
-              lang="ar"
-              aria-label="العربية (bientôt disponible)"
-              aria-disabled="true"
-              title="Version arabe bientôt disponible"
-              aria-pressed="false"
-              type="button"
-            >
-              AR
-            </button>
-          </div>
-          {/* La version arabe de la V2 n'existe pas encore : le lien ne mène nulle part. */}
-          <a
-            className="lang-link"
-            href="#"
-            lang="ar"
-            hrefLang="ar"
-            aria-disabled="true"
-            title="Version arabe bientôt disponible"
-          >
-            العربية
+          {/* La même page, dans l'autre langue. */}
+          <a className="lang-link" href={lienSite(chemin, autre)} lang={autre} hrefLang={autre} data-langue={autre}>
+            {NOM_LANGUE[autre]}
           </a>
-          <div className="nav-social" role="group" aria-label="Réseaux sociaux">
+          <div className="nav-social" role="group" aria-label={ui.nav.reseaux}>
             <Reseaux reglages={reglages} />
           </div>
         </div>
@@ -167,54 +150,57 @@ function Header({ active, reglages }: BarreProps) {
           className="menu-toggle"
           aria-controls="navigation"
           aria-expanded="false"
-          aria-label="Ouvrir le menu"
+          aria-label={ui.nav.ouvrir}
           type="button"
         >
           <span />
           <span />
           <b className="menu-label" aria-hidden="true">
-            Menu
+            {ui.nav.menu}
           </b>
         </button>
       </div>
     </header>
   )
 }
-function Footer({ active, reglages }: BarreProps) {
+async function Footer({ active, reglages }: BarreProps) {
+  const { ui, lien } = await contexte()
   return (
     <footer>
       <div className="wrap">
-        <a href="/labaya-v2.preview#accueil" className="brand">
+        <a href={lien('/#accueil')} className="brand">
           <img
             src="/labaya-v2/assets/labaya.svg"
             width="319"
             height="133"
-            alt="LaBaya Distribution, retour à l’accueil"
+            alt={ui.nav.retour}
           />
         </a>
-        <span>© LaBaya Distribution {new Date().getFullYear()}</span>
+        <span>
+          <bdi dir="ltr">© LaBaya Distribution {new Date().getFullYear()}</bdi>
+        </span>
         <a
           aria-current={active === 'Catalogue' ? 'page' : undefined}
-          href="/labaya-v2.preview/produits"
+          href={lien('/produits')}
         >
-          Nos produits
+          {ui.nav.produits}
         </a>
         <a
           aria-current={active === 'Recettes' ? 'page' : undefined}
-          href="/labaya-v2.preview/recettes"
+          href={lien('/recettes')}
         >
-          Recettes
+          {ui.nav.recettesCourt}
         </a>
-        <a href="/labaya-v2.preview#faq">FAQ</a>
+        <a href={lien('/#faq')}>{ui.nav.faq}</a>
         <a
           aria-current={active === 'Contact' ? 'page' : undefined}
-          href="/labaya-v2.preview/contact"
+          href={lien('/contact')}
         >
-          Contact
+          {ui.nav.contact}
         </a>
         <div className="networks">
-<Reseaux reglages={reglages} />
-</div>
+                <Reseaux reglages={reglages} />
+              </div>
       </div>
     </footer>
   )

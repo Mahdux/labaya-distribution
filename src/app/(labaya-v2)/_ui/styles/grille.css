@@ -308,6 +308,7 @@ html.labaya-v2-root .lbv2.lbv2 main :is(section.intro, .pro-intro, .family-intro
 
 /* Page 404 */
 html.labaya-v2-root .lbv2 .introuvable h1 {
+  white-space: normal;
   margin-top: var(--s-4);
   color: var(--green);
 }

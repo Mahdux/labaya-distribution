@@ -2,10 +2,12 @@ import { recipeHref } from '@/v2/adresses'
 import type { Recette } from '@/v2/catalogue'
 import { Icone } from '../shared/Icone'
 import { Image } from '../shared/Image'
+import { contexte } from '../shared/langue'
 
-export function RecipeCard({ recipe }: { recipe: Recette }) {
+export async function RecipeCard({ recipe }: { recipe: Recette }) {
+  const { langue } = await contexte()
   return (
-    <a className="dish-card" href={recipeHref(recipe)} data-cat={recipe.category}>
+    <a className="dish-card" href={recipeHref(recipe, langue)} data-cat={recipe.category}>
       <span className="dish-photo">
         <Image photo={recipe.image} alt="" sizes="(max-width: 760px) 90vw, 30vw" />
       </span>

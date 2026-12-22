@@ -1,6 +1,8 @@
 import type { Contenu } from './champs'
-import type { Catalogue, Conseil, Famille, Fiche, IdeeRecette, Recette } from './catalogue'
+import type { Catalogue, Conseil, Fiche, IdeeRecette, Recette } from './catalogue'
+import { estArabe, remplacer, type Langue } from './langue'
 import type { pages } from './pages'
+import { UI, type Ui } from './ui'
 
 /* Petites règles de rédaction communes à la page d'un produit, à son PDF et à Google. */
 
@@ -9,21 +11,24 @@ import type { pages } from './pages'
  * Rien quand le format ne décrit que la coupe (« Coupe classique ») : le poids est inconnu.
  */
 export const packLabel = (f: Fiche): string | null => {
-  if (/^\d+(,\d+)? ?k?g$/.test(f.format)) return `Sachet ${f.format}`
-  return /\d ?k?g$|sachet/i.test(f.format) ? f.format : null
+  if (/^\d+(,\d+)?\s?(k?g|ك?غ)$/.test(f.format))
+    return remplacer(UI[estArabe(f.format) ? 'ar' : 'fr'].commun.sachet, { format: f.format })
+  return /\d\s?(k?g|ك?غ)$|sachet|كيس/i.test(f.format) ? f.format : null
 }
 
-/** Pronom complément (les / la / le) accordé au produit. */
-export const pron = (f: Pick<Fiche, 'the'>) => (f.the.startsWith('les ') ? 'les' : f.the.startsWith('la ') ? 'la' : 'le')
+/** Pronom complément accordé au produit : les / la / le, ou « ها » / « ه » en arabe. */
+export const pron = (f: Pick<Fiche, 'the' | 'frozen'>) => {
+  if (estArabe(f.the)) return f.frozen.endsWith('ة') ? 'ها' : 'ه'
+  return f.the.startsWith('les ') ? 'les' : f.the.startsWith('la ') ? 'la' : 'le'
+}
 
-/** « des brocolis », « de la macédoine », « du maïs doux », « de l’ail haché ». */
-export const du = (the: string) =>
-  the.startsWith('les ') ? `des ${the.slice(4)}` : the.startsWith('le ') ? `du ${the.slice(3)}` : `de ${the}`
+/** « des brocolis », « de la macédoine », « du maïs doux », « de l’ail haché ». L'arabe ne change pas. */
+export const du = (the: string) => {
+  if (estArabe(the)) return the
+  return the.startsWith('les ') ? `des ${the.slice(4)}` : the.startsWith('le ') ? `du ${the.slice(3)}` : `de ${the}`
+}
 
-/** Remplace {produit}, {nom}, {marque}… dans les textes communs à toutes les fiches. */
-export const remplacer = (texte: string, valeurs: Record<string, string | number>) =>
-  texte.replace(/\{(\w+)\}/g, (entier, cle: string) => (cle in valeurs ? String(valeurs[cle]) : entier))
-
+/** Valeurs de {produit}, {nom}, {marque}… dans les textes communs à toutes les fiches. */
 export const valeursProduit = (f: Fiche) => ({
   produit: f.the,
   nom: f.name,
@@ -33,14 +38,9 @@ export const valeursProduit = (f: Fiche) => ({
   format: packLabel(f)?.toLowerCase() ?? '',
 })
 
-export const FAMILLE: Record<Famille, string> = {
-  legumes: 'Légumes surgelés',
-  fruits: 'Fruits surgelés',
-  frites: 'Frites surgelées',
-}
-
 /** « Brocolis surgelés », « Grains de grenade surgelés » : accordé, contrairement au nom seul. */
 export const nomComplet = (f: Fiche) => {
+  if (estArabe(f.the)) return `${f.name} ${f.frozen}`.trim()
   const nom = f.the.replace(/^(les |la |le |l’)/, '')
   return `${nom[0].toUpperCase()}${nom.slice(1)} ${f.frozen}`.trim()
 }
@@ -50,10 +50,10 @@ export const recetteDuProduit = (f: Fiche, { recettes }: Catalogue): Recette | u
   recettes.find((r) => r.produits[0] === f.slug) ?? recettes.find((r) => r.produits.includes(f.slug))
 
 /** Idée recette de la fiche : une recette du site, sinon celle du produit, sinon rien. */
-export const ideeDuProduit = (f: Fiche, catalogue: Catalogue): (IdeeRecette & Pick<Recette, 'image' | 'difficulte'>) | null => {
+export const ideeDuProduit = (f: Fiche, catalogue: Catalogue, langue: Langue): (IdeeRecette & Pick<Recette, 'image' | 'difficulte'>) | null => {
   const r = recetteDuProduit(f, catalogue)
   if (r) return r
-  return f.idee ? { ...f.idee, image: f.photo, difficulte: 'Facile' } : null
+  return f.idee ? { ...f.idee, image: f.photo, difficulte: UI[langue].difficultes.easy } : null
 }
 
 /** Conseils du produit, sinon ceux de sa famille. */
@@ -66,7 +66,11 @@ export const produitsAssocies = (f: Fiche, { fiches }: Catalogue): Fiche[] => {
   return [...famille.slice(i + 1), ...famille.slice(0, i)].slice(0, 4)
 }
 
-const SUJETS = { renseignement: 'Renseignement produit', magasin: 'Point de vente', devis: 'Devis professionnel' }
+/**
+ * Objets des formulaires courts. La valeur envoyée au back-office est toujours en français, pour
+ * l'équipe ; le visiteur lit le libellé de sa langue (`ui.sujets`).
+ */
+export const SUJETS: Ui['sujets'] = UI.fr.sujets
 
 export type QuestionProduit = { question: string; reponse: string; bouton: string; sujet: string }
 export const questionsProduit = (f: Fiche, t: Contenu<typeof pages.ficheProduit>): QuestionProduit[] => {

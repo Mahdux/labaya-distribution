@@ -1,16 +1,16 @@
 import { Fragment, type ReactNode } from 'react'
-import { lienSite } from '@/v2/adresses'
+import { MARQUES } from '@/v2/texte'
+import { contexte } from './langue'
 
 /*
  * Textes saisis dans le back-office, avec quatre écritures simples :
  * *italique* (titres), **gras**, [texte](/page) et le retour à la ligne.
  * Le texte passe toujours par React : aucun HTML saisi n'est interprété.
  */
-const MARQUES = /\*\*(.+?)\*\*|\*(.+?)\*|\[([^\]]+)\]\(([^)\s]+)\)/g
-
 const LIEN_SUR = /^(https?:\/\/|\/(?!\/)|#|mailto:|tel:)/i
 
-function Lien({ href, page, children }: { href: string; page?: string; children: string }) {
+async function Lien({ href, page, children }: { href: string; page?: string; children: string }) {
+  const { lien } = await contexte()
   if (!LIEN_SUR.test(href)) return children
   // Lien vers le formulaire de la page affichée : on y descend sans recharger (voir DemandeForm).
   if (page && href.startsWith(`${page}?demande=`)) {
@@ -23,7 +23,7 @@ function Lien({ href, page, children }: { href: string; page?: string; children:
     )
   }
   return (
-    <a href={lienSite(href)} {...(/^http/i.test(href) ? { target: '_blank', rel: 'noopener' } : {})}>
+    <a href={lien(href)} {...(/^http/i.test(href) ? { target: '_blank', rel: 'noopener' } : {})}>
       {children}
     </a>
   )
@@ -77,10 +77,3 @@ export const Paragraphes = ({ texte }: { texte: string }) =>
     .split(/\n\s*\n/)
     .filter((p) => p.trim())
     .map((p, i) => <p key={i}>{morceaux(p.trim())}</p>)
-
-/** Le même texte, sans les écritures : pour Google, les PDF et les libellés. */
-export const sansMarques = (texte: string) =>
-  texte
-    .replace(MARQUES, (_, gras, italique, lien) => gras ?? italique ?? lien)
-    .replace(/\s+/g, ' ')
-    .trim()

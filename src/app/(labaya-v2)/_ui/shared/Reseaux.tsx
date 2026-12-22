@@ -1,4 +1,5 @@
 import type { Reglages } from '@/v2/catalogue'
+import { remplacer } from '@/v2/langue'
 
 const ICONES = {
   facebook: (
@@ -23,14 +24,15 @@ const RESEAUX = [
   { id: 'tiktok', nom: 'TikTok' },
 ] as const
 
-/** Icônes Facebook, Instagram et TikTok. Sans adresse dans « Réglages du site », l'icône ne s'ouvre pas. */
-export const Reseaux = ({ reglages, prefixe = '' }: { reglages: Reglages; prefixe?: string }) =>
+/** Icônes Facebook, Instagram et TikTok. Sans adresse dans « Réglages du site », l'icône ne s'ouvre pas.
+ * `libelle` : « LaBaya sur {reseau} ». */
+export const Reseaux = ({ reglages, libelle = '{reseau}' }: { reglages: Reglages; libelle?: string }) =>
   RESEAUX.map(({ id, nom }) => {
     const href = reglages[id]
     return (
       <a
         key={id}
-        aria-label={prefixe + nom}
+        aria-label={remplacer(libelle, { reseau: nom })}
         {...(href ? { href, target: '_blank', rel: 'noopener' } : { role: 'link', 'aria-disabled': true })}
       >
         <svg viewBox="0 0 24 24" aria-hidden="true">

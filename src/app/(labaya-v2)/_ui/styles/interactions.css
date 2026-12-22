@@ -42,8 +42,7 @@
 :where(html.labaya-v2-root) .meter span {
   transition: transform 0.2s linear;
 }
-:where(html.labaya-v2-root) .product-pdf[aria-disabled='true'],
-:where(html.labaya-v2-root) .languages [aria-disabled='true'] {
+:where(html.labaya-v2-root) .product-pdf[aria-disabled='true'] {
   opacity: 0.55;
   cursor: not-allowed;
 }
@@ -61,7 +60,7 @@
 @media (max-width: 1000px) {
   /* Le bouton du menu restait coupé au bord droit sur mobile. */
   :where(html.labaya-v2-root) .menu-toggle {
-    margin-right: 0;
+    margin-inline-end: 0;
   }
 }
 /* Corrections issues des revues design. */
@@ -188,7 +187,7 @@
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .more-products a {
   display: flex;
   flex-direction: column;
-  text-align: left;
+  text-align: start;
   color: inherit;
   text-decoration: none;
 }

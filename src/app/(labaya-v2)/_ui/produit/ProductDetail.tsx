@@ -1,18 +1,18 @@
-/* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 import { pdfHref, productHref } from '@/v2/adresses'
 import type { Catalogue, Fiche } from '@/v2/catalogue'
 import type { Contenu, Photo } from '@/v2/champs'
+import { remplacer } from '@/v2/langue'
 import { getCatalogue, getPage, getReglages } from '@/v2/lire'
 import type { pages } from '@/v2/pages'
+import type { Ui } from '@/v2/ui'
 import {
   conseilsDuProduit,
-  FAMILLE,
   ideeDuProduit,
   packLabel,
   produitsAssocies,
   questionsProduit,
   recetteDuProduit,
-  remplacer,
+  SUJETS,
   valeursProduit,
   type QuestionProduit,
 } from '@/v2/produit'
@@ -20,6 +20,7 @@ import { EnvoiForm } from '../contact/EnvoiForm'
 import { Frame } from '../shared/Frame'
 import { Icone } from '../shared/Icone'
 import { taillesRecadrees } from '../shared/Image'
+import { contexte } from '../shared/langue'
 import { faq, filAriane, JsonLd, produit } from '../shared/seo'
 import { Sheet } from '../shared/Sheet'
 import { Riche, Titre } from '../shared/Texte'
@@ -28,18 +29,23 @@ type Textes = Contenu<typeof pages.ficheProduit>
 type Partie<K extends keyof Textes> = { f: Fiche; t: Textes[K] }
 
 export async function ProductDetail({ fiche }: { fiche: Fiche }) {
-  const [t, catalogue, { email }] = await Promise.all([getPage('ficheProduit'), getCatalogue(), getReglages()])
+  const { langue, ui, lien } = await contexte()
+  const [t, catalogue, { email }] = await Promise.all([
+    getPage('ficheProduit', langue),
+    getCatalogue(langue),
+    getReglages(langue),
+  ])
   const questions = questionsProduit(fiche, t)
-  const idee = ideeDuProduit(fiche, catalogue)
+  const idee = ideeDuProduit(fiche, catalogue, langue)
   const fil = filAriane([
-    ['Accueil', '/labaya-v2.preview'],
-    ['Nos produits', '/labaya-v2.preview/produits'],
-    [fiche.name, productHref(fiche.slug)],
+    [ui.nav.accueil, lien('/')],
+    [ui.nav.produits, lien('/produits')],
+    [fiche.name, productHref(fiche.slug, langue)],
   ])
   return (
     <>
-      <JsonLd graph={[produit(fiche), fil, faq(questions)]} />
-      <Frame active="Catalogue" className="product-page">
+      <JsonLd graph={[await produit(fiche), fil, faq(questions)]} />
+      <Frame active="Catalogue" chemin={`/produits/${fiche.slug}`} className="product-page">
         <main id="contenu" className="pdp">
           <Presentation f={fiche} catalogue={catalogue} />
           <Conservation f={fiche} t={t.conservation} />
@@ -62,48 +68,49 @@ const photoSet = (photo: Photo) => ({
 })
 
 /** La photo du produit, son sachet, les photos ajoutées dans le back-office, puis le plat cuisiné. */
-function gallery(f: Fiche, catalogue: Catalogue) {
+function gallery(f: Fiche, catalogue: Catalogue, ui: Ui['produit']) {
   const recette = recetteDuProduit(f, catalogue)
   return [
     { ...f.photo, label: f.name },
-    ...(f.sachet ? [{ ...f.sachet, alt: `Le sachet ${f.name} ${f.brand}`, label: `Sachet ${f.brand}` }] : []),
+    ...(f.sachet ? [{ ...f.sachet, alt: remplacer(ui.leSachet, { nom: `${f.name} ${f.brand}` }), label: remplacer(ui.sachetMarque, { marque: f.brand }) }] : []),
     ...f.galerie.map((p) => ({ ...p, label: p.alt || f.name })),
-    ...(recette ? [{ ...recette.image, label: 'Suggestion de présentation' }] : []),
+    ...(recette ? [{ ...recette.image, label: ui.suggestion }] : []),
   ]
 }
 
-function Presentation({ f, catalogue }: { f: Fiche; catalogue: Catalogue }) {
-  const photos = gallery(f, catalogue)
+async function Presentation({ f, catalogue }: { f: Fiche; catalogue: Catalogue }) {
+  const { langue, ui, lien } = await contexte()
+  const photos = gallery(f, catalogue, ui.produit)
   const pack = packLabel(f)
   return (
     <section className="intro wrap" aria-labelledby="product-name">
       <div className="trail">
-        <ol aria-label="Fil d’Ariane">
+        <ol aria-label={ui.nav.fil}>
           <li>
-            <a href="/labaya-v2.preview#accueil">Accueil</a>
+            <a href={lien('/#accueil')}>{ui.nav.accueil}</a>
           </li>
           <li>
-            <a href="/labaya-v2.preview/produits">Nos produits</a>
+            <a href={lien('/produits')}>{ui.nav.produits}</a>
           </li>
           <li>
-            <a href={`/labaya-v2.preview/produits#${f.family}`}>{FAMILLE[f.family]}</a>
+            <a href={lien(`/produits#${f.family}`)}>{(langue === 'ar' ? ui.familles : ui.famillesSurgelees)[f.family]}</a>
           </li>
           <li aria-current="page">{f.name}</li>
         </ol>
         <a
           className="pdf-link product-pdf"
-          href={f.pdf ?? pdfHref(f.slug)}
-          download={`fiche-${f.slug}-labaya.pdf`}
-          aria-label={`Fiche produit PDF, ${f.name} (téléchargement)`}
+          href={f.pdf ?? pdfHref(f.slug, langue)}
+          download={`fiche-${f.slug}-labaya${langue === 'fr' ? '' : `-${langue}`}.pdf`}
+          aria-label={remplacer(ui.produit.pdfAide, { nom: f.name })}
         >
           <Icone id="dl" />
-          <span className="pdf-title">Fiche produit</span>
+          <span className="pdf-title">{ui.produit.pdf}</span>
           <span className="filetype">PDF</span>
         </a>
       </div>
       <div className="product-layout">
-        <div className="gallery" role="group" aria-label={`Photos : ${f.name} ${f.brand}`}>
-          <button className="photo" type="button" aria-haspopup="dialog" aria-label="Agrandir la photo">
+        <div className="gallery" role="group" aria-label={remplacer(ui.produit.photos, { nom: `${f.name} ${f.brand}` })}>
+          <button className="photo" type="button" aria-haspopup="dialog" aria-label={ui.produit.agrandir}>
             <img
               id="photo-main"
               src={photos[0].src}
@@ -120,7 +127,7 @@ function Presentation({ f, catalogue }: { f: Fiche; catalogue: Catalogue }) {
           <div className="gallery-bar">
             {photos.length > 1 && (
               <>
-                <div className="thumbs" role="group" aria-label="Choisir une vue">
+                <div className="thumbs" role="group" aria-label={ui.produit.vue}>
                   {photos.map((p, i) => (
                     <button
                       key={p.src}
@@ -135,10 +142,10 @@ function Presentation({ f, catalogue }: { f: Fiche; catalogue: Catalogue }) {
                   ))}
                 </div>
                 <div className="gallery-nav">
-                  <button type="button" className="circle back-photo" aria-label="Photo précédente">
+                  <button type="button" className="circle back-photo" aria-label={ui.produit.photoPrecedente}>
                     <Icone id="go" />
                   </button>
-                  <button type="button" className="circle next-photo" aria-label="Photo suivante">
+                  <button type="button" className="circle next-photo" aria-label={ui.produit.photoSuivante}>
                     <Icone id="go" />
                   </button>
                 </div>
@@ -146,19 +153,19 @@ function Presentation({ f, catalogue }: { f: Fiche; catalogue: Catalogue }) {
             )}
             <span className="sr" id="photo-status" aria-live="polite" />
           </div>
-          <Sheet id="viewer" labelledBy="viewer-title" closeLabel="Fermer la photo" width={760}>
+          <Sheet id="viewer" labelledBy="viewer-title" closeLabel={ui.produit.fermerPhoto} width={760}>
             <div className="viewer-photo">
               <img id="zoomed" loading="lazy" src={photos[0].src} alt={photos[0].alt} draggable={false} />
             </div>
             <div className="viewer-bar">
               {photos.length > 1 && (
-                <button type="button" className="back-photo" aria-label="Photo précédente">
+                <button type="button" className="back-photo" aria-label={ui.produit.photoPrecedente}>
                   <Icone id="go" />
                 </button>
               )}
               <p id="viewer-title">{photos[0].label}</p>
               {photos.length > 1 && (
-                <button type="button" className="next-photo" aria-label="Photo suivante">
+                <button type="button" className="next-photo" aria-label={ui.produit.photoSuivante}>
                   <Icone id="go" />
                 </button>
               )}
@@ -174,10 +181,10 @@ function Presentation({ f, catalogue }: { f: Fiche; catalogue: Catalogue }) {
             <p className="lead">{f.lead}</p>
             <ul className="features" role="list">
               {[
-                ...(pack ? [['bag', 'Conditionnement', pack]] : []),
-                ['snow', 'Conservation', f.conservation],
-                ...(f.prep ? [['pot', 'Préparation', f.prep]] : []),
-                ['pin', 'Origine', f.origine],
+                ...(pack ? [['bag', ui.produit.conditionnement, pack]] : []),
+                ['snow', ui.produit.conservation, f.conservation],
+                ...(f.prep ? [['pot', ui.commun.preparation, f.prep]] : []),
+                ['pin', ui.produit.origine, f.origine],
               ].map(([icon, label, value]) => (
                 <li key={label}>
                   <span className="feature-icon" aria-hidden="true">
@@ -191,11 +198,11 @@ function Presentation({ f, catalogue }: { f: Fiche; catalogue: Catalogue }) {
               ))}
             </ul>
             <div className="product-actions">
-              <a href={`/labaya-v2.preview/contact?demande=devis&produits=${f.slug}#formulaire`} className="btn quote">
-                Demander un devis <Icone id="go" />
+              <a href={lien(`/contact?demande=devis&produits=${f.slug}#formulaire`)} className="btn quote">
+                {ui.commun.devis} <Icone id="go" />
               </a>
-              <a href="/labaya-v2.preview/particuliers#points-de-vente" className="btn where">
-                <Icone id="pin" /> Où acheter ?
+              <a href={lien('/particuliers#points-de-vente')} className="btn where">
+                <Icone id="pin" /> {ui.produit.ou}
               </a>
             </div>
           </div>
@@ -229,12 +236,13 @@ function Conservation({ f, t }: Partie<'conservation'>) {
   )
 }
 
-function Cuisson({
+async function Cuisson({
   f,
   t,
   conseils,
   avecIdee,
 }: Partie<'cuisson'> & { conseils: ReturnType<typeof conseilsDuProduit>; avecIdee: boolean }) {
+  const { ui } = await contexte()
   return (
     <section id="zone-4" className="product-zone cooking-zone" aria-labelledby="cooking-title">
       <div className="wrap">
@@ -258,7 +266,7 @@ function Cuisson({
         </div>
         {avecIdee && (
           <a href="#recette" className="text-link recipe-link">
-            Voir l’idée recette <Icone id="go" />
+            {ui.produit.voirIdee} <Icone id="go" />
           </a>
         )}
       </div>
@@ -266,7 +274,8 @@ function Cuisson({
   )
 }
 
-function Nutrition({ f, t }: Partie<'nutrition'>) {
+async function Nutrition({ f, t }: Partie<'nutrition'>) {
+  const { ui } = await contexte()
   if (!f.ingredient && !f.nutrition.length) return null
   return (
     <section id="zone-5" className="product-zone nutrition-zone" aria-labelledby="nutrition-title">
@@ -288,23 +297,25 @@ function Nutrition({ f, t }: Partie<'nutrition'>) {
           </h2>
           {f.ingredient && (
             <p className="ingredient-copy">
-              <strong>Ingrédients</strong> · {f.ingredient}
+              <strong>{ui.commun.ingredients}</strong> · {f.ingredient}
             </p>
           )}
           {f.nutrition.length > 0 && (
             <>
-              <table aria-label={`Valeurs moyennes pour 100 grammes : ${f.name}`}>
+              <table aria-label={remplacer(ui.produit.tableau, { nom: f.name })}>
                 <thead>
                   <tr>
-                    <th scope="col">Valeurs moyennes</th>
-                    <th scope="col">Pour 100 g</th>
+                    <th scope="col">{ui.produit.valeurs}</th>
+                    <th scope="col">{ui.produit.pour100}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {f.nutrition.map((n, i) => (
                     <tr key={i} className={n.detail ? 'sub' : undefined}>
                       <th scope="row">{n.label}</th>
-                      <td>{n.value}</td>
+                      <td>
+                        <bdi>{n.value}</bdi>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -320,12 +331,13 @@ function Nutrition({ f, t }: Partie<'nutrition'>) {
   )
 }
 
-function IdeeRecette({ idee: r }: { idee: NonNullable<ReturnType<typeof ideeDuProduit>> }) {
+async function IdeeRecette({ idee: r }: { idee: NonNullable<ReturnType<typeof ideeDuProduit>> }) {
+  const { ui } = await contexte()
   return (
     <section className="kitchen product-zone" id="zone-6" aria-labelledby="recipe-name">
       <div id="recette" tabIndex={-1} className="wrap recipe-grid">
         <div className="recipe-heading">
-          <div className="label">L’idée recette</div>
+          <div className="label">{ui.produit.idee}</div>
           <h2 id="recipe-name">{r.title}</h2>
           <div className="recipe-meta">
             <span>
@@ -346,7 +358,7 @@ function IdeeRecette({ idee: r }: { idee: NonNullable<ReturnType<typeof ideeDuPr
           <img src={r.image.src} alt={r.title} width={1240} height={827} loading="lazy" />
         </figure>
         <div className="recipe-ingredients">
-          <h3>Ingrédients</h3>
+          <h3>{ui.commun.ingredients}</h3>
           <ul className="ingredients">
             {r.ingredients.map((ingredient, i) => (
               <li key={i}>{ingredient}</li>
@@ -354,7 +366,7 @@ function IdeeRecette({ idee: r }: { idee: NonNullable<ReturnType<typeof ideeDuPr
           </ul>
         </div>
         <div className="recipe-method">
-          <h3>Préparation</h3>
+          <h3>{ui.commun.preparation}</h3>
           <ol className="steps">
             {r.steps.map((etape, i) => (
               <li key={i}>{etape}</li>
@@ -401,8 +413,12 @@ function Questions({ f, t, questions }: Partie<'faq'> & { questions: QuestionPro
   )
 }
 
-function Contact({ f, t, email }: Partie<'contact'> & { email: string }) {
+async function Contact({ f, t, email }: Partie<'contact'> & { email: string }) {
+  const { langue, ui } = await contexte()
   const pack = packLabel(f)
+  // L'équipe lit la demande en français.
+  const fr = (await getCatalogue('fr')).fiches.find((x) => x.slug === f.slug) ?? f
+  const packFr = packLabel(fr)
   return (
     <section id="zone-8" className="product-zone contact-zone" aria-labelledby="contact-title">
       <div id="contact" className="contact">
@@ -416,7 +432,7 @@ function Contact({ f, t, email }: Partie<'contact'> & { email: string }) {
             <div className="contact-product">
               <Icone id="bag" />
               <span id="contact-item">
-                {f.name} {f.brand}
+                {f.name} <bdi>{f.brand}</bdi>
                 {pack && ` · ${pack}`}
               </span>
             </div>
@@ -425,17 +441,18 @@ function Contact({ f, t, email }: Partie<'contact'> & { email: string }) {
               {email}
             </a>
           </div>
-          <EnvoiForm id="request">
-            <input type="hidden" name="produit" value={`${f.name} ${f.brand}${pack ? ` (${pack})` : ''}`} />
+          <EnvoiForm id="request" langue={langue} ui={ui.envoi}>
+            <input type="hidden" name="produit" value={`${fr.name} ${fr.brand}${packFr ? ` (${packFr})` : ''}`} />
             <div className="pair">
               <label>
-                Nom ou société
-                <input required name="nom" maxLength={80} placeholder="Votre nom" autoComplete="name" />
+                {ui.champs.nomSociete}
+                <input required name="nom" maxLength={80} placeholder={ui.champs.nomPlaceholder} autoComplete="name" />
               </label>
               <label>
-                Adresse e-mail
+                {ui.champs.email}
                 <input
                   type="email"
+                  dir="ltr"
                   required
                   name="email"
                   maxLength={150}
@@ -445,26 +462,26 @@ function Contact({ f, t, email }: Partie<'contact'> & { email: string }) {
               </label>
             </div>
             <label>
-              Objet de la demande
+              {ui.champs.objet}
               <span className="select">
                 <select name="sujet">
-                  <option>Renseignement produit</option>
-                  <option>Devis professionnel</option>
-                  <option>Point de vente</option>
-                  <option>Fiche technique</option>
-                  <option>Autre demande</option>
+                  {(['renseignement', 'devis', 'magasin', 'technique', 'autre'] as const).map((x) => (
+                    <option key={x} value={SUJETS[x]}>
+                      {ui.sujets[x]}
+                    </option>
+                  ))}
                 </select>
                 <Icone id="chevron" />
               </span>
             </label>
             <label>
-              Message
+              {ui.champs.message}
               <textarea
                 required
                 rows={3}
                 name="message"
                 maxLength={1200}
-                placeholder={`Votre question sur ${f.the}`}
+                placeholder={remplacer(ui.produit.question, { produit: f.the })}
               />
             </label>
           </EnvoiForm>
@@ -474,7 +491,8 @@ function Contact({ f, t, email }: Partie<'contact'> & { email: string }) {
   )
 }
 
-function ProduitsAssocies({ f, t, produits }: Partie<'associes'> & { produits: Fiche[] }) {
+async function ProduitsAssocies({ f, t, produits }: Partie<'associes'> & { produits: Fiche[] }) {
+  const { langue, ui, lien } = await contexte()
   if (!produits.length) return null
   const marques = new Set(produits.map((p) => p.brand))
   return (
@@ -486,11 +504,12 @@ function ProduitsAssocies({ f, t, produits }: Partie<'associes'> & { produits: F
             <Titre texte={t.titre} />
           </h2>
           <p>
-            D’autres {FAMILLE[f.family].toLowerCase()}
-            {marques.size === 1 && produits[0].brand && ` de la gamme ${produits[0].brand}`}.
+            {marques.size === 1 && produits[0].brand
+              ? remplacer(ui.produit.deLaGamme, { autres: ui.autres[f.family], marque: produits[0].brand })
+              : `${ui.autres[f.family]}.`}
           </p>
         </div>
-        <a className="text-link" href="/labaya-v2.preview/produits">
+        <a className="text-link" href={lien('/produits')}>
           {t.lien} <Icone id="go" />
         </a>
       </div>
@@ -498,7 +517,7 @@ function ProduitsAssocies({ f, t, produits }: Partie<'associes'> & { produits: F
         {produits.map((o) => {
           const mini = o.photo.mini ?? o.photo
           return (
-            <a key={o.slug} href={productHref(o.slug)}>
+            <a key={o.slug} href={productHref(o.slug, langue)}>
               <span className="pack-art">
                 <img
                   loading="lazy"

@@ -21,8 +21,9 @@ import { adresses } from '../src/v2/adresses'
 import type { Famille, Fiche, Recette } from '../src/v2/catalogue'
 import { completerPage, type Photo, type Semeur } from '../src/v2/champs'
 import { categoriesArabe, conservationArabe, nutritionArabe, produitsArabe, recettesArabe } from '../src/v2/origine/arabe'
+import { textesArabes } from '../src/v2/origine/arabe-textes'
 import { catalogueOrigine } from '../src/v2/origine/catalogue'
-import { stores, villesProches, zones } from '../src/v2/origine/magasins'
+import { lieuxArabes, stores, villesProches, zones } from '../src/v2/origine/magasins'
 import { pages } from '../src/v2/pages'
 
 const payload = await getPayload({ config })
@@ -105,8 +106,13 @@ function traduire(traduction: Traduction, fr: Record<string, unknown>, ar: Recor
   return Object.keys(ajout).length ? ajout : null
 }
 
-let textesArabes = 0
-async function ajouterArabe(collection: 'products' | 'recipes' | 'categories' | 'media', id: number, nom: string, traduction: Traduction) {
+let fichesArabes = 0
+async function ajouterArabe(
+  collection: 'products' | 'recipes' | 'categories' | 'media' | 'regions' | 'stores',
+  id: number,
+  nom: string,
+  traduction: Traduction,
+) {
   const brouillon = collection === 'products' || collection === 'recipes'
   const lire = async (locale: 'fr' | 'ar') =>
     (await payload.findByID({ collection, id, draft: brouillon, ...lecture, locale })) as unknown as Doc
@@ -117,7 +123,7 @@ async function ajouterArabe(collection: 'products' | 'recipes' | 'categories' | 
   if (!data) return
   try {
     await payload.update({ collection, id, data, draft: brouillon && fr._status === 'draft', ...ecriture, locale: 'ar' })
-    textesArabes++
+    fichesArabes++
   } catch (e) {
     bilan.push(`Arabe non ajouté : « ${nom} » (${e instanceof Error ? e.message : e}).`)
   }
@@ -193,19 +199,19 @@ for (const f of catalogueOrigine.fiches) {
   const a = produitsArabe[cle(f.slug)]
   const id = ids.products.get(f.slug)!
   await ajouterArabe('products', id, f.name, {
-    name: t(f.name, a.name),
-    shortDescription: t(f.lead, a.lead),
+    name: { ...t(f.name, a.name), avant: a.avant?.name },
+    shortDescription: { ...t(f.lead, a.lead), avant: a.avant?.lead },
     format: { ...t(f.format, a.format), avant: POIDS_CORRIGES.has(f.slug) ? ANCIEN_POIDS.ar : undefined },
     preparation: t(f.prep, a.prep),
-    article: t(f.the, a.the),
-    accord: t(f.frozen, a.frozen),
+    article: { ...t(f.the, a.the), avant: a.avant?.the },
+    accord: { ...t(f.frozen, a.frozen), avant: a.avant?.frozen },
     storage: t(f.conservation, conservationArabe),
     ingredients: t(f.ingredient, a.ingredient),
     nutrition: f.nutrition.map((n) => ({ nutrient: t(n.label, nutritionArabe[n.label]) })),
     ...(f.conseils && a.conseils
       ? { conseils: f.conseils.map((c, i) => ({ titre: t(c.titre, a.conseils![i].titre), texte: t(c.texte, a.conseils![i].texte) })) }
       : {}),
-    meta: { groupe: { description: t(f.description, a.description) } },
+    meta: { groupe: { description: { ...t(f.description, a.description), avant: a.avant?.description } } },
     ideeTitre: t(f.idee?.title, a.idee?.title),
     ideeTemps: t(f.idee?.time, a.idee?.time),
     ideePortions: t(f.idee?.portions, a.idee?.portions),
@@ -254,7 +260,7 @@ for (const r of catalogueOrigine.recettes) {
   })
   await ajouterArabe('media', await photo(r.image), `photo ${r.title}`, { alt: t(r.image.alt, a.title) })
 }
-bilan.push(`Arabe : ${textesArabes} fiche(s) complétée(s) (produits, recettes, familles, photos).`)
+bilan.push(`Arabe : ${fichesArabes} fiche(s) complétée(s) (produits, recettes, familles, photos).`)
 bilan.push(`Catalogue : ${compte.produits} produit(s) et ${compte.recettes} recette(s) ajoutés, ${compte.completes} complété(s).`)
 
 /* ---------- Points de vente : seulement si la liste n'a jamais été remplie ---------- */
@@ -265,7 +271,6 @@ if (!(await tous('regions')).length) {
     const doc = await payload.create({ collection: 'regions', data: { nom, villesProches: villes.join('\n'), ordre: (i + 1) * 10 }, ...ecriture })
     regions.set(nom, doc.id)
   }
-  const RAYON = { Légumes: 'legumes', Fruits: 'fruits', Frites: 'frites' } as const
   for (const [i, s] of stores.entries())
     await payload.create({
       collection: 'stores',
@@ -274,7 +279,7 @@ if (!(await tous('regions')).length) {
         ville: s.city,
         quartier: s.district,
         adresse: s.address,
-        produits: s.products.map((p) => RAYON[p]),
+        produits: [...s.products],
         region: regions.get(s.zone)!,
         visible: true,
         ordre: (i + 1) * 10,
@@ -284,14 +289,53 @@ if (!(await tous('regions')).length) {
   bilan.push(`Points de vente : ${stores.length} magasins d'exemple ajoutés, à remplacer par les vrais.`)
 }
 
+const lieu = (nom: unknown) => t(String(nom ?? ''), lieuxArabes[String(nom ?? '')])
+for (const r of await tous('regions')) {
+  const villes = String(r.villesProches ?? '')
+  const arabe = villes.split('\n').map((v) => lieuxArabes[v.trim()])
+  await ajouterArabe('regions', r.id, String(r.nom), {
+    nom: lieu(r.nom),
+    villesProches: t(villes, arabe.every(Boolean) ? arabe.join('\n') : undefined),
+  })
+}
+for (const m of await tous('stores'))
+  await ajouterArabe('stores', m.id, String(m.nom), {
+    nom: lieu(m.nom),
+    ville: lieu(m.ville),
+    quartier: lieu(m.quartier),
+    adresse: lieu(m.adresse),
+  })
+
 /* ---------- Pages ---------- */
+/** Traduction de chaque texte d'origine trouvé dans une page, quelle que soit sa place. */
+const traductionDe = (doc: Record<string, unknown>): Traduction =>
+  Object.fromEntries(
+    Object.entries(doc).flatMap(([champ, v]): Array<[string, Traduction[string]]> => {
+      if (typeof v === 'string') return textesArabes[v] ? [[champ, t(v, textesArabes[v])]] : []
+      if (Array.isArray(v)) return [[champ, v.map((ligne) => traductionDe(ligne as Doc))]]
+      return v && typeof v === 'object' ? [[champ, { groupe: traductionDe(v as Doc) }]] : []
+    }),
+  )
+
 const semeur: Semeur = { photo, lien: async (collection, slug) => ids[collection].get(slug) ?? null }
 for (const page of Object.values(pages)) {
   const slug = page.slug as 'page-accueil'
-  const doc = await payload.findGlobal({ slug, locale: 'fr', fallbackLocale: false, depth: 0, overrideAccess: true })
-  const complet = await completerPage(page, doc as unknown as Record<string, unknown>, semeur)
+  const lire = async (locale: 'fr' | 'ar') =>
+    (await payload.findGlobal({ slug, depth: 0, overrideAccess: true, fallbackLocale: false, locale })) as unknown as Doc
+  const doc = await lire('fr')
+  const complet = await completerPage(page, doc, semeur)
   if (complet) await payload.updateGlobal({ slug, data: complet.data, ...ecriture })
   bilan.push(`Page « ${page.label} » : ${complet ? `${complet.ajouts} champ(s) rempli(s)` : 'déjà remplie'}.`)
+
+  const fr = await lire('fr')
+  const arabe = traduire(traductionDe(fr), fr, await lire('ar'), [])
+  if (!arabe) continue
+  await payload.updateGlobal({ slug, data: arabe, ...ecriture, locale: 'ar' })
+  bilan.push(`Page « ${page.label} » : textes arabes ajoutés.`)
+}
+for (const m of await tous('media')) {
+  const alt = String(m.alt ?? '')
+  if (textesArabes[alt]) await ajouterArabe('media', m.id, `photo ${alt}`, { alt: t(alt, textesArabes[alt]) })
 }
 bilan.push(`Médias : ${photosAjoutees} photo(s) ajoutée(s).`)
 

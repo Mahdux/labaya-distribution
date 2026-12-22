@@ -39,7 +39,6 @@ export type Fiche = {
   pdf?: string
 }
 
-export type Categorie = 'Légumes' | 'Fruits' | 'Frites'
 export type Recette = {
   slug: string
   title: string
@@ -52,7 +51,7 @@ export type Recette = {
   difficulte: string
   ingredients: string[]
   steps: string[]
-  category: Categorie
+  category: Famille
   /** Adresses (slugs) des produits utilisés, le principal en premier. */
   produits: string[]
   description?: string
@@ -66,12 +65,14 @@ export type Magasin = {
   city: string
   district: string
   address: string
-  products: Categorie[]
+  products: Famille[]
+  /** Les mêmes noms en français, sur le site arabe : on trouve un magasin en tapant « سوسة » ou « Sousse ». */
+  alias?: string
 }
 export type Magasins = {
   zones: string[]
   magasins: Magasin[]
-  villesProches: Array<{ ville: string; zone: string }>
+  villesProches: Array<{ ville: string; zone: string; alias?: string }>
 }
 
 export type Reglages = {
@@ -90,9 +91,7 @@ export type Reglages = {
   tiktok?: string
 }
 
-export const CATEGORIE: Record<Famille, Categorie> = { legumes: 'Légumes', fruits: 'Fruits', frites: 'Frites' }
-export const enMinutes = (n: number) => `${n} min`
-export const enPersonnes = (n: number) => `${n} personne${n > 1 ? 's' : ''}`
+export const FAMILLES = ['legumes', 'fruits', 'frites'] as const satisfies readonly Famille[]
 export const lignes = (t?: string | null) =>
   (t ?? '')
     .split('\n')

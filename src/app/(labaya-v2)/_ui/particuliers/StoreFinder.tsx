@@ -1,12 +1,22 @@
-/* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 'use client'
 import { useMemo, useRef, useState } from 'react'
 import { contient, mots, norm } from '../shared/norm'
+import { lienSite } from '@/v2/adresses'
 import type { Magasin, Magasins } from '@/v2/catalogue'
+import { compter, remplacer, type Langue } from '@/v2/langue'
+import type { Ui } from '@/v2/ui'
+
+type Props = Magasins & {
+  langue: Langue
+  ui: Ui['magasins'] & { familles: Ui['familles']; effacer: string; nombre: Ui['unites']['magasins']; pays: string }
+}
+
+/** Aucune région choisie. */
+const TOUTES = ''
 
 // Chaque mot doit se trouver dans l'un des champs : « Carrefour Tunis », « Sousse Khezama ».
 const matches = (s: Magasin, q: readonly string[]) =>
-  contient(norm([s.name, s.city, s.district, s.zone].join(' ')), q)
+  contient(norm([s.name, s.city, s.district, s.zone, s.alias].join(' ')), q)
 
 // « Kef » trouve « Le Kef », « MG Bizerte » trouve « Bizerte ».
 const correspond = (ville: string, q: readonly string[]) => {
@@ -14,20 +24,18 @@ const correspond = (ville: string, q: readonly string[]) => {
   return q.every((m) => v.some((w) => w.startsWith(m))) || v.every((w) => q.includes(w))
 }
 
-const plural = (n: number) => (n === 1 ? '1 magasin' : `${n} magasins`)
-
-const itineraire = (s: Magasin) =>
+const itineraire = (s: Magasin, pays: string) =>
   'https://www.google.com/maps/search/?api=1&query=' +
-  encodeURIComponent([s.name, s.address, s.city, 'Tunisie'].filter(Boolean).join(', '))
+  encodeURIComponent([s.name, s.address, s.city, pays].filter(Boolean).join(', '))
 
-export function StoreFinder({ magasins, zones, villesProches }: Magasins) {
+export function StoreFinder({ magasins, zones, villesProches, langue, ui }: Props) {
   const [query, setQuery] = useState('')
-  const [zone, setZone] = useState<string>('Toutes')
+  const [zone, setZone] = useState(TOUTES)
   const input = useRef<HTMLInputElement>(null)
 
   const results = useMemo(() => {
     const q = mots(query)
-    return magasins.filter((s) => (zone === 'Toutes' || s.zone === zone) && matches(s, q))
+    return magasins.filter((s) => (zone === TOUTES || s.zone === zone) && matches(s, q))
   }, [magasins, query, zone])
 
   // Ce qu'on propose quand la liste est vide.
@@ -35,9 +43,9 @@ export function StoreFinder({ magasins, zones, villesProches }: Magasins) {
     if (results.length > 0) return null
     const q = mots(query)
     const ailleurs = magasins.filter((s) => matches(s, q)).length
-    if (zone !== 'Toutes' && ailleurs > 0) return { type: 'ailleurs' as const, n: ailleurs }
+    if (zone !== TOUTES && ailleurs > 0) return { type: 'ailleurs' as const, n: ailleurs }
     const proche =
-      q.join('').length >= 3 ? villesProches.find((v) => correspond(v.ville, q)) : undefined
+      q.join('').length >= 3 ? villesProches.find((v) => correspond(v.ville, q) || (v.alias && correspond(v.alias, q))) : undefined
     if (proche) {
       const n = magasins.filter((s) => s.zone === proche.zone).length
       return { type: 'proche' as const, ville: proche.ville, zone: proche.zone, n }
@@ -50,12 +58,7 @@ export function StoreFinder({ magasins, zones, villesProches }: Magasins) {
     setQuery('')
   }
 
-  const count =
-    results.length === 0
-      ? 'Aucun magasin'
-      : results.length === 1
-        ? '1 magasin'
-        : `${results.length} magasins`
+  const nombre = results.length ? compter(langue, ui.nombre, results.length) : ui.aucun
 
   return (
     <div className="store-finder" id="recherche-magasin">
@@ -69,8 +72,8 @@ export function StoreFinder({ magasins, zones, villesProches }: Magasins) {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Votre ville ou votre quartier"
-          aria-label="Rechercher une ville ou un quartier"
+          placeholder={ui.placeholder}
+          aria-label={ui.rechercher}
           autoComplete="off"
           enterKeyHint="search"
         />
@@ -78,7 +81,7 @@ export function StoreFinder({ magasins, zones, villesProches }: Magasins) {
           <button
             type="button"
             className="sf-clear"
-            aria-label="Effacer la recherche"
+            aria-label={ui.effacer}
             onClick={() => {
               setQuery('')
               input.current?.focus()
@@ -91,8 +94,8 @@ export function StoreFinder({ magasins, zones, villesProches }: Magasins) {
         )}
       </div>
 
-      <div className="sf-zones" role="group" aria-label="Filtrer par région">
-        {['Toutes', ...zones].map((z) => (
+      <div className="sf-zones" role="group" aria-label={ui.filtrer}>
+        {[TOUTES, ...zones].map((z) => (
           <button
             key={z}
             type="button"
@@ -100,14 +103,15 @@ export function StoreFinder({ magasins, zones, villesProches }: Magasins) {
             aria-pressed={zone === z}
             onClick={() => setZone(z)}
           >
-            {z}
+            {z || ui.toutes}
           </button>
         ))}
       </div>
 
       <p className="sf-count" aria-live="polite">
-        {count}
-        {query.trim() && results.length > 0 && <> pour « {query.trim()} »</>}
+        {query.trim() && results.length > 0
+          ? remplacer(ui.pour, { magasins: nombre, saisie: query.trim() })
+          : nombre}
       </p>
 
       <div className="sf-results">
@@ -118,23 +122,23 @@ export function StoreFinder({ magasins, zones, villesProches }: Magasins) {
                 <div className="sf-store">
                   <span className="sf-name">{s.name}</span>
                   <span className="sf-place">
-                    {[[s.district, s.city].filter(Boolean).join(', '), s.address].filter(Boolean).join(' · ')}
+                    {[[s.district, s.city].filter(Boolean).join(langue === 'ar' ? '، ' : ', '), s.address].filter(Boolean).join(' · ')}
                   </span>
                 </div>
                 <div className="sf-side">
-                  <ul className="sf-products" aria-label="Produits disponibles">
+                  <ul className="sf-products" aria-label={ui.produits}>
                     {s.products.map((p) => (
-                      <li key={p}>{p}</li>
+                      <li key={p}>{ui.familles[p]}</li>
                     ))}
                   </ul>
                   <a
                     className="sf-route"
-                    href={itineraire(s)}
+                    href={itineraire(s, ui.pays)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Itinéraire vers ${s.name} (nouvel onglet)`}
+                    aria-label={remplacer(ui.itineraireVers, { nom: s.name })}
                   >
-                    Itinéraire
+                    {ui.itineraire}
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M7 17 17 7M9 7h8v8" />
                     </svg>
@@ -147,33 +151,29 @@ export function StoreFinder({ magasins, zones, villesProches }: Magasins) {
           <div className="sf-empty">
             {suggestion?.type === 'ailleurs' && (
               <>
-                <p>
-                  Aucun magasin dans la région {zone} pour « {query.trim()} », mais {plural(suggestion.n)}{' '}
-                  {suggestion.n === 1 ? 'correspond' : 'correspondent'} dans une autre région.
-                </p>
+                <p>{compter(langue, ui.ailleurs, suggestion.n, { zone, saisie: query.trim() })}</p>
                 <div className="sf-suggest">
-                  <button type="button" className="sf-chip" onClick={() => setZone('Toutes')}>
-                    Chercher dans toutes les régions
+                  <button type="button" className="sf-chip" onClick={() => setZone(TOUTES)}>
+                    {ui.chercherPartout}
                   </button>
                 </div>
               </>
             )}
             {suggestion?.type === 'proche' && (
               <>
-                <p>
-                  Pas encore de point de vente à {suggestion.ville}. La région la plus proche&nbsp;:{' '}
-                  {suggestion.zone}.
-                </p>
-                <div className="sf-suggest">
-                  <button type="button" className="sf-chip" onClick={() => voirRegion(suggestion.zone)}>
-                    Voir les {plural(suggestion.n)} de {suggestion.zone}
-                  </button>
-                </div>
+                <p>{remplacer(ui.proche, { ville: suggestion.ville, zone: suggestion.zone })}</p>
+                {suggestion.n > 0 && (
+                  <div className="sf-suggest">
+                    <button type="button" className="sf-chip" onClick={() => voirRegion(suggestion.zone)}>
+                      {compter(langue, ui.voirRegion, suggestion.n, { zone: suggestion.zone })}
+                    </button>
+                  </div>
+                )}
               </>
             )}
             {suggestion?.type === 'regions' && (
               <>
-                <p>Pas encore de point de vente trouvé ici. Essayez une région&nbsp;:</p>
+                <p>{ui.regions}</p>
                 <div className="sf-suggest">
                   {zones.filter((z) => magasins.some((s) => s.zone === z)).map((z) => (
                     <button key={z} type="button" className="sf-chip" onClick={() => voirRegion(z)}>
@@ -183,7 +183,7 @@ export function StoreFinder({ magasins, zones, villesProches }: Magasins) {
                 </div>
               </>
             )}
-            <a href="/labaya-v2.preview/contact?demande=question#formulaire">Demandez-nous le plus proche</a>
+            <a href={lienSite('/contact?demande=question#formulaire', langue)}>{ui.demander}</a>
           </div>
         )}
       </div>

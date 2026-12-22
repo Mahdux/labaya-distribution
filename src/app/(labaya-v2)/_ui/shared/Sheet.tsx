@@ -9,14 +9,14 @@ export function Sheet({
   id,
   labelledBy,
   className,
-  closeLabel = 'Fermer',
+  closeLabel,
   width,
   children,
 }: {
   id: string
   labelledBy: string
   className?: string
-  closeLabel?: string
+  closeLabel: string
   /** Largeur du panneau sur ordinateur, en pixels. */
   width?: number
   children: ReactNode

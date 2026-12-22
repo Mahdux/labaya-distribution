@@ -1,16 +1,16 @@
-/* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 import type { CSSProperties } from 'react'
 import { LaBayaHero, type FamilleHero } from '@/components/labaya-hero/LaBayaHero'
 import { slugify } from '@/lib/slugify'
-import { lienSite, productHref } from '@/v2/adresses'
+import { productHref } from '@/v2/adresses'
 import type { Catalogue, Fiche } from '@/v2/catalogue'
 import type { Contenu } from '@/v2/champs'
 import { getCatalogue, getPage } from '@/v2/lire'
 import type { pages } from '@/v2/pages'
-import { remplacer } from '@/v2/produit'
+import { remplacer } from '@/v2/langue'
 import { Frame } from '../shared/Frame'
 import { Icone } from '../shared/Icone'
 import { Image } from '../shared/Image'
+import { contexte } from '../shared/langue'
 import { Riche, Titre } from '../shared/Texte'
 import { Newsletter } from './Newsletter'
 
@@ -18,7 +18,8 @@ type Textes = Contenu<typeof pages.accueil>
 type Partie<K extends keyof Textes> = { t: Textes[K] }
 
 export async function Accueil({ plate = 0 }: { plate?: 0 | 1 | 2 }) {
-  const [t, { fiches }] = await Promise.all([getPage('accueil'), getCatalogue()])
+  const { langue, ui, lien } = await contexte()
+  const [t, { fiches }] = await Promise.all([getPage('accueil', langue), getCatalogue(langue)])
   return (
     <Frame
       active="Accueil"
@@ -26,14 +27,16 @@ export async function Accueil({ plate = 0 }: { plate?: 0 | 1 | 2 }) {
       banner={
         <LaBayaHero
           embedded
+          langue={langue}
+          ui={ui.hero}
           initialPlate={plate}
           label={t.hero.label}
           titre={<Titre texte={t.hero.titre} />}
           texte={t.hero.texte}
           bouton={t.hero.bouton}
           familles={[t.heroFrites, t.heroLegumes, t.heroFruits].map((f) => familleHero(f, fiches))}
-          productsHref="/labaya-v2.preview/produits"
-          contactHref="/labaya-v2.preview/contact"
+          productsHref={lien('/produits')}
+          contactHref={lien('/contact')}
         />
       }
     >
@@ -45,7 +48,7 @@ export async function Accueil({ plate = 0 }: { plate?: 0 | 1 | 2 }) {
         <Logistique t={t.logistique} />
         <Partenaires t={t.enseignes} />
         <Questions t={t.faq} questions={questionsAccueil(t, fiches)} />
-        <Newsletter titre={t.newsletter.titre} texte={t.newsletter.texte} />
+        <Newsletter langue={langue} ui={ui.newsletter} titre={t.newsletter.titre} texte={t.newsletter.texte} />
       </main>
     </Frame>
   )
@@ -89,7 +92,8 @@ function PointsForts({ t }: Partie<'atouts'>) {
     </section>
   )
 }
-function Gammes({ t }: Partie<'gammes'>) {
+async function Gammes({ t }: Partie<'gammes'>) {
+  const { lien } = await contexte()
   return (
     <section id="produits" className="products space wrap">
       <div className="heading">
@@ -101,7 +105,7 @@ function Gammes({ t }: Partie<'gammes'>) {
       </div>
       <div className="product-grid">
         {t.liste.map((g, i) => (
-          <a key={i} className="tile" href={lienSite(g.lien)}>
+          <a key={i} className="tile" href={lien(g.lien)}>
             <span className="crop">
               <Image photo={g.photo} sizes="(max-width: 1000px) 50vw, 25vw" />
             </span>
@@ -115,16 +119,17 @@ function Gammes({ t }: Partie<'gammes'>) {
           </a>
         ))}
       </div>
-      <a className="explore-all" href="/labaya-v2.preview/produits">
+      <a className="explore-all" href={lien('/produits')}>
         {t.bouton} <Icone id="go" />
       </a>
     </section>
   )
 }
-function Publics({ t }: Partie<'publics'>) {
+async function Publics({ t }: Partie<'publics'>) {
+  const { ui, lien } = await contexte()
   const sizes = '(max-width: 760px) 100vw, 50vw'
   return (
-    <section id="profils" className="profiles wrap" aria-label="Professionnels et particuliers">
+    <section id="profils" className="profiles wrap" aria-label={ui.accueil.publics}>
       <article>
         <Image photo={t.proPhoto} sizes={sizes} />
         <div>
@@ -132,7 +137,7 @@ function Publics({ t }: Partie<'publics'>) {
             <Titre texte={t.proTitre} />
           </h2>
           <p>{t.proTexte}</p>
-          <a className="btn light" href="/labaya-v2.preview/professionnels">
+          <a className="btn light" href={lien('/professionnels')}>
             {t.proBouton}
           </a>
         </div>
@@ -144,7 +149,7 @@ function Publics({ t }: Partie<'publics'>) {
             <Titre texte={t.maisonTitre} />
           </h2>
           <p>{t.maisonTexte}</p>
-          <a className="btn light" href="/labaya-v2.preview/particuliers">
+          <a className="btn light" href={lien('/particuliers')}>
             {t.maisonBouton} <Icone id="go" />
           </a>
         </div>
@@ -152,15 +157,16 @@ function Publics({ t }: Partie<'publics'>) {
     </section>
   )
 }
-function CollectionNile({ t, fiches }: Partie<'nile'> & { fiches: Fiche[] }) {
+async function CollectionNile({ t, fiches }: Partie<'nile'> & { fiches: Fiche[] }) {
+  const { langue, ui } = await contexte()
   const sachets = t.produits.flatMap((x) => fiches.find((f) => f.slug === x.produit) ?? [])
   if (!sachets.length) return null
   return (
     <section
       id="the-nile"
       className="collection space wrap"
-      aria-label="Les sachets The Nile"
-      aria-roledescription="carrousel"
+      aria-label={ui.accueil.sachets}
+      aria-roledescription={ui.accueil.carrousel}
     >
       <div className="collection-top">
         <div>
@@ -172,7 +178,7 @@ function CollectionNile({ t, fiches }: Partie<'nile'> & { fiches: Fiche[] }) {
         <div className="controls">
           <button
             className="circle shelf-play"
-            aria-label="Suspendre le défilement des sachets"
+            aria-label={ui.accueil.suspendreSachets}
             aria-controls="catalogue"
             type="button"
           >
@@ -183,7 +189,7 @@ function CollectionNile({ t, fiches }: Partie<'nile'> & { fiches: Fiche[] }) {
           </button>
           <button
             className="circle prev"
-            aria-label="Sachets précédents"
+            aria-label={ui.accueil.precedents}
             aria-controls="catalogue"
             type="button"
           >
@@ -193,7 +199,7 @@ function CollectionNile({ t, fiches }: Partie<'nile'> & { fiches: Fiche[] }) {
           </button>
           <button
             className="circle next"
-            aria-label="Sachets suivants"
+            aria-label={ui.accueil.suivants}
             aria-controls="catalogue"
             type="button"
           >
@@ -208,7 +214,7 @@ function CollectionNile({ t, fiches }: Partie<'nile'> & { fiches: Fiche[] }) {
       </p>
       <div className="shelf" id="catalogue">
         {sachets.map((f) => (
-          <a key={f.slug} className="pack" href={productHref(f.slug)}>
+          <a key={f.slug} className="pack" href={productHref(f.slug, langue)}>
             <span className="pack-art">
               <img width={500} height={500} src={(f.sachet ?? f.photo).src} alt="" loading="lazy" />
             </span>
@@ -249,7 +255,8 @@ function Logistique({ t }: Partie<'logistique'>) {
     </section>
   )
 }
-function Partenaires({ t }: Partie<'enseignes'>) {
+async function Partenaires({ t }: Partie<'enseignes'>) {
+  const { ui } = await contexte()
   // Les logos défilent à partir de 3 : en dessous, leurs copies ne remplissent pas la largeur.
   const defile = t.liste.length >= 3
   return (
@@ -259,7 +266,7 @@ function Partenaires({ t }: Partie<'enseignes'>) {
         <h2 id="trust-title">
           <Titre texte={t.titre} />
         </h2>
-        {defile && <button type="button" aria-label="Suspendre le défilement des logos" aria-controls="logo-track">
+        {defile && <button type="button" aria-label={ui.accueil.suspendreLogos} aria-controls="logo-track">
           <svg viewBox="0 0 24 24" className="ico" aria-hidden="true">
             <path d="M9 6v12m6-12v12" />
             <path d="M8 5l11 7-11 7Z" />
