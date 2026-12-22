@@ -379,3 +379,32 @@ html.labaya-v2-root .lbv2 .annonce {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Contour au clavier : doré sur les fonds verts, vert sur les fonds clairs */
+html.labaya-v2-root .lbv2 :is(.pro-intro, .family-intro, .profiles) .btn:focus-visible,
+html.labaya-v2-root .lbv2.contact-page .contact :is(a.mail, .demande-panel):focus-visible {
+  outline-color: var(--gold);
+}
+html.labaya-v2-root .lbv2.families main .ideas .btn:focus-visible {
+  outline-color: var(--green);
+}
+
+/* Devis pour les produits sélectionnés (catalogue) */
+html.labaya-v2-root .lbv2.catalog-page .result-meta {
+  flex-wrap: wrap;
+}
+html.labaya-v2-root .lbv2.catalog-page .result-meta > p {
+  margin-inline-end: auto;
+}
+html.labaya-v2-root .lbv2.catalog-page .meta-devis {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+html.labaya-v2-root .lbv2.catalog-page .meta-devis:active {
+  color: var(--bronze);
+}

@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 import { LaBayaHero } from '../../../../components/labaya-hero/LaBayaHero'
 import { packs } from './packs'
+import { productHref } from '../produit/fiches'
 import { Frame } from '../shared/Frame'
 import type { QuestionReponse } from '../shared/seo'
 import { Newsletter } from './Newsletter'
@@ -150,7 +151,7 @@ function Gammes() {
             </span>
           </span>
         </a>
-        <a className="tile" href="/labaya-v2.preview/produits/macedoine">
+        <a className="tile" href="/labaya-v2.preview/produits#legumes">
           <span className="crop">
             <img
               src="/labaya-v2/assets/gamme-legumes-cuisine-993.webp"
@@ -288,16 +289,11 @@ function CollectionNile() {
         professionnels et simplifier la cuisine au quotidien des particuliers.
       </p>
       <div className="shelf" id="catalogue">
-        {packs.map(({ image, name }) => (
+        {packs.map(({ id, image, name }) => (
           <a
-            key={image}
+            key={id}
             className="pack"
-            href={
-              '/labaya-v2.preview/produits/' +
-              (image.endsWith('/pois.webp')
-                ? 'petits-pois'
-                : image.split('/').pop()!.replace('.webp', ''))
-            }
+            href={productHref(id)}
           >
             <span className="pack-art">
               <img width={500} height={500} src={image} alt="" loading="lazy" />
@@ -479,7 +475,7 @@ function PartnerLogos({ duplicate = false }: { duplicate?: boolean }) {
         <img
           className="carrefour"
           loading="lazy"
-          src="/labaya-v2/assets/partenaires/carrefour.png"
+          src="/labaya-v2/assets/partenaires/carrefour-400.webp"
           alt="Carrefour"
           width="2000"
           height="2000"
@@ -489,7 +485,7 @@ function PartnerLogos({ duplicate = false }: { duplicate?: boolean }) {
         <img
           className="geant"
           loading="lazy"
-          src="/labaya-v2/assets/partenaires/geant.jpg"
+          src="/labaya-v2/assets/partenaires/geant-400.webp"
           alt="Géant"
           width="900"
           height="900"

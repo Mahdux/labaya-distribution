@@ -308,6 +308,13 @@ export function cookingTips(f: Fiche) {
       { icon: 'pot', title: 'À la friteuse', text: 'Plongez les frites dans l’huile chaude à 175 °C, par petites quantités. Égouttez et salez.' },
       { icon: 'steam', title: 'À la friteuse à air', text: 'Remplissez le panier à moitié et secouez-le régulièrement pour une cuisson homogène.' },
     ]
+  // L'ail haché parfume un plat, il ne se cuit pas à l'eau comme un légume.
+  if (f.id === 'ail')
+    return [
+      { icon: 'pan', title: 'À la poêle', text: 'Faites revenir l’ail haché sans le décongeler dans un filet d’huile d’olive, à feu doux, pendant 1 minute.' },
+      { icon: 'pot', title: 'En sauce', text: 'Ajoutez l’ail haché sans le décongeler dans vos sauces et vos plats mijotés.' },
+      { icon: 'cold', title: 'En marinade', text: 'Mélangez l’ail haché avec de l’huile d’olive, du citron et des épices, puis laissez mariner au réfrigérateur.' },
+    ]
   return [
     { icon: 'pot', title: 'À l’eau', text: 'Plongez les légumes sans les décongeler dans l’eau bouillante salée. Une fois cuits, égouttez-les.' },
     { icon: 'steam', title: 'À la vapeur', text: 'Répartissez les légumes dans le panier vapeur, couvrez et laissez cuire à cœur.' },

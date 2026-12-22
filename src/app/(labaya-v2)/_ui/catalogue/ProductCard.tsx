@@ -1,5 +1,13 @@
 import { norm } from '../shared/norm'
 import type { ProductSample } from './products'
+
+// Mots en plus du nom et de la marque : on trouve aussi un produit par sa gamme.
+const GAMME = {
+  legumes: 'légumes surgelés surgelées',
+  fruits: 'fruits surgelés surgelées',
+  frites: 'frites surgelés surgelées pommes de terre patates',
+}
+
 export function ProductCard({
   product,
   family,
@@ -13,7 +21,7 @@ export function ProductCard({
   const { src, srcSet, sizes, width, height, alt, name, brand, format } =
     product
   return (
-    <article className={'reference ' + family} data-name={norm(name + ' ' + brand)}>
+    <article className={'reference ' + family} data-id={product.id} data-name={norm(`${name} ${brand} ${GAMME[family]}`)}>
       <div className="packshot">
         <img
           className="pack-img"

@@ -130,7 +130,8 @@ export function mountHero(root: HTMLElement, initial: number, base: string) {
       schedule()
     }
   }
-  function chooseSlide(index: number) {
+  /** `sens` : direction du balayage, pour sauter une photo en échec. */
+  function chooseSlide(index: number, sens = 0) {
     const next = normalize(index)
     loadPlate(next)
     pick(next)
@@ -153,13 +154,22 @@ export function mountHero(root: HTMLElement, initial: number, base: string) {
     const first = plates[active],
       second = plates[next]
     const photo = second.querySelector('img')!
-    if (!photo.complete) {
+    if (!photo.complete || !photo.naturalWidth) {
+      // Un premier essai a échoué : ce nouveau choix relance le chargement.
+      if (photo.complete) photo.src = photo.src
       // La photo actuelle reste affichée jusqu'à l'arrivée de celle choisie.
       const go = () => {
         if (selected === next && active !== next && !flight) chooseSlide(next)
       }
       photo.addEventListener('load', go, { once: true, ...opts })
-      photo.addEventListener('error', go, { once: true, ...opts })
+      // Photo introuvable : on garde l'actuelle, boutons compris, plutôt qu'une image cassée.
+      const echec = () => {
+        if (selected !== next || active === next || flight) return
+        if (sens && normalize(next + sens) !== active) return chooseSlide(next + sens)
+        pick(active)
+        schedule()
+      }
+      photo.addEventListener('error', echec, { once: true, ...opts })
       markers()
       return
     }
@@ -314,7 +324,7 @@ export function mountHero(root: HTMLElement, initial: number, base: string) {
       if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.25) {
         event.preventDefault()
         setPlaying(false)
-        chooseSlide(selected + (dx < 0 ? 1 : -1))
+        chooseSlide(selected + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1)
       } else schedule()
     },
     opts,

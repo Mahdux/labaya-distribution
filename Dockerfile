@@ -30,6 +30,12 @@ COPY . .
 # Uncomment the following line in case you want to disable telemetry during the build.
 # ENV NEXT_TELEMETRY_DISABLED 1
 
+# Adresse publique du site, figée dans les pages pendant le build (canonical, partage, sitemap) :
+# docker build --build-arg NEXT_PUBLIC_SITE_URL=https://votre-domaine.tn .
+ARG NEXT_PUBLIC_SITE_URL
+ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
+RUN test -n "$NEXT_PUBLIC_SITE_URL" || (echo "NEXT_PUBLIC_SITE_URL manque : ajoutez --build-arg NEXT_PUBLIC_SITE_URL=https://votre-domaine.tn" && exit 1)
+
 RUN \
   if [ -f yarn.lock ]; then yarn run build; \
   elif [ -f package-lock.json ]; then npm run build; \

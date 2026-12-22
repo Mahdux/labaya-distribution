@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 import { Frame } from '../shared/Frame'
 import { Sheet } from '../shared/Sheet'
 import { ProductCard } from './ProductCard'
@@ -84,6 +85,9 @@ function CatalogueProduits() {
         <p id="annonce" className="annonce" role="status" />
         <div className="result-meta" hidden>
           <p id="total" />
+          <a id="devis-selection" className="meta-devis" href="/labaya-v2.preview/contact?demande=devis#formulaire" hidden>
+            Demander un devis
+          </a>
           <button className="unfilter" type="button">
             Tout afficher{' '}
             <svg className="ico" aria-hidden="true">
@@ -279,7 +283,7 @@ function Contact() {
               placeholder="Quels produits vous intéressent ?"
             />
           </label>
-          <button type="button" className="btn primary">
+          <button type="submit" className="btn primary">
             <svg className="ico">
               <use href="#mail" />
             </svg>

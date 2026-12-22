@@ -118,7 +118,7 @@
   outline: 3px solid var(--green);
   outline-offset: 2px;
 }
-:where(html.labaya-v2-root) :is(.hero, header, footer, #viewer) :focus-visible {
+:where(html.labaya-v2-root) :is(.hero, header, #viewer) :focus-visible {
   outline-color: var(--gold);
 }
 :where(html.labaya-v2-root) .hero-play {
