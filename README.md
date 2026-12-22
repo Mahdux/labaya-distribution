@@ -46,7 +46,7 @@ Ouvrir http://localhost:3000/admin : le premier compte créé devient administra
 
 1. Copier les dossiers `data/` et `media/` (sauvegarde).
 2. `pnpm db:sync` : ajoute les nouvelles tables.
-3. `pnpm contenu:v2` : crée les pages, produits, recettes, points de vente et photos de la V2.
+3. `pnpm contenu:v2` : crée les pages, produits et recettes (français et arabe), points de vente et photos de la V2.
    Rien de ce qui est déjà saisi n'est remplacé ; la commande peut être relancée.
 
 Tant qu'un champ est vide, le site affiche son texte ou sa photo d'origine (`src/v2/pages`, `src/v2/origine`).
