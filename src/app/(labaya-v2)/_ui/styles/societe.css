@@ -10,9 +10,6 @@
   background: var(--green);
   z-index: 5;
 }
-:where(html.labaya-v2-root:has(.lbv2.company)) .company .header-row {
-  border: 0;
-}
 :where(html.labaya-v2-root:has(.lbv2.company)) .company .home-link:after {
   display: none;
 }

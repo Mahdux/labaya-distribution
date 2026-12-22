@@ -15,9 +15,6 @@
   background: var(--green);
   z-index: 5;
 }
-:where(html.labaya-v2-root:has(.lbv2.product-page)) .product-page .header-row {
-  border: none;
-}
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-page .home-link:after {
   display: none;
 }

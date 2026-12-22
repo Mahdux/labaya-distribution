@@ -336,9 +336,6 @@ html.labaya-v2-root .lbv2 .introuvable-actions > a:not(.btn) {
 html.labaya-v2-root .lbv2.page-introuvable .mast {
   min-height: 0;
 }
-html.labaya-v2-root .lbv2.page-introuvable .header-row {
-  border-bottom: 0;
-}
 html.labaya-v2-root .lbv2.page-introuvable {
   display: flex;
   flex-direction: column;
