@@ -18,7 +18,7 @@ export const legumes: readonly ProductSample[] = [
     format: '400 g',
     src: '/labaya-v2/assets/details/brocolis-400.webp',
     srcSet:
-      '/labaya-v2/assets/details/brocolis-240.webp 240w, /labaya-v2/assets/details/brocolis-400.webp 400w, /labaya-v2/assets/details/brocolis-800.webp 800w',
+      '/labaya-v2/assets/details/brocolis-240.webp 240w, /labaya-v2/assets/details/brocolis-400.webp 400w, /labaya-v2/assets/details/brocolis-800-v2.webp 800w',
     sizes: '(max-width: 599px) 43vw, (max-width: 1650px) 14vw, 222px',
     width: 400,
     height: 600,

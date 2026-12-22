@@ -1,3 +1,4 @@
+import { adresseProduit } from './adresses'
 import { legumes, fruits, frites, type ProductSample } from '../catalogue/products'
 
 /*
@@ -23,12 +24,15 @@ type Extra = {
   /** Mot en italique dans le titre : surgelés / surgelée… */
   frozen: string
   lead: string
+  /** Description pour Google, quand l’accroche seule est trop courte. */
+  description?: string
   ingredient: string
   prep: string
   nutrition: Nutrition
   photo: string
   photoWidth: number
   photoHeight: number
+  /** Photo du sachet de CE produit. À laisser vide tant qu'on n'a pas la vraie photo. */
   sachet?: string
   recipe?: string
 }
@@ -57,7 +61,7 @@ const extras: Record<string, Extra> = {
     ingredient: 'Brocoli en fleurettes.',
     prep: 'À cuire',
     nutrition: n(110, 26, 0.42, 0.08, 1.5, 1.24, 2.75, 2.78, 0.05),
-    photo: `${D}brocolis-1024.webp`,
+    photo: `${D}brocolis-1024-v2.webp`,
     photoWidth: 1024,
     photoHeight: 1536,
     sachet: `${SACHET}brocolis.webp`,
@@ -210,11 +214,12 @@ const extras: Record<string, Extra> = {
     the: 'les potato wedges',
     frozen: 'surgelés',
     lead: 'Des quartiers de pommes de terre avec la peau, dorés au four ou à la friteuse.',
+    description:
+      'Des quartiers de pommes de terre avec la peau, dorés au four ou à la friteuse. Potato Wedges surgelés Crown, distribués en Tunisie par LaBaya.',
     ingredient: 'Pommes de terre, huile végétale, épices.',
     prep: 'Au four ou en friteuse',
     nutrition: n(565, 135, 4.6, 0.5, 19.8, 0.5, 2.6, 2.4, 0.6),
     ...tall('wedges'),
-    sachet: '/labaya-v2/assets/crown-pommes-frites.webp',
     recipe: 'recipe-wedges',
   },
   allumettes: {
@@ -227,13 +232,14 @@ const extras: Record<string, Extra> = {
     photo: `${D}allumettes-736.webp`,
     photoWidth: 736,
     photoHeight: 1308,
-    sachet: '/labaya-v2/assets/hot-crispy-pommes-frites-450g.webp',
     recipe: 'recipe-frites',
   },
   classiques: {
     the: 'les pommes frites',
     frozen: 'surgelées',
     lead: 'La coupe classique Crown, moelleuse à cœur et dorée à l’extérieur.',
+    description:
+      'La coupe classique Crown, moelleuse à cœur et dorée à l’extérieur. Pommes frites surgelées, distribuées en Tunisie par LaBaya.',
     ingredient: 'Pommes de terre, huile végétale.',
     prep: 'Au four ou en friteuse',
     nutrition: n(585, 140, 4.5, 0.5, 21.5, 0.4, 2.2, 2.4, 0.05),
@@ -260,7 +266,6 @@ const extras: Record<string, Extra> = {
     prep: 'Au four ou en friteuse',
     nutrition: n(570, 136, 4.2, 0.5, 21.5, 0.4, 2.3, 2.4, 0.05),
     ...tall('larges'),
-    sachet: '/labaya-v2/assets/hot-crispy-pommes-frites-450g.webp',
     recipe: 'recipe-frites',
   },
 }
@@ -276,9 +281,16 @@ export const fiches: readonly Fiche[] = [
   ...withFamily(frites, 'frites'),
 ]
 
-export const ficheById = (id: string) => fiches.find((f) => f.id === id)
-export const productHref = (id: string) => `/labaya-v2.preview/produits/${id}`
-export const pdfHref = (id: string) => `/labaya-v2.preview/produits/${id}/fiche-produit`
+export { adresseProduit, pdfHref, productHref } from './adresses'
+export const ficheByAdresse = (adresse: string) =>
+  fiches.find((f) => adresseProduit(f.id) === adresse)
+
+/** Les 4 produits suivants de la même famille, en boucle : chaque fiche reçoit autant de liens. */
+export const produitsAssocies = (f: Fiche): Fiche[] => {
+  const famille = fiches.filter((x) => x.family === f.family)
+  const i = famille.findIndex((x) => x.id === f.id)
+  return [...famille.slice(i + 1), ...famille.slice(0, i)].slice(0, 4)
+}
 
 export const familyLabel: Record<Family, string> = {
   legumes: 'Légumes surgelés',
@@ -286,8 +298,14 @@ export const familyLabel: Record<Family, string> = {
   frites: 'Frites surgelées',
 }
 
-/** Format affiché : « Sachet 400 g », ou le format tel quel. */
-export const packLabel = (f: Fiche) => (/^\d+(,\d+)? ?k?g$/.test(f.format) ? `Sachet ${f.format}` : f.format)
+/**
+ * Conditionnement affiché : « Sachet 400 g », « En sachet », « 7 × 7 mm · 2,5 kg ».
+ * Rien quand le format ne décrit que la coupe (« Coupe classique ») : le poids est inconnu.
+ */
+export const packLabel = (f: Fiche): string | null => {
+  if (/^\d+(,\d+)? ?k?g$/.test(f.format)) return `Sachet ${f.format}`
+  return /\d ?k?g$|sachet/i.test(f.format) ? f.format : null
+}
 
 export const fmt = (v: number) => String(v).replace('.', ',')
 
@@ -303,6 +321,13 @@ export function cookingTips(f: Fiche) {
       { icon: 'pan', title: 'Au four', text: 'Étalez les frites sans les décongeler sur une plaque, en une seule couche, à 220 °C. Retournez-les à mi-cuisson.' },
       { icon: 'pot', title: 'À la friteuse', text: 'Plongez les frites dans l’huile chaude à 175 °C, par petites quantités. Égouttez et salez.' },
       { icon: 'steam', title: 'À la friteuse à air', text: 'Remplissez le panier à moitié et secouez-le régulièrement pour une cuisson homogène.' },
+    ]
+  // L'ail haché parfume un plat, il ne se cuit pas à l'eau comme un légume.
+  if (f.id === 'ail')
+    return [
+      { icon: 'pan', title: 'À la poêle', text: 'Faites revenir l’ail haché sans le décongeler dans un filet d’huile d’olive, à feu doux, pendant 1 minute.' },
+      { icon: 'pot', title: 'En sauce', text: 'Ajoutez l’ail haché sans le décongeler dans vos sauces et vos plats mijotés.' },
+      { icon: 'cold', title: 'En marinade', text: 'Mélangez l’ail haché avec de l’huile d’olive, du citron et des épices, puis laissez mariner au réfrigérateur.' },
     ]
   return [
     { icon: 'pot', title: 'À l’eau', text: 'Plongez les légumes sans les décongeler dans l’eau bouillante salée. Une fois cuits, égouttez-les.' },

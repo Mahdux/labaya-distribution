@@ -157,8 +157,11 @@
 :where(html.labaya-v2-root:has(.lbv2.families)) .retail .geant {
   width: clamp(78px, 8vw, 115px);
 }
-:where(html.labaya-v2-root:has(.lbv2.families)) .retail .cash-carry {
-  width: clamp(42px, 4vw, 62px);
+:where(html.labaya-v2-root:has(.lbv2.families)) .retail .wordmark {
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--green);
 }
 :where(html.labaya-v2-root:has(.lbv2.families)) .tunisia {
   width: 100%;
@@ -348,7 +351,8 @@ html.labaya-v2-root .lbv2.families main .ideas .idea-name {
   html.labaya-v2-root .lbv2.families main .ideas .idea-card:hover { transform: translateY(-2px); }
   html.labaya-v2-root .lbv2.families main .ideas .idea-card:hover .idea-photo img { transform: scale(1.03); }
 }
-html.labaya-v2-root .lbv2.families main .ideas .idea-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+html.labaya-v2-root .lbv2.families main .ideas .idea-card:active { transform: scale(0.98); transition-duration: 100ms; }
+html.labaya-v2-root .lbv2.families main .ideas .idea-card:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
   html.labaya-v2-root .lbv2.families main .ideas :is(.idea-card, .idea-photo img) { transition: none; }
 }

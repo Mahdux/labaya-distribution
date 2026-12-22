@@ -614,6 +614,45 @@
 }
 
 /* Confirmation */
+:where(html.labaya-v2-root) .demande .demande-envoyer[aria-disabled='true'],
+:where(html.labaya-v2-root) .demande .demande-envoyer[aria-disabled='true']:is(:hover, :active) {
+  opacity: 0.85;
+  cursor: progress;
+  background: var(--gold);
+  transform: none;
+}
+@media (prefers-contrast: more) {
+  :where(html.labaya-v2-root) .demande .demande-envoyer[aria-disabled='true'] {
+    opacity: 1;
+  }
+}
+:where(html.labaya-v2-root) .demande .demande-envoyer {
+  display: inline-grid;
+  justify-items: center;
+}
+:where(html.labaya-v2-root) .demande .demande-envoyer > span {
+  grid-area: 1 / 1;
+}
+:where(html.labaya-v2-root) .demande .demande-envoyer > span[data-off] {
+  visibility: hidden;
+}
+:where(html.labaya-v2-root) .demande-tab[data-disabled] {
+  opacity: 0.5;
+}
+:where(html.labaya-v2-root) .contact .demande .demande-echec {
+  margin: 0;
+  max-width: none;
+  font-size: var(--fs-1);
+  font-weight: 500;
+  color: var(--demande-error);
+}
+:where(html.labaya-v2-root) .demande-hp {
+  position: absolute;
+  inset-inline-start: -100vw;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
 :where(html.labaya-v2-root) .demande-merci {
   display: grid;
   justify-items: start;

@@ -1,15 +1,28 @@
+import { norm } from '../shared/norm'
+import { productHref } from '../produit/adresses'
 import type { ProductSample } from './products'
+
+// Mots en plus du nom et de la marque : on trouve aussi un produit par sa gamme.
+const GAMME = {
+  legumes: 'légumes surgelés surgelées',
+  fruits: 'fruits surgelés surgelées',
+  frites: 'frites surgelés surgelées pommes de terre patates',
+}
+
 export function ProductCard({
   product,
   family,
+  eager = false,
 }: {
   product: ProductSample
   family: 'legumes' | 'fruits' | 'frites'
+  /** Visible dès l'arrivée sur la page : image chargée tout de suite. */
+  eager?: boolean
 }) {
   const { src, srcSet, sizes, width, height, alt, name, brand, format } =
     product
   return (
-    <article className={'reference ' + family} data-name={(name + ' ' + brand).toLowerCase()}>
+    <article className={'reference ' + family} data-id={product.id} data-name={norm(`${name} ${brand} ${GAMME[family]}`)}>
       <div className="packshot">
         <img
           className="pack-img"
@@ -20,6 +33,7 @@ export function ProductCard({
           height={height}
           alt={alt}
           decoding="async"
+          loading={eager ? undefined : 'lazy'}
         />
       </div>
       <button
@@ -40,7 +54,7 @@ export function ProductCard({
           </svg>
         </p>
         <h3>
-          <a className="open-ref" href={'/labaya-v2.preview/produits/' + product.id}>
+          <a className="open-ref" href={productHref(product.id)}>
             <span>{name}</span>
           </a>
         </h3>

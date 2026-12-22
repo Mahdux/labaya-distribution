@@ -1,7 +1,9 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 import { LaBayaHero } from '../../../../components/labaya-hero/LaBayaHero'
 import { packs } from './packs'
+import { fiches, productHref, type Fiche } from '../produit/fiches'
 import { Frame } from '../shared/Frame'
+import type { QuestionReponse } from '../shared/seo'
 import { Newsletter } from './Newsletter'
 export function Accueil({ plate = 0 }: { plate?: 0 | 1 | 2 }) {
   return (
@@ -13,8 +15,6 @@ export function Accueil({ plate = 0 }: { plate?: 0 | 1 | 2 }) {
           embedded
           initialPlate={plate}
           productsHref="/labaya-v2.preview/produits"
-          broccoliHref="/labaya-v2.preview/produits/brocolis"
-          productBaseHref="/labaya-v2.preview/produits"
           contactHref="/labaya-v2.preview/contact"
         />
       }
@@ -83,7 +83,7 @@ function Gammes() {
         </p>
       </div>
       <div className="product-grid">
-        <a className="tile" href="/labaya-v2.preview/produits/wedges">
+        <a className="tile" href={productHref('wedges')}>
           <span className="crop">
             <img
               src="/labaya-v2/assets/gamme-wedges-cuisine-993.webp"
@@ -105,7 +105,7 @@ function Gammes() {
             </span>
           </span>
         </a>
-        <a className="tile" href="/labaya-v2.preview/produits/allumettes">
+        <a className="tile" href={productHref('allumettes')}>
           <span className="crop">
             <img
               src="/labaya-v2/assets/gamme-frites-cuisine-993.webp"
@@ -149,7 +149,7 @@ function Gammes() {
             </span>
           </span>
         </a>
-        <a className="tile" href="/labaya-v2.preview/produits/macedoine">
+        <a className="tile" href="/labaya-v2.preview/produits#legumes">
           <span className="crop">
             <img
               src="/labaya-v2/assets/gamme-legumes-cuisine-993.webp"
@@ -287,19 +287,14 @@ function CollectionNile() {
         professionnels et simplifier la cuisine au quotidien des particuliers.
       </p>
       <div className="shelf" id="catalogue">
-        {packs.map(({ image, name }) => (
+        {packs.map(({ id, image, name }) => (
           <a
-            key={image}
+            key={id}
             className="pack"
-            href={
-              '/labaya-v2.preview/produits/' +
-              (image.endsWith('/pois.webp')
-                ? 'petits-pois'
-                : image.split('/').pop()!.replace('.webp', ''))
-            }
+            href={productHref(id)}
           >
             <span className="pack-art">
-              <img width={500} height={500} src={image} alt="" />
+              <img width={500} height={500} src={image} alt="" loading="lazy" />
             </span>
             <span>{name}</span>
           </a>
@@ -394,6 +389,61 @@ function Partenaires() {
     </section>
   )
 }
+// Compté dans le catalogue : la réponse reste juste quand un produit est ajouté ou retiré.
+const nombre = (family: Fiche['family']) => fiches.filter((f) => f.family === family).length
+
+export const questionsAccueil: QuestionReponse[] = [
+  {
+    q: 'Quels produits distribue LaBaya ?',
+    a: (
+      <>
+        LaBaya distribue {fiches.length} produits surgelés en Tunisie : {nombre('legumes')} légumes et{' '}
+        {nombre('fruits')} fruits The Nile, et {nombre('frites')} frites Crown et Hot &amp; Crispy.{' '}
+        <a href="/labaya-v2.preview/produits">Voir tous les produits</a>.
+      </>
+    ),
+  },
+  {
+    q: 'Où acheter vos surgelés en Tunisie ?',
+    a: (
+      <>
+        Dans le rayon surgelés de nos enseignes partenaires : Carrefour, Géant, MG et Cash &amp;
+        Carry. Tapez votre ville dans{' '}
+        <a href="/labaya-v2.preview/particuliers#recherche-magasin">la recherche de magasins</a> pour trouver le
+        plus proche.
+      </>
+    ),
+  },
+  {
+    q: 'Comment obtenir un devis professionnel ?',
+    a: (
+      <>
+        Remplissez <a href="/labaya-v2.preview/contact?demande=devis#formulaire">la demande de devis</a> avec votre
+        activité, les produits, les quantités et la ville de livraison. Notre équipe vous répond par
+        e-mail ou par téléphone.
+      </>
+    ),
+  },
+  {
+    q: 'Comment assurez-vous la chaîne du froid ?',
+    a: (
+      <>
+        Nos produits restent à −18 °C du stockage à la livraison. LaBaya a ses propres{' '}
+        <a href="#logistique">installations frigorifiques</a> et sa flotte de camions réfrigérés.
+      </>
+    ),
+  },
+  {
+    q: 'Quels formats sont disponibles ?',
+    a: (
+      <>
+        Nos légumes et nos fruits sont en sachets, de 400 g pour la plupart. Les frites Hot &amp;
+        Crispy existent en 450 g et en 2,5 kg. Pour les autres produits, demandez-nous le format.
+      </>
+    ),
+  },
+]
+
 function Questions() {
   return (
     <section id="faq" className="faq wrap space">
@@ -408,45 +458,12 @@ function Questions() {
         </p>
       </div>
       <div className="questions">
-        <details>
-          <summary>Quels produits distribue LaBaya ?</summary>
-          <p>
-            LaBaya distribue les fruits et légumes surgelés The Nile, les frites allumettes Hot
-            &amp; Crispy et les quartiers de pommes de terre Crown. Consultez{' '}
-            <a href="/labaya-v2.preview/produits">les quatre gammes</a> pour découvrir leurs
-            utilisations en cuisine.
-          </p>
-        </details>
-        <details>
-          <summary>Où acheter vos surgelés en Tunisie ?</summary>
-          <p>
-            Indiquez votre ville ou votre quartier et le produit que vous cherchez dans votre{' '}
-            <a href="/labaya-v2.preview/contact">demande de point de vente</a>. Nous pourrons vous orienter vers un
-            distributeur.
-          </p>
-        </details>
-        <details>
-          <summary>Comment obtenir un devis professionnel ?</summary>
-          <p>
-            Précisez votre activité, les produits, les quantités et la ville de livraison dans votre{' '}
-            <a href="/labaya-v2.preview/contact">demande de devis</a>. L’équipe pourra vous proposer des formats et
-            des conditions adaptés.
-          </p>
-        </details>
-        <details>
-          <summary>Comment assurez-vous la chaîne du froid ?</summary>
-          <p>
-            Les produits séjournent dans nos chambres froides avant d’être acheminés en camion
-            réfrigéré. Retrouvez les étapes de <a href="#logistique">notre logistique</a>.
-          </p>
-        </details>
-        <details>
-          <summary>Quels formats sont disponibles ?</summary>
-          <p>
-            Les conditionnements varient selon la référence. Sélectionnez un produit puis cliquez
-            sur « Demander les formats » pour préparer votre demande auprès de LaBaya.
-          </p>
-        </details>
+        {questionsAccueil.map(({ q, a }) => (
+          <details key={q}>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
       </div>
     </section>
   )
@@ -458,7 +475,8 @@ function PartnerLogos({ duplicate = false }: { duplicate?: boolean }) {
       <li>
         <img
           className="carrefour"
-          src="/labaya-v2/assets/partenaires/carrefour.png"
+          loading="lazy"
+          src="/labaya-v2/assets/partenaires/carrefour-400.webp"
           alt="Carrefour"
           width="2000"
           height="2000"
@@ -467,7 +485,8 @@ function PartnerLogos({ duplicate = false }: { duplicate?: boolean }) {
       <li>
         <img
           className="geant"
-          src="/labaya-v2/assets/partenaires/geant.jpg"
+          loading="lazy"
+          src="/labaya-v2/assets/partenaires/geant-400.webp"
           alt="Géant"
           width="900"
           height="900"
@@ -476,6 +495,7 @@ function PartnerLogos({ duplicate = false }: { duplicate?: boolean }) {
       <li>
         <img
           className="mg"
+          loading="lazy"
           src="/labaya-v2/assets/partenaires/mg.jpg"
           alt="MG"
           width="154"
@@ -483,13 +503,8 @@ function PartnerLogos({ duplicate = false }: { duplicate?: boolean }) {
         />
       </li>
       <li>
-        <img
-          className="cash-carry"
-          src="/labaya-v2/assets/partenaires/cash-carry.jpg"
-          alt="Cash &amp; Carry"
-          width="640"
-          height="640"
-        />
+        {/* Logo officiel à fournir : le nom en toutes lettres en attendant. */}
+        <span className="wordmark">Cash &amp; Carry</span>
       </li>
     </ul>
   )

@@ -1,14 +1,8 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 'use client'
 import { useMemo, useRef, useState } from 'react'
+import { contient, mots, norm } from '../shared/norm'
 import { stores, zones, type Store } from './stores'
-
-// Recherche sans accents ni majuscules : « menzeh », « Ménzah » et « MENZAH » se valent.
-const norm = (s: string) =>
-  s
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim()
 
 // Villes sans magasin pour l'instant : on oriente vers la région la plus proche.
 // EXEMPLE à reprendre dans le back-office avec les vraies zones.
@@ -37,8 +31,15 @@ const villesProches: { ville: string; zone: string }[] = [
   { ville: 'Kasserine', zone: 'Sfax' },
 ]
 
-const matches = (s: Store, q: string) =>
-  !q || [s.name, s.city, s.district, s.zone].some((f) => norm(f).includes(q))
+// Chaque mot doit se trouver dans l'un des champs : « Carrefour Tunis », « Sousse Khezama ».
+const matches = (s: Store, q: readonly string[]) =>
+  contient(norm([s.name, s.city, s.district, s.zone].join(' ')), q)
+
+// « Kef » trouve « Le Kef », « MG Bizerte » trouve « Bizerte ».
+const correspond = (ville: string, q: readonly string[]) => {
+  const v = mots(ville)
+  return q.every((m) => v.some((w) => w.startsWith(m))) || v.every((w) => q.includes(w))
+}
 
 const plural = (n: number) => (n === 1 ? '1 magasin' : `${n} magasins`)
 
@@ -52,20 +53,18 @@ export function StoreFinder() {
   const input = useRef<HTMLInputElement>(null)
 
   const results = useMemo(() => {
-    const q = norm(query)
+    const q = mots(query)
     return stores.filter((s) => (zone === 'Toutes' || s.zone === zone) && matches(s, q))
   }, [query, zone])
 
   // Ce qu'on propose quand la liste est vide.
   const suggestion = useMemo(() => {
     if (results.length > 0) return null
-    const q = norm(query)
+    const q = mots(query)
     const ailleurs = stores.filter((s) => matches(s, q)).length
     if (zone !== 'Toutes' && ailleurs > 0) return { type: 'ailleurs' as const, n: ailleurs }
     const proche =
-      q.length >= 3
-        ? villesProches.find((v) => norm(v.ville).startsWith(q) || q.includes(norm(v.ville)))
-        : undefined
+      q.join('').length >= 3 ? villesProches.find((v) => correspond(v.ville, q)) : undefined
     if (proche) {
       const n = stores.filter((s) => s.zone === proche.zone).length
       return { type: 'proche' as const, ville: proche.ville, zone: proche.zone, n }
@@ -211,7 +210,7 @@ export function StoreFinder() {
                 </div>
               </>
             )}
-            <a href="/labaya-v2.preview/contact">Demandez-nous le plus proche</a>
+            <a href="/labaya-v2.preview/contact?demande=question#formulaire">Demandez-nous le plus proche</a>
           </div>
         )}
       </div>

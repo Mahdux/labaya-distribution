@@ -1,18 +1,18 @@
 @font-face {
   font-family: LBV2Outfit;
-  src: url('/labaya-v2/assets/outfit.ttf') format('truetype');
+  src: url('/labaya-v2/polices/outfit-v1.woff2') format('woff2');
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
   font-family: LBV2Spectral;
-  src: url('/labaya-v2/assets/spectral.ttf') format('truetype');
+  src: url('/labaya-v2/polices/spectral-v1.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: LBV2Spectral;
-  src: url('/labaya-v2/assets/spectral-italic.ttf') format('truetype');
+  src: url('/labaya-v2/polices/spectral-italic-v1.woff2') format('woff2');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
