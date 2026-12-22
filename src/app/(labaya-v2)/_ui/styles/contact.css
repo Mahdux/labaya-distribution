@@ -206,9 +206,6 @@
   background: var(--green);
   z-index: 5;
 }
-:where(html.labaya-v2-root:has(.lbv2.contact-page)) .contact-page .header-row {
-  border: 0;
-}
 :where(html.labaya-v2-root:has(.lbv2.contact-page)) .contact-page .home-link:after {
   display: none;
 }

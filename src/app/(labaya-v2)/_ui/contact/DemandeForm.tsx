@@ -6,6 +6,7 @@
 // Composants Base UI (accessibles, sans style) : onglets, formulaire avec erreurs par champ
 // et listes déroulantes.
 
+import { DirectionProvider } from '@base-ui/react/direction-provider'
 import { Field } from '@base-ui/react/field'
 import { Form } from '@base-ui/react/form'
 import { Select } from '@base-ui/react/select'
@@ -13,62 +14,40 @@ import { Tabs } from '@base-ui/react/tabs'
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Turnstile } from '@/components/forms/Turnstile'
 import { adresses } from '@/v2/adresses'
-import { CATEGORIE, type Fiche } from '@/v2/catalogue'
-import { envoyer, ERREURS, estErreur, MERCI, texteOuRien, type Etat, type Refus } from './envoi'
+import { FAMILLES, type Fiche } from '@/v2/catalogue'
+import { compter, remplacer, sens, type Langue } from '@/v2/langue'
+import type { Ui } from '@/v2/ui'
+import { envoyer, estErreur, texteOuRien, type Etat, type Refus } from './envoi'
 import { Piege } from './Piege'
 
-/** Produit proposé dans le formulaire : `id` est son adresse (slug). */
-export type ProduitDemande = { id: string } & Pick<
+/** Produit proposé dans le formulaire : `id` est son adresse (slug), `equipe` son nom français, lu dans le back-office. */
+export type ProduitDemande = { id: string; equipe: string } & Pick<
   Fiche,
   'dbId' | 'name' | 'brand' | 'family' | 'format'
 >
 
 type Mode = 'devis' | 'collaboration' | 'question'
 
-const MODES: { id: Mode; label: string }[] = [
-  { id: 'devis', label: 'Demande de devis' },
-  { id: 'collaboration', label: 'Collaboration' },
-  { id: 'question', label: 'Autre question' },
-]
+const MODES = ['devis', 'collaboration', 'question'] as const satisfies readonly Mode[]
 
 const parFamille = (produits: ProduitDemande[]) =>
-  (['legumes', 'fruits', 'frites'] as const)
-    .map((id) => ({ titre: CATEGORIE[id], items: produits.filter((p) => p.family === id) }))
-    .filter((f) => f.items.length)
+  FAMILLES.map((id) => ({ id, items: produits.filter((p) => p.family === id) })).filter((f) => f.items.length)
 
-// `id` : valeur du back-office (Demandes de devis › Type d'activité).
-const ACTIVITES = [
-  { id: 'foodservice', titre: 'Restauration / hôtellerie' },
-  { id: 'retail', titre: 'Commerce de détail / grande distribution' },
-  { id: 'wholesale', titre: 'Grossiste' },
-  { id: 'industry', titre: 'Industrie agroalimentaire' },
-  { id: 'other', titre: 'Autre' },
-]
+// Valeurs du back-office (Demandes de devis › Type d'activité, Demandes de partenariat › Type).
+const ACTIVITES = ['foodservice', 'retail', 'wholesale', 'industry', 'other'] as const
+const COLLABORATIONS = ['reseller', 'distribution', 'supplier', 'export', 'other'] as const
+type Collaboration = (typeof COLLABORATIONS)[number]
 
-// `id` : valeur du back-office (Demandes de partenariat › Type).
-const COLLABORATIONS = [
-  { id: 'reseller', titre: 'Devenir revendeur', detail: 'Magasin, supérette, épicerie' },
-  {
-    id: 'distribution',
-    titre: 'Devenir distributeur',
-    detail: 'Grossiste ou distributeur régional',
-  },
-  { id: 'supplier', titre: 'Fournisseur / producteur', detail: 'Proposer vos produits' },
-  { id: 'export', titre: 'Export / import', detail: 'Partenariat international' },
-  { id: 'other', titre: 'Autre partenariat', detail: 'Dites-nous en plus' },
-]
-
-const ENVOYER: Record<Mode, string> = {
-  devis: 'Envoyer ma demande de devis',
-  collaboration: 'Envoyer ma demande',
-  question: 'Envoyer ma question',
-}
+/** Textes du formulaire, reçus de la page dans sa langue. */
+type Textes = Ui['demande'] & Pick<Ui, 'envoi' | 'champs' | 'familles'>
+type Props = { produits: ProduitDemande[]; langue: Langue; ui: Textes }
+const Contexte = createContext<{ facultatif: string; refus: Refus }>({ facultatif: '', refus: {} })
 
 // Texte du bouton de la liste : rien, un ou deux noms, ou le nombre de produits.
-const resumeChoix = (produits: ProduitDemande[]) => (ids: string[]) => {
-  if (!ids.length) return 'Choisir des produits'
+const resumeChoix = ({ produits, langue, ui }: Props) => (ids: string[]) => {
+  if (!ids.length) return ui.produitsChoisir
   const noms = ids.map((id) => produits.find((p) => p.id === id)?.name ?? id)
-  return noms.length <= 2 ? noms.join(', ') : `${noms.length} produits choisis`
+  return noms.length <= 2 ? noms.join(langue === 'ar' ? '، ' : ', ') : compter(langue, ui.produitsChoisis, noms.length)
 }
 
 const estMode = (v: unknown): v is Mode =>
@@ -95,11 +74,8 @@ function lireAdresse(connus: ProduitDemande[]): { mode: Mode | null; produits: s
 /* ---------- Petits blocs réutilisés ---------- */
 
 function Optionnel() {
-  return <span className="optional">(facultatif)</span>
+  return <span className="optional">{useContext(Contexte).facultatif}</span>
 }
-
-/** Champs refusés par le serveur, signalés sous chacun d'eux. */
-const ChampsRefuses = createContext<Refus>({})
 
 type ChampProps = {
   name: string
@@ -110,9 +86,9 @@ type ChampProps = {
   children: ReactNode
 }
 
-// Un champ : libellé, contrôle et messages d'erreur en français (pas ceux du navigateur).
+// Un champ : libellé, contrôle et messages d'erreur du site (pas ceux du navigateur).
 function Champ({ name, label, required, manquant, format, children }: ChampProps) {
-  const refus = useContext(ChampsRefuses)[name]
+  const refus = useContext(Contexte).refus[name]
   return (
     <Field.Root name={name} className="demande-field">
       <Field.Label className="demande-label">
@@ -140,11 +116,19 @@ function Champ({ name, label, required, manquant, format, children }: ChampProps
 
 /* ---------- Formulaire ---------- */
 
-export function DemandeForm({ produits }: { produits: ProduitDemande[] }) {
+export function DemandeForm(props: Props) {
+  return (
+    <DirectionProvider direction={sens(props.langue)}>
+      <Formulaire {...props} />
+    </DirectionProvider>
+  )
+}
+
+function Formulaire({ produits, langue, ui }: Props) {
   const [mode, setMode] = useState<Mode>('devis')
   const [choix, setChoix] = useState<string[]>([])
   const [quantites, setQuantites] = useState<Record<string, string>>({})
-  const [type, setType] = useState('reseller')
+  const [type, setType] = useState<Collaboration>('reseller')
   const [etat, setEtat] = useState<Etat>('pret')
   const [refus, setRefus] = useState<Refus>({})
   const enCours = useRef(false)
@@ -206,14 +190,15 @@ export function DemandeForm({ produits }: { produits: ProduitDemande[] }) {
       message: champ('message'),
     }
     const societe = { ...personne, company: champ('societe') }
+    const options = { langue, ui: ui.envoi, surRefus: setRefus }
     const envoyerVers = {
-      question: () => envoyer(form, 'contact', personne, setRefus),
+      question: () => envoyer(form, 'contact', personne, options),
       collaboration: () =>
         envoyer(
           form,
           'partnership',
           { ...societe, website: champ('site'), partnershipType: type },
-          setRefus,
+          options,
         ),
       devis: () =>
         envoyer(
@@ -225,11 +210,11 @@ export function DemandeForm({ produits }: { produits: ProduitDemande[] }) {
             activityType: champ('activite'),
             items: choix.map(produit).map((p) => ({
               productId: p.dbId,
-              productName: `${p.name} ${p.brand} (${p.format})`,
+              productName: p.equipe,
               quantity: texteOuRien(quantites[p.id]),
             })),
           },
-          setRefus,
+          options,
         ),
     }
     enCours.current = true
@@ -252,10 +237,10 @@ export function DemandeForm({ produits }: { produits: ProduitDemande[] }) {
         setEtat('pret')
       }}
     >
-      <Tabs.List className="demande-tabs" aria-label="Type de demande">
+      <Tabs.List className="demande-tabs" aria-label={ui.type}>
         {MODES.map((m) => (
-          <Tabs.Tab key={m.id} value={m.id} className="demande-tab">
-            {m.label}
+          <Tabs.Tab key={m} value={m} className="demande-tab">
+            {ui.modes[m]}
           </Tabs.Tab>
         ))}
         <Tabs.Indicator className="demande-tab-indicator" />
@@ -269,22 +254,22 @@ export function DemandeForm({ produits }: { produits: ProduitDemande[] }) {
                 <use href="#ok" />
               </svg>
             </span>
-            <strong>{MERCI[mode].titre}</strong>
-            <p>{MERCI[mode].texte}</p>
+            <strong>{ui.envoi.merci[mode].titre}</strong>
+            <p>{ui.envoi.merci[mode].texte}</p>
             <button type="button" className="demande-encore" onClick={recommencer}>
-              Faire une autre demande
+              {ui.envoi.encore}
             </button>
           </div>
         ) : (
-          <ChampsRefuses value={refus}>
+          <Contexte value={{ facultatif: ui.facultatif, refus }}>
             <Form className="demande-form" onFormSubmit={envoi} errors={refus}>
               {mode === 'collaboration' && (
                 <Field.Root name="type" className="demande-field">
-                  <Field.Label className="demande-label">Vous souhaitez</Field.Label>
-                  <Select.Root value={type} onValueChange={(v) => setType(String(v))}>
+                  <Field.Label className="demande-label">{ui.souhaitez}</Field.Label>
+                  <Select.Root value={type} onValueChange={(v) => v && setType(v)}>
                     <Select.Trigger className="demande-input demande-select">
                       <Select.Value className="demande-select-value">
-                        {(v: string) => COLLABORATIONS.find((c) => c.id === v)?.titre ?? 'Choisir'}
+                        {(v: Collaboration) => ui.collaborations[v].titre}
                       </Select.Value>
                       <Select.Icon className="demande-select-icon">
                         <svg className="ico" aria-hidden="true">
@@ -302,16 +287,16 @@ export function DemandeForm({ produits }: { produits: ProduitDemande[] }) {
                           <Select.List className="demande-list">
                             {COLLABORATIONS.map((c) => (
                               <Select.Item
-                                key={c.id}
-                                value={c.id}
+                                key={c}
+                                value={c}
                                 className="demande-option demande-option-type"
                               >
                                 <span className="demande-radio" aria-hidden="true" />
                                 <span className="demande-option-stack">
                                   <Select.ItemText className="demande-option-text">
-                                    {c.titre}
+                                    {ui.collaborations[c].titre}
                                   </Select.ItemText>
-                                  <span className="demande-option-meta">{c.detail}</span>
+                                  <span className="demande-option-meta">{ui.collaborations[c].detail}</span>
                                 </span>
                               </Select.Item>
                             ))}
@@ -327,34 +312,34 @@ export function DemandeForm({ produits }: { produits: ProduitDemande[] }) {
                 {mode !== 'question' && (
                   <Champ
                     name="societe"
-                    label="Société"
+                    label={ui.societe}
                     required
-                    manquant="Indiquez le nom de votre société."
+                    manquant={ui.societeManque}
                   >
                     <Field.Control
                       required
                       maxLength={120}
                       autoComplete="organization"
-                      placeholder="Nom de la société"
+                      placeholder={ui.societeEx}
                       className="demande-input"
                     />
                   </Champ>
                 )}
-                <Champ name="nom" label="Nom et prénom" required manquant="Indiquez votre nom.">
+                <Champ name="nom" label={ui.champs.nom} required manquant={ui.nomManque}>
                   <Field.Control
                     required
                     maxLength={100}
                     autoComplete="name"
-                    placeholder="Votre nom"
+                    placeholder={ui.champs.nomPlaceholder}
                     className="demande-input"
                   />
                 </Champ>
                 <Champ
                   name="email"
-                  label="Adresse e-mail"
+                  label={ui.champs.email}
                   required
-                  manquant="Indiquez votre adresse e-mail."
-                  format="Vérifiez l’adresse e-mail, par exemple nom@societe.tn."
+                  manquant={ui.emailManque}
+                  format={ui.envoi.refus.email}
                 >
                   <Field.Control
                     type="email"
@@ -368,7 +353,7 @@ export function DemandeForm({ produits }: { produits: ProduitDemande[] }) {
                     className="demande-input"
                   />
                 </Champ>
-                <Champ name="telephone" label="Téléphone">
+                <Champ name="telephone" label={ui.telephone}>
                   <Field.Control
                     type="tel"
                     maxLength={40}
@@ -379,24 +364,22 @@ export function DemandeForm({ produits }: { produits: ProduitDemande[] }) {
                 </Champ>
                 {mode === 'devis' && (
                   <>
-                    <Champ name="ville" label="Ville">
+                    <Champ name="ville" label={ui.ville}>
                       <Field.Control
                         maxLength={80}
                         autoComplete="address-level2"
-                        placeholder="Votre ville"
+                        placeholder={ui.champs.ville}
                         className="demande-input"
                       />
                     </Champ>
                     <Field.Root name="activite" className="demande-field">
                       <Field.Label className="demande-label">
-                        Type d’activité <Optionnel />
+                        {ui.activite} <Optionnel />
                       </Field.Label>
-                      <Select.Root<string | null> defaultValue={null}>
+                      <Select.Root<(typeof ACTIVITES)[number] | null> defaultValue={null}>
                         <Select.Trigger className="demande-input demande-select">
                           <Select.Value className="demande-select-value">
-                            {(v: string | null) =>
-                              ACTIVITES.find((a) => a.id === v)?.titre ?? 'Choisir'
-                            }
+                            {(v: (typeof ACTIVITES)[number] | null) => (v ? ui.activites[v] : ui.choisir)}
                           </Select.Value>
                           <Select.Icon className="demande-select-icon">
                             <svg className="ico" aria-hidden="true">
@@ -414,13 +397,13 @@ export function DemandeForm({ produits }: { produits: ProduitDemande[] }) {
                               <Select.List className="demande-list">
                                 {ACTIVITES.map((a) => (
                                   <Select.Item
-                                    key={a.id}
-                                    value={a.id}
+                                    key={a}
+                                    value={a}
                                     className="demande-option demande-option-type demande-option-one"
                                   >
                                     <span className="demande-radio" aria-hidden="true" />
                                     <Select.ItemText className="demande-option-text">
-                                      {a.titre}
+                                      {ui.activites[a]}
                                     </Select.ItemText>
                                   </Select.Item>
                                 ))}
@@ -435,8 +418,8 @@ export function DemandeForm({ produits }: { produits: ProduitDemande[] }) {
                 {mode === 'collaboration' && (
                   <Champ
                     name="site"
-                    label="Site web"
-                    format="Indiquez une adresse complète, par exemple https://societe.tn."
+                    label={ui.site}
+                    format={ui.siteFormat}
                   >
                     <Field.Control
                       type="url"
@@ -454,10 +437,10 @@ export function DemandeForm({ produits }: { produits: ProduitDemande[] }) {
                   name="produits"
                   className="demande-produits"
                   validate={(v) =>
-                    Array.isArray(v) && v.length ? null : 'Choisissez au moins un produit.'
+                    Array.isArray(v) && v.length ? null : ui.produitsManque
                   }
                 >
-                  <Field.Label className="demande-label">Produits souhaités</Field.Label>
+                  <Field.Label className="demande-label">{ui.produits}</Field.Label>
                   <Select.Root
                     multiple
                     value={choix}
@@ -465,7 +448,7 @@ export function DemandeForm({ produits }: { produits: ProduitDemande[] }) {
                   >
                     <Select.Trigger className="demande-input demande-select">
                       <Select.Value className="demande-select-value">
-                        {resumeChoix(produits)}
+                        {resumeChoix({ produits, langue, ui })}
                       </Select.Value>
                       <Select.Icon className="demande-select-icon">
                         <svg className="ico" aria-hidden="true">
@@ -482,9 +465,9 @@ export function DemandeForm({ produits }: { produits: ProduitDemande[] }) {
                         <Select.Popup className="demande-popup">
                           <Select.List className="demande-list">
                             {parFamille(produits).map((f) => (
-                              <Select.Group key={f.titre} className="demande-group">
+                              <Select.Group key={f.id} className="demande-group">
                                 <Select.GroupLabel className="demande-group-label">
-                                  {f.titre}
+                                  {ui.familles[f.id]}
                                 </Select.GroupLabel>
                                 {f.items.map((p) => (
                                   <Select.Item key={p.id} value={p.id} className="demande-option">
@@ -512,7 +495,7 @@ export function DemandeForm({ produits }: { produits: ProduitDemande[] }) {
                     </Select.Portal>
                   </Select.Root>
                   <Field.Description className="demande-aide">
-                    Plusieurs choix possibles. Indiquez ensuite les quantités.
+                    {ui.produitsAide}
                   </Field.Description>
                   <Field.Error className="demande-field-error" />
 
@@ -526,15 +509,15 @@ export function DemandeForm({ produits }: { produits: ProduitDemande[] }) {
                               <span className="demande-nom">
                                 <strong>{p.name}</strong>
                                 <small>
-                                  {p.brand} · {p.format}
+                                  <bdi>{p.brand}</bdi> · {p.format}
                                 </small>
                               </span>
                               <input
                                 className="demande-input demande-qte"
                                 name={`quantite-${id}`}
                                 maxLength={60}
-                                aria-label={`Quantité pour ${p.name}`}
-                                placeholder="Quantité (ex. 10 cartons)"
+                                aria-label={remplacer(ui.quantitePour, { nom: p.name })}
+                                placeholder={ui.quantiteEx}
                                 value={quantites[id] ?? ''}
                                 onChange={(e) =>
                                   setQuantites((q) => ({ ...q, [id]: e.target.value }))
@@ -543,7 +526,7 @@ export function DemandeForm({ produits }: { produits: ProduitDemande[] }) {
                               <button
                                 type="button"
                                 className="demande-retirer"
-                                aria-label={`Retirer ${p.name}`}
+                                aria-label={remplacer(ui.retirer, { nom: p.name })}
                                 onClick={() => setChoix((c) => c.filter((x) => x !== id))}
                               >
                                 <svg className="ico" aria-hidden="true">
@@ -561,12 +544,10 @@ export function DemandeForm({ produits }: { produits: ProduitDemande[] }) {
 
               <Champ
                 name="message"
-                label="Message"
+                label={ui.champs.message}
                 required={mode !== 'devis'}
                 manquant={
-                  mode === 'collaboration'
-                    ? 'Présentez votre activité en quelques mots.'
-                    : 'Écrivez votre question.'
+                  ui.messageManque[mode === 'collaboration' ? 'collaboration' : 'question']
                 }
               >
                 <Field.Control
@@ -574,32 +555,28 @@ export function DemandeForm({ produits }: { produits: ProduitDemande[] }) {
                   maxLength={3000}
                   className="demande-input demande-textarea"
                   placeholder={
-                    mode === 'devis'
-                      ? 'Fréquence de livraison, conditionnement, délais…'
-                      : mode === 'collaboration'
-                        ? 'Présentez votre activité et votre projet.'
-                        : 'Votre question'
+                    ui.messageEx[mode]
                   }
                   render={<textarea rows={4} />}
                 />
               </Champ>
 
               <Piege />
-              <Turnstile locale="fr" />
+              <Turnstile locale={langue} />
               <button
                 type="submit"
                 className="btn primary demande-envoyer"
                 aria-disabled={etat === 'envoi' || undefined}
               >
-                {etat === 'envoi' ? 'Envoi en cours…' : ENVOYER[mode]}
+                {etat === 'envoi' ? ui.envoi.enCours : ui.envoyer[mode]}
               </button>
               {estErreur(etat) && (
                 <div className="demande-field-error" role="alert">
-                  {ERREURS[etat]}
+                  {ui.envoi.erreurs[etat]}
                 </div>
               )}
             </Form>
-          </ChampsRefuses>
+          </Contexte>
         )}
       </Tabs.Panel>
     </Tabs.Root>

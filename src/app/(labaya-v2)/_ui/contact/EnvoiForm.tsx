@@ -3,15 +3,19 @@
 import { flushSync } from 'react-dom'
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react'
 import { Turnstile } from '@/components/forms/Turnstile'
+import type { Langue } from '@/v2/langue'
+import type { Ui } from '@/v2/ui'
 import { Icone } from '../shared/Icone'
-import { envoyer, ERREURS, estErreur, MERCI, texteOuRien, type Etat } from './envoi'
+import { envoyer, estErreur, texteOuRien, type Etat } from './envoi'
 import { Piege } from './Piege'
 
 /**
  * Formulaires courts (Professionnels, Produits, fiche produit). Les champs sont dans la page ;
  * ce composant les envoie. Avec un champ « societe », la demande est un devis, sinon un message.
  */
-export function EnvoiForm({ id, children }: { id: string; children: ReactNode }) {
+type Props = { id: string; langue: Langue; ui: Ui['envoi']; children: ReactNode }
+
+export function EnvoiForm({ id, langue, ui, children }: Props) {
   const [etat, setEtat] = useState<Etat>('pret')
   const merci = useRef<HTMLDivElement>(null)
   const erreur = useRef<HTMLParagraphElement>(null)
@@ -38,11 +42,20 @@ export function EnvoiForm({ id, children }: { id: string; children: ReactNode })
     return () => document.removeEventListener('click', rouvrir, true)
   }, [etat])
 
+  // Le navigateur parle sa propre langue : on lui donne nos messages, dans celle de la page.
+  function onInvalid(event: FormEvent<HTMLFormElement>) {
+    const champ = event.target as HTMLInputElement
+    if (champ.validity.valueMissing) champ.setCustomValidity(ui.obligatoire)
+    else if (champ.validity.typeMismatch) champ.setCustomValidity(ui.refus.email)
+  }
+  const oublier = (champ: Element) => (champ as HTMLInputElement).setCustomValidity?.('')
+
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (etat === 'envoi') return
     const form = event.currentTarget
     const champ = (nom: string) => texteOuRien(new FormData(form).get(nom))
+    // Les titres restent en français : l'équipe lit ce message dans le back-office.
     const message = (...lignes: Array<[string, string | undefined]>) =>
       [
         ...lignes.flatMap(([titre, v]) => (v ? [`${titre} : ${v}`] : [])),
@@ -65,7 +78,7 @@ export function EnvoiForm({ id, children }: { id: string; children: ReactNode })
             activityType: activityType || undefined,
             items: [],
             message: message(['Secteur', secteur]),
-          })
+          }, { langue, ui })
         : await envoyer(form, 'contact', {
             ...commun,
             subject: champ('sujet'),
@@ -74,12 +87,12 @@ export function EnvoiForm({ id, children }: { id: string; children: ReactNode })
               ['Ville', champ('ville')],
               ['Quantités', champ('volumes')],
             ),
-          }),
+          }, { langue, ui }),
     )
   }
 
   if (etat === 'recu') {
-    const texte = id === 'pro-form' ? MERCI.devis : MERCI.demande
+    const texte = id === 'pro-form' ? ui.merci.devis : ui.merci.demande
     return (
       <div
         className="envoi-merci"
@@ -99,22 +112,36 @@ export function EnvoiForm({ id, children }: { id: string; children: ReactNode })
             setEtat('pret')
           }}
         >
-          Faire une autre demande
+          {ui.encore}
         </button>
       </div>
     )
   }
   return (
-    <form ref={formulaire} id={id} className="envoi-form" onSubmit={onSubmit} aria-busy={etat === 'envoi'}>
+    <form
+      ref={formulaire}
+      id={id}
+      className="envoi-form"
+      onSubmit={onSubmit}
+      onInvalidCapture={onInvalid}
+      onInput={(e) => oublier(e.target as Element)}
+      aria-busy={etat === 'envoi'}
+    >
       {children}
       <Piege />
-      <Turnstile locale="fr" />
-      <button type="submit" className="btn primary" aria-disabled={etat === 'envoi' || undefined}>
+      <Turnstile locale={langue} />
+      <button
+        type="submit"
+        className="btn primary"
+        aria-disabled={etat === 'envoi' || undefined}
+        // Un champ rempli par la page elle-même (objet, message) n'envoie pas d'événement « input ».
+        onClick={(e) => Array.from(e.currentTarget.form?.elements ?? []).forEach(oublier)}
+      >
         <Icone id="mail" />
-        {etat === 'envoi' ? 'Envoi en cours…' : 'Envoyer ma demande'}
+        {etat === 'envoi' ? ui.enCours : ui.envoyer}
       </button>
       <p className="envoi-erreur" ref={erreur} role="alert">
-        {estErreur(etat) ? ERREURS[etat] : null}
+        {estErreur(etat) ? ui.erreurs[etat] : null}
       </p>
     </form>
   )

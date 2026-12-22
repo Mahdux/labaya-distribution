@@ -1,4 +1,6 @@
 
+import type { Famille } from '../catalogue'
+
 /** Contenu d'origine : voir l'explication dans fiches.ts. */
 export type RecipeSample = {
   id: string
@@ -14,7 +16,7 @@ export type RecipeSample = {
   steps: readonly string[]
   /** Produit principal, celui du bouton « Voir la fiche ». */
   produit: string
-  category: 'Légumes' | 'Fruits' | 'Frites'
+  category: Famille
 }
 export const recipes = [
   {
@@ -39,7 +41,7 @@ export const recipes = [
       'Hors du feu, ajoutez le zeste, un filet de jus de citron et les amandes. Salez et poivrez.',
     ],
     produit: 'brocolis',
-    category: 'Légumes',
+    category: 'legumes',
   },
   {
     id: 'recipe-myrtilles',
@@ -60,7 +62,7 @@ export const recipes = [
       'Laissez tiédir puis versez la compotée sur les yaourts.',
     ],
     produit: 'myrtilles',
-    category: 'Fruits',
+    category: 'fruits',
   },
   {
     id: 'recipe-wedges',
@@ -82,7 +84,7 @@ export const recipes = [
       'Mélangez le yaourt avec le jus et le zeste du demi-citron. Servez la sauce à part.',
     ],
     produit: 'wedges',
-    category: 'Frites',
+    category: 'frites',
   },
   {
     id: 'recipe-pois',
@@ -104,7 +106,7 @@ export const recipes = [
       'Ajoutez la menthe et la crème hors du feu. Mixez au mixeur plongeant.',
     ],
     produit: 'petits-pois',
-    category: 'Légumes',
+    category: 'legumes',
   },
   {
     id: 'recipe-carottes',
@@ -126,7 +128,7 @@ export const recipes = [
       'Faites revenir les carottes quelques minutes puis arrosez-les de jus de citron.',
     ],
     produit: 'carottes',
-    category: 'Légumes',
+    category: 'legumes',
   },
   {
     id: 'recipe-mangue',
@@ -148,7 +150,7 @@ export const recipes = [
       'Quand les fruits sont dorés, versez un filet de jus de citron vert et parsemez de zeste.',
     ],
     produit: 'mangues',
-    category: 'Fruits',
+    category: 'fruits',
   },
   {
     id: 'recipe-frites',
@@ -170,6 +172,6 @@ export const recipes = [
       'Mélangez la persillade aux frites chaudes juste avant de servir.',
     ],
     produit: 'allumettes',
-    category: 'Frites',
+    category: 'frites',
   },
 ] as const satisfies readonly RecipeSample[]

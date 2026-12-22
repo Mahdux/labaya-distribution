@@ -182,7 +182,7 @@
     display: grid;
     grid-template-columns: 37% 56%;
     justify-content: space-between;
-    text-align: left;
+    text-align: start;
     align-content: center;
   }
   :where(html.labaya-v2-root:has(.lbv2.business)) .sectors ul {

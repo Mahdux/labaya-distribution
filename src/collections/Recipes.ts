@@ -9,7 +9,7 @@ export const Recipes: CollectionConfig = {
   slug: 'recipes',
   labels: { singular: 'Recette', plural: 'Recettes' },
   admin: {
-    preview: (doc) => (doc.slug ? recipeHref({ slug: String(doc.slug) }) : null),
+    preview: (doc, { locale }) => (doc.slug ? recipeHref({ slug: String(doc.slug) }, locale === 'ar' ? 'ar' : 'fr') : null),
     useAsTitle: 'title',
     defaultColumns: ['title', 'difficulty', 'ordre', '_status', 'updatedAt'],
     group: 'Contenu',

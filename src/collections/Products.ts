@@ -15,7 +15,7 @@ export const Products: CollectionConfig = {
   slug: 'products',
   labels: { singular: 'Produit', plural: 'Produits' },
   admin: {
-    preview: (doc) => (doc.slug ? productHref(String(doc.slug)) : null),
+    preview: (doc, { locale }) => (doc.slug ? productHref(String(doc.slug), locale === 'ar' ? 'ar' : 'fr') : null),
     useAsTitle: 'name',
     defaultColumns: ['name', 'brand', 'category', 'format', '_status', 'updatedAt'],
     group: 'Catalogue',

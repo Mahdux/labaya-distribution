@@ -1,10 +1,11 @@
 /*
- * Adresses du site V2. Fichier sans import : il sert aussi à next.config.ts, au proxy et au hero.
+ * Adresses du site V2. Fichier sans dépendance : il sert aussi à next.config.ts et au proxy.
+ * Une page a la même adresse dans les deux langues, sous /ar en arabe.
  */
+import type { Langue } from './langue'
 
 /** Racine du site V2. À changer ici le jour du lancement. */
 export const ACCUEIL = '/labaya-v2.preview'
-const PRODUITS = `${ACCUEIL}/produits`
 
 /** Anciens identifiants courts → adresses des 20 produits d'origine. Ne plus les changer une fois en ligne. */
 export const adresses: Record<string, string> = {
@@ -30,19 +31,36 @@ export const adresses: Record<string, string> = {
   larges: 'frites-10x10-mm-surgelees',
 }
 
-export const productHref = (slug: string) => `${PRODUITS}/${slug}`
-export const pdfHref = (slug: string) => `${productHref(slug)}/fiche-produit`
-export const recipeHref = (r: { slug: string }) => `${ACCUEIL}/recettes/${r.slug}`
+/** Accueil du site dans une langue. */
+export const racine = (langue: Langue) => (langue === 'fr' ? ACCUEIL : `${ACCUEIL}/${langue}`)
 
-/** Lien saisi dans le back-office (« /produits#fruits ») → adresse du site. Les autres adresses ne changent pas. */
-export const lienSite = (href: string) =>
-  href.startsWith('/') && !href.startsWith('//') && !href.startsWith(ACCUEIL) ? ACCUEIL + (href === '/' ? '' : href) : href
+/** Page du site (« /produits#fruits ») → son adresse dans la langue. Les autres adresses ne changent pas. */
+export const lienSite = (href: string, langue: Langue) =>
+  href.startsWith('/') && !href.startsWith('//') && !href.startsWith(ACCUEIL)
+    ? racine(langue) + href.replace(/^\/(?=$|[?#])/, '')
+    : href
+
+export const productHref = (slug: string, langue: Langue) => lienSite(`/produits/${slug}`, langue)
+export const pdfHref = (slug: string, langue: Langue) => `${productHref(slug, langue)}/fiche-produit`
+export const recipeHref = (r: { slug: string }, langue: Langue) => lienSite(`/recettes/${r.slug}`, langue)
+
+/*
+ * Dans le code, chaque page est rangée sous sa langue ([langue]) ; le français, lui, s'affiche sans
+ * « /fr » : l'adresse courte est lue comme /fr/…, et /fr/… renvoie à l'adresse courte.
+ */
+export const reecrituresLangue = () => [
+  { source: ACCUEIL, destination: `${ACCUEIL}/fr` },
+  { source: `${ACCUEIL}/:chemin((?!(?:fr|ar)(?:/|$)).*)`, destination: `${ACCUEIL}/fr/:chemin` },
+]
+export const redirectionsLangue = () => [
+  { source: `${ACCUEIL}/fr/:chemin*`, destination: `${ACCUEIL}/:chemin*`, permanent: true },
+]
 
 /** Anciennes adresses courtes (/produits/larges), page et PDF : les liens déjà envoyés marchent encore. */
 export const redirectionsProduits = () =>
   Object.keys(adresses).map((id) => ({
-    source: `${PRODUITS}/${id}/:suite*`,
-    destination: `${productHref(adresses[id])}/:suite*`,
+    source: `${ACCUEIL}/produits/${id}/:suite*`,
+    destination: `${productHref(adresses[id], 'fr')}/:suite*`,
     permanent: true,
   }))
 
@@ -52,31 +70,34 @@ export const redirectionsProduits = () =>
  */
 export const V1_DEBRANCHEE = true
 
-/** Adresse V2 d'une adresse V1, ou null si la V1 doit répondre elle-même. */
+/** Adresse V2 d'une adresse V1, dans la même langue, ou null si la V1 doit répondre elle-même. */
 export function adresseV2(pathname: string): string | null {
-  const [, langue, page = '', suite = '', ...reste] = pathname.split('/')
-  if (langue && langue !== 'fr' && langue !== 'ar') return null
+  const [, premier, page = '', suite = '', ...reste] = pathname.split('/')
+  if (premier && premier !== 'fr' && premier !== 'ar') return null
   // Lien de désinscription présent dans les e-mails de la newsletter : il doit continuer à marcher.
   if (page === 'newsletter') return null
-  if (reste.length) return ACCUEIL
+  return lienSite(reste.length ? '/' : cheminV2(page, suite), premier === 'ar' ? 'ar' : 'fr')
+}
+
+function cheminV2(page: string, suite: string): string {
   switch (page) {
     case 'produits':
-      return suite ? productHref(adresses[suite] ?? suite) : PRODUITS
+      return suite ? `/produits/${adresses[suite] ?? suite}` : '/produits'
     case 'categories':
-      return PRODUITS
+      return '/produits'
     case 'recettes':
-      return suite ? recipeHref({ slug: suite }) : `${ACCUEIL}/recettes`
+      return suite ? `/recettes/${suite}` : '/recettes'
     case 'espace-pro':
       return suite === 'devis'
-        ? `${ACCUEIL}/contact?demande=devis#formulaire`
+        ? '/contact?demande=devis#formulaire'
         : suite === 'partenariat'
-          ? `${ACCUEIL}/contact?demande=collaboration#formulaire`
-          : `${ACCUEIL}/professionnels`
+          ? '/contact?demande=collaboration#formulaire'
+          : '/professionnels'
     case 'a-propos':
-      return `${ACCUEIL}/societe`
+      return '/societe'
     case 'contact':
-      return `${ACCUEIL}/contact`
+      return '/contact'
     default:
-      return ACCUEIL
+      return '/'
   }
 }

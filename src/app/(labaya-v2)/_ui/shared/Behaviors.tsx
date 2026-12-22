@@ -1,6 +1,9 @@
 'use client'
 import { useEffect } from 'react'
+import { lienSite } from '@/v2/adresses'
+import { compter, remplacer, sens, type Langue } from '@/v2/langue'
 import { contient, mots } from './norm'
+import type { TextesInteractions } from './textes'
 
 /*
  * Interactions de la maquette V2.
@@ -9,8 +12,10 @@ import { contient, mots } from './norm'
  */
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export function Behaviors() {
+export function Behaviors({ langue, ui }: { langue: Langue; ui: TextesInteractions }) {
   useEffect(() => {
+    // En arabe, la suite vient de la gauche : défilement, balayage et flèches du clavier s'inversent.
+    const avance = sens(langue) === 'rtl' ? -1 : 1
     const cleanups: Array<() => void> = []
     const on = <K extends keyof DocumentEventMap>(
       type: K,
@@ -93,7 +98,7 @@ export function Behaviors() {
       heroBtn?.classList.toggle('stopped', !playing)
       heroBtn?.setAttribute(
         'aria-label',
-        playing ? 'Suspendre la rotation des photos' : 'Relancer la rotation des photos',
+        playing ? ui.suspendrePhotos : ui.relancerPhotos,
       )
     }
     const stopAutoplay = () => {
@@ -138,9 +143,9 @@ export function Behaviors() {
     const step = () => (shelf ? shelf.clientWidth * 0.8 : 0)
     const shelfMove = (dir: 1 | -1) => {
       if (!shelf) return
-      const end = shelf.scrollLeft + shelf.clientWidth >= shelf.scrollWidth - 4
+      const end = Math.abs(shelf.scrollLeft) + shelf.clientWidth >= shelf.scrollWidth - 4
       if (dir === 1 && end) shelf.scrollTo({ left: 0, behavior: 'smooth' })
-      else shelf.scrollBy({ left: dir * step(), behavior: 'smooth' })
+      else shelf.scrollBy({ left: dir * avance * step(), behavior: 'smooth' })
     }
     const updateMeter = () => {
       if (!shelf || !meter) return
@@ -157,13 +162,13 @@ export function Behaviors() {
           shelfMove(1)
       }, 5000)
       playBtn?.classList.remove('stopped')
-      playBtn?.setAttribute('aria-label', 'Suspendre le défilement des sachets')
+      playBtn?.setAttribute('aria-label', ui.suspendreSachets)
     }
     function stopShelf() {
       window.clearInterval(shelfTimer)
       shelfTimer = undefined
       playBtn?.classList.add('stopped')
-      playBtn?.setAttribute('aria-label', 'Relancer le défilement des sachets')
+      playBtn?.setAttribute('aria-label', ui.relancerSachets)
     }
     if (shelf) {
       shelf.addEventListener('scroll', updateMeter, { passive: true })
@@ -212,14 +217,14 @@ export function Behaviors() {
       const title = document.getElementById('viewer-title')
       if (title) title.textContent = label
       const status = document.getElementById('photo-status')
-      if (status) status.textContent = `Photo ${photo + 1} sur ${list.length} : ${label}`
+      if (status) status.textContent = remplacer(ui.photoRang, { n: photo + 1, total: list.length, nom: label })
     }
 
     /* ---------- Recettes ---------- */
     const filterRecipes = (cat: string) => {
       let shown = 0
       document.querySelectorAll<HTMLElement>('.dish-card').forEach((card) => {
-        const hide = cat !== 'Toutes' && card.dataset.cat !== cat
+        const hide = cat !== 'toutes' && card.dataset.cat !== cat
         card.hidden = hide
         if (!hide) shown++
       })
@@ -231,12 +236,15 @@ export function Behaviors() {
       const status = document.querySelector('.dish-status')
       if (status)
         status.textContent =
-          cat === 'Toutes' ? '' : `${shown} recette${shown > 1 ? 's' : ''} : ${cat.toLowerCase()}`
+          cat === 'toutes' ? '' : remplacer(ui.recettesCompte, {
+                recettes: compter(langue, ui.recettes, shown),
+                famille: ui.familles[cat as keyof typeof ui.familles].toLowerCase(),
+              })
       // Gardé dans l'adresse : le filtre est encore là au retour d'une recette.
       history.replaceState(
         history.state,
         '',
-        location.pathname + (cat === 'Toutes' ? '' : `?categorie=${encodeURIComponent(cat)}`),
+        location.pathname + (cat === 'toutes' ? '' : `?categorie=${encodeURIComponent(cat)}`),
       )
     }
     const wanted = new URLSearchParams(location.search).get('categorie')
@@ -393,9 +401,9 @@ export function Behaviors() {
       const btn = document.getElementById('voir-selection')
       const badge = btn?.querySelector('b')
       if (badge) badge.textContent = String(ids.length)
-      btn?.setAttribute('aria-label', `Ma sélection, ${ids.length} produit${ids.length > 1 ? 's' : ''}`)
+      btn?.setAttribute('aria-label', remplacer(ui.recherche.selectionCompte, { produits: compter(langue, ui.produits, ids.length) }))
       if (devis)
-        devis.href = `/labaya-v2.preview/contact?demande=devis&produits=${ids.join(',')}#formulaire`
+        devis.href = lienSite(`/contact?demande=devis&produits=${ids.join(',')}#formulaire`, langue)
       return ids
     }
     const markSaved = (save: HTMLElement, on: boolean) => {
@@ -437,15 +445,24 @@ export function Behaviors() {
       if (meta) meta.hidden = (!saisie && !onlySaved) || total === 0
       if (nothing) nothing.hidden = total > 0
       const titre = nothing?.querySelector('h2')
-      if (titre) titre.textContent = onlySaved ? 'Aucun produit trouvé dans votre sélection' : 'Aucun produit trouvé'
+      const r = ui.recherche
+      if (titre) titre.textContent = onlySaved ? r.aucunSelection : ui.aucunProduit
       if (clear) clear.hidden = !saisie
-      if (totalEl)
-        totalEl.textContent =
-          total === 0
-            ? `Aucun produit${onlySaved ? ' dans votre sélection' : ''} pour « ${saisie} »`
-            : saisie || onlySaved
-              ? `${total} produit${total > 1 ? 's' : ''}${onlySaved ? ' dans votre sélection' : ''}${saisie ? ` pour « ${saisie} »` : ''}`
-              : 'Tous les produits'
+      if (totalEl) {
+        const valeurs = { produits: compter(langue, ui.produits, total), saisie }
+        const modele = !total
+          ? onlySaved
+            ? saisie
+              ? r.aucunSelectionPour
+              : r.aucunSelection
+            : r.aucunPour
+          : onlySaved
+            ? saisie
+              ? r.dansSelectionPour
+              : r.dansSelection
+            : r.pour
+        totalEl.textContent = saisie || onlySaved ? remplacer(modele, valeurs) : ui.tousLesProduits
+      }
       announce(totalEl?.textContent)
     }
     if (search) {
@@ -521,7 +538,7 @@ export function Behaviors() {
           el.inert = open
         })
       const label = document.querySelector<HTMLElement>('.menu-label')
-      const word = open ? 'Fermer' : 'Menu'
+      const word = open ? ui.fermerCourt : ui.menu
       if (label && label.textContent !== word) {
         label.textContent = word
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -543,7 +560,7 @@ export function Behaviors() {
       document.querySelector('.nav-products')?.setAttribute('aria-expanded', 'false')
       const toggle = document.querySelector<HTMLElement>('.menu-toggle')
       toggle?.setAttribute('aria-expanded', 'false')
-      toggle?.setAttribute('aria-label', 'Ouvrir le menu')
+      toggle?.setAttribute('aria-label', ui.ouvrir)
       return toggle
     }
     // Tablette tournée ou fenêtre agrandie : le menu mobile n'existe plus, la page redevient active.
@@ -570,7 +587,7 @@ export function Behaviors() {
           return
         }
         toggle.setAttribute('aria-expanded', 'true')
-        toggle.setAttribute('aria-label', 'Fermer le menu')
+        toggle.setAttribute('aria-label', ui.fermer)
         navPanel?.classList.add('open')
         return
       }
@@ -594,9 +611,17 @@ export function Behaviors() {
           document.querySelector('.nav-products')?.setAttribute('aria-expanded', 'false')
         }
       }
-      // AR désactivé
+      // Réseau social sans adresse dans les réglages : son icône ne mène nulle part.
       if (el('[aria-disabled="true"]')) {
         e.preventDefault()
+        return
+      }
+
+      // Changement de langue : on garde le filtre, les produits choisis et l'endroit de la page.
+      const autreLangue = el('[data-langue]') as HTMLAnchorElement | null
+      if (autreLangue) {
+        autreLangue.search = location.search
+        autreLangue.hash = location.hash
         return
       }
 
@@ -663,7 +688,7 @@ export function Behaviors() {
         const paused = trust?.classList.toggle('paused')
         logos.setAttribute(
           'aria-label',
-          paused ? 'Relancer le défilement des logos' : 'Suspendre le défilement des logos',
+          paused ? ui.relancerLogos : ui.suspendreLogos,
         )
         return
       }
@@ -711,10 +736,10 @@ export function Behaviors() {
           const meta = document.querySelector<HTMLElement>('.result-meta')
           const totalEl = document.getElementById('total')
           const reset = meta?.querySelector<HTMLElement>('.unfilter')
-          if (totalEl) totalEl.textContent = 'Aucun produit sélectionné'
+          if (totalEl) totalEl.textContent = ui.recherche.rien
           if (reset) reset.hidden = true
           if (meta) meta.hidden = false
-          announce('Aucun produit sélectionné')
+          announce(ui.recherche.rien)
         }
         return
       }
@@ -726,15 +751,7 @@ export function Behaviors() {
         search?.focus()
         return
       }
-      const contactRef = el('[data-contact]')
-      if (contactRef || el('#contact-open')) {
-        e.preventDefault()
-        const dialog = document.getElementById('contact-dialog') as HTMLDialogElement | null
-        const message = dialog?.querySelector<HTMLTextAreaElement>('textarea[name="message"]')
-        if (contactRef && message && (!message.value || message.value === message.dataset.auto))
-          message.value = message.dataset.auto = `Bonjour, je souhaite des informations sur : ${contactRef.dataset.contact}.`
-        return openDialog(dialog)
-      }
+      if (el('#contact-open')) return openDialog(document.getElementById('contact-dialog') as HTMLDialogElement | null)
 
       // Fermer une fenêtre
       const closer = el('[data-close]')
@@ -766,7 +783,7 @@ export function Behaviors() {
       const dx = e.clientX - swipeX
       const dy = e.clientY - swipeY
       swipeX = null
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) showPhoto(photo + (dx < 0 ? 1 : -1))
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) showPhoto(photo + (dx < 0 ? avance : -avance))
     })
     on('pointercancel', () => {
       swipeX = null
@@ -775,7 +792,7 @@ export function Behaviors() {
     on('keydown', (e) => {
       const viewer = document.getElementById('viewer') as HTMLDialogElement | null
       if (viewer?.open && (e.key === 'ArrowLeft' || e.key === 'ArrowRight'))
-        return showPhoto(photo + (e.key === 'ArrowRight' ? 1 : -1))
+        return showPhoto(photo + (e.key === 'ArrowRight' ? avance : -avance))
       if (e.key !== 'Escape') return
       const openSpot = document.querySelector<HTMLElement>('.spot.open .spot-btn')
       closeSpots()
@@ -808,6 +825,6 @@ export function Behaviors() {
     }
 
     return () => cleanups.forEach((fn) => fn())
-  }, [])
+  }, [langue, ui])
   return null
 }

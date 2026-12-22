@@ -308,6 +308,7 @@ html.labaya-v2-root .lbv2.lbv2 main :is(section.intro, .pro-intro, .family-intro
 
 /* Page 404 */
 html.labaya-v2-root .lbv2 .introuvable h1 {
+  white-space: normal;
   margin-top: var(--s-4);
   color: var(--green);
 }
@@ -334,9 +335,6 @@ html.labaya-v2-root .lbv2 .introuvable-actions > a:not(.btn) {
 }
 html.labaya-v2-root .lbv2.page-introuvable .mast {
   min-height: 0;
-}
-html.labaya-v2-root .lbv2.page-introuvable .header-row {
-  border-bottom: 0;
 }
 html.labaya-v2-root .lbv2.page-introuvable {
   display: flex;

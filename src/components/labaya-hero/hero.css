@@ -28,7 +28,7 @@
   --mist: #edf2f0;
   --gold: #ccb075;
   --ivory: #f9f5f0;
-  --serif: LBHSpectral, Georgia, serif;
+  --serif: LBHSpectral, LBV2Arabe, Georgia, serif;
   --gutter: max(6.5vw, calc((100vw - 1420px) / 2));
   --line: rgb(17 61 50/0.18);
   --space: clamp(78px, 7.4vw, 134px);
@@ -42,6 +42,7 @@
   color: var(--green);
   font:
     400 1rem/1.55 LBHOutfit,
+    LBV2Arabe,
     Arial,
     sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -250,7 +251,7 @@ body:has(dialog.lbh-is-sheet[open]) {
   line-height: 1.035;
   letter-spacing: -0.062em;
   white-space: nowrap;
-  margin-left: -0.05em;
+  margin-inline-start: -0.05em;
 }
 .lbh-root h1 em {
   color: var(--gold);
@@ -279,7 +280,7 @@ body:has(dialog.lbh-is-sheet[open]) {
   width: 105%;
   aspect-ratio: 1;
   justify-self: center;
-  margin-left: 4%;
+  margin-inline-start: 4%;
   align-self: center;
   touch-action: pan-y pinch-zoom;
   user-select: none;
@@ -525,7 +526,7 @@ body:has(dialog.lbh-is-sheet[open]) {
 .lbh-root .lbh-close {
   position: absolute;
   top: 15px;
-  right: 15px;
+  inset-inline-end: 15px;
   background: var(--ivory);
   border: 0;
   z-index: 1;
@@ -913,7 +914,7 @@ html:has(dialog.lbh-is-sheet[open]) {
 }
 .lbh-root .lbh-is-sheet .lbh-close {
   top: 15px;
-  right: 15px;
+  inset-inline-end: 15px;
   z-index: 3;
   width: 44px;
   height: 44px;
@@ -973,7 +974,8 @@ html:has(dialog.lbh-is-sheet[open]) {
 }
 .lbh-root .lbh-is-sheet .lbh-label {
   gap: 12px;
-  margin: 0 42px 14px 0;
+  margin-block: 0 14px;
+  margin-inline: 0 42px;
   font-size: 0.78rem;
 }
 .lbh-root .lbh-is-sheet .lbh-label:before {
@@ -1062,7 +1064,7 @@ html:has(dialog.lbh-is-sheet[open]) {
   }
   .lbh-root .lbh-is-sheet .lbh-close {
     top: 11px;
-    right: 11px;
+    inset-inline-end: 11px;
   }
   .lbh-root .lbh-is-sheet .lbh-close:before {
     background: #fffef7eb;
@@ -1155,7 +1157,7 @@ html:has(dialog.lbh-is-sheet[open]) {
     padding: 12px 22px;
   }
   .lbh-root .lbh-is-sheet .lbh-close {
-    right: 10px;
+    inset-inline-end: 10px;
     top: 8px;
   }
 }
@@ -1185,7 +1187,7 @@ html:has(dialog.lbh-is-sheet[open]) {
     grid-template-rows: auto auto;
     align-content: center;
     justify-items: start;
-    text-align: left;
+    text-align: start;
     min-height: 0;
     padding-block: var(--air) var(--base);
   }
@@ -1213,7 +1215,8 @@ html:has(dialog.lbh-is-sheet[open]) {
     letter-spacing: -0.055em;
     white-space: normal;
     text-wrap: balance;
-    margin: 0 0 0 -0.045em;
+    margin-block: 0;
+    margin-inline: -0.045em 0;
   }
   .lbh-root.lbh-root h1 em {
     letter-spacing: -0.047em;

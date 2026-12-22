@@ -17,6 +17,14 @@
   font-style: italic;
   font-display: swap;
 }
+/* Cairo : seulement les lettres arabes. Les chiffres et les marques restent en Outfit. */
+@font-face {
+  font-family: LBV2Arabe;
+  src: url('/labaya-v2/polices/cairo-arabe-v1.woff2') format('woff2');
+  font-weight: 200 1000;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+}
 :where(html.labaya-v2-root) {
   /*
    * Système V2 — seules valeurs autorisées dans le CSS de la V2.
@@ -57,7 +65,7 @@
   --mist: var(--ivory);
   --line: color-mix(in srgb, var(--green) 18%, transparent);
 
-  --serif: LBV2Spectral, Georgia, serif;
+  --serif: LBV2Spectral, LBV2Arabe, Georgia, serif;
   --gutter: max(6.5vw, calc((100vw - 1420px) / 2));
   --section-title: var(--fs-5);
   --section-tracking: -0.047em;

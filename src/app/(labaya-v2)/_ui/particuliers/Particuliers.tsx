@@ -1,13 +1,14 @@
-/* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 import { recipeHref } from '@/v2/adresses'
-import { CATEGORIE, type Catalogue, type Reglages } from '@/v2/catalogue'
+import { FAMILLES, type Catalogue, type Reglages } from '@/v2/catalogue'
 import type { Contenu } from '@/v2/champs'
+import { compter } from '@/v2/langue'
 import { getCatalogue, getMagasins, getPage, getReglages } from '@/v2/lire'
 import type { pages } from '@/v2/pages'
 import { Enseignes } from '../accueil/Accueil'
 import { Frame } from '../shared/Frame'
 import { Icone } from '../shared/Icone'
 import { Image } from '../shared/Image'
+import { contexte } from '../shared/langue'
 import { Reseaux } from '../shared/Reseaux'
 import { Titre } from '../shared/Texte'
 import { StoreFinder } from './StoreFinder'
@@ -16,15 +17,16 @@ type Textes = Contenu<typeof pages.particuliers>
 type Partie<K extends keyof Textes> = { t: Textes[K] }
 
 export async function Particuliers() {
+  const { langue, ui } = await contexte()
   const [t, accueil, catalogue, magasins, reglages] = await Promise.all([
-    getPage('particuliers'),
-    getPage('accueil'),
-    getCatalogue(),
-    getMagasins(),
-    getReglages(),
+    getPage('particuliers', langue),
+    getPage('accueil', langue),
+    getCatalogue(langue),
+    getMagasins(langue),
+    getReglages(langue),
   ])
   return (
-    <Frame active="Particuliers" className="company families">
+    <Frame active="Particuliers" chemin="/particuliers" className="company families">
       <main id="contenu">
         <Introduction t={t.intro} />
         <Familles t={t.familles} fiches={catalogue.fiches} />
@@ -39,7 +41,11 @@ export async function Particuliers() {
               <p>{t.magasins.texte}</p>
               <Enseignes liste={accueil.enseignes.liste} />
             </div>
-            <StoreFinder {...magasins} />
+            <StoreFinder
+              {...magasins}
+              langue={langue}
+              ui={{ ...ui.magasins, familles: ui.familles, effacer: ui.commun.effacer, nombre: ui.unites.magasins, pays: ui.seo.pays }}
+            />
           </div>
         </section>
         <Actualites t={t.reseaux} reglages={reglages} />
@@ -47,7 +53,8 @@ export async function Particuliers() {
     </Frame>
   )
 }
-function Introduction({ t }: Partie<'intro'>) {
+async function Introduction({ t }: Partie<'intro'>) {
+  const { lien } = await contexte()
   return (
     <section className="family-intro wrap">
       <div>
@@ -56,7 +63,7 @@ function Introduction({ t }: Partie<'intro'>) {
           <Titre texte={t.titre} />
         </h1>
         <p>{t.texte}</p>
-        <a className="btn" href="/labaya-v2.preview/produits">
+        <a className="btn" href={lien('/produits')}>
           {t.bouton} <Icone id="go" />
         </a>
       </div>
@@ -64,7 +71,8 @@ function Introduction({ t }: Partie<'intro'>) {
     </section>
   )
 }
-function Familles({ t, fiches }: Partie<'familles'> & Pick<Catalogue, 'fiches'>) {
+async function Familles({ t, fiches }: Partie<'familles'> & Pick<Catalogue, 'fiches'>) {
+  const { langue, ui, lien } = await contexte()
   return (
     <section className="home-range">
       <div className="wrap">
@@ -76,15 +84,15 @@ function Familles({ t, fiches }: Partie<'familles'> & Pick<Catalogue, 'fiches'>)
           <p>{t.texte}</p>
         </div>
         <div className="food-links">
-          {(['legumes', 'fruits', 'frites'] as const).map((id) => {
+          {FAMILLES.map((id) => {
             const n = fiches.filter((f) => f.family === id).length
             if (!n) return null
             return (
-              <a key={id} href={`/labaya-v2.preview/produits#${id}`}>
+              <a key={id} href={lien(`/produits#${id}`)}>
                 <Image photo={t[id]} alt="" sizes="(max-width: 760px) 26vw, 14vw" />
-                <span className="food-name">{CATEGORIE[id]}</span>{' '}
+                <span className="food-name">{ui.familles[id]}</span>{' '}
                 <span className="food-count">
-                  {n} produit{n > 1 && 's'}
+                  {compter(langue, ui.unites.produits, n)}
                 </span>
               </a>
             )
@@ -94,7 +102,8 @@ function Familles({ t, fiches }: Partie<'familles'> & Pick<Catalogue, 'fiches'>)
     </section>
   )
 }
-function Idees({ t, recettes }: Partie<'idees'> & Pick<Catalogue, 'recettes'>) {
+async function Idees({ t, recettes }: Partie<'idees'> & Pick<Catalogue, 'recettes'>) {
+  const { langue, ui, lien } = await contexte()
   const choisies = t.recettes.flatMap((x) => recettes.find((r) => r.slug === x.recette) ?? [])
   if (!choisies.length) return null
   return (
@@ -106,7 +115,7 @@ function Idees({ t, recettes }: Partie<'idees'> & Pick<Catalogue, 'recettes'>) {
       <p>{t.texte}</p>
       <div className="idea-cards">
         {choisies.map((r) => (
-          <a key={r.slug} className="idea-card" href={recipeHref(r)}>
+          <a key={r.slug} className="idea-card" href={recipeHref(r, langue)}>
             <span className="idea-photo">
               <Image photo={r.image} alt="" sizes="(max-width: 760px) 46vw, 23vw" />
             </span>
@@ -115,19 +124,20 @@ function Idees({ t, recettes }: Partie<'idees'> & Pick<Catalogue, 'recettes'>) {
                 <Icone id="clock" />
                 {r.time}
               </span>
-              <span>{r.category}</span>
+              <span>{ui.familles[r.category]}</span>
             </span>
             <span className="idea-name">{r.title}</span>
           </a>
         ))}
       </div>
-      <a className="btn" href="/labaya-v2.preview/recettes">
+      <a className="btn" href={lien('/recettes')}>
         {t.bouton} <Icone id="go" />
       </a>
     </section>
   )
 }
-function Actualites({ t, reglages }: Partie<'reseaux'> & { reglages: Reglages }) {
+async function Actualites({ t, reglages }: Partie<'reseaux'> & { reglages: Reglages }) {
+  const { ui } = await contexte()
   return (
     <section className="updates wrap">
       <div>
@@ -138,7 +148,7 @@ function Actualites({ t, reglages }: Partie<'reseaux'> & { reglages: Reglages })
         <p>{t.texte}</p>
       </div>
       <div className="social-icons">
-        <Reseaux reglages={reglages} prefixe="LaBaya sur " />
+        <Reseaux reglages={reglages} libelle={ui.magasins.laBayaSur} />
       </div>
     </section>
   )

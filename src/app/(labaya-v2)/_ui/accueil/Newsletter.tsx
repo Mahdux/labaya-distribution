@@ -1,12 +1,16 @@
 'use client'
 import { useId, useState } from 'react'
+import type { Langue } from '@/v2/langue'
+import type { Ui } from '@/v2/ui'
 import { Piege } from '../contact/Piege'
 import { readTurnstileToken, resetTurnstile, Turnstile } from '@/components/forms/Turnstile'
 
 type Status = 'idle' | 'sending' | 'success' | 'invalid' | 'error'
 
 // Même envoi que la V1 (/forms/newsletter). Titre et texte : back-office, page Accueil.
-export function Newsletter({ titre, texte }: { titre: string; texte: string }) {
+type Props = { langue: Langue; ui: Ui['newsletter']; titre: string; texte: string }
+
+export function Newsletter({ langue, ui, titre, texte }: Props) {
   const id = useId()
   const [status, setStatus] = useState<Status>('idle')
 
@@ -22,7 +26,7 @@ export function Newsletter({ titre, texte }: { titre: string; texte: string }) {
         body: JSON.stringify({
           email: data.get('email'),
           hp: data.get('hp') || undefined,
-          locale: 'fr',
+          locale: langue,
           turnstileToken: readTurnstileToken(form),
         }),
       })
@@ -40,12 +44,12 @@ export function Newsletter({ titre, texte }: { titre: string; texte: string }) {
   const invalid = status === 'invalid'
   const message =
     status === 'success'
-      ? 'Merci, votre inscription est enregistrée.'
+      ? ui.merci
       : invalid
-        ? 'Saisissez une adresse e-mail valide, par exemple nom@exemple.com.'
+        ? ui.invalide
         : status === 'error'
-          ? 'L’inscription n’a pas abouti. Réessayez dans un instant.'
-          : 'Désinscription possible à tout moment.'
+          ? ui.erreur
+          : ui.note
 
   return (
     <section className="newsletter wrap" aria-labelledby={`${id}-title`}>
@@ -55,7 +59,7 @@ export function Newsletter({ titre, texte }: { titre: string; texte: string }) {
           <p>{texte}</p>
         </div>
         <form className="newsletter-form" onSubmit={onSubmit} noValidate>
-          <label htmlFor={`${id}-email`}>Votre adresse e-mail</label>
+          <label htmlFor={`${id}-email`}>{ui.email}</label>
           <div className="newsletter-row">
             <input
               id={`${id}-email`}
@@ -70,11 +74,11 @@ export function Newsletter({ titre, texte }: { titre: string; texte: string }) {
               aria-describedby={`${id}-msg`}
             />
             <button type="submit" className="btn primary" disabled={status === 'sending'}>
-              {status === 'sending' ? 'Inscription…' : 'S’inscrire'}
+              {status === 'sending' ? ui.envoi : ui.inscrire}
             </button>
           </div>
           <Piege />
-          <Turnstile locale="fr" />
+          <Turnstile locale={langue} />
           <p
             id={`${id}-msg`}
             className="newsletter-msg"

@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 import type { Contenu } from '@/v2/champs'
 import { getPage, getReglages } from '@/v2/lire'
 import type { pages } from '@/v2/pages'
@@ -6,25 +5,34 @@ import { EnvoiForm } from '../contact/EnvoiForm'
 import { Frame } from '../shared/Frame'
 import { Icone } from '../shared/Icone'
 import { Image } from '../shared/Image'
+import { contexte } from '../shared/langue'
 import { Titre } from '../shared/Texte'
 
 type Textes = Contenu<typeof pages.professionnels>
+/** `equipe` : le libellé français, lu par l'équipe dans le back-office. */
+type Secteur = Textes['secteurs']['liste'][number] & { equipe: string }
 type Partie<K extends keyof Textes> = { t: Textes[K] }
 
 export async function Professionnels() {
-  const [t, { email }] = await Promise.all([getPage('professionnels'), getReglages()])
+  const { langue } = await contexte()
+  const [t, { email }, fr] = await Promise.all([
+    getPage('professionnels', langue),
+    getReglages(langue),
+    getPage('professionnels', 'fr'),
+  ])
   return (
-    <Frame active="Professionnels" className="company business">
+    <Frame active="Professionnels" chemin="/professionnels" className="company business">
       <main id="contenu">
         <Introduction t={t.intro} />
         <Secteurs t={t.secteurs} />
         <Accompagnement t={t.atouts} />
-        <Devis t={t.devis} secteurs={t.secteurs.liste} email={email} />
+        <Devis t={t.devis} secteurs={t.secteurs.liste.map((s, i) => ({ ...s, equipe: fr.secteurs.liste[i]?.titre ?? s.titre }))} email={email} />
       </main>
     </Frame>
   )
 }
-function Introduction({ t }: Partie<'intro'>) {
+async function Introduction({ t }: Partie<'intro'>) {
+  const { lien } = await contexte()
   return (
     <section className="pro-intro wrap">
       <div>
@@ -37,7 +45,7 @@ function Introduction({ t }: Partie<'intro'>) {
           <a className="btn" href="#devis">
             {t.bouton} <Icone id="go" />
           </a>
-          <a href="/labaya-v2.preview/produits">{t.lien}</a>
+          <a href={lien('/produits')}>{t.lien}</a>
         </div>
       </div>
       <Image photo={t.photo} prioritaire sizes="(max-width: 760px) 90vw, 44vw" />
@@ -109,7 +117,8 @@ function Accompagnement({ t }: Partie<'atouts'>) {
     </section>
   )
 }
-function Devis({ t, secteurs, email }: Partie<'devis'> & { secteurs: Textes['secteurs']['liste']; email: string }) {
+async function Devis({ t, secteurs, email }: Partie<'devis'> & { secteurs: Secteur[]; email: string }) {
+  const { langue, ui } = await contexte()
   return (
     <section className="pro-quote" id="devis" tabIndex={-1} aria-labelledby="pro-title">
       <div className="wrap">
@@ -124,51 +133,51 @@ function Devis({ t, secteurs, email }: Partie<'devis'> & { secteurs: Textes['sec
             {email}
           </a>
         </div>
-        <EnvoiForm id="pro-form">
+        <EnvoiForm id="pro-form" langue={langue} ui={ui.envoi}>
           <div className="pair">
             <label>
-              Nom et prénom
+              {ui.champs.nom}
               <input name="nom" maxLength={100} autoComplete="name" required />
             </label>
             <label>
-              Nom de l’entreprise
+              {ui.champs.entreprise}
               <input name="societe" maxLength={120} autoComplete="organization" required />
             </label>
           </div>
           <label>
-            Secteur d’activité
+            {ui.champs.secteur}
             <span className="select">
               <select name="secteur" required>
-                <option value="">Choisir un secteur</option>
+                <option value="">{ui.champs.secteurChoisir}</option>
                 {secteurs.map((s, i) => (
                   // « activité|libellé » : l'activité range la demande dans le back-office (voir EnvoiForm).
-                  <option key={i} value={`${s.icone === 'magasin2' ? 'retail' : 'foodservice'}|${s.titre}`}>
+                  <option key={i} value={`${s.icone === 'magasin2' ? 'retail' : 'foodservice'}|${s.equipe}`}>
                     {s.titre}
                   </option>
                 ))}
-                <option value="other|Autre activité">Autre activité</option>
+                <option value="other|Autre activité">{ui.champs.secteurAutre}</option>
               </select>
               <Icone id="chevron" />
             </span>
           </label>
           <div className="pair">
             <label>
-              Téléphone (facultatif)
-              <input type="tel" name="telephone" maxLength={40} autoComplete="tel" />
+              {ui.champs.telephone}
+              <input type="tel" dir="ltr" name="telephone" maxLength={40} autoComplete="tel" />
             </label>
             <label>
-              Adresse e-mail
-              <input type="email" name="email" maxLength={150} autoComplete="email" required />
+              {ui.champs.email}
+              <input type="email" dir="ltr" name="email" maxLength={150} autoComplete="email" required />
             </label>
           </div>
           <label>
-            Message
+            {ui.champs.message}
             <textarea
               name="message"
               rows={4}
               maxLength={2500}
               required
-              placeholder="Ex. 30 kg de brocolis par semaine à Sousse"
+              placeholder={ui.champs.proEx}
             />
           </label>
         </EnvoiForm>

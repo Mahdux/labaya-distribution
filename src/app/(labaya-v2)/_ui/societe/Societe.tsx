@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 import type { Contenu } from '@/v2/champs'
 import { getPage } from '@/v2/lire'
 import type { pages } from '@/v2/pages'
@@ -6,15 +5,17 @@ import { Frame } from '../shared/Frame'
 import { Icone } from '../shared/Icone'
 import { Image } from '../shared/Image'
 import { Sheet } from '../shared/Sheet'
+import { contexte } from '../shared/langue'
 import { Paragraphes, Titre } from '../shared/Texte'
 
 type Textes = Contenu<typeof pages.societe>
 type Partie<K extends keyof Textes> = { t: Textes[K] }
 
 export async function Societe() {
-  const t = await getPage('societe')
+  const { langue } = await contexte()
+  const t = await getPage('societe', langue)
   return (
-    <Frame active="Societe" className="company">
+    <Frame active="Societe" chemin="/societe" className="company">
       <main id="contenu">
         <Introduction t={t.intro} />
         <Histoire t={t.histoire} />
@@ -105,7 +106,8 @@ function Metier({ t }: Partie<'metier'>) {
     </section>
   )
 }
-function Evolution({ t }: Partie<'evolution'>) {
+async function Evolution({ t }: Partie<'evolution'>) {
+  const { lien } = await contexte()
   return (
     <section className="growth pair-grid wrap" aria-labelledby="evolution">
       <div className="company-copy">
@@ -114,7 +116,7 @@ function Evolution({ t }: Partie<'evolution'>) {
           <Titre texte={t.titre} />
         </h2>
         <Paragraphes texte={t.texte} />
-        <a className="range-cta" href="/labaya-v2.preview/produits#frites">
+        <a className="range-cta" href={lien('/produits#frites')}>
           {t.lien} <Icone id="go" />
         </a>
       </div>
@@ -151,7 +153,8 @@ function Engagements({ t }: Partie<'engagements'>) {
     </section>
   )
 }
-function Certifications({ t }: Partie<'certifications'>) {
+async function Certifications({ t }: Partie<'certifications'>) {
+  const { ui } = await contexte()
   return (
     <section className="quality pair-grid wrap" id="certifications" aria-labelledby="qualite">
       <div className="company-copy">
@@ -177,10 +180,10 @@ function Certifications({ t }: Partie<'certifications'>) {
           </a>
         ))}
       </div>
-      <Sheet id="certificate-view" labelledBy="certificate-title" closeLabel="Fermer le certificat" width={760}>
+      <Sheet id="certificate-view" labelledBy="certificate-title" closeLabel={ui.societe.fermer} width={760}>
         <div className="doc-bar">
-          <strong id="certificate-title">Certificat</strong>
-          <a href={t.liste[0].image.src} download aria-label="Télécharger le certificat">
+          <strong id="certificate-title">{ui.societe.certificat}</strong>
+          <a href={t.liste[0].image.src} download aria-label={ui.societe.telecharger}>
             <Icone id="dl" />
           </a>
         </div>
@@ -191,7 +194,8 @@ function Certifications({ t }: Partie<'certifications'>) {
     </section>
   )
 }
-function Contact({ t }: Partie<'contact'>) {
+async function Contact({ t }: Partie<'contact'>) {
+  const { lien } = await contexte()
   return (
     <section id="contact" className="connect" aria-labelledby="contact-title">
       <Image photo={t.photo} alt="" sizes="100vw" />
@@ -200,7 +204,7 @@ function Contact({ t }: Partie<'contact'>) {
           <Titre texte={t.titre} />
         </h2>
         <p>{t.texte}</p>
-        <a href="/labaya-v2.preview/contact" className="btn light">
+        <a href={lien('/contact')} className="btn light">
           <Icone id="mail" />
           {t.bouton}
         </a>

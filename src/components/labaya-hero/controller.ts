@@ -1,18 +1,20 @@
 import { arcFrames } from './motion'
-import { productHref } from '../../v2/adresses'
+import type { Ui } from '../../v2/ui'
 type Flight = {
   from: number
   to: number
   destination: number
   anims: Animation[]
 }
-export function mountHero(root: HTMLElement, initial: number) {
+export function mountHero(root: HTMLElement, initial: number, ui: Pick<Ui['hero'], 'suspendre' | 'relancer'>) {
   const abort = new AbortController()
   const opts = { signal: abort.signal }
   const one = (selector: string) => root.querySelector<HTMLElement>(selector)!
   const all = (selector: string) =>
     Array.from(root.querySelectorAll<HTMLElement>(selector))
   const dialog = root.querySelector('dialog')!
+  // En arabe, la suite vient de la gauche : balayage, flèches du clavier et trajet des photos s'inversent.
+  const lecture = getComputedStyle(root).direction === 'rtl' ? -1 : 1
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const layers = all('[data-layer]')
   const header = root.parentElement?.querySelector('header')
@@ -108,9 +110,7 @@ export function mountHero(root: HTMLElement, initial: number) {
     playButton.classList.toggle('lbh-stopped', !playing)
     playButton.setAttribute(
       'aria-label',
-      playing
-        ? 'Suspendre la rotation des photos'
-        : 'Relancer la rotation des photos',
+      playing ? ui.suspendre : ui.relancer,
     )
     schedule()
   }
@@ -206,7 +206,7 @@ export function mountHero(root: HTMLElement, initial: number) {
     second.classList.add('lbh-moving')
     try {
       for (const plate of [first, second]) {
-        const frames = arcFrames(plate === second, direction, compact, radius)
+        const frames = arcFrames(plate === second, direction, compact, radius, lecture)
         move.anims.push(
           plate.animate(frames, { duration, easing: 'linear', fill: 'both' }),
         )
@@ -245,7 +245,7 @@ export function mountHero(root: HTMLElement, initial: number) {
             ? 0
             : event.key === 'End'
               ? plates.length - 1
-              : i + (event.key === 'ArrowRight' ? 1 : -1)
+              : i + (event.key === 'ArrowRight' ? lecture : -lecture)
         chooseSlide(to)
         plateButtons[selected].focus({ preventScroll: true })
       },
@@ -324,7 +324,8 @@ export function mountHero(root: HTMLElement, initial: number) {
       if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.25) {
         event.preventDefault()
         setPlaying(false)
-        chooseSlide(selected + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1)
+        const pas = dx < 0 ? lecture : -lecture
+        chooseSlide(selected + pas, pas)
       } else schedule()
     },
     opts,
@@ -382,7 +383,7 @@ export function mountHero(root: HTMLElement, initial: number) {
     const p = origin.dataset
     previous = origin
     const link = one('.lbh-link-product') as HTMLAnchorElement
-    link.href = productHref(p.slug!)
+    link.href = p.href!
     one('.lbh-title').textContent = p.nom!
     one('.lbh-intro').textContent = p.texte!
     one('.lbh-idea').textContent = p.idee!

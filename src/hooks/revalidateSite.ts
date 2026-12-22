@@ -11,7 +11,7 @@ function revalidateAll(context: Record<string, unknown>, logger: { warn: (msg: s
   try {
     // Tout le site : pages, fiches PDF et sitemap.
     revalidatePath('/', 'layout')
-    revalidatePath('/labaya-v2.preview/produits/[slug]/fiche-produit', 'page')
+    revalidatePath('/labaya-v2.preview/[langue]/produits/[slug]/fiche-produit', 'page')
   } catch {
     // Hors d'une requête Next.js (script, migration) : rien à invalider.
     logger.warn('revalidatePath ignoré (hors contexte Next.js)')

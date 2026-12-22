@@ -1,0 +1,104 @@
+/*
+ * Version arabe : tout ce que les marges logiques (inline-start, inline-end) ne règlent pas seules.
+ * Chargée en dernier. Rien ici ne touche la version française.
+ */
+
+/* Les lettres arabes se touchent : pas d'espacement, pas de capitales, pas d'italique, et des lignes plus hautes. */
+html.labaya-v2-root[lang='ar'] *,
+html.labaya-v2-root[lang='ar'] *::before,
+html.labaya-v2-root[lang='ar'] *::after {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  font-style: normal !important;
+}
+html.labaya-v2-root[lang='ar'],
+html.labaya-v2-root[lang='ar'] .lbh-root {
+  --serif: LBV2Outfit, LBV2Arabe, Arial, sans-serif;
+}
+html.labaya-v2-root[lang='ar'] :is(h1, h2) {
+  line-height: 1.32 !important;
+}
+html.labaya-v2-root[lang='ar'] :is(h3, h4, summary, .dish-name, .idea-name, .food-name, .tile .name) {
+  line-height: 1.45 !important;
+}
+
+/* Sans capitales, ces petits textes paraissent plus petits qu'en français. */
+html.labaya-v2-root[lang='ar'] :is(.label, .kicker, .lbh-label, .channel-kind) {
+  font-size: 0.9375rem !important;
+}
+html.labaya-v2-root[lang='ar'] .tile .name {
+  font-size: clamp(1.125rem, 1.8vw, 1.625rem);
+}
+html.labaya-v2-root[lang='ar'] .food-links {
+  align-items: flex-start;
+}
+
+/* Un numéro ou une adresse e-mail se lit toujours de gauche à droite. */
+html.labaya-v2-root[dir='rtl'] :is(input[type='tel'], input[type='email'], input[type='url']) {
+  direction: ltr;
+  text-align: right;
+}
+html.labaya-v2-root[dir='rtl'] .channel-value {
+  text-align: right;
+}
+
+/* Ce titre tient toujours sur une ligne : il est plus long en arabe. */
+html.labaya-v2-root[lang='ar'] .lbv2.families main .home-range h2 {
+  font-size: min(var(--t-h2, var(--fs-5)), 7.2cqi);
+}
+html.labaya-v2-root[lang='ar'] :is(.dish-meta, .idea-meta) > * {
+  white-space: nowrap;
+}
+html.labaya-v2-root[lang='ar'] .lbv2.families main .ideas .idea-meta {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+/* Un nom sur deux lignes ne fait pas descendre sa flèche. */
+html.labaya-v2-root[lang='ar'] .tile .plus {
+  align-self: start;
+}
+html.labaya-v2-root[lang='ar'] .lang-link {
+  font-family: inherit;
+}
+
+/* Flèches : le dessin est retourné, donc ses rotations et ses glissements au survol le sont aussi. */
+html.labaya-v2-root[dir='rtl'] svg:has(> use[href='#go']),
+html.labaya-v2-root[dir='rtl'] :is(.prev, .next) .ico,
+html.labaya-v2-root[dir='rtl'] :is(.sf-route svg, .lbh-formats-icon),
+html.labaya-v2-root[dir='rtl'] .lbv2.product-page .trail li + li::before {
+  scale: -1 1;
+}
+
+/* Bande de logos : elle défile vers la droite. */
+@keyframes lbv2-partner-scroll-rtl {
+  to {
+    transform: translateX(100%);
+  }
+}
+html.labaya-v2-root[dir='rtl'] #logo-track ul {
+  animation-name: lbv2-partner-scroll-rtl;
+}
+
+/* Les trois plats du catalogue gardent leur composition. */
+html.labaya-v2-root[dir='rtl'] .dishes img {
+  direction: ltr;
+}
+html.labaya-v2-root[dir='rtl'] .lbv2.home .mast {
+  background-image:
+    radial-gradient(ellipse 45% 60% at 22% 72%, #061c15 0, transparent 101%),
+    radial-gradient(ellipse 50% 90% at 100% 50%, #174737 0%, transparent 90%);
+}
+/* La photo est retournée avec son fondu : la partie vide reste du côté du texte. */
+@media (min-width: 741px) {
+  html.labaya-v2-root[dir='rtl'] .lbv2.company .connect > img {
+    scale: -1 1;
+  }
+}
+@media (min-width: 1001px) {
+  html.labaya-v2-root[dir='rtl'] .subnav {
+    transform-origin: top right;
+  }
+  html.labaya-v2-root[dir='rtl'] .lbv2.families main .family-intro.family-intro.family-intro > img {
+    object-position: right center;
+  }
+}

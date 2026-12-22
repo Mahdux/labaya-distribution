@@ -1,7 +1,9 @@
-import { enPersonnes, type Catalogue, type Famille, type Fiche, type IdeeRecette, type Recette } from '../catalogue'
+import type { Catalogue, Famille, Fiche, IdeeRecette, Recette } from '../catalogue'
 import type { Photo } from '../champs'
 import { adresses } from '../adresses'
 import { pron } from '../produit'
+import { enMinutes, enPersonnes, UI } from '../ui'
+import { conservationArabe, nutritionArabe, produitsArabe, recettesArabe } from './arabe'
 import { extras, type Nutrition } from './fiches'
 import { frites, fruits, legumes, type ProductSample } from './produits'
 import { recipes, type RecipeSample } from './recettes'
@@ -102,7 +104,7 @@ const recette = (r: RecipeSample): Recette => {
     image: { src: r.image, width: 950, height: 713, alt: r.title },
     minutes: parseInt(r.time, 10),
     time: r.time,
-    portions: enPersonnes(parseInt(r.portions, 10)),
+    portions: enPersonnes(parseInt(r.portions, 10), 'fr'),
     difficulte: 'Facile',
     ingredients: [...r.ingredients],
     steps: [...r.steps],
@@ -119,4 +121,39 @@ export const catalogueOrigine: Catalogue = {
     ...frites.map((p) => fiche(p, 'frites')),
   ],
   recettes: recipes.map(recette),
+}
+
+const ficheArabe = (f: Fiche, id: string): Fiche => {
+  const a = produitsArabe[id]
+  return {
+    ...f,
+    name: a.name,
+    the: a.the,
+    frozen: a.frozen,
+    format: a.format,
+    lead: a.lead,
+    description: a.description,
+    ingredient: a.ingredient,
+    prep: a.prep,
+    origine: UI.ar.commun.voirSachet,
+    conservation: conservationArabe,
+    nutrition: f.nutrition.map((n) => ({ ...n, label: nutritionArabe[n.label] })),
+    photo: { ...f.photo, alt: a.alt },
+    conseils: f.conseils?.map((c, i) => ({ ...c, ...a.conseils![i] })),
+    idee: f.idee && a.idee,
+  }
+}
+const recetteArabe = (r: Recette): Recette => ({
+  ...r,
+  ...recettesArabe[r.slug],
+  image: { ...r.image, alt: recettesArabe[r.slug].title },
+  time: enMinutes(r.minutes, 'ar'),
+  portions: enPersonnes(parseInt(r.portions, 10), 'ar'),
+  difficulte: UI.ar.difficultes.easy,
+})
+
+/** Le même catalogue en arabe. */
+export const catalogueArabe: Catalogue = {
+  fiches: Object.keys(produitsArabe).map((id) => ficheArabe(catalogueOrigine.fiches.find((f) => f.slug === adresses[id])!, id)),
+  recettes: catalogueOrigine.recettes.map(recetteArabe),
 }

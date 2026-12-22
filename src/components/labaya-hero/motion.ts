@@ -4,6 +4,7 @@ function arcPose(
   sign: number,
   compact: boolean,
   radius: number,
+  miroir: 1 | -1,
 ) {
   const phase = time + 0.092 * Math.sin(Math.PI * time)
   const progress = 0.5 - 0.5 * Math.cos(Math.PI * phase)
@@ -17,16 +18,18 @@ function arcPose(
   const scale = 1 - 1.14 * d + 0.42 * d * d - depth * d * (1 - d)
   const turn = (incoming ? -1 : 1) * sign * (compact ? -19 : 21) * d
   const f = Math.max(0, Math.min(1, (d - 0.49) / 0.43))
-  return { x, y, scale, turn, opacity: 1 - f * f * (3 - 2 * f) }
+  return { x: x * miroir, y, scale, turn: turn * miroir, opacity: 1 - f * f * (3 - 2 * f) }
 }
+/** `miroir` : -1 en lecture de droite à gauche, pour que la photo parte de l'autre côté. */
 export function arcFrames(
   incoming: boolean,
   sign: number,
   compact: boolean,
   radius: number,
+  miroir: 1 | -1 = 1,
 ) {
   return Array.from({ length: 97 }, (_, i) => {
-    const pose = arcPose(i / 96, incoming, sign, compact, radius)
+    const pose = arcPose(i / 96, incoming, sign, compact, radius, miroir)
     return {
       transform:
         'translate3d(' +
