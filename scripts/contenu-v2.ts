@@ -1,11 +1,15 @@
 /**
- * Remplit le back-office avec les contenus d'origine du site V2 : pages, produits, recettes, points
- * de vente et photos. À lancer une fois, après `pnpm db:sync`, avec une sauvegarde de la base.
+ * Remplit le back-office avec les contenus d'origine du site V2 : pages, produits et recettes (en
+ * français et en arabe), points de vente et photos. À lancer une fois, après `pnpm db:sync`, avec une sauvegarde de la base.
  *
  * Rien de ce que l'équipe a saisi n'est remplacé : seuls les champs vides sont complétés, et les
  * produits, recettes et photos déjà présents ne sont pas créés une deuxième fois. Le script peut
- * donc être relancé sans risque. Seule exception : un produit de la V1 (« fraises ») prend l'adresse
- * de sa page V2 (« fraises-surgelees »), sinon ses liens ne mèneraient nulle part.
+ * donc être relancé sans risque. Deux exceptions : un produit de la V1 (« fraises ») prend l'adresse
+ * de sa page V2 (« fraises-surgelees »), sinon ses liens ne mèneraient nulle part ; et trois poids
+ * d'abord saisis à 400 g sont remplacés par ceux des sachets (POIDS_CORRIGES).
+ *
+ * Un texte arabe n'est ajouté qu'à côté du texte français qu'il traduit : si l'équipe a réécrit le
+ * français, le champ arabe reste vide et le bilan le signale.
  */
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
@@ -16,6 +20,7 @@ import type { Product } from '../src/payload-types'
 import { adresses } from '../src/v2/adresses'
 import type { Famille, Fiche, Recette } from '../src/v2/catalogue'
 import { completerPage, type Photo, type Semeur } from '../src/v2/champs'
+import { categoriesArabe, conservationArabe, nutritionArabe, produitsArabe, recettesArabe } from '../src/v2/origine/arabe'
 import { catalogueOrigine } from '../src/v2/origine/catalogue'
 import { stores, villesProches, zones } from '../src/v2/origine/magasins'
 import { pages } from '../src/v2/pages'
@@ -71,6 +76,54 @@ async function completer(collection: 'products' | 'recipes', doc: Doc, data: Rec
   return true
 }
 
+/* ---------- Arabe ---------- */
+/** Un texte français d'origine et sa traduction, une liste (une entrée par ligne) ou un groupe de champs. */
+type Texte = { fr?: string; ar?: string; /** Ancienne traduction, à remplacer. */ avant?: string }
+type Traduction = { [champ: string]: Texte | Traduction[] | { groupe: Traduction } }
+const t = (fr?: string, ar?: string): Texte => ({ fr, ar })
+
+/** Valeurs arabes à écrire, ou null s'il n'y a rien à ajouter. `ecarts` : français réécrit par l'équipe. */
+function traduire(traduction: Traduction, fr: Record<string, unknown>, ar: Record<string, unknown>, ecarts: string[]) {
+  const ajout: Record<string, unknown> = {}
+  for (const [champ, texte] of Object.entries(traduction)) {
+    if (Array.isArray(texte)) {
+      const lignesFr = (fr[champ] ?? []) as Doc[]
+      const lignes = ((ar[champ] ?? []) as Doc[]).map((ligne, i) => ({
+        ligne,
+        plus: texte[i] && lignesFr[i] ? traduire(texte[i], lignesFr[i], ligne, ecarts) : null,
+      }))
+      if (lignes.some((l) => l.plus)) ajout[champ] = lignes.map((l) => ({ ...l.ligne, ...l.plus }))
+    } else if ('groupe' in texte) {
+      const groupeAr = (ar[champ] ?? {}) as Record<string, unknown>
+      const plus = traduire(texte.groupe, (fr[champ] ?? {}) as Record<string, unknown>, groupeAr, ecarts)
+      if (plus) ajout[champ] = { ...groupeAr, ...plus }
+    } else if (texte.ar && (vide(ar[champ]) || (texte.avant && ar[champ] === texte.avant))) {
+      if (fr[champ] === texte.fr) ajout[champ] = texte.ar
+      else if (!vide(fr[champ])) ecarts.push(champ)
+    }
+  }
+  return Object.keys(ajout).length ? ajout : null
+}
+
+let textesArabes = 0
+async function ajouterArabe(collection: 'products' | 'recipes' | 'categories' | 'media', id: number, nom: string, traduction: Traduction) {
+  const brouillon = collection === 'products' || collection === 'recipes'
+  const lire = async (locale: 'fr' | 'ar') =>
+    (await payload.findByID({ collection, id, draft: brouillon, ...lecture, locale })) as unknown as Doc
+  const fr = await lire('fr')
+  const ecarts: string[] = []
+  const data = traduire(traduction, fr, await lire('ar'), ecarts)
+  if (ecarts.length) bilan.push(`À traduire en arabe : « ${nom} », texte français modifié (${[...new Set(ecarts)].join(', ')}).`)
+  if (!data) return
+  try {
+    await payload.update({ collection, id, data, draft: brouillon && fr._status === 'draft', ...ecriture, locale: 'ar' })
+    textesArabes++
+  } catch (e) {
+    bilan.push(`Arabe non ajouté : « ${nom} » (${e instanceof Error ? e.message : e}).`)
+  }
+}
+const colonne = (champ: string, fr: string[], ar: string[]): Traduction[] => fr.map((f, i) => ({ [champ]: t(f, ar[i]) }))
+
 /* ---------- Catalogue ---------- */
 const NOM: Record<Famille, string> = { legumes: 'Légumes', fruits: 'Fruits', frites: 'Frites' }
 const categories = {} as Record<Famille, number>
@@ -115,12 +168,17 @@ const ids = { products: new Map<string, number>(), recipes: new Map<string, numb
 const ancienSlug = Object.fromEntries(Object.entries(adresses).map(([ancien, slug]) => [slug, ancien]))
 const compte = { produits: 0, recettes: 0, completes: 0 }
 
+/** Produits d'abord saisis à 400 g : leur sachet indique 1 kg, 2,5 kg et 300 g. */
+const POIDS_CORRIGES = new Set(['artichauts-surgeles', 'petits-pois-surgeles', 'myrtilles-surgelees'])
+const ANCIEN_POIDS = { fr: '400 g', ar: '400 غ' }
+
 const produitsConnus = await tous('products', true)
 for (const [i, f] of catalogueOrigine.fiches.entries()) {
   const data = await produit(f, (i + 1) * 10)
   const connu = produitsConnus.find((p) => p.slug === f.slug) ?? produitsConnus.find((p) => p.slug === ancienSlug[f.slug])
   if (connu) {
-    if (await completer('products', connu, data, { slug: f.slug })) compte.completes++
+    const poids = POIDS_CORRIGES.has(f.slug) && connu.format === ANCIEN_POIDS.fr ? { format: f.format } : {}
+    if (await completer('products', connu, data, { slug: f.slug, ...poids })) compte.completes++
     if (connu._status === 'draft') bilan.push(`À vérifier : « ${f.name} » est en brouillon, il n'est pas affiché sur le site.`)
     ids.products.set(f.slug, connu.id)
     continue
@@ -129,6 +187,36 @@ for (const [i, f] of catalogueOrigine.fiches.entries()) {
   ids.products.set(f.slug, doc.id)
   compte.produits++
 }
+
+const cle = (slug: string) => ancienSlug[slug] ?? slug
+for (const f of catalogueOrigine.fiches) {
+  const a = produitsArabe[cle(f.slug)]
+  const id = ids.products.get(f.slug)!
+  await ajouterArabe('products', id, f.name, {
+    name: t(f.name, a.name),
+    shortDescription: t(f.lead, a.lead),
+    format: { ...t(f.format, a.format), avant: POIDS_CORRIGES.has(f.slug) ? ANCIEN_POIDS.ar : undefined },
+    preparation: t(f.prep, a.prep),
+    article: t(f.the, a.the),
+    accord: t(f.frozen, a.frozen),
+    storage: t(f.conservation, conservationArabe),
+    ingredients: t(f.ingredient, a.ingredient),
+    nutrition: f.nutrition.map((n) => ({ nutrient: t(n.label, nutritionArabe[n.label]) })),
+    ...(f.conseils && a.conseils
+      ? { conseils: f.conseils.map((c, i) => ({ titre: t(c.titre, a.conseils![i].titre), texte: t(c.texte, a.conseils![i].texte) })) }
+      : {}),
+    meta: { groupe: { description: t(f.description, a.description) } },
+    ideeTitre: t(f.idee?.title, a.idee?.title),
+    ideeTemps: t(f.idee?.time, a.idee?.time),
+    ideePortions: t(f.idee?.portions, a.idee?.portions),
+    ideeIngredients: t(f.idee?.ingredients.join('\n'), a.idee?.ingredients.join('\n')),
+    ideeEtapes: t(f.idee?.steps.join('\n'), a.idee?.steps.join('\n')),
+  })
+  await ajouterArabe('media', await photo(f.photo), `photo ${f.name}`, { alt: t(f.photo.alt, a.alt) })
+  if (f.sachet) await ajouterArabe('media', await photo(f.sachet), `sachet ${f.name}`, { alt: t(f.sachet.alt, `كيس ${a.name} ${f.brand}`) })
+}
+for (const type of ['legumes', 'fruits', 'frites'] as const)
+  await ajouterArabe('categories', categories[type], NOM[type], { name: t(NOM[type], categoriesArabe[type]) })
 
 const recette = async (r: Recette, ordre: number) => ({
   title: r.title,
@@ -156,6 +244,17 @@ for (const [i, r] of catalogueOrigine.recettes.entries()) {
   ids.recipes.set(r.slug, doc.id)
   compte.recettes++
 }
+for (const r of catalogueOrigine.recettes) {
+  const a = recettesArabe[r.slug]
+  await ajouterArabe('recipes', ids.recipes.get(r.slug)!, r.title, {
+    title: t(r.title, a.title),
+    accent: t(r.accent, a.accent),
+    ingredients: colonne('item', r.ingredients, a.ingredients),
+    steps: colonne('text', r.steps, a.steps),
+  })
+  await ajouterArabe('media', await photo(r.image), `photo ${r.title}`, { alt: t(r.image.alt, a.title) })
+}
+bilan.push(`Arabe : ${textesArabes} fiche(s) complétée(s) (produits, recettes, familles, photos).`)
 bilan.push(`Catalogue : ${compte.produits} produit(s) et ${compte.recettes} recette(s) ajoutés, ${compte.completes} complété(s).`)
 
 /* ---------- Points de vente : seulement si la liste n'a jamais été remplie ---------- */

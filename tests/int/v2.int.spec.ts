@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
-import { ACCUEIL, adresseV2, lienSite } from '@/v2/adresses'
+import { ACCUEIL, adresses, adresseV2, lienSite } from '@/v2/adresses'
 import { completerPage, lirePage } from '@/v2/champs'
+import { nutritionArabe, produitsArabe, recettesArabe } from '@/v2/origine/arabe'
 import { catalogueOrigine } from '@/v2/origine/catalogue'
 import { pages } from '@/v2/pages'
 
@@ -58,5 +59,29 @@ describe('pages du back-office', () => {
   it('chaque produit d’origine a une adresse unique', () => {
     const slugs = catalogueOrigine.fiches.map((f) => f.slug)
     expect(new Set(slugs).size).toBe(slugs.length)
+  })
+})
+
+describe('textes arabes du catalogue', () => {
+  it('chaque produit a tous ses textes en arabe', () => {
+    expect(Object.keys(produitsArabe).map((id) => adresses[id])).toEqual(catalogueOrigine.fiches.map((f) => f.slug))
+    for (const [i, a] of Object.values(produitsArabe).entries()) {
+      const f = catalogueOrigine.fiches[i]
+      expect(a.lead.length, f.name).toBeLessThanOrEqual(240)
+      expect(Boolean(a.description), f.name).toBe(Boolean(f.description))
+      expect(a.conseils?.length, f.name).toBe(f.conseils?.length)
+      expect(a.idee?.ingredients.length, f.name).toBe(f.idee?.ingredients.length)
+      expect(a.idee?.steps.length, f.name).toBe(f.idee?.steps.length)
+      expect(f.nutrition.every((n) => nutritionArabe[n.label]), f.name).toBe(true)
+    }
+  })
+
+  it('chaque recette a les mêmes lignes dans les deux langues', () => {
+    for (const r of catalogueOrigine.recettes) {
+      const a = recettesArabe[r.slug]
+      expect(a.title.endsWith(a.accent), r.slug).toBe(true)
+      expect(a.ingredients.length, r.slug).toBe(r.ingredients.length)
+      expect(a.steps.length, r.slug).toBe(r.steps.length)
+    }
   })
 })
