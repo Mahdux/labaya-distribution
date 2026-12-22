@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 import { Frame } from '../shared/Frame'
+import { faq, filAriane, JsonLd, produit } from '../shared/seo'
 import { Sheet } from '../shared/Sheet'
 import { recipes } from '../recettes/recipes'
 import {
@@ -7,12 +8,12 @@ import {
   cookingTips,
   fallbackRecipe,
   familyLabel,
-  fiches,
   fmt,
   packLabel,
   pdfHref,
   pron,
   productHref,
+  produitsAssocies,
   storageTips,
 } from './fiches'
 
@@ -23,7 +24,15 @@ const Icon = ({ id }: { id: string }) => (
 )
 
 export function ProductDetail({ fiche }: { fiche: Fiche }) {
+  const questions = questionsProduit(fiche).map(([q, a]) => ({ q, a }))
+  const fil = filAriane([
+    ['Accueil', '/labaya-v2.preview'],
+    ['Nos produits', '/labaya-v2.preview/produits'],
+    [fiche.name, productHref(fiche.id)],
+  ])
   return (
+    <>
+    <JsonLd graph={[produit(fiche), fil, faq(questions)]} />
     <Frame active="Catalogue" className="product-page">
       <main id="contenu" className="pdp">
         <Presentation f={fiche} />
@@ -36,22 +45,33 @@ export function ProductDetail({ fiche }: { fiche: Fiche }) {
         <ProduitsAssocies f={fiche} />
       </main>
     </Frame>
+    </>
   )
+}
+
+/** Tailles de la grande photo : recadrée en carré, une photo large doit être chargée plus grande. */
+const photoSet = (f: Fiche) => {
+  const large = Math.max(1, f.photoWidth / f.photoHeight)
+  return {
+    srcSet: f.srcSet.includes(`${f.photo} `) ? f.srcSet : `${f.srcSet}, ${f.photo} ${f.photoWidth}w`,
+    sizes: `(max-width: 760px) ${Math.round(88 * large)}vw, ${Math.round(44 * large)}vw`,
+  }
 }
 
 function gallery(f: Fiche) {
   const own = recipes.find((r) => r.id === f.recipe)
   return [
-    { src: f.photo, alt: f.alt, label: f.name, w: f.photoWidth, h: f.photoHeight },
+    { src: f.photo, mini: f.src, alt: f.alt, label: f.name, w: f.photoWidth, h: f.photoHeight },
     ...(f.sachet
-      ? [{ src: f.sachet, alt: `Le sachet ${f.name} ${f.brand}`, label: `Sachet ${f.brand}`, w: 800, h: 800 }]
+      ? [{ src: f.sachet, mini: f.sachet, alt: `Le sachet ${f.name} ${f.brand}`, label: `Sachet ${f.brand}`, w: 800, h: 800 }]
       : []),
-    ...(own ? [{ src: own.image, alt: own.title, label: 'Suggestion de présentation', w: 950, h: 712 }] : []),
+    ...(own ? [{ src: own.image, mini: own.image, alt: own.title, label: 'Suggestion de présentation', w: 950, h: 712 }] : []),
   ]
 }
 
 function Presentation({ f }: { f: Fiche }) {
   const photos = gallery(f)
+  const pack = packLabel(f)
   return (
     <section className="intro wrap" aria-labelledby="product-name">
       <div className="trail">
@@ -84,6 +104,7 @@ function Presentation({ f }: { f: Fiche }) {
             <img
               id="photo-main"
               src={photos[0].src}
+              {...photoSet(f)}
               alt={photos[0].alt}
               width={photos[0].w}
               height={photos[0].h}
@@ -106,7 +127,7 @@ function Presentation({ f }: { f: Fiche }) {
                       data-src={p.src}
                       data-alt={p.alt}
                     >
-                      <img src={p.src} width={90} height={90} alt="" loading="lazy" />
+                      <img src={p.mini} width={90} height={90} alt="" loading="lazy" />
                     </button>
                   ))}
                 </div>
@@ -124,7 +145,7 @@ function Presentation({ f }: { f: Fiche }) {
           </div>
           <Sheet id="viewer" labelledBy="viewer-title" closeLabel="Fermer la photo" width={760}>
             <div className="viewer-photo">
-              <img id="zoomed" src={photos[0].src} alt={photos[0].alt} draggable={false} />
+              <img id="zoomed" loading="lazy" src={photos[0].src} alt={photos[0].alt} draggable={false} />
             </div>
             <div className="viewer-bar">
               {photos.length > 1 && (
@@ -150,7 +171,7 @@ function Presentation({ f }: { f: Fiche }) {
             <p className="lead">{f.lead}</p>
             <ul className="features" role="list">
               {[
-                ['bag', 'Conditionnement', packLabel(f)],
+                ...(pack ? [['bag', 'Conditionnement', pack]] : []),
                 ['snow', 'Conservation', '−18 °C'],
                 ['pot', 'Préparation', f.prep],
                 ['pin', 'Origine', 'Voir le sachet'],
@@ -251,7 +272,7 @@ function Nutrition({ f }: { f: Fiche }) {
     <section id="zone-5" className="product-zone nutrition-zone" aria-labelledby="nutrition-title">
       <div className="wrap nutrition-grid">
         <div className="ingredient-panel">
-          <img loading="lazy" width={f.photoWidth} height={f.photoHeight} src={f.photo} alt={f.alt} />
+          <img loading="lazy" width={f.photoWidth} height={f.photoHeight} src={f.photo} {...photoSet(f)} alt={f.alt} />
         </div>
         <div className="nutrition-panel">
           <div className="label">Nutrition</div>
@@ -337,22 +358,25 @@ function IdeeRecette({ f }: { f: Fiche }) {
   )
 }
 
-function Questions({ f }: { f: Fiche }) {
-  const faq: Array<[string, string, string?, string?]> = [
+function questionsProduit(f: Fiche): Array<[string, string, string?, string?]> {
+  const pack = packLabel(f)
+  return [
     [
       `Faut-il décongeler ${f.the} avant utilisation ?`,
       f.family === 'fruits'
         ? `Pour un smoothie ou une cuisson, utilisez-les directement ${f.frozen}. Pour les déguster tels quels, laissez-les décongeler au réfrigérateur.`
         : `Non. Faites-${pron(f)} cuire sans décongélation préalable, en suivant les indications du sachet.`,
     ],
-    ['Quel est le conditionnement ?', `${f.name} ${f.brand} : ${packLabel(f).toLowerCase()}.`],
+    ...(pack
+      ? [['Quel est le conditionnement ?', `${f.name} ${f.brand} : ${pack.toLowerCase()}.`] as [string, string]]
+      : []),
     [
       'Comment conserver le sachet après ouverture ?',
       'Refermez-le et replacez-le aussitôt au congélateur à −18 °C. Ne recongelez jamais un produit décongelé.',
     ],
     [
       `Où acheter ${f.the} ${f.brand} en Tunisie ?`,
-      'Dans les rayons surgelés de nos enseignes partenaires. Indiquez votre ville à notre équipe pour trouver le point de vente le plus proche.',
+      'Dans le rayon surgelés de nos enseignes partenaires : Carrefour, Géant, MG et Cash & Carry. Indiquez votre ville à notre équipe pour trouver le point de vente le plus proche.',
       'Trouver un revendeur',
       'Point de vente',
     ],
@@ -363,6 +387,9 @@ function Questions({ f }: { f: Fiche }) {
       'Devis professionnel',
     ],
   ]
+}
+
+function Questions({ f }: { f: Fiche }) {
   return (
     <section id="zone-7" className="product-zone faq-zone" aria-labelledby="product-faq-title">
       <div className="wrap faq-layout">
@@ -376,7 +403,7 @@ function Questions({ f }: { f: Fiche }) {
           </a>
         </div>
         <div className="folds">
-          {faq.map(([q, a, link, subject], i) => (
+          {questionsProduit(f).map(([q, a, link, subject], i) => (
             <details key={q} open={i === 0}>
               <summary>{q}</summary>
               <div>
@@ -396,6 +423,7 @@ function Questions({ f }: { f: Fiche }) {
 }
 
 function Contact({ f }: { f: Fiche }) {
+  const pack = packLabel(f)
   return (
     <section id="zone-8" className="product-zone contact-zone" aria-labelledby="contact-title">
       <div id="contact" className="contact">
@@ -412,7 +440,8 @@ function Contact({ f }: { f: Fiche }) {
             <div className="contact-product">
               <Icon id="bag" />
               <span id="contact-item">
-                {f.name} {f.brand} · {packLabel(f)}
+                {f.name} {f.brand}
+                {pack && ` · ${pack}`}
               </span>
             </div>
             <a className="mail" href="mailto:contact@labaya.tn">
@@ -421,7 +450,7 @@ function Contact({ f }: { f: Fiche }) {
             </a>
           </div>
           <form id="request">
-            <input type="hidden" name="produit" value={`${f.name} ${f.brand} (${packLabel(f)})`} />
+            <input type="hidden" name="produit" value={`${f.name} ${f.brand}${pack ? ` (${pack})` : ''}`} />
             <div className="pair">
               <label>
                 Nom ou société
@@ -486,7 +515,6 @@ function Contact({ f }: { f: Fiche }) {
 }
 
 function ProduitsAssocies({ f }: { f: Fiche }) {
-  const others = fiches.filter((x) => x.family === f.family && x.id !== f.id).slice(0, 4)
   return (
     <section className="related wrap product-zone" id="zone-9" aria-labelledby="related-title">
       <div className="more-heading">
@@ -495,17 +523,28 @@ function ProduitsAssocies({ f }: { f: Fiche }) {
           <h2 id="related-title">
             À découvrir <em>aussi</em>
           </h2>
-          <p>D’autres {familyLabel[f.family].toLowerCase()} de la gamme The Nile.</p>
+          <p>
+            D’autres {familyLabel[f.family].toLowerCase()}
+            {f.family !== 'frites' && ' de la gamme The Nile'}.
+          </p>
         </div>
         <a className="text-link" href="/labaya-v2.preview/produits">
           Voir tous les produits <Icon id="go" />
         </a>
       </div>
       <div className="more-products">
-        {others.map((o) => (
+        {produitsAssocies(f).map((o) => (
           <a key={o.id} href={productHref(o.id)}>
             <span className="pack-art">
-              <img loading="lazy" alt="" width={o.width} height={o.height} src={o.src} />
+              <img
+                loading="lazy"
+                alt=""
+                width={o.width}
+                height={o.height}
+                src={o.src}
+                // Photo en largeur (haricots verts) : recadrée en hauteur, il lui faut un plus grand fichier.
+                {...(o.width > o.height && { srcSet: o.srcSet, sizes: '(max-width: 760px) 110vw, 640px' })}
+              />
             </span>
             <span className="pack-name">
               {o.name}

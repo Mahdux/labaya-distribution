@@ -1,9 +1,8 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 import { Frame } from '../shared/Frame'
 import { RecipeCard } from './RecipeCard'
-import { RecipeWindow } from './RecipeWindow'
-import { recipes } from './recipes'
-export function Recettes({ preview = false }: { preview?: boolean }) {
+import { recipeHref, recipes } from './recipes'
+export function Recettes() {
   return (
     <Frame active="Recettes" className="company cookbook">
       <main id="contenu">
@@ -11,10 +10,6 @@ export function Recettes({ preview = false }: { preview?: boolean }) {
         <Carnet />
         <Cuisine />
       </main>
-      {recipes.map((recipe) => (
-        <RecipeWindow key={recipe.id} recipe={recipe} />
-      ))}
-      {preview && <span hidden data-open-on-load={recipes[0].id} />}
     </Frame>
   )
 }
@@ -44,17 +39,12 @@ function AlaUne() {
           Un filet d’huile d’olive, du zeste de citron et des amandes effilées
           pour donner du croquant aux fleurettes dorées à la poêle.
         </p>
-        <button
-          type="button"
-          className="btn"
-          data-recipe="recipe-brocolis"
-          aria-haspopup="dialog"
-        >
+        <a className="btn" href={recipeHref(recipes[0])}>
           Voir la recette{' '}
           <svg className="ico" aria-hidden="true">
             <use href="#go" />
           </svg>
-        </button>
+        </a>
       </div>
       <img
         src="/labaya-v2/assets/brocolis-citron.webp"

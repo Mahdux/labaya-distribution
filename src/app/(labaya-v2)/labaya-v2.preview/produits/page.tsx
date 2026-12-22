@@ -1,5 +1,11 @@
 import { Catalogue } from '../../_ui/catalogue/Catalogue'
-export const metadata = { title: 'LaBaya V2 · Catalogue' }
+import { JsonLd, listeProduits, metaPage } from '../../_ui/shared/seo'
+export const metadata = metaPage('produits')
 export default function Page() {
-  return <Catalogue />
+  return (
+    <>
+      <JsonLd graph={[listeProduits()]} />
+      <Catalogue />
+    </>
+  )
 }

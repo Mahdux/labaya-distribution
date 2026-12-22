@@ -39,6 +39,14 @@ Ouvrir http://localhost:3000/admin : le premier compte créé devient administra
 | `pnpm lint` | ESLint |
 | `pnpm test:e2e` | Tests navigateur (Playwright) |
 
+## Image Docker
+
+L'adresse publique est figée dans les pages pendant le build ; sans elle, le build s'arrête.
+
+```bash
+docker build --build-arg NEXT_PUBLIC_SITE_URL=https://votre-domaine.tn -t labaya .
+```
+
 ## Structure
 
 ```

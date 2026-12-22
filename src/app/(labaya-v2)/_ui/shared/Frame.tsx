@@ -2,7 +2,8 @@
 import type { ReactNode } from 'react'
 import { Symbols } from './Symbols'
 type FrameProps = {
-  active:
+  /** Page du menu à mettre en avant ; aucune sur la page 404. */
+  active?:
     | 'Accueil'
     | 'Societe'
     | 'Catalogue'

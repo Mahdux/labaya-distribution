@@ -6,15 +6,22 @@ import {
   cookingTips,
   fallbackRecipe,
   familyLabel,
-  ficheById,
+  adresseProduit,
+  ficheByAdresse,
+  fiches,
   fmt,
   packLabel,
   storageTips,
 } from '../../../../_ui/produit/fiches'
 import { PdfDoc, hex, wrap } from '../../../../_ui/produit/pdf'
 
-// Généré à la demande : la date d’édition est celle du téléchargement.
-export const dynamic = 'force-dynamic'
+// Un PDF par produit, généré une seule fois à la construction du site : aucun calcul
+// par visite. La date d’édition est donc celle de la mise en ligne.
+export const dynamic = 'force-static'
+export const dynamicParams = false
+export function generateStaticParams() {
+  return fiches.map((f) => ({ slug: adresseProduit(f.id) }))
+}
 
 const PUBLIC = path.join(process.cwd(), 'public')
 const GREEN = hex('#113d32')
@@ -36,10 +43,11 @@ async function jpeg(publicPath: string, width: number, background = '#ffffff', h
 }
 
 export async function GET(_req: Request, { params }: { params: Promise<{ slug: string }> }) {
-  const f = ficheById((await params).slug)
+  const f = ficheByAdresse((await params).slug)
   if (!f) return new Response('Fiche introuvable', { status: 404 })
 
   const doc = new PdfDoc()
+  const pack = packLabel(f)
   const M = 42
   const R = doc.W - M
   const r = recipes.find((x) => x.id === f.recipe) ?? fallbackRecipe(f)
@@ -101,7 +109,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
   y += 12
   const features: Array<[string, string]> = [
     ['Marque', f.brand],
-    ['Conditionnement', packLabel(f)],
+    ...(pack ? [['Conditionnement', pack] as [string, string]] : []),
     ['Conservation', '−18 °C'],
     ['Préparation', f.prep],
     ['Origine', 'Voir le sachet'],
@@ -240,6 +248,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
       'Content-Type': 'application/pdf',
       'Content-Disposition': `inline; filename="fiche-${f.id}-labaya.pdf"`,
       'Cache-Control': 'public, max-age=3600',
+      // Google doit proposer la page du produit, pas son PDF.
+      'X-Robots-Tag': 'noindex',
     },
   })
 }

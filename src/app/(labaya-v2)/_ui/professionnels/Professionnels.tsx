@@ -245,7 +245,7 @@ function Devis() {
             />
           </label>
           <div>
-            <button className="btn" type="button">
+            <button className="btn" type="submit">
               Préparer mon e-mail{' '}
               <svg className="ico" aria-hidden="true">
                 <use href="#go" />

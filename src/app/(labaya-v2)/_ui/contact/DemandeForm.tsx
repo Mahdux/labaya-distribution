@@ -138,6 +138,7 @@ export function DemandeForm() {
   const [type, setType] = useState('revendeur')
   const [envoye, setEnvoye] = useState<Mode | null>(null)
   const merciRef = useRef<HTMLDivElement>(null)
+  const racineRef = useRef<HTMLDivElement>(null)
 
   // Préremplissage depuis l'adresse : ?demande=devis&produits=wedges,petits-pois
   useEffect(() => {
@@ -165,6 +166,8 @@ export function DemandeForm() {
   }, [envoye])
 
   const recommencer = () => {
+    // Le bouton va disparaître : le focus passe à l'onglet actif, juste au-dessus du formulaire.
+    racineRef.current?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus()
     setEnvoye(null)
     setChoix([])
     setQuantites({})
@@ -174,6 +177,7 @@ export function DemandeForm() {
 
   return (
     <Tabs.Root
+      ref={racineRef}
       className="demande"
       value={mode}
       onValueChange={(v) => {

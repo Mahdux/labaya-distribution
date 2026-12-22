@@ -1,5 +1,6 @@
 'use client'
 import { useEffect } from 'react'
+import { contient, mots } from './norm'
 
 /*
  * Interactions de la maquette V2.
@@ -223,7 +224,21 @@ export function Behaviors() {
       if (status)
         status.textContent =
           cat === 'Toutes' ? '' : `${shown} recette${shown > 1 ? 's' : ''} : ${cat.toLowerCase()}`
+      // Gardé dans l'adresse : le filtre est encore là au retour d'une recette.
+      history.replaceState(
+        history.state,
+        '',
+        location.pathname + (cat === 'Toutes' ? '' : `?categorie=${encodeURIComponent(cat)}`),
+      )
     }
+    const wanted = new URLSearchParams(location.search).get('categorie')
+    if (
+      wanted &&
+      Array.from(document.querySelectorAll<HTMLElement>('[data-filter]')).some(
+        (b) => b.dataset.filter === wanted,
+      )
+    )
+      filterRecipes(wanted)
     /* ---------- Fenêtres : même comportement que la fiche du Hero ---------- */
     // Montée en ressort (CSS .is-presented), descente à la fermeture, fond flouté,
     // poignée et tirer vers le bas sur mobile, retour du focus sur l'élément d'origine.
@@ -337,22 +352,66 @@ export function Behaviors() {
       scroll.addEventListener('touchend', (e) => end(e.timeStamp), o)
       scroll.addEventListener('touchcancel', (e) => end(e.timeStamp, true), o)
     }
-    const pending = document.querySelector<HTMLElement>('[data-open-on-load]')
-    if (pending)
-      openDialog(document.getElementById(pending.dataset.openOnLoad!) as HTMLDialogElement)
 
     /* ---------- Catalogue : recherche et sélection ---------- */
     const search = document.getElementById('recherche') as HTMLInputElement | null
+    // Lu par les lecteurs d'écran, même quand la barre de résultats est masquée.
+    const announce = (text?: string | null) => {
+      const live = document.getElementById('annonce')
+      if (live) live.textContent = text ?? ''
+    }
+    const showOnlySaved = (on: boolean) => {
+      document.body.classList.toggle('only-saved', on)
+      document.getElementById('voir-selection')?.setAttribute('aria-pressed', String(on))
+    }
+    const devis = document.querySelector<HTMLAnchorElement>('#devis-selection')
+    /* « Ma sélection » : gardée pendant la visite, car chaque lien recharge la page. */
+    const CLE = 'labaya-selection'
+    const readSaved = (): string[] => {
+      try {
+        const v: unknown = JSON.parse(sessionStorage.getItem(CLE) ?? '[]')
+        return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []
+      } catch {
+        return []
+      }
+    }
+    const savedIds = () =>
+      [...document.querySelectorAll<HTMLElement>('.reference:has(.save-ref[aria-pressed="true"])')].map(
+        (ref) => ref.dataset.id!,
+      )
+    // Compteur, libellé et lien de devis suivent les cartes cochées.
+    const syncSelection = () => {
+      const ids = savedIds()
+      const btn = document.getElementById('voir-selection')
+      const badge = btn?.querySelector('b')
+      if (badge) badge.textContent = String(ids.length)
+      btn?.setAttribute('aria-label', `Ma sélection, ${ids.length} produit${ids.length > 1 ? 's' : ''}`)
+      if (devis)
+        devis.href = `/labaya-v2.preview/contact?demande=devis&produits=${ids.join(',')}#formulaire`
+      return ids
+    }
+    const markSaved = (save: HTMLElement, on: boolean) => {
+      save.setAttribute('aria-pressed', String(on))
+      save.closest('.reference')?.classList.toggle('saved', on)
+    }
+    const restoreSelection = () => {
+      const ids = new Set(readSaved())
+      document.querySelectorAll<HTMLElement>('.reference .save-ref').forEach((save) => {
+        markSaved(save, ids.has(save.closest<HTMLElement>('.reference')!.dataset.id!))
+      })
+      if (!syncSelection().length) showOnlySaved(false)
+    }
     const runSearch = () => {
       if (!search) return
-      const q = search.value.trim().toLowerCase()
+      const q = mots(search.value)
+      const saisie = search.value.trim()
       const onlySaved = document.body.classList.contains('only-saved')
       let total = 0
       document.querySelectorAll<HTMLElement>('#resultats .family').forEach((family) => {
         let count = 0
         family.querySelectorAll<HTMLElement>('.reference').forEach((ref) => {
           const hit =
-            (!q || (ref.dataset.name ?? '').includes(q)) &&
+            contient(ref.dataset.name ?? '', q) &&
             (!onlySaved || !!ref.querySelector('.save-ref[aria-pressed="true"]'))
           ref.hidden = !hit
           if (hit) count++
@@ -364,20 +423,37 @@ export function Behaviors() {
       const nothing = document.querySelector<HTMLElement>('.nothing')
       const totalEl = document.getElementById('total')
       const clear = document.getElementById('effacer')
-      if (meta) meta.hidden = (!q && !onlySaved) || total === 0
+      const reset = meta?.querySelector<HTMLElement>('.unfilter')
+      if (reset) reset.hidden = false
+      if (devis) devis.hidden = !onlySaved
+      if (meta) meta.hidden = (!saisie && !onlySaved) || total === 0
       if (nothing) nothing.hidden = total > 0
-      if (clear) clear.hidden = !q
+      const titre = nothing?.querySelector('h2')
+      if (titre) titre.textContent = onlySaved ? 'Aucun produit trouvé dans votre sélection' : 'Aucun produit trouvé'
+      if (clear) clear.hidden = !saisie
       if (totalEl)
         totalEl.textContent =
           total === 0
-            ? `Aucun produit pour « ${search.value.trim()} »`
-            : q || onlySaved
-              ? `${total} produit${total > 1 ? 's' : ''}${onlySaved ? ' dans votre sélection' : ''}${q ? ` pour « ${search.value.trim()} »` : ''}`
+            ? `Aucun produit${onlySaved ? ' dans votre sélection' : ''} pour « ${saisie} »`
+            : saisie || onlySaved
+              ? `${total} produit${total > 1 ? 's' : ''}${onlySaved ? ' dans votre sélection' : ''}${saisie ? ` pour « ${saisie} »` : ''}`
               : 'Tous les produits'
+      announce(totalEl?.textContent)
     }
     if (search) {
       search.addEventListener('input', runSearch)
-      cleanups.push(() => search.removeEventListener('input', runSearch))
+      restoreSelection()
+      // Retour arrière : la page peut revenir telle quelle, avec une ancienne sélection.
+      const onShow = (e: PageTransitionEvent) => {
+        if (!e.persisted) return
+        restoreSelection()
+        runSearch()
+      }
+      window.addEventListener('pageshow', onShow)
+      cleanups.push(() => {
+        search.removeEventListener('input', runSearch)
+        window.removeEventListener('pageshow', onShow)
+      })
     }
 
     /* ---------- Formulaires : préparer l'e-mail ---------- */
@@ -469,6 +545,23 @@ export function Behaviors() {
         )
       }
     }
+    const closeMenu = () => {
+      navPanel?.classList.remove('open')
+      const sousMenu = document.getElementById('subnav')
+      if (sousMenu) sousMenu.hidden = true
+      document.querySelector('.nav-products')?.setAttribute('aria-expanded', 'false')
+      const toggle = document.querySelector<HTMLElement>('.menu-toggle')
+      toggle?.setAttribute('aria-expanded', 'false')
+      toggle?.setAttribute('aria-label', 'Ouvrir le menu')
+      return toggle
+    }
+    // Tablette tournée ou fenêtre agrandie : le menu mobile n'existe plus, la page redevient active.
+    const large = matchMedia('(min-width: 1001px)')
+    const onLarge = () => {
+      if (large.matches && navPanel?.classList.contains('open')) closeMenu()
+    }
+    large.addEventListener('change', onLarge)
+    cleanups.push(() => large.removeEventListener('change', onLarge))
     const menuMO = navPanel ? new MutationObserver(syncMenu) : null
     if (navPanel && menuMO) menuMO.observe(navPanel, { attributes: true, attributeFilter: ['class'] })
     cleanups.push(() => menuMO?.disconnect())
@@ -481,22 +574,18 @@ export function Behaviors() {
       // Menu mobile
       const toggle = el('.menu-toggle')
       if (toggle) {
-        const open = toggle.getAttribute('aria-expanded') !== 'true'
-        toggle.setAttribute('aria-expanded', String(open))
-        toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu')
-        document.getElementById('navigation')?.classList.toggle('open', open)
+        if (toggle.getAttribute('aria-expanded') === 'true') {
+          closeMenu()
+          return
+        }
+        toggle.setAttribute('aria-expanded', 'true')
+        toggle.setAttribute('aria-label', 'Fermer le menu')
+        navPanel?.classList.add('open')
         return
       }
       const navEl = document.getElementById('navigation')
       if (navEl?.classList.contains('open') && (!el('#navigation') || el('#navigation a:not([aria-disabled])'))) {
-        navEl.classList.remove('open')
-        const mt = document.querySelector('.menu-toggle')
-        mt?.setAttribute('aria-expanded', 'false')
-        mt?.setAttribute('aria-label', 'Ouvrir le menu')
-      }
-      if (el('#navigation a:not([aria-disabled])')) {
-        document.getElementById('navigation')?.classList.remove('open')
-        document.querySelector('.menu-toggle')?.setAttribute('aria-expanded', 'false')
+        closeMenu()
       }
       // Sous-menu Nos produits
       const sub = el('.nav-products')
@@ -598,39 +687,50 @@ export function Behaviors() {
       // Recettes
       const filter = el('[data-filter]')
       if (filter) return filterRecipes(filter.dataset.filter!)
-      const recipe = el('[data-recipe]')
-      if (recipe)
-        return openDialog(document.getElementById(recipe.dataset.recipe!) as HTMLDialogElement)
 
       // Catalogue
       const save = el('.save-ref')
       if (save) {
         const on = save.getAttribute('aria-pressed') !== 'true'
-        save.setAttribute('aria-pressed', String(on))
-        save.closest('.reference')?.classList.toggle('saved', on)
-        const count = document.querySelectorAll('.save-ref[aria-pressed="true"]').length
-        const badge = document.querySelector('#voir-selection b')
-        if (badge) badge.textContent = String(count)
-        const totalEl = document.getElementById('total')
-        if (totalEl) totalEl.textContent = `${count} produit${count > 1 ? 's' : ''} sélectionné${count > 1 ? 's' : ''}`
+        markSaved(save, on)
+        const ids = syncSelection()
+        try {
+          sessionStorage.setItem(CLE, JSON.stringify(ids))
+        } catch {
+          // Stockage bloqué par le navigateur : la sélection reste valable sur cette page.
+        }
+        // Dernier produit retiré : on revient au catalogue complet.
+        if (!ids.length) showOnlySaved(false)
+        runSearch()
+        // La carte retirée disparaît : le focus clavier passe à la suivante.
+        if (save.closest<HTMLElement>('.reference')?.hidden)
+          (
+            document.querySelector<HTMLElement>('#resultats .reference:not([hidden]) .save-ref') ??
+            document.getElementById('voir-selection')
+          )?.focus({ preventScroll: true })
         return
       }
       const selBtn = el('#voir-selection')
       if (selBtn) {
         const any = document.querySelector('.save-ref[aria-pressed="true"]')
-        const totalEl = document.getElementById('total')
+        showOnlySaved(!!any && !document.body.classList.contains('only-saved'))
+        runSearch()
         if (!any) {
+          // Rien à filtrer : le message s'affiche, sans le bouton « Tout afficher ».
+          const meta = document.querySelector<HTMLElement>('.result-meta')
+          const totalEl = document.getElementById('total')
+          const reset = meta?.querySelector<HTMLElement>('.unfilter')
           if (totalEl) totalEl.textContent = 'Aucun produit sélectionné'
-          return
+          if (reset) reset.hidden = true
+          if (meta) meta.hidden = false
+          announce('Aucun produit sélectionné')
         }
-        const onlySaved = document.body.classList.toggle('only-saved')
-        selBtn.setAttribute('aria-pressed', String(onlySaved))
-        return runSearch()
+        return
       }
       if (el('#effacer') || el('.unfilter')) {
         if (search) search.value = ''
-        document.body.classList.remove('only-saved')
-        document.getElementById('voir-selection')?.setAttribute('aria-pressed', 'false')
+        // La croix efface seulement le texte ; « Tout afficher » quitte aussi la sélection.
+        if (!el('#effacer')) showOnlySaved(false)
         runSearch()
         search?.focus()
         return
@@ -710,13 +810,7 @@ export function Behaviors() {
       const openSpot = document.querySelector<HTMLElement>('.spot.open .spot-btn')
       closeSpots()
       openSpot?.focus()
-      const nav = document.getElementById('navigation')
-      if (nav?.classList.contains('open')) {
-        nav.classList.remove('open')
-        const toggle = document.querySelector<HTMLElement>('.menu-toggle')
-        toggle?.setAttribute('aria-expanded', 'false')
-        toggle?.focus()
-      }
+      if (navPanel?.classList.contains('open')) closeMenu()?.focus()
       const panel = document.getElementById('subnav')
       if (panel && !panel.hidden) {
         const inside = panel.contains(document.activeElement)

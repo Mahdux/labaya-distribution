@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
-import { recipes } from '../recettes/recipes'
+import { recipeHref, recipes } from '../recettes/recipes'
 import { Frame } from '../shared/Frame'
 import { StoreFinder } from './StoreFinder'
 import { frites, fruits, legumes } from '../catalogue/products'
@@ -66,7 +66,15 @@ function Familles() {
         <div className="food-links">
           {familles.map((f) => (
             <a key={f.id} href={`/labaya-v2.preview/produits#${f.id}`}>
-              <img src={`/labaya-v2/assets/${f.id}-sm.webp`} alt="" />
+              <img
+                src={`/labaya-v2/assets/gammes/${f.id}-720.webp`}
+                srcSet={`/labaya-v2/assets/gammes/${f.id}-360.webp 360w, /labaya-v2/assets/gammes/${f.id}-720.webp 720w`}
+                sizes="(max-width: 760px) 26vw, 14vw"
+                width={720}
+                height={720}
+                loading="lazy"
+                alt=""
+              />
               <span className="food-name">{f.name}</span>
               {' '}
               <span className="food-count">{f.count} produits</span>
@@ -90,7 +98,7 @@ function Idees() {
       <p>Quatre idées simples pour varier les repas, du plat au dessert.</p>
       <div className="idea-cards">
         {idees.map((r) => (
-          <a key={r.id} className="idea-card" href="/labaya-v2.preview/recettes">
+          <a key={r.id} className="idea-card" href={recipeHref(r)}>
             <span className="idea-photo">
               <img src={r.image} width={950} height={712} alt="" loading="lazy" />
             </span>
@@ -135,7 +143,8 @@ function PointsDeVente() {
             <li>
               <img
                 className="carrefour"
-                src="/labaya-v2/assets/partenaires/carrefour.png"
+                loading="lazy"
+                src="/labaya-v2/assets/partenaires/carrefour-400.webp"
                 alt="Carrefour"
                 width="2000"
                 height="2000"
@@ -144,7 +153,8 @@ function PointsDeVente() {
             <li>
               <img
                 className="geant"
-                src="/labaya-v2/assets/partenaires/geant.jpg"
+                loading="lazy"
+                src="/labaya-v2/assets/partenaires/geant-400.webp"
                 alt="Géant"
                 width="900"
                 height="900"
@@ -153,6 +163,7 @@ function PointsDeVente() {
             <li>
               <img
                 className="mg"
+                loading="lazy"
                 src="/labaya-v2/assets/partenaires/mg.jpg"
                 alt="MG"
                 width="154"
@@ -162,6 +173,7 @@ function PointsDeVente() {
             <li>
               <img
                 className="cash-carry"
+                loading="lazy"
                 src="/labaya-v2/assets/partenaires/cash-carry.jpg"
                 alt="Cash &amp; Carry"
                 width="640"

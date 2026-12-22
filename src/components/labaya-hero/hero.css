@@ -1,18 +1,18 @@
 @font-face {
   font-family: LBHOutfit;
-  src: url('/labaya-hero/outfit.ttf') format('truetype');
+  src: url('/labaya-v2/polices/outfit-v1.woff2') format('woff2');
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
   font-family: LBHSpectral;
-  src: url('/labaya-hero/spectral.ttf') format('truetype');
+  src: url('/labaya-v2/polices/spectral-v1.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: LBHSpectral;
-  src: url('/labaya-hero/spectral-italic.ttf') format('truetype');
+  src: url('/labaya-v2/polices/spectral-italic-v1.woff2') format('woff2');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -1476,5 +1476,69 @@ html:has(dialog.lbh-is-sheet[open]) {
   }
   .lbh-root.lbh-root.lbh-root .lbh-showcase {
     width: min(100%, calc(var(--lbh-hero-h) - 64px));
+  }
+}
+
+/* Pause / lecture de la rotation : discret, dans le coin libre sous la photo */
+.lbh-root .lbh-play {
+  position: absolute;
+  inset-inline-end: 2%;
+  bottom: 2%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #f9f5f066;
+  border-radius: 50%;
+  background: rgb(17 61 50/0.86);
+  color: var(--ivory);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.lbh-root .lbh-play svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lbh-root .lbh-play path:last-child,
+.lbh-root .lbh-play.lbh-stopped path:first-child {
+  display: none;
+}
+.lbh-root .lbh-play.lbh-stopped path:last-child {
+  display: inline;
+}
+.lbh-root .lbh-play:active {
+  transform: scale(0.97);
+}
+.lbh-root .lbh-play:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lbh-root .lbh-play:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lbh-root .lbh-play {
+    transition: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .lbh-root .lbh-play {
+    border: 2px solid currentColor;
+    background: #113d32;
   }
 }

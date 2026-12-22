@@ -42,10 +42,6 @@
 :where(html.labaya-v2-root) .meter span {
   transition: transform 0.2s linear;
 }
-:where(html.labaya-v2-root) .save-ref[aria-pressed='true'] {
-  background: var(--gold);
-  color: var(--green);
-}
 :where(html.labaya-v2-root) .product-pdf[aria-disabled='true'],
 :where(html.labaya-v2-root) .languages [aria-disabled='true'] {
   opacity: 0.55;
@@ -110,7 +106,7 @@
   transition: none;
 }
 :where(html.labaya-v2-root)
-  :is(.tabs [data-plate], .thumbs [data-src], [data-recipe], [data-filter]):active {
+  :is(.tabs [data-plate], .thumbs [data-src], .dish-card, [data-filter]):active {
   transform: scale(0.97);
   transition: transform 100ms ease-out;
 }
@@ -122,7 +118,7 @@
   outline: 3px solid var(--green);
   outline-offset: 2px;
 }
-:where(html.labaya-v2-root) :is(.hero, header, footer, #viewer) :focus-visible {
+:where(html.labaya-v2-root) :is(.hero, header, #viewer) :focus-visible {
   outline-color: var(--gold);
 }
 :where(html.labaya-v2-root) .hero-play {

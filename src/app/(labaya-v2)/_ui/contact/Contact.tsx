@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 import { Frame } from '../shared/Frame'
+import type { QuestionReponse } from '../shared/seo'
 import { DemandeForm } from './DemandeForm'
 
 /*
@@ -171,6 +172,55 @@ function Formulaire() {
   )
 }
 
+export const questionsContact: QuestionReponse[] = [
+  {
+    q: 'LaBaya Distribution livre-t-elle dans ma ville ?',
+    a: (
+      <>
+        LaBaya livre en Tunisie avec ses propres camions réfrigérés. Indiquez votre ville et vos
+        produits dans{' '}
+        <a href="#formulaire" data-demande="devis">
+          votre demande
+        </a>
+        {' : '}nous vous confirmons la livraison et ses modalités.
+      </>
+    ),
+  },
+  {
+    q: 'Où acheter les produits The Nile en Tunisie ?',
+    a: (
+      <>
+        Dans le rayon surgelés de Carrefour, Géant, MG et Cash &amp; Carry. Tapez votre ville dans{' '}
+        <a href="/labaya-v2.preview/particuliers#recherche-magasin">la recherche de magasins</a> pour trouver le
+        plus proche.
+      </>
+    ),
+  },
+  {
+    q: 'Comment obtenir un devis professionnel ?',
+    a: (
+      <>
+        Remplissez{' '}
+        <a href="#formulaire" data-demande="devis">
+          votre demande de devis
+        </a>{' '}
+        avec votre établissement, les produits et les quantités. Notre équipe vous répond par e-mail
+        ou par téléphone. Découvrez aussi{' '}
+        <a href="/labaya-v2.preview/professionnels">l’espace professionnel</a>.
+      </>
+    ),
+  },
+  {
+    q: 'Comment LaBaya maintient-elle la chaîne du froid ?',
+    a: (
+      <>
+        Nos produits restent à −18 °C du stockage à la livraison, grâce à nos installations
+        frigorifiques et à notre flotte de camions réfrigérés.
+      </>
+    ),
+  },
+]
+
 function Questions() {
   return (
     <section id="faq" className="faq wrap space" aria-labelledby="contact-faq-title">
@@ -181,45 +231,12 @@ function Questions() {
         </h2>
       </div>
       <div className="questions">
-        <details name="contact-faq">
-          <summary>LaBaya Distribution livre-t-elle dans ma ville ?</summary>
-          <p>
-            Indiquez votre ville et les produits souhaités dans{' '}
-            <a href="#formulaire" data-demande="devis">
-              votre demande
-            </a>
-            . L’équipe vous précisera si votre établissement peut être livré et selon quelles
-            modalités.
-          </p>
-        </details>
-        <details name="contact-faq">
-          <summary>Où acheter les produits The Nile en Tunisie ?</summary>
-          <p>
-            Précisez le produit et votre ville dans{' '}
-            <a href="#formulaire" data-demande="question">
-              une demande de point de vente
-            </a>
-            . L’équipe vous orientera vers les magasins selon les informations disponibles.
-          </p>
-        </details>
-        <details name="contact-faq">
-          <summary>Comment obtenir un devis professionnel ?</summary>
-          <p>
-            Indiquez votre établissement, les produits et les quantités dans{' '}
-            <a href="#formulaire" data-demande="devis">
-              votre demande de devis
-            </a>
-            . L’équipe vous répondra par e-mail ou par téléphone. Découvrez aussi{' '}
-            <a href="/labaya-v2.preview/professionnels">l’espace professionnel</a>.
-          </p>
-        </details>
-        <details name="contact-faq">
-          <summary>Comment LaBaya maintient-elle la chaîne du froid ?</summary>
-          <p>
-            Nos produits restent à −18 °C du stockage à la livraison, grâce à nos installations
-            frigorifiques et à notre flotte de camions réfrigérés.
-          </p>
-        </details>
+        {questionsContact.map(({ q, a }) => (
+          <details key={q} name="contact-faq">
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
       </div>
     </section>
   )

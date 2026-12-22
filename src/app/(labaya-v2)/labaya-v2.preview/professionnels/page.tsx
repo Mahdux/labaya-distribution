@@ -1,5 +1,6 @@
 import { Professionnels } from '../../_ui/professionnels/Professionnels'
-export const metadata = { title: 'LaBaya V2 · Professionnels' }
+import { metaPage } from '../../_ui/shared/seo'
+export const metadata = metaPage('professionnels')
 export default function Page() {
   return <Professionnels />
 }
