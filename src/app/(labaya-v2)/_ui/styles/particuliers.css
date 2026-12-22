@@ -157,8 +157,11 @@
 :where(html.labaya-v2-root:has(.lbv2.families)) .retail .geant {
   width: clamp(78px, 8vw, 115px);
 }
-:where(html.labaya-v2-root:has(.lbv2.families)) .retail .cash-carry {
-  width: clamp(42px, 4vw, 62px);
+:where(html.labaya-v2-root:has(.lbv2.families)) .retail .wordmark {
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--green);
 }
 :where(html.labaya-v2-root:has(.lbv2.families)) .tunisia {
   width: 100%;
