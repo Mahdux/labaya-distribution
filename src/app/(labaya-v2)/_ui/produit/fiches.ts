@@ -1,3 +1,4 @@
+import { adresseProduit } from './adresses'
 import { legumes, fruits, frites, type ProductSample } from '../catalogue/products'
 
 /*
@@ -23,6 +24,8 @@ type Extra = {
   /** Mot en italique dans le titre : surgelés / surgelée… */
   frozen: string
   lead: string
+  /** Description pour Google, quand l’accroche seule est trop courte. */
+  description?: string
   ingredient: string
   prep: string
   nutrition: Nutrition
@@ -211,6 +214,8 @@ const extras: Record<string, Extra> = {
     the: 'les potato wedges',
     frozen: 'surgelés',
     lead: 'Des quartiers de pommes de terre avec la peau, dorés au four ou à la friteuse.',
+    description:
+      'Des quartiers de pommes de terre avec la peau, dorés au four ou à la friteuse. Potato Wedges surgelés Crown, distribués en Tunisie par LaBaya.',
     ingredient: 'Pommes de terre, huile végétale, épices.',
     prep: 'Au four ou en friteuse',
     nutrition: n(565, 135, 4.6, 0.5, 19.8, 0.5, 2.6, 2.4, 0.6),
@@ -233,6 +238,8 @@ const extras: Record<string, Extra> = {
     the: 'les pommes frites',
     frozen: 'surgelées',
     lead: 'La coupe classique Crown, moelleuse à cœur et dorée à l’extérieur.',
+    description:
+      'La coupe classique Crown, moelleuse à cœur et dorée à l’extérieur. Pommes frites surgelées, distribuées en Tunisie par LaBaya.',
     ingredient: 'Pommes de terre, huile végétale.',
     prep: 'Au four ou en friteuse',
     nutrition: n(585, 140, 4.5, 0.5, 21.5, 0.4, 2.2, 2.4, 0.05),
@@ -274,9 +281,16 @@ export const fiches: readonly Fiche[] = [
   ...withFamily(frites, 'frites'),
 ]
 
-export const ficheById = (id: string) => fiches.find((f) => f.id === id)
-export const productHref = (id: string) => `/labaya-v2.preview/produits/${id}`
-export const pdfHref = (id: string) => `/labaya-v2.preview/produits/${id}/fiche-produit`
+export { adresseProduit, pdfHref, productHref } from './adresses'
+export const ficheByAdresse = (adresse: string) =>
+  fiches.find((f) => adresseProduit(f.id) === adresse)
+
+/** Les 4 produits suivants de la même famille, en boucle : chaque fiche reçoit autant de liens. */
+export const produitsAssocies = (f: Fiche): Fiche[] => {
+  const famille = fiches.filter((x) => x.family === f.family)
+  const i = famille.findIndex((x) => x.id === f.id)
+  return [...famille.slice(i + 1), ...famille.slice(0, i)].slice(0, 4)
+}
 
 export const familyLabel: Record<Family, string> = {
   legumes: 'Légumes surgelés',

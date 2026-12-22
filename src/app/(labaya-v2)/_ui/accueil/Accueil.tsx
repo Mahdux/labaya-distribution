@@ -15,8 +15,6 @@ export function Accueil({ plate = 0 }: { plate?: 0 | 1 | 2 }) {
           embedded
           initialPlate={plate}
           productsHref="/labaya-v2.preview/produits"
-          broccoliHref="/labaya-v2.preview/produits/brocolis"
-          productBaseHref="/labaya-v2.preview/produits"
           contactHref="/labaya-v2.preview/contact"
         />
       }
@@ -85,7 +83,7 @@ function Gammes() {
         </p>
       </div>
       <div className="product-grid">
-        <a className="tile" href="/labaya-v2.preview/produits/wedges">
+        <a className="tile" href={productHref('wedges')}>
           <span className="crop">
             <img
               src="/labaya-v2/assets/gamme-wedges-cuisine-993.webp"
@@ -107,7 +105,7 @@ function Gammes() {
             </span>
           </span>
         </a>
-        <a className="tile" href="/labaya-v2.preview/produits/allumettes">
+        <a className="tile" href={productHref('allumettes')}>
           <span className="crop">
             <img
               src="/labaya-v2/assets/gamme-frites-cuisine-993.webp"

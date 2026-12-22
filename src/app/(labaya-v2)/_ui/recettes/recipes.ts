@@ -1,3 +1,5 @@
+import { productHref } from '../produit/adresses'
+
 export type RecipeSample = {
   id: string
   /** Adresse de la page : /recettes/<slug>. Ne plus la changer une fois en ligne. */
@@ -36,7 +38,7 @@ export const recipes = [
       'Faites dorer les brocolis et l’ail émincé dans l’huile d’olive.',
       'Hors du feu, ajoutez le zeste, un filet de jus de citron et les amandes. Salez et poivrez.',
     ],
-    link: '/labaya-v2.preview/produits/brocolis',
+    link: productHref('brocolis'),
     label: 'Voir la fiche des brocolis',
     category: 'Légumes',
   },
@@ -58,7 +60,7 @@ export const recipes = [
       'Ajoutez le miel et laissez réduire à feu doux en écrasant quelques baies.',
       'Laissez tiédir puis versez la compotée sur les yaourts.',
     ],
-    link: '/labaya-v2.preview/produits/myrtilles',
+    link: productHref('myrtilles'),
     label: 'Voir la fiche des myrtilles',
     category: 'Fruits',
   },
@@ -81,7 +83,7 @@ export const recipes = [
       'Faites-les dorer au four en suivant les indications du sachet.',
       'Mélangez le yaourt avec le jus et le zeste du demi-citron. Servez la sauce à part.',
     ],
-    link: '/labaya-v2.preview/produits/wedges',
+    link: productHref('wedges'),
     label: 'Voir la fiche des potato wedges',
     category: 'Frites',
   },
@@ -104,7 +106,7 @@ export const recipes = [
       'Ajoutez les petits pois et faites-les cuire selon les indications du sachet, jusqu’à ce qu’ils soient tendres.',
       'Ajoutez la menthe et la crème hors du feu. Mixez au mixeur plongeant.',
     ],
-    link: '/labaya-v2.preview/produits/petits-pois',
+    link: productHref('petits-pois'),
     label: 'Voir la fiche des petits pois',
     category: 'Légumes',
   },
@@ -127,7 +129,7 @@ export const recipes = [
       'Chauffez l’huile dans une poêle et ajoutez le cumin.',
       'Faites revenir les carottes quelques minutes puis arrosez-les de jus de citron.',
     ],
-    link: '/labaya-v2.preview/produits/carottes',
+    link: productHref('carottes'),
     label: 'Voir la fiche des carottes',
     category: 'Légumes',
   },
@@ -150,7 +152,7 @@ export const recipes = [
       'Faites fondre le beurre dans une poêle. Ajoutez la mangue et le sucre puis faites cuire selon les indications du sachet.',
       'Quand les fruits sont dorés, versez un filet de jus de citron vert et parsemez de zeste.',
     ],
-    link: '/labaya-v2.preview/produits/mangues',
+    link: productHref('mangues'),
     label: 'Voir la fiche des mangues',
     category: 'Fruits',
   },
@@ -173,7 +175,7 @@ export const recipes = [
       'Hachez le persil. Faites revenir l’ail émincé dans l’huile, puis incorporez le persil hors du feu.',
       'Mélangez la persillade aux frites chaudes juste avant de servir.',
     ],
-    link: '/labaya-v2.preview/produits/allumettes',
+    link: productHref('allumettes'),
     label: 'Voir la fiche des frites allumettes',
     category: 'Frites',
   },

@@ -8,12 +8,12 @@ import {
   cookingTips,
   fallbackRecipe,
   familyLabel,
-  fiches,
   fmt,
   packLabel,
   pdfHref,
   pron,
   productHref,
+  produitsAssocies,
   storageTips,
 } from './fiches'
 
@@ -515,7 +515,6 @@ function Contact({ f }: { f: Fiche }) {
 }
 
 function ProduitsAssocies({ f }: { f: Fiche }) {
-  const others = fiches.filter((x) => x.family === f.family && x.id !== f.id).slice(0, 4)
   return (
     <section className="related wrap product-zone" id="zone-9" aria-labelledby="related-title">
       <div className="more-heading">
@@ -534,10 +533,18 @@ function ProduitsAssocies({ f }: { f: Fiche }) {
         </a>
       </div>
       <div className="more-products">
-        {others.map((o) => (
+        {produitsAssocies(f).map((o) => (
           <a key={o.id} href={productHref(o.id)}>
             <span className="pack-art">
-              <img loading="lazy" alt="" width={o.width} height={o.height} src={o.src} />
+              <img
+                loading="lazy"
+                alt=""
+                width={o.width}
+                height={o.height}
+                src={o.src}
+                // Photo en largeur (haricots verts) : recadrée en hauteur, il lui faut un plus grand fichier.
+                {...(o.width > o.height && { srcSet: o.srcSet, sizes: '(max-width: 760px) 110vw, 640px' })}
+              />
             </span>
             <span className="pack-name">
               {o.name}

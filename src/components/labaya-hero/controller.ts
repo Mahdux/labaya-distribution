@@ -1,5 +1,6 @@
 import { arcFrames } from './motion'
 import { products } from './products'
+import { productHref } from '../../app/(labaya-v2)/_ui/produit/adresses'
 type Flight = {
   from: number
   to: number
@@ -383,11 +384,7 @@ export function mountHero(root: HTMLElement, initial: number, base: string) {
     const p = products[id]
     previous = origin
     const link = one('.lbh-link-product') as HTMLAnchorElement
-    const linkBase = link.dataset.base
-    if (linkBase) {
-      link.href = linkBase + '/' + p.slug
-      link.hidden = false
-    } else link.hidden = id !== 'brocolis'
+    link.href = productHref(p.slug)
     one('.lbh-title').textContent = p.title
     one('.lbh-intro').textContent = p.intro
     one('.lbh-idea').textContent = p.idea

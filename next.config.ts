@@ -4,6 +4,8 @@ import createNextIntlPlugin from 'next-intl/plugin'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
+import { redirectionsProduits } from './src/app/(labaya-v2)/_ui/produit/adresses'
+
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
@@ -31,6 +33,9 @@ const nextConfig: NextConfig = {
       // Visuels « Arc » du hero (fruits, légumes, frites).
       { pathname: '/images/hero/**' },
     ],
+  },
+  async redirects() {
+    return redirectionsProduits()
   },
   async headers() {
     const cache = (source: string, value: string) => ({

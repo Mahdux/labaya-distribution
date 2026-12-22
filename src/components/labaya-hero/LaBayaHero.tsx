@@ -31,9 +31,6 @@ export type LaBayaHeroProps = {
   initialPlate?: 0 | 1 | 2
   embedded?: boolean
   productsHref: string
-  broccoliHref: string
-  /** Base des fiches produits : active le lien « fiche complète » pour chaque produit. */
-  productBaseHref?: string
   contactHref?: string
   id?: string
 }
@@ -41,8 +38,6 @@ export function LaBayaHero({
   initialPlate = 0,
   embedded = false,
   productsHref,
-  broccoliHref,
-  productBaseHref,
   contactHref = '#contact',
   id = 'contenu',
 }: LaBayaHeroProps) {
@@ -200,7 +195,7 @@ export function LaBayaHero({
                 Idée en cuisine
               </h3>
               <p className="lbh-idea"></p>
-              <a className="lbh-link-product" hidden href={broccoliHref} data-base={productBaseHref}>
+              <a className="lbh-link-product" href={productsHref}>
                 Voir la fiche complète →
               </a>
               <a href={contactHref} className="lbh-formats lbh-btn lbh-primary">

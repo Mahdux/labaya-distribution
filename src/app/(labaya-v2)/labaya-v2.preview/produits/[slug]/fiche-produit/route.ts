@@ -6,7 +6,8 @@ import {
   cookingTips,
   fallbackRecipe,
   familyLabel,
-  ficheById,
+  adresseProduit,
+  ficheByAdresse,
   fiches,
   fmt,
   packLabel,
@@ -19,7 +20,7 @@ import { PdfDoc, hex, wrap } from '../../../../_ui/produit/pdf'
 export const dynamic = 'force-static'
 export const dynamicParams = false
 export function generateStaticParams() {
-  return fiches.map((f) => ({ slug: f.id }))
+  return fiches.map((f) => ({ slug: adresseProduit(f.id) }))
 }
 
 const PUBLIC = path.join(process.cwd(), 'public')
@@ -42,7 +43,7 @@ async function jpeg(publicPath: string, width: number, background = '#ffffff', h
 }
 
 export async function GET(_req: Request, { params }: { params: Promise<{ slug: string }> }) {
-  const f = ficheById((await params).slug)
+  const f = ficheByAdresse((await params).slug)
   if (!f) return new Response('Fiche introuvable', { status: 404 })
 
   const doc = new PdfDoc()

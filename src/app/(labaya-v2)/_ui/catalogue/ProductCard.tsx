@@ -1,4 +1,5 @@
 import { norm } from '../shared/norm'
+import { productHref } from '../produit/adresses'
 import type { ProductSample } from './products'
 
 // Mots en plus du nom et de la marque : on trouve aussi un produit par sa gamme.
@@ -53,7 +54,7 @@ export function ProductCard({
           </svg>
         </p>
         <h3>
-          <a className="open-ref" href={'/labaya-v2.preview/produits/' + product.id}>
+          <a className="open-ref" href={productHref(product.id)}>
             <span>{name}</span>
           </a>
         </h3>

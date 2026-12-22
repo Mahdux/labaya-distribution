@@ -119,7 +119,9 @@ export function metaProduit(f: Fiche): Metadata {
   return meta({
     href: productHref(f.id),
     title: `${nomComplet(f)} ${f.brand} · LaBaya`,
-    description: pack ? `${f.lead} Conditionnement : ${pack.toLowerCase()}.` : f.lead,
+    description:
+      f.description ??
+      (pack ? `${f.lead} Conditionnement : ${pack.toLowerCase()}.` : f.lead),
     image: { url: f.photo, width: f.photoWidth, height: f.photoHeight, alt: f.alt },
   })
 }

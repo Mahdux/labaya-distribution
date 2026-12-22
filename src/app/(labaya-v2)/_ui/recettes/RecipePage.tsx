@@ -17,8 +17,9 @@ const Icon = ({ id }: { id: string }) => (
 
 /** Une recette, à sa propre adresse : partageable et lisible par Google et les moteurs IA. */
 export function RecipePage({ recipe: r }: { recipe: RecipeSample }) {
-  const others = recipes.filter((x) => x.slug !== r.slug)
-  // La même famille d'abord, puis les autres.
+  // Les recettes suivantes, en boucle : chacune reçoit des liens. La même famille d'abord.
+  const i = recipes.findIndex((x) => x.slug === r.slug)
+  const others = [...recipes.slice(i + 1), ...recipes.slice(0, i)]
   const suggestions = [
     ...others.filter((x) => x.category === r.category),
     ...others.filter((x) => x.category !== r.category),
