@@ -1,76 +1,79 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
+import { pdfHref, productHref } from '@/v2/adresses'
+import type { Catalogue, Fiche } from '@/v2/catalogue'
+import type { Contenu, Photo } from '@/v2/champs'
+import { getCatalogue, getPage, getReglages } from '@/v2/lire'
+import type { pages } from '@/v2/pages'
+import {
+  conseilsDuProduit,
+  FAMILLE,
+  ideeDuProduit,
+  packLabel,
+  produitsAssocies,
+  questionsProduit,
+  recetteDuProduit,
+  remplacer,
+  valeursProduit,
+  type QuestionProduit,
+} from '@/v2/produit'
+import { EnvoiForm } from '../contact/EnvoiForm'
 import { Frame } from '../shared/Frame'
+import { Icone } from '../shared/Icone'
+import { taillesRecadrees } from '../shared/Image'
 import { faq, filAriane, JsonLd, produit } from '../shared/seo'
 import { Sheet } from '../shared/Sheet'
-import { recipes } from '../recettes/recipes'
-import {
-  type Fiche,
-  cookingTips,
-  fallbackRecipe,
-  familyLabel,
-  fmt,
-  packLabel,
-  pdfHref,
-  pron,
-  productHref,
-  produitsAssocies,
-  storageTips,
-} from './fiches'
+import { Riche, Titre } from '../shared/Texte'
 
-const Icon = ({ id }: { id: string }) => (
-  <svg className="ico" aria-hidden="true">
-    <use href={'#' + id} />
-  </svg>
-)
+type Textes = Contenu<typeof pages.ficheProduit>
+type Partie<K extends keyof Textes> = { f: Fiche; t: Textes[K] }
 
-export function ProductDetail({ fiche }: { fiche: Fiche }) {
-  const questions = questionsProduit(fiche).map(([q, a]) => ({ q, a }))
+export async function ProductDetail({ fiche }: { fiche: Fiche }) {
+  const [t, catalogue, { email }] = await Promise.all([getPage('ficheProduit'), getCatalogue(), getReglages()])
+  const questions = questionsProduit(fiche, t)
+  const idee = ideeDuProduit(fiche, catalogue)
   const fil = filAriane([
     ['Accueil', '/labaya-v2.preview'],
     ['Nos produits', '/labaya-v2.preview/produits'],
-    [fiche.name, productHref(fiche.id)],
+    [fiche.name, productHref(fiche.slug)],
   ])
   return (
     <>
-    <JsonLd graph={[produit(fiche), fil, faq(questions)]} />
-    <Frame active="Catalogue" className="product-page">
-      <main id="contenu" className="pdp">
-        <Presentation f={fiche} />
-        <Conservation f={fiche} />
-        <Cuisson f={fiche} />
-        <Nutrition f={fiche} />
-        <IdeeRecette f={fiche} />
-        <Questions f={fiche} />
-        <Contact f={fiche} />
-        <ProduitsAssocies f={fiche} />
-      </main>
-    </Frame>
+      <JsonLd graph={[produit(fiche), fil, faq(questions)]} />
+      <Frame active="Catalogue" className="product-page">
+        <main id="contenu" className="pdp">
+          <Presentation f={fiche} catalogue={catalogue} />
+          <Conservation f={fiche} t={t.conservation} />
+          <Cuisson f={fiche} t={t.cuisson} conseils={conseilsDuProduit(fiche, t)} avecIdee={Boolean(idee)} />
+          <Nutrition f={fiche} t={t.nutrition} />
+          {idee && <IdeeRecette idee={idee} />}
+          <Questions f={fiche} t={t.faq} questions={questions} />
+          <Contact f={fiche} t={t.contact} email={email} />
+          <ProduitsAssocies t={t.associes} f={fiche} produits={produitsAssocies(fiche, catalogue)} />
+        </main>
+      </Frame>
     </>
   )
 }
 
-/** Tailles de la grande photo : recadrée en carré, une photo large doit être chargée plus grande. */
-const photoSet = (f: Fiche) => {
-  const large = Math.max(1, f.photoWidth / f.photoHeight)
-  return {
-    srcSet: f.srcSet.includes(`${f.photo} `) ? f.srcSet : `${f.srcSet}, ${f.photo} ${f.photoWidth}w`,
-    sizes: `(max-width: 760px) ${Math.round(88 * large)}vw, ${Math.round(44 * large)}vw`,
-  }
-}
+/** Tailles de la grande photo, recadrée en carré. */
+const photoSet = (photo: Photo) => ({
+  srcSet: photo.srcSet,
+  sizes: photo.srcSet && taillesRecadrees(photo, [['max-width: 760px', 88, 'vw'], ['', 44, 'vw']]),
+})
 
-function gallery(f: Fiche) {
-  const own = recipes.find((r) => r.id === f.recipe)
+/** La photo du produit, son sachet, les photos ajoutées dans le back-office, puis le plat cuisiné. */
+function gallery(f: Fiche, catalogue: Catalogue) {
+  const recette = recetteDuProduit(f, catalogue)
   return [
-    { src: f.photo, mini: f.src, alt: f.alt, label: f.name, w: f.photoWidth, h: f.photoHeight },
-    ...(f.sachet
-      ? [{ src: f.sachet, mini: f.sachet, alt: `Le sachet ${f.name} ${f.brand}`, label: `Sachet ${f.brand}`, w: 800, h: 800 }]
-      : []),
-    ...(own ? [{ src: own.image, mini: own.image, alt: own.title, label: 'Suggestion de présentation', w: 950, h: 712 }] : []),
+    { ...f.photo, label: f.name },
+    ...(f.sachet ? [{ ...f.sachet, alt: `Le sachet ${f.name} ${f.brand}`, label: `Sachet ${f.brand}` }] : []),
+    ...f.galerie.map((p) => ({ ...p, label: p.alt || f.name })),
+    ...(recette ? [{ ...recette.image, label: 'Suggestion de présentation' }] : []),
   ]
 }
 
-function Presentation({ f }: { f: Fiche }) {
-  const photos = gallery(f)
+function Presentation({ f, catalogue }: { f: Fiche; catalogue: Catalogue }) {
+  const photos = gallery(f, catalogue)
   const pack = packLabel(f)
   return (
     <section className="intro wrap" aria-labelledby="product-name">
@@ -83,17 +86,17 @@ function Presentation({ f }: { f: Fiche }) {
             <a href="/labaya-v2.preview/produits">Nos produits</a>
           </li>
           <li>
-            <a href={`/labaya-v2.preview/produits#${f.family}`}>{familyLabel[f.family]}</a>
+            <a href={`/labaya-v2.preview/produits#${f.family}`}>{FAMILLE[f.family]}</a>
           </li>
           <li aria-current="page">{f.name}</li>
         </ol>
         <a
           className="pdf-link product-pdf"
-          href={pdfHref(f.id)}
-          download={`fiche-${f.id}-labaya.pdf`}
+          href={f.pdf ?? pdfHref(f.slug)}
+          download={`fiche-${f.slug}-labaya.pdf`}
           aria-label={`Fiche produit PDF, ${f.name} (téléchargement)`}
         >
-          <Icon id="dl" />
+          <Icone id="dl" />
           <span className="pdf-title">Fiche produit</span>
           <span className="filetype">PDF</span>
         </a>
@@ -104,14 +107,14 @@ function Presentation({ f }: { f: Fiche }) {
             <img
               id="photo-main"
               src={photos[0].src}
-              {...photoSet(f)}
+              {...photoSet(f.photo)}
               alt={photos[0].alt}
-              width={photos[0].w}
-              height={photos[0].h}
+              width={photos[0].width}
+              height={photos[0].height}
               fetchPriority="high"
             />
             <span className="lens">
-              <Icon id="zoom" />
+              <Icone id="zoom" />
             </span>
           </button>
           <div className="gallery-bar">
@@ -127,16 +130,16 @@ function Presentation({ f }: { f: Fiche }) {
                       data-src={p.src}
                       data-alt={p.alt}
                     >
-                      <img src={p.mini} width={90} height={90} alt="" loading="lazy" />
+                      <img src={(p.mini ?? p).src} width={90} height={90} alt="" loading="lazy" />
                     </button>
                   ))}
                 </div>
                 <div className="gallery-nav">
                   <button type="button" className="circle back-photo" aria-label="Photo précédente">
-                    <Icon id="go" />
+                    <Icone id="go" />
                   </button>
                   <button type="button" className="circle next-photo" aria-label="Photo suivante">
-                    <Icon id="go" />
+                    <Icone id="go" />
                   </button>
                 </div>
               </>
@@ -150,13 +153,13 @@ function Presentation({ f }: { f: Fiche }) {
             <div className="viewer-bar">
               {photos.length > 1 && (
                 <button type="button" className="back-photo" aria-label="Photo précédente">
-                  <Icon id="go" />
+                  <Icone id="go" />
                 </button>
               )}
               <p id="viewer-title">{photos[0].label}</p>
               {photos.length > 1 && (
                 <button type="button" className="next-photo" aria-label="Photo suivante">
-                  <Icon id="go" />
+                  <Icone id="go" />
                 </button>
               )}
             </div>
@@ -166,19 +169,19 @@ function Presentation({ f }: { f: Fiche }) {
           <div className="overview">
             <div className="label">{f.brand}</div>
             <h1 id="product-name">
-              {f.name} <em>{f.frozen}</em>
+              {f.name} {f.frozen && <em>{f.frozen}</em>}
             </h1>
             <p className="lead">{f.lead}</p>
             <ul className="features" role="list">
               {[
                 ...(pack ? [['bag', 'Conditionnement', pack]] : []),
-                ['snow', 'Conservation', '−18 °C'],
-                ['pot', 'Préparation', f.prep],
-                ['pin', 'Origine', 'Voir le sachet'],
+                ['snow', 'Conservation', f.conservation],
+                ...(f.prep ? [['pot', 'Préparation', f.prep]] : []),
+                ['pin', 'Origine', f.origine],
               ].map(([icon, label, value]) => (
                 <li key={label}>
                   <span className="feature-icon" aria-hidden="true">
-                    <Icon id={icon} />
+                    <Icone id={icon} />
                   </span>
                   <span className="feature-copy">
                     <span className="feature-label">{label}</span>
@@ -188,11 +191,11 @@ function Presentation({ f }: { f: Fiche }) {
               ))}
             </ul>
             <div className="product-actions">
-              <a href={`/labaya-v2.preview/contact?demande=devis&produits=${f.id}#formulaire`} className="btn quote">
-                Demander un devis <Icon id="go" />
+              <a href={`/labaya-v2.preview/contact?demande=devis&produits=${f.slug}#formulaire`} className="btn quote">
+                Demander un devis <Icone id="go" />
               </a>
               <a href="/labaya-v2.preview/particuliers#points-de-vente" className="btn where">
-                <Icon id="pin" /> Où acheter ?
+                <Icone id="pin" /> Où acheter ?
               </a>
             </div>
           </div>
@@ -202,21 +205,21 @@ function Presentation({ f }: { f: Fiche }) {
   )
 }
 
-function Conservation({ f }: { f: Fiche }) {
+function Conservation({ f, t }: Partie<'conservation'>) {
   return (
     <section id="zone-3" className="product-zone storage-zone" aria-labelledby="storage-title">
       <div className="wrap">
-        <div className="label">Le bon geste</div>
+        <div className="label">{t.label}</div>
         <h2 id="storage-title">
-          Conserver <em>{f.the}</em>
+          <Titre texte={remplacer(t.titre, valeursProduit(f))} />
         </h2>
         <ul className="storage-tips" role="list">
-          {storageTips.map((t) => (
-            <li key={t.title}>
-              <Icon id={t.icon} />
+          {t.liste.map((c, i) => (
+            <li key={i}>
+              <Icone id={c.icone} />
               <div>
-                <h3>{t.title}</h3>
-                <p>{t.text}</p>
+                <h3>{c.titre}</h3>
+                <p>{c.texte}</p>
               </div>
             </li>
           ))}
@@ -226,93 +229,98 @@ function Conservation({ f }: { f: Fiche }) {
   )
 }
 
-function Cuisson({ f }: { f: Fiche }) {
+function Cuisson({
+  f,
+  t,
+  conseils,
+  avecIdee,
+}: Partie<'cuisson'> & { conseils: ReturnType<typeof conseilsDuProduit>; avecIdee: boolean }) {
   return (
     <section id="zone-4" className="product-zone cooking-zone" aria-labelledby="cooking-title">
       <div className="wrap">
         <div className="zone-heading">
-          <div className="label">Préparation</div>
+          <div className="label">{t.label}</div>
           <h2 id="cooking-title">
-            Conseils <em>{f.family === 'fruits' ? 'd’utilisation' : 'de cuisson'}</em>
+            <Titre texte={f.family === 'fruits' ? t.titreFruits : t.titre} />
           </h2>
-          <p>Suivez toujours les temps de cuisson indiqués sur le sachet.</p>
+          <p>{t.texte}</p>
         </div>
         <div className="cook-cards">
-          {cookingTips(f).map((t) => (
-            <article key={t.title}>
+          {conseils.map((c, i) => (
+            <article key={i}>
               <span className="cook-icon">
-                <Icon id={t.icon} />
+                <Icone id={c.icone} />
               </span>
-              <h3>{t.title}</h3>
-              <p>{t.text}</p>
+              <h3>{c.titre}</h3>
+              <p>{c.texte}</p>
             </article>
           ))}
         </div>
-        <a href="#recette" className="text-link recipe-link">
-          Voir l’idée recette <Icon id="go" />
-        </a>
+        {avecIdee && (
+          <a href="#recette" className="text-link recipe-link">
+            Voir l’idée recette <Icone id="go" />
+          </a>
+        )}
       </div>
     </section>
   )
 }
 
-function Nutrition({ f }: { f: Fiche }) {
-  const v = f.nutrition
-  const rows: Array<[string, string, boolean?]> = [
-    ['Énergie', `${v.kj} kJ / ${v.kcal} kcal`],
-    ['Matières grasses', `${fmt(v.fat)} g`],
-    ['dont acides gras saturés', `${fmt(v.sat)} g`, true],
-    ['Glucides', `${fmt(v.carbs)} g`],
-    ['dont sucres', `${fmt(v.sugars)} g`, true],
-    ['Fibres alimentaires', `${fmt(v.fiber)} g`],
-    ['Protéines', `${fmt(v.protein)} g`],
-    ['Sel', `${fmt(v.salt)} g`],
-  ]
+function Nutrition({ f, t }: Partie<'nutrition'>) {
+  if (!f.ingredient && !f.nutrition.length) return null
   return (
     <section id="zone-5" className="product-zone nutrition-zone" aria-labelledby="nutrition-title">
       <div className="wrap nutrition-grid">
         <div className="ingredient-panel">
-          <img loading="lazy" width={f.photoWidth} height={f.photoHeight} src={f.photo} {...photoSet(f)} alt={f.alt} />
+          <img
+            loading="lazy"
+            width={f.photo.width}
+            height={f.photo.height}
+            src={f.photo.src}
+            {...photoSet(f.photo)}
+            alt={f.photo.alt}
+          />
         </div>
         <div className="nutrition-panel">
-          <div className="label">Nutrition</div>
+          <div className="label">{t.label}</div>
           <h2 id="nutrition-title">
-            Ingrédients et <em>valeurs nutritionnelles</em>
+            <Titre texte={t.titre} />
           </h2>
-          <p className="ingredient-copy">
-            <strong>Ingrédients</strong> · {f.ingredient}
-          </p>
-          <table aria-label={`Valeurs moyennes pour 100 grammes : ${f.name}`}>
-            <thead>
-              <tr>
-                <th scope="col">Valeurs moyennes</th>
-                <th scope="col">Pour 100 g</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map(([label, value, sub]) => (
-                <tr key={label} className={sub ? 'sub' : undefined}>
-                  <th scope="row">{label}</th>
-                  <td>{value}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="nutrition-source">
-            Valeurs indicatives, d’après la{' '}
-            <a href="https://ciqual.anses.fr/" target="_blank" rel="noopener">
-              table Ciqual
-            </a>
-            . Consultez l’étiquette pour la composition et les valeurs propres à {f.brand}.
-          </p>
+          {f.ingredient && (
+            <p className="ingredient-copy">
+              <strong>Ingrédients</strong> · {f.ingredient}
+            </p>
+          )}
+          {f.nutrition.length > 0 && (
+            <>
+              <table aria-label={`Valeurs moyennes pour 100 grammes : ${f.name}`}>
+                <thead>
+                  <tr>
+                    <th scope="col">Valeurs moyennes</th>
+                    <th scope="col">Pour 100 g</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {f.nutrition.map((n, i) => (
+                    <tr key={i} className={n.detail ? 'sub' : undefined}>
+                      <th scope="row">{n.label}</th>
+                      <td>{n.value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="nutrition-source">
+                <Riche texte={remplacer(t.source, valeursProduit(f))} />
+              </p>
+            </>
+          )}
         </div>
       </div>
     </section>
   )
 }
 
-function IdeeRecette({ f }: { f: Fiche }) {
-  const r = recipes.find((x) => x.id === f.recipe) ?? fallbackRecipe(f)
+function IdeeRecette({ idee: r }: { idee: NonNullable<ReturnType<typeof ideeDuProduit>> }) {
   return (
     <section className="kitchen product-zone" id="zone-6" aria-labelledby="recipe-name">
       <div id="recette" tabIndex={-1} className="wrap recipe-grid">
@@ -321,35 +329,35 @@ function IdeeRecette({ f }: { f: Fiche }) {
           <h2 id="recipe-name">{r.title}</h2>
           <div className="recipe-meta">
             <span>
-              <Icon id="clock" />
+              <Icone id="clock" />
               {r.time}
             </span>
             <span>
-              <Icon id="people" />
+              <Icone id="people" />
               {r.portions}
             </span>
             <span>
-              <Icon id="chef" />
-              Facile
+              <Icone id="chef" />
+              {r.difficulte}
             </span>
           </div>
         </div>
         <figure>
-          <img src={r.image} alt={r.title} width="1240" height="827" loading="lazy" />
+          <img src={r.image.src} alt={r.title} width={1240} height={827} loading="lazy" />
         </figure>
         <div className="recipe-ingredients">
           <h3>Ingrédients</h3>
           <ul className="ingredients">
-            {r.ingredients.map((i) => (
-              <li key={i}>{i}</li>
+            {r.ingredients.map((ingredient, i) => (
+              <li key={i}>{ingredient}</li>
             ))}
           </ul>
         </div>
         <div className="recipe-method">
           <h3>Préparation</h3>
           <ol className="steps">
-            {r.steps.map((s) => (
-              <li key={s}>{s}</li>
+            {r.steps.map((etape, i) => (
+              <li key={i}>{etape}</li>
             ))}
           </ol>
         </div>
@@ -358,59 +366,30 @@ function IdeeRecette({ f }: { f: Fiche }) {
   )
 }
 
-function questionsProduit(f: Fiche): Array<[string, string, string?, string?]> {
-  const pack = packLabel(f)
-  return [
-    [
-      `Faut-il décongeler ${f.the} avant utilisation ?`,
-      f.family === 'fruits'
-        ? `Pour un smoothie ou une cuisson, utilisez-les directement ${f.frozen}. Pour les déguster tels quels, laissez-les décongeler au réfrigérateur.`
-        : `Non. Faites-${pron(f)} cuire sans décongélation préalable, en suivant les indications du sachet.`,
-    ],
-    ...(pack
-      ? [['Quel est le conditionnement ?', `${f.name} ${f.brand} : ${pack.toLowerCase()}.`] as [string, string]]
-      : []),
-    [
-      'Comment conserver le sachet après ouverture ?',
-      'Refermez-le et replacez-le aussitôt au congélateur à −18 °C. Ne recongelez jamais un produit décongelé.',
-    ],
-    [
-      `Où acheter ${f.the} ${f.brand} en Tunisie ?`,
-      'Dans le rayon surgelés de nos enseignes partenaires : Carrefour, Géant, MG et Cash & Carry. Indiquez votre ville à notre équipe pour trouver le point de vente le plus proche.',
-      'Trouver un revendeur',
-      'Point de vente',
-    ],
-    [
-      'Comment obtenir un devis professionnel ?',
-      'Précisez la quantité souhaitée et vos coordonnées pour que notre équipe puisse vous répondre.',
-      'Demander un devis',
-      'Devis professionnel',
-    ],
-  ]
-}
-
-function Questions({ f }: { f: Fiche }) {
+function Questions({ f, t, questions }: Partie<'faq'> & { questions: QuestionProduit[] }) {
   return (
     <section id="zone-7" className="product-zone faq-zone" aria-labelledby="product-faq-title">
       <div className="wrap faq-layout">
         <div className="zone-heading">
-          <div className="label">Questions fréquentes</div>
+          <div className="label">{t.label}</div>
           <h2 id="product-faq-title">
-            Tout savoir sur <em>{f.the}</em>
+            <Titre texte={remplacer(t.titre, valeursProduit(f))} />
           </h2>
           <a className="text-link" href="#contact">
-            Poser une autre question <Icon id="go" />
+            {t.lien} <Icone id="go" />
           </a>
         </div>
         <div className="folds">
-          {questionsProduit(f).map(([q, a, link, subject], i) => (
-            <details key={q} open={i === 0}>
-              <summary>{q}</summary>
+          {questions.map((x, i) => (
+            <details key={i} open={i === 0}>
+              <summary>{x.question}</summary>
               <div>
-                <p>{a}</p>
-                {link && (
-                  <a href="#contact" className="text-link" data-subject={subject}>
-                    {link} <Icon id="go" />
+                <p>
+                  <Riche texte={x.reponse} />
+                </p>
+                {x.bouton && (
+                  <a href="#contact" className="text-link" data-subject={x.sujet}>
+                    {x.bouton} <Icone id="go" />
                   </a>
                 )}
               </div>
@@ -422,34 +401,31 @@ function Questions({ f }: { f: Fiche }) {
   )
 }
 
-function Contact({ f }: { f: Fiche }) {
+function Contact({ f, t, email }: Partie<'contact'> & { email: string }) {
   const pack = packLabel(f)
   return (
     <section id="zone-8" className="product-zone contact-zone" aria-labelledby="contact-title">
       <div id="contact" className="contact">
         <div className="wrap space">
           <div>
-            <div className="label">Contact</div>
+            <div className="label">{t.label}</div>
             <h2 id="contact-title">
-              Une question <em>sur ce produit ?</em>
+              <Titre texte={t.titre} />
             </h2>
-            <p>
-              Notre équipe vous renseigne sur les formats, les disponibilités et la distribution en
-              Tunisie.
-            </p>
+            <p>{t.texte}</p>
             <div className="contact-product">
-              <Icon id="bag" />
+              <Icone id="bag" />
               <span id="contact-item">
                 {f.name} {f.brand}
                 {pack && ` · ${pack}`}
               </span>
             </div>
-            <a className="mail" href="mailto:contact@labaya.tn">
-              <Icon id="mail" />
-              contact@labaya.tn
+            <a className="mail" href={`mailto:${email}`}>
+              <Icone id="mail" />
+              {email}
             </a>
           </div>
-          <form id="request">
+          <EnvoiForm id="request">
             <input type="hidden" name="produit" value={`${f.name} ${f.brand}${pack ? ` (${pack})` : ''}`} />
             <div className="pair">
               <label>
@@ -478,7 +454,7 @@ function Contact({ f }: { f: Fiche }) {
                   <option>Fiche technique</option>
                   <option>Autre demande</option>
                 </select>
-                <Icon id="chevron" />
+                <Icone id="chevron" />
               </span>
             </label>
             <label>
@@ -491,70 +467,60 @@ function Contact({ f }: { f: Fiche }) {
                 placeholder={`Votre question sur ${f.the}`}
               />
             </label>
-            <button type="submit" className="btn primary">
-              <Icon id="mail" />
-              Préparer mon e-mail
-            </button>
-            <p className="help">Vous pourrez relire et envoyer la demande depuis votre messagerie.</p>
-            <div id="draft" hidden>
-              <p role="status">
-                Votre e-mail est prêt. Si votre messagerie ne s’ouvre pas, copiez la demande et
-                envoyez-la à contact@labaya.tn.
-              </p>
-              <button className="copy" type="button">
-                <Icon id="copy" />
-                <span>Copier la demande</span>
-              </button>
-              <textarea hidden readOnly id="copy-field" aria-label="Demande à copier" />
-            </div>
-          </form>
+          </EnvoiForm>
         </div>
       </div>
     </section>
   )
 }
 
-function ProduitsAssocies({ f }: { f: Fiche }) {
+function ProduitsAssocies({ f, t, produits }: Partie<'associes'> & { produits: Fiche[] }) {
+  if (!produits.length) return null
+  const marques = new Set(produits.map((p) => p.brand))
   return (
     <section className="related wrap product-zone" id="zone-9" aria-labelledby="related-title">
       <div className="more-heading">
         <div>
-          <div className="label">La sélection LaBaya</div>
+          <div className="label">{t.label}</div>
           <h2 id="related-title">
-            À découvrir <em>aussi</em>
+            <Titre texte={t.titre} />
           </h2>
           <p>
-            D’autres {familyLabel[f.family].toLowerCase()}
-            {f.family !== 'frites' && ' de la gamme The Nile'}.
+            D’autres {FAMILLE[f.family].toLowerCase()}
+            {marques.size === 1 && produits[0].brand && ` de la gamme ${produits[0].brand}`}.
           </p>
         </div>
         <a className="text-link" href="/labaya-v2.preview/produits">
-          Voir tous les produits <Icon id="go" />
+          {t.lien} <Icone id="go" />
         </a>
       </div>
       <div className="more-products">
-        {produitsAssocies(f).map((o) => (
-          <a key={o.id} href={productHref(o.id)}>
-            <span className="pack-art">
-              <img
-                loading="lazy"
-                alt=""
-                width={o.width}
-                height={o.height}
-                src={o.src}
-                // Photo en largeur (haricots verts) : recadrée en hauteur, il lui faut un plus grand fichier.
-                {...(o.width > o.height && { srcSet: o.srcSet, sizes: '(max-width: 760px) 110vw, 640px' })}
-              />
-            </span>
-            <span className="pack-name">
-              {o.name}
-              <span className="plus">
-                <Icon id="cross" />
+        {produits.map((o) => {
+          const mini = o.photo.mini ?? o.photo
+          return (
+            <a key={o.slug} href={productHref(o.slug)}>
+              <span className="pack-art">
+                <img
+                  loading="lazy"
+                  alt=""
+                  width={mini.width}
+                  height={mini.height}
+                  src={mini.src}
+                  // Photo en largeur (haricots verts) : recadrée en hauteur, il lui faut un plus grand fichier.
+                  {...(mini.width > mini.height &&
+                    o.photo.srcSet && { srcSet: o.photo.srcSet, sizes: '(max-width: 760px) 110vw, 640px' })}
+                />
               </span>
-            </span>
-            <span className="pack-format">{o.format}</span>
-          </a>
-        ))}
+              <span className="pack-name">
+                {o.name}
+                <span className="plus">
+                  <Icone id="cross" />
+                </span>
+              </span>
+              <span className="pack-format">{o.format}</span>
+            </a>
+          )
+        })}
       </div>
     </section>
   )

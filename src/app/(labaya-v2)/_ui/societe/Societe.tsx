@@ -1,347 +1,208 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
+import type { Contenu } from '@/v2/champs'
+import { getPage } from '@/v2/lire'
+import type { pages } from '@/v2/pages'
 import { Frame } from '../shared/Frame'
+import { Icone } from '../shared/Icone'
+import { Image } from '../shared/Image'
 import { Sheet } from '../shared/Sheet'
-export function Societe() {
+import { Paragraphes, Titre } from '../shared/Texte'
+
+type Textes = Contenu<typeof pages.societe>
+type Partie<K extends keyof Textes> = { t: Textes[K] }
+
+export async function Societe() {
+  const t = await getPage('societe')
   return (
     <Frame active="Societe" className="company">
       <main id="contenu">
-        <Introduction />
-        <Histoire />
-        <Clients />
-        <Marques />
-        <Engagements />
-        <Certifications />
-        <Contact />
+        <Introduction t={t.intro} />
+        <Histoire t={t.histoire} />
+        <Metier t={t.metier} />
+        <Evolution t={t.evolution} />
+        <Engagements t={t.engagements} />
+        <Certifications t={t.certifications} />
+        <Contact t={t.contact} />
       </main>
     </Frame>
   )
 }
-function Introduction() {
+function Introduction({ t }: Partie<'intro'>) {
   return (
     <section className="intro wrap" aria-labelledby="titre">
       <div>
-        <div className="label">LaBaya Distribution</div>
+        <div className="label">{t.label}</div>
         <h1 id="titre">
-          <span className="h1-line">Distributeur de</span>{' '}
-          <span className="h1-line">
-            surgelés <em>en&nbsp;Tunisie</em>
-          </span>
+          <Titre texte={t.titre} blocs />
         </h1>
-        <p>
-          Depuis 2015, nous distribuons des frites, des fruits et des légumes
-          surgelés aux particuliers comme aux professionnels.
-        </p>
+        <p>{t.texte}</p>
         <a className="story-link" href="#qui-sommes-nous">
           <span>
-            <svg className="ico" aria-hidden="true">
-              <use href="#go" />
-            </svg>
+            <Icone id="go" />
           </span>
-          Découvrir LaBaya
+          {t.lien}
         </a>
       </div>
       <div className="fleet">
-        <img
-          fetchPriority="high"
-          src="/labaya-v2/assets/entrepot-quais-1536.webp"
-          srcSet="/labaya-v2/assets/entrepot-quais-768.webp 768w, /labaya-v2/assets/entrepot-quais-1536.webp 1536w"
-          sizes="(max-width: 740px) 90vw, (max-width: 1632px) 49vw, 788px"
-          alt="Camions frigorifiques LaBaya Distribution devant les quais de l’entrepôt"
-          width="1536"
-          height="711"
-        />
+        <Image photo={t.photo} prioritaire sizes="(max-width: 740px) 90vw, (max-width: 1632px) 49vw, 788px" />
       </div>
     </section>
   )
 }
-function Histoire() {
+function Histoire({ t }: Partie<'histoire'>) {
   return (
     <section className="story" id="qui-sommes-nous" aria-labelledby="histoire">
       <div className="wrap pair-grid">
         <div>
-          <div className="label">Qui sommes-nous ?</div>
+          <div className="label">{t.label}</div>
           <h2 id="histoire">
-            Une entreprise,
-            <br /> une expertise,
-            <br /> <em>un engagement</em>
+            <Titre texte={t.titre} />
           </h2>
         </div>
         <div className="company-copy">
-          <p>
-            Depuis 2015, LaBaya Distribution travaille aux côtés des enseignes,
-            des restaurateurs et des traiteurs en Tunisie.
-          </p>
-          <p>
-            Un restaurateur cherche la bonne coupe de frites pour ses sandwichs.
-            Une enseigne souhaite proposer des formats adaptés aux familles. Ces
-            échanges nous aident à choisir nos produits et à adapter notre
-            service aux besoins de chacun.
-          </p>
+          <Paragraphes texte={t.texte} />
         </div>
       </div>
     </section>
   )
 }
-function Clients() {
+const METIER = {
+  magasin: (<path d="M6 18v16h28V18M4 14l3-8h26l3 8a4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0ZM12 14l1.5-8M20 14V6m8 8-1.5-8M11 34V23h8v11m4-11h7v6h-7z" />),
+  cloche: (<path d="M4 28h32l-4 5H8zM6 24a14 14 0 0 1 28 0ZM20 10V8m-3-2h6M11 20q1.7-4.4 6-5.5" />),
+  maison: (<path d="M4 17 20 4l16 13M8 14v20h24V14M20 29s-7-4.2-7-8a3.8 3.8 0 0 1 7-2 3.8 3.8 0 0 1 7 2c0 3.8-7 8-7 8Z" />),
+}
+const VALEUR = {
+  feuille: (<path d="M11 36C5 13 23 14 39 6c1 20-4 36-24 30M6 42l24-24m-11 11V19m5 5h9" />),
+  bouclier: (<><path d="M24 4c5 4 11 6 17 7 0 17-4 25-17 33C11 36 7 28 7 11c6-1 12-3 17-7Z" /> <path d="m16 23 6 6 11-12" /></>),
+  horloge: (<path d="M8 27a18 18 0 1 1 7 10M25 13v11l8 4M3 22h9m-7 7h9m-6 7h9" />),
+  equipe: (<><circle cx="17" cy="16" r="7" /> <path d="M4 39v-2c0-7 5-11 13-11s13 4 13 11v2ZM29 10a7 7 0 0 1 0 13m4 4q11 1 11 12h-9" /></>),
+}
+
+function Metier({ t }: Partie<'metier'>) {
   return (
     <section className="clients pair-grid wrap" aria-labelledby="metier">
-      <img
-        className="kitchen"
-        loading="lazy"
-        src="/labaya-v2/assets/chef.webp"
-        alt="Un chef prépare une poêlée de légumes en cuisine"
-        width="623"
-        height="623"
-      />
+      <Image className="kitchen" photo={t.photo} sizes="(max-width: 760px) 90vw, 44vw" />
       <div className="company-copy">
-        <div className="label">Notre métier</div>
+        <div className="label">{t.label}</div>
         <h2 id="metier">
-          La distribution, du rayon <em>à l’assiette</em>
+          <Titre texte={t.titre} />
         </h2>
-        <p>
-          Nous sélectionnons les produits et assurons leur distribution. De nos
-          installations frigorifiques à la livraison en camion réfrigéré, nous
-          veillons au maintien de la chaîne du froid.
-        </p>
+        <p>{t.texte}</p>
         <ul className="audiences">
-          <li>
-            <svg className="ico" viewBox="0 0 40 40" aria-hidden="true">
-              <path d="M6 18v16h28V18M4 14l3-8h26l3 8a4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0ZM12 14l1.5-8M20 14V6m8 8-1.5-8M11 34V23h8v11m4-11h7v6h-7z" />
-            </svg>
-            <div>
-              <h3>Grande distribution</h3>
-              <p>
-                Une sélection de fruits, de légumes et de frites pour les
-                enseignes et les réseaux de magasins.
-              </p>
-            </div>
-          </li>
-          <li>
-            <svg className="ico" viewBox="0 0 40 40" aria-hidden="true">
-              <path d="M4 28h32l-4 5H8zM6 24a14 14 0 0 1 28 0ZM20 10V8m-3-2h6M11 20q1.7-4.4 6-5.5" />
-            </svg>
-            <div>
-              <h3>Restauration et hôtellerie</h3>
-              <p>
-                Des formats professionnels pour les restaurants, les hôtels, la
-                restauration rapide et les traiteurs.
-              </p>
-            </div>
-          </li>
-          <li>
-            <svg className="ico" viewBox="0 0 40 40" aria-hidden="true">
-              <path d="M4 17 20 4l16 13M8 14v20h24V14M20 29s-7-4.2-7-8a3.8 3.8 0 0 1 7-2 3.8 3.8 0 0 1 7 2c0 3.8-7 8-7 8Z" />
-            </svg>
-            <div>
-              <h3>Particuliers</h3>
-              <p>
-                Des produits pratiques pour les repas du quotidien, disponibles
-                dans nos points de vente partenaires.
-              </p>
-            </div>
-          </li>
+          {t.liste.map((c, i) => (
+            <li key={i}>
+              <svg className="ico" viewBox="0 0 40 40" aria-hidden="true">
+                {METIER[c.icone]}
+              </svg>
+              <div>
+                <h3>{c.titre}</h3>
+                <p>{c.texte}</p>
+              </div>
+            </li>
+          ))}
         </ul>
       </div>
     </section>
   )
 }
-function Marques() {
+function Evolution({ t }: Partie<'evolution'>) {
   return (
     <section className="growth pair-grid wrap" aria-labelledby="evolution">
       <div className="company-copy">
-        <div className="label">Notre évolution</div>
+        <div className="label">{t.label}</div>
         <h2 id="evolution">
-          Une offre qui évolue avec <em>le marché tunisien</em>
+          <Titre texte={t.titre} />
         </h2>
-        <p>
-          Au fil des années, nous avons élargi notre gamme et développé nos
-          propres marques de frites surgelées, <strong>Crown</strong> et{' '}
-          <strong>Hot &amp; Crispy</strong>.
-        </p>
-        <p>
-          Avec nos partenaires, nous voulons proposer ces produits dans
-          davantage de points de vente en Tunisie et accompagner les
-          professionnels dans la durée.
-        </p>
+        <Paragraphes texte={t.texte} />
         <a className="range-cta" href="/labaya-v2.preview/produits#frites">
-          Découvrir nos frites{' '}
-          <svg className="ico" aria-hidden="true">
-            <use href="#go" />
-          </svg>
+          {t.lien} <Icone id="go" />
         </a>
       </div>
       <div className="brand-photo" aria-hidden="true">
-        <img
-          className="crown"
-          loading="lazy"
-          src="/labaya-v2/assets/crown-pommes-frites.webp"
-          width="660"
-          height="660"
-          alt=""
-        />
-        <img
-          className="crispy"
-          loading="lazy"
-          src="/labaya-v2/assets/hot-crispy-pommes-frites-450g.webp"
-          width="660"
-          height="660"
-          alt=""
-        />
+        <Image className="crown" photo={t.photo1} alt="" sizes="(max-width: 760px) 54vw, 27vw" />
+        <Image className="crispy" photo={t.photo2} alt="" sizes="(max-width: 760px) 54vw, 27vw" />
       </div>
     </section>
   )
 }
-function Engagements() {
+function Engagements({ t }: Partie<'engagements'>) {
   return (
     <section className="values" aria-labelledby="vision">
       <div className="wrap">
         <div className="belief">
-          <div className="label">Notre vision</div>
+          <div className="label">{t.label}</div>
           <h2 id="vision">
-            Nos engagements <em>au quotidien</em>
+            <Titre texte={t.titre} />
           </h2>
-          <p>
-            Pour grandir durablement avec nos clients, nous devons mériter leur
-            confiance à chaque commande. Quatre valeurs guident notre travail.
-          </p>
+          <p>{t.texte}</p>
         </div>
         <ul className="principles">
-          <li>
-            <svg className="ico" viewBox="0 0 48 48" aria-hidden="true">
-              <path d="M11 36C5 13 23 14 39 6c1 20-4 36-24 30M6 42l24-24m-11 11V19m5 5h9" />
-            </svg>
-            <h3>Qualité</h3>
-            <p>Nous choisissons chaque produit avec soin.</p>
-          </li>
-          <li>
-            <svg className="ico" viewBox="0 0 48 48" aria-hidden="true">
-              <path d="M24 4c5 4 11 6 17 7 0 17-4 25-17 33C11 36 7 28 7 11c6-1 12-3 17-7Z" />
-              <path d="m16 23 6 6 11-12" />
-            </svg>
-            <h3>Fiabilité</h3>
-            <p>Nous tenons les engagements pris avec nos clients.</p>
-          </li>
-          <li>
-            <svg className="ico" viewBox="0 0 48 48" aria-hidden="true">
-              <path d="M8 27a18 18 0 1 1 7 10M25 13v11l8 4M3 22h9m-7 7h9m-6 7h9" />
-            </svg>
-            <h3>Écoute</h3>
-            <p>Notre équipe répond à chacune de vos demandes.</p>
-          </li>
-          <li>
-            <svg className="ico" viewBox="0 0 48 48" aria-hidden="true">
-              <circle cx="17" cy="16" r="7" />
-              <path d="M4 39v-2c0-7 5-11 13-11s13 4 13 11v2ZM29 10a7 7 0 0 1 0 13m4 4q11 1 11 12h-9" />
-            </svg>
-            <h3>Proximité</h3>
-            <p>Nous gardons un contact direct avec nos partenaires.</p>
-          </li>
+          {t.liste.map((v, i) => (
+            <li key={i}>
+              <svg className="ico" viewBox="0 0 48 48" aria-hidden="true">
+                {VALEUR[v.icone]}
+              </svg>
+              <h3>{v.titre}</h3>
+              <p>{v.texte}</p>
+            </li>
+          ))}
         </ul>
       </div>
     </section>
   )
 }
-function Certifications() {
+function Certifications({ t }: Partie<'certifications'>) {
   return (
-    <section
-      className="quality pair-grid wrap"
-      id="certifications"
-      aria-labelledby="qualite"
-    >
+    <section className="quality pair-grid wrap" id="certifications" aria-labelledby="qualite">
       <div className="company-copy">
-        <div className="label">The Nile</div>
+        <div className="label">{t.label}</div>
         <h2 id="qualite">
-          Les certifications de <em>notre fournisseur The Nile</em>
+          <Titre texte={t.titre} />
         </h2>
-        <p>
-          Nous veillons au respect des exigences de qualité et des normes
-          applicables à la distribution de produits surgelés.
-        </p>
-        <p>
-          Ces deux certificats délivrés par Certiva à{' '}
-          <strong>The Nile Egyptian For Food Industries</strong> couvrent la
-          réception, le tri, le conditionnement et la congélation des fruits et
-          légumes.
-        </p>
+        <Paragraphes texte={t.texte} />
       </div>
       <div className="documents">
-        <a href="/labaya-v2/assets/89ISO22E.webp" className="certificate">
-          <img
-            loading="lazy"
-            src="/labaya-v2/assets/89ISO22E.webp"
-            width="1456"
-            height="2104"
-            alt=""
-          />
-          <span>
-            <strong>ISO 22000:2018</strong>Sécurité des denrées alimentaires
-            <small>Voir le certificat</small>
-          </span>
-          <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="10" cy="10" r="7" />
-            <path d="m15 15 6 6M7 10h6m-3-3v6" />
-          </svg>
-        </a>
-        <a href="/labaya-v2/assets/89ISO45E.webp" className="certificate">
-          <img
-            loading="lazy"
-            src="/labaya-v2/assets/89ISO45E.webp"
-            width="898"
-            height="1302"
-            alt=""
-          />
-          <span>
-            <strong>ISO 45001:2018</strong>Santé et sécurité au travail
-            <small>Voir le certificat</small>
-          </span>
-          <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="10" cy="10" r="7" />
-            <path d="m15 15 6 6M7 10h6m-3-3v6" />
-          </svg>
-        </a>
+        {t.liste.map((c, i) => (
+          <a key={i} href={c.image.src} className="certificate">
+            <Image photo={c.image} alt="" sizes="(max-width: 760px) 30vw, 12vw" />
+            <span>
+              <strong>{c.nom}</strong>
+              {c.texte}
+              <small>{t.lien}</small>
+            </span>
+            <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6M7 10h6m-3-3v6" />
+            </svg>
+          </a>
+        ))}
       </div>
       <Sheet id="certificate-view" labelledBy="certificate-title" closeLabel="Fermer le certificat" width={760}>
         <div className="doc-bar">
           <strong id="certificate-title">Certificat</strong>
-          <a href="/labaya-v2/assets/89ISO22E.webp" download aria-label="Télécharger le certificat">
-            <svg className="ico" aria-hidden="true">
-              <use href="#dl" />
-            </svg>
+          <a href={t.liste[0].image.src} download aria-label="Télécharger le certificat">
+            <Icone id="dl" />
           </a>
         </div>
         <div className="doc-scroll">
-          <img src="/labaya-v2/assets/89ISO22E.webp" alt="" />
+          <img src={t.liste[0].image.src} alt="" />
         </div>
       </Sheet>
     </section>
   )
 }
-function Contact() {
+function Contact({ t }: Partie<'contact'>) {
   return (
     <section id="contact" className="connect" aria-labelledby="contact-title">
-      <img
-        loading="lazy"
-        src="/labaya-v2/assets/baies-2172.webp"
-        srcSet="/labaya-v2/assets/baies-1086.webp 1086w, /labaya-v2/assets/baies-2172.webp 2172w"
-        sizes="100vw"
-        alt=""
-        width="2172"
-        height="724"
-      />
+      <Image photo={t.photo} alt="" sizes="100vw" />
       <div className="wrap">
         <h2 id="contact-title">
-          Construisons ensemble <em>une relation durable</em>
+          <Titre texte={t.titre} />
         </h2>
-        <p>
-          Vous souhaitez mieux connaître LaBaya Distribution ou découvrir notre
-          offre ? Notre équipe est à votre disposition pour répondre à vos
-          questions.
-        </p>
+        <p>{t.texte}</p>
         <a href="/labaya-v2.preview/contact" className="btn light">
-          <svg className="ico" aria-hidden="true">
-            <use href="#mail" />
-          </svg>
-          Nous contacter
+          <Icone id="mail" />
+          {t.bouton}
         </a>
       </div>
     </section>

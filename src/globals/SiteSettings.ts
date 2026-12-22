@@ -10,23 +10,23 @@ export const SiteSettings: GlobalConfig = {
   access: { read: () => true, update: isAdminOrEditor },
   hooks: { afterChange: [revalidateGlobal] },
   fields: [
-    { name: 'companyName', type: 'text', label: "Nom de l'entreprise", localized: true, defaultValue: 'Labaya Distribution' },
-    { name: 'tagline', type: 'text', label: 'Accroche', localized: true },
+    { name: 'companyName', type: 'text', label: "Nom de l'entreprise", localized: true, defaultValue: 'Labaya Distribution', admin: { hidden: true } },
+    { name: 'tagline', type: 'text', label: 'Accroche', localized: true, admin: { hidden: true } },
     {
       type: 'row',
       fields: [
-        { name: 'phone', type: 'text', label: 'Téléphone' },
-        { name: 'email', type: 'email', label: 'Email de contact' },
+        { name: 'phone', type: 'text', label: 'Téléphone', admin: { description: 'Vide : un numéro d’exemple est affiché (+216 71 000 000).' } },
+        { name: 'email', type: 'email', label: 'E-mail de contact', admin: { description: 'Affiché sur tout le site et dans les fiches PDF.' } },
       ],
     },
-    { name: 'address', type: 'textarea', label: 'Adresse', localized: true },
+    { name: 'address', type: 'textarea', label: 'Adresse', localized: true, admin: { description: 'Vide : une adresse d’exemple est affichée.' } },
     {
       name: 'openingHours',
       type: 'textarea',
       label: 'Horaires',
       localized: true,
       maxLength: 160,
-      admin: { description: 'Affichés sous le téléphone, page Contact. Ex. : « Lundi – samedi, 8 h – 17 h ». Vide : rien n’est affiché.' },
+      admin: { description: 'Page Contact, une ligne par horaire. Ex. : « Lundi – vendredi : 8 h – 17 h ». Vide : des horaires d’exemple sont affichés.' },
     },
     {
       name: 'map',
@@ -34,7 +34,7 @@ export const SiteSettings: GlobalConfig = {
       label: 'Carte (page Contact)',
       admin: {
         description:
-          'Carte OpenStreetMap en haut de la page Contact. Pour trouver les coordonnées : sur openstreetmap.org ou Google Maps, clic droit sur l’emplacement, puis copier les deux nombres (latitude, longitude). Sans coordonnées, la carte n’est pas affichée.',
+          'Carte OpenStreetMap en haut de la page Contact. Pour trouver les coordonnées : sur openstreetmap.org ou Google Maps, clic droit sur l’emplacement, puis copier les deux nombres (latitude, longitude). Sans coordonnées, la carte montre un lieu d’exemple.',
       },
       fields: [
         {
@@ -49,7 +49,7 @@ export const SiteSettings: GlobalConfig = {
               min: 5,
               max: 19,
               defaultValue: 15,
-              admin: { step: 1, description: '5 : pays · 12 : ville · 15 : quartier · 18 : rue' },
+              admin: { hidden: true },
             },
           ],
         },
@@ -59,7 +59,7 @@ export const SiteSettings: GlobalConfig = {
           label: 'Nom du lieu sur la carte',
           localized: true,
           maxLength: 60,
-          admin: { description: 'Ex. : « Dépôt LaBaya Distribution ». Vide : nom de l’entreprise.' },
+          admin: { description: 'Ex. : « Dépôt LaBaya Distribution ». Vide : LaBaya Distribution.' },
         },
       ],
     },
@@ -68,10 +68,10 @@ export const SiteSettings: GlobalConfig = {
       type: 'group',
       label: 'Réseaux sociaux et WhatsApp',
       fields: [
-        { name: 'facebook', type: 'text', label: 'Facebook (URL)' },
-        { name: 'instagram', type: 'text', label: 'Instagram (URL)' },
-        { name: 'tiktok', type: 'text', label: 'TikTok (URL)' },
-        { name: 'linkedin', type: 'text', label: 'LinkedIn (URL)' },
+        { name: 'facebook', type: 'text', label: 'Facebook', admin: { description: 'Adresse complète, avec https://. Vide : l’icône est visible mais ne s’ouvre pas.' } },
+        { name: 'instagram', type: 'text', label: 'Instagram', admin: { description: 'Adresse complète, avec https://' } },
+        { name: 'tiktok', type: 'text', label: 'TikTok', admin: { description: 'Adresse complète, avec https://' } },
+        { name: 'linkedin', type: 'text', label: 'LinkedIn (URL)', admin: { hidden: true } },
         {
           name: 'whatsapp',
           type: 'text',
@@ -79,7 +79,7 @@ export const SiteSettings: GlobalConfig = {
           admin: {
             placeholder: '+216 20 123 456',
             description:
-              'Avec l’indicatif du pays (+216 pour la Tunisie). Affiché sur la page Contact et dans le pied de page ; un clic ouvre la conversation WhatsApp. Vide : le bouton WhatsApp est masqué.',
+              'Avec l’indicatif du pays (+216 pour la Tunisie). Affiché sur la page Contact ; un clic ouvre la conversation. Vide : un numéro d’exemple est affiché.',
           },
           validate: (value: unknown) =>
             !value || (typeof value === 'string' && /^\+?[\d\s().-]{8,20}$/.test(value) && value.replace(/\D/g, '').length >= 8)
@@ -88,6 +88,6 @@ export const SiteSettings: GlobalConfig = {
         },
       ],
     },
-    { name: 'defaultOgImage', type: 'upload', relationTo: 'media', label: 'Image de partage par défaut' },
+    { name: 'defaultOgImage', type: 'upload', relationTo: 'media', label: 'Image de partage par défaut', admin: { hidden: true } },
   ],
 }

@@ -4,7 +4,7 @@ import createNextIntlPlugin from 'next-intl/plugin'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
-import { redirectionsProduits } from './src/app/(labaya-v2)/_ui/produit/adresses'
+import { redirectionsProduits } from './src/v2/adresses'
 
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)

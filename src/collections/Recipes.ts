@@ -2,16 +2,19 @@ import type { CollectionConfig } from 'payload'
 
 import { isAdminOrEditor, publishedOrLoggedIn } from '../access'
 import { slugField } from '../fields/slug'
+import { recipeHref } from '../v2/adresses'
 import { revalidateAfterChange, revalidateAfterDelete } from '../hooks/revalidateSite'
 
 export const Recipes: CollectionConfig = {
   slug: 'recipes',
   labels: { singular: 'Recette', plural: 'Recettes' },
   admin: {
+    preview: (doc) => (doc.slug ? recipeHref({ slug: String(doc.slug) }) : null),
     useAsTitle: 'title',
-    defaultColumns: ['title', 'difficulty', 'featured', '_status', 'updatedAt'],
+    defaultColumns: ['title', 'difficulty', 'ordre', '_status', 'updatedAt'],
     group: 'Contenu',
   },
+  defaultSort: 'ordre',
   versions: { drafts: true, maxPerDoc: 10 },
   access: {
     read: publishedOrLoggedIn,
@@ -31,7 +34,14 @@ export const Recipes: CollectionConfig = {
       type: 'checkbox',
       label: "Mettre en avant sur l'accueil",
       defaultValue: false,
-      admin: { position: 'sidebar' },
+      admin: { hidden: true }, // V1, débranchée
+    },
+    {
+      name: 'ordre',
+      type: 'number',
+      label: 'Ordre d’affichage',
+      defaultValue: 100,
+      admin: { position: 'sidebar', description: 'Le plus petit en premier.' },
     },
     {
       name: 'difficulty',
@@ -57,14 +67,23 @@ export const Recipes: CollectionConfig = {
         { label: 'Boisson / smoothie', value: 'drink' },
         { label: 'Accompagnement', value: 'side' },
       ],
-      admin: { position: 'sidebar' },
+      admin: { hidden: true }, // V1, débranchée
     },
-    { name: 'intro', type: 'textarea', label: 'Introduction', localized: true, required: true, maxLength: 400 },
+    {
+      name: 'accent',
+      type: 'text',
+      label: 'Fin du titre en italique',
+      localized: true,
+      maxLength: 80,
+      admin: { description: 'Recopiez la fin du titre. Ex. : « au citron et aux amandes » pour « Brocolis poêlés au citron et aux amandes ».' },
+    },
+    // V1, débranchée : la V2 n'affiche pas d'introduction.
+    { name: 'intro', type: 'textarea', label: 'Introduction', localized: true, maxLength: 400, admin: { hidden: true } },
     { name: 'image', type: 'upload', relationTo: 'media', label: 'Photo du plat', required: true },
     {
       type: 'row',
       fields: [
-        { name: 'prepTime', type: 'number', label: 'Préparation (min)', min: 0, required: true },
+        { name: 'prepTime', type: 'number', label: 'Préparation (min)', min: 0, required: true, admin: { description: 'Le site affiche préparation + cuisson.' } },
         { name: 'cookTime', type: 'number', label: 'Cuisson (min)', min: 0, defaultValue: 0 },
         { name: 'servings', type: 'number', label: 'Nombre de personnes', min: 1, required: true },
       ],
@@ -95,7 +114,8 @@ export const Recipes: CollectionConfig = {
       type: 'relationship',
       relationTo: 'products',
       hasMany: true,
-      label: 'Produits Labaya utilisés',
+      label: 'Produits LaBaya utilisés',
+      admin: { description: 'Le premier donne la famille de la recette et le bouton « Voir la fiche ».' },
       index: true,
     },
   ],

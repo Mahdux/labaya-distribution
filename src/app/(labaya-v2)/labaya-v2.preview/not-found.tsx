@@ -1,20 +1,24 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- navigation par rechargement complet, voulue dans toute la V2 */
+import { getPage } from '@/v2/lire'
 import { Frame } from '../_ui/shared/Frame'
-export default function NotFound() {
+import { sansMarques, Titre } from '../_ui/shared/Texte'
+
+export default async function NotFound() {
+  const { message: t } = await getPage('introuvable')
   return (
     <Frame className="page-introuvable">
-      <title>Page introuvable · LaBaya</title>
+      <title>{`${sansMarques(t.titre)} · LaBaya`}</title>
       <main id="contenu" className="introuvable wrap space">
-        <div className="label">Erreur 404</div>
+        <div className="label">{t.label}</div>
         <h1>
-          Page <em>introuvable</em>
+          <Titre texte={t.titre} />
         </h1>
-        <p>Cette page n’existe pas ou a changé d’adresse.</p>
+        <p>{t.texte}</p>
         <div className="introuvable-actions">
           <a className="btn primary" href="/labaya-v2.preview/produits">
-            Voir nos produits
+            {t.bouton}
           </a>
-          <a href="/labaya-v2.preview">Retour à l’accueil</a>
+          <a href="/labaya-v2.preview">{t.lien}</a>
         </div>
       </main>
     </Frame>

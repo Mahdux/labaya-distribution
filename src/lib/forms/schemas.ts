@@ -14,7 +14,8 @@ const common = {
   turnstileToken: text(2048).optional(),
 }
 
-export const quoteSchema = z.object({
+export const quoteSchema = z
+  .object({
   ...common,
   city: text(100).optional(),
   activityType: z.enum(['foodservice', 'retail', 'wholesale', 'industry', 'other']).optional(),
@@ -26,15 +27,16 @@ export const quoteSchema = z.object({
         quantity: text(60).optional(),
       }),
     )
-    .min(1)
     .max(25),
-  message: text(2000).optional(),
-})
+  message: text(3000).optional(),
+  })
+  // Page Professionnels : la demande est décrite dans le message, sans liste de produits.
+  .refine((d) => d.items.length > 0 || d.message, { path: ['items'] })
 
 export const partnershipSchema = z.object({
   ...common,
   website: text(200).optional(),
-  partnershipType: z.enum(['distribution', 'supplier', 'export', 'other']),
+  partnershipType: z.enum(['reseller', 'distribution', 'supplier', 'export', 'other']),
   message: required(3000),
 })
 
@@ -50,6 +52,7 @@ export const contactSchema = z.object({
   contactName: common.contactName,
   email: common.email,
   phone: common.phone,
+  subject: text(120).optional(),
   message: required(3000),
   hp: common.hp,
   turnstileToken: common.turnstileToken,

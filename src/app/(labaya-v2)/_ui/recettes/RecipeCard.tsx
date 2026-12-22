@@ -1,35 +1,37 @@
-import { recipeHref, type RecipeSample } from './recipes'
-export function RecipeCard({ recipe }: { recipe: RecipeSample }) {
+import { recipeHref } from '@/v2/adresses'
+import type { Recette } from '@/v2/catalogue'
+import { Icone } from '../shared/Icone'
+import { Image } from '../shared/Image'
+
+export function RecipeCard({ recipe }: { recipe: Recette }) {
   return (
     <a className="dish-card" href={recipeHref(recipe)} data-cat={recipe.category}>
       <span className="dish-photo">
-        <img
-          src={recipe.image}
-          width={950}
-          height={712}
-          alt=""
-          loading="lazy"
-        />
+        <Image photo={recipe.image} alt="" sizes="(max-width: 760px) 90vw, 30vw" />
       </span>
       <span className="dish-meta">
         <span>
-          <svg className="ico" aria-hidden="true">
-            <use href="#clock" />
-          </svg>
+          <Icone id="clock" />
           {recipe.time}
         </span>
         <span>
-          <svg className="ico" aria-hidden="true">
-            <use href="#people" />
-          </svg>
+          <Icone id="people" />
           {recipe.portions}
         </span>
       </span>
       <span className="dish-name">{recipe.title}</span>
-      <svg className="ico" aria-hidden="true">
-        <use href="#go" />
-      </svg>
+      <Icone id="go" />
     </a>
   )
 }
 
+/** Titre d'une recette : la fin choisie dans le back-office passe en italique. */
+export const TitreRecette = ({ r }: { r: Recette }) =>
+  r.accent ? (
+    <>
+      {r.title.slice(0, -r.accent.length)}
+      <em>{r.accent}</em>
+    </>
+  ) : (
+    r.title
+  )

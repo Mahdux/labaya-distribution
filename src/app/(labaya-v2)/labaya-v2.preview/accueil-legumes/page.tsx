@@ -1,6 +1,9 @@
 import { Accueil } from '../../_ui/accueil/Accueil'
 import { metaPage } from '../../_ui/shared/seo'
-export const metadata = metaPage('accueil')
+
+// Page en cache, refaite dès qu'un contenu est enregistré dans le back-office, au plus tard toutes les heures.
+export const revalidate = 3600
+export const generateMetadata = () => metaPage('accueil')
 export default function Page() {
   return <Accueil plate={1} />
 }

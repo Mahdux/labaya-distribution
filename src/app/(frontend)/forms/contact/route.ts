@@ -12,6 +12,7 @@ export async function POST(request: Request) {
           contactName: data.contactName,
           email: data.email,
           phone: data.phone || undefined,
+          subject: data.subject,
           message: data.message,
           locale: data.locale,
           status: 'new',

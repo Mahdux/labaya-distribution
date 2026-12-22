@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: LocaleSlugParams): Promise<Me
     locale,
     path: `/recettes/${slug}`,
     title: recipe.meta?.title || recipe.title,
-    description: recipe.meta?.description || recipe.intro,
+    description: recipe.meta?.description || recipe.intro || undefined,
     image: mediaUrl(recipe.meta?.image, 'hero') ?? mediaUrl(recipe.image, 'hero'),
   })
 }

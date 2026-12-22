@@ -1,13 +1,12 @@
 import { arcFrames } from './motion'
-import { products } from './products'
-import { productHref } from '../../app/(labaya-v2)/_ui/produit/adresses'
+import { productHref } from '../../v2/adresses'
 type Flight = {
   from: number
   to: number
   destination: number
   anims: Animation[]
 }
-export function mountHero(root: HTMLElement, initial: number, base: string) {
+export function mountHero(root: HTMLElement, initial: number) {
   const abort = new AbortController()
   const opts = { signal: abort.signal }
   const one = (selector: string) => root.querySelector<HTMLElement>(selector)!
@@ -380,24 +379,28 @@ export function mountHero(root: HTMLElement, initial: number, base: string) {
 
   function showProduct(origin: HTMLElement) {
     if (dialog.open) return
-    const id = origin.dataset.product as keyof typeof products
-    const p = products[id]
+    const p = origin.dataset
     previous = origin
     const link = one('.lbh-link-product') as HTMLAnchorElement
-    link.href = productHref(p.slug)
-    one('.lbh-title').textContent = p.title
-    one('.lbh-intro').textContent = p.intro
-    one('.lbh-idea').textContent = p.idea
-    one('.lbh-label').textContent = p.brand
+    link.href = productHref(p.slug!)
+    one('.lbh-title').textContent = p.nom!
+    one('.lbh-intro').textContent = p.texte!
+    one('.lbh-idea').textContent = p.idee!
+    one('.lbh-idea').hidden = one('.lbh-idea-title').hidden = !p.idee
+    one('.lbh-fiche-body .lbh-label').textContent = p.marque!
     const img = dialog.querySelector('img')!
-    img.src = base + '/' + p.image
+    // La photo du produit précédent ne reste pas affichée pendant le chargement.
+    img.style.opacity = '0'
+    img.onload = img.onerror = () => img.style.removeProperty('opacity')
+    img.src = p.image!
+    if (img.complete) img.style.removeProperty('opacity')
     stopClock()
     dialog.showModal()
     scrollBox.scrollTop = 0
     panel.getBoundingClientRect()
     dialog.classList.add('lbh-presented')
   }
-  for (const origin of all('[data-product]'))
+  for (const origin of all('.lbh-spot'))
     origin.addEventListener('click', () => showProduct(origin), opts)
   function resetPull() {
     drag = null

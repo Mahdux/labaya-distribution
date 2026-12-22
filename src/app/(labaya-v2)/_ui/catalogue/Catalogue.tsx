@@ -1,19 +1,38 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
+import type { Famille, Fiche } from '@/v2/catalogue'
+import { CATEGORIE } from '@/v2/catalogue'
+import type { Contenu } from '@/v2/champs'
+import { getCatalogue, getPage, getReglages } from '@/v2/lire'
+import type { pages } from '@/v2/pages'
+import { EnvoiForm } from '../contact/EnvoiForm'
 import { Frame } from '../shared/Frame'
+import { Icone } from '../shared/Icone'
+import { Image } from '../shared/Image'
 import { Sheet } from '../shared/Sheet'
+import { Titre } from '../shared/Texte'
 import { ProductCard } from './ProductCard'
-import { legumes, fruits, frites } from './products'
-export function Catalogue() {
+
+type Textes = Contenu<typeof pages.produits>
+type Partie<K extends keyof Textes> = { t: Textes[K] }
+
+const ICONE: Record<Famille, string> = { legumes: 'carotte', fruits: 'fruit', frites: 'pomme' }
+
+export async function Catalogue() {
+  const [t, { fiches }, { email }] = await Promise.all([getPage('produits'), getCatalogue(), getReglages()])
   return (
-    <Frame active="Catalogue" className="catalog-page" banner={<Banner />}>
+    <Frame active="Catalogue" className="catalog-page" banner={<Banner t={t.intro} />}>
       <main id="contenu">
-        <CatalogueProduits />
-        <Contact />
+        <CatalogueProduits t={t.familles} fiches={fiches} />
+        <Contact t={t.contact} email={email} />
       </main>
     </Frame>
   )
 }
-function CatalogueProduits() {
+function CatalogueProduits({ t, fiches }: Partie<'familles'> & { fiches: Fiche[] }) {
+  // Une famille sans produit publié n'est pas affichée.
+  const familles = (['legumes', 'fruits', 'frites'] as const)
+    .map((id) => ({ id, produits: fiches.filter((f) => f.family === id) }))
+    .filter((f) => f.produits.length)
   return (
     <section aria-label="Catalogue LaBaya" className="range-list">
       <div className="filters">
@@ -23,24 +42,12 @@ function CatalogueProduits() {
             role="navigation"
             aria-label="Accès aux gammes"
           >
-            <a href="#legumes">
-              <svg className="ico" aria-hidden="true">
-                <use href="#carotte" />
-              </svg>
-              Légumes
-            </a>
-            <a href="#fruits">
-              <svg className="ico" aria-hidden="true">
-                <use href="#fruit" />
-              </svg>
-              Fruits
-            </a>
-            <a href="#frites">
-              <svg className="ico" aria-hidden="true">
-                <use href="#pomme" />
-              </svg>
-              Frites
-            </a>
+            {familles.map(({ id }) => (
+              <a key={id} href={`#${id}`}>
+                <Icone id={ICONE[id]} />
+                {CATEGORIE[id]}
+              </a>
+            ))}
           </div>
           <div className="find">
             <svg className="ico" aria-hidden="true">
@@ -96,70 +103,21 @@ function CatalogueProduits() {
           </button>
         </div>
         <div id="resultats">
-          <section
-            id="legumes"
-            className="family"
-            aria-labelledby="legumes-title"
-          >
-            <div className="family-heading">
-              <h2 id="legumes-title">
-                Nos légumes <em>surgelés</em>
-              </h2>
-              <p>Des légumes toute l’année dans vos cuisines.</p>
-            </div>
-            <div className="references">
-              {legumes.map((product, i) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  family="legumes"
-                  eager={i < 6}
-                />
-              ))}
-            </div>
-          </section>
-          <section
-            id="fruits"
-            className="family"
-            aria-labelledby="fruits-title"
-          >
-            <div className="family-heading">
-              <h2 id="fruits-title">
-                Nos fruits <em>surgelés</em>
-              </h2>
-              <p>Des fruits pour vos smoothies, coulis et desserts.</p>
-            </div>
-            <div className="references">
-              {fruits.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  family="fruits"
-                />
-              ))}
-            </div>
-          </section>
-          <section
-            id="frites"
-            className="family"
-            aria-labelledby="frites-title"
-          >
-            <div className="family-heading">
-              <h2 id="frites-title">
-                Nos frites <em>surgelées</em>
-              </h2>
-              <p>Des allumettes aux quartiers, une coupe pour chaque envie.</p>
-            </div>
-            <div className="references">
-              {frites.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  family="frites"
-                />
-              ))}
-            </div>
-          </section>
+          {familles.map(({ id, produits }, k) => (
+            <section key={id} id={id} className="family" aria-labelledby={`${id}-title`}>
+              <div className="family-heading">
+                <h2 id={`${id}-title`}>
+                  <Titre texte={t[`${id}Titre`]} />
+                </h2>
+                <p>{t[`${id}Texte`]}</p>
+              </div>
+              <div className="references">
+                {produits.map((f, i) => (
+                  <ProductCard key={f.slug} fiche={f} eager={k === 0 && i < 6} />
+                ))}
+              </div>
+            </section>
+          ))}
         </div>
         <div className="nothing" hidden>
           <h2>Aucun produit trouvé</h2>
@@ -172,7 +130,7 @@ function CatalogueProduits() {
           </button>
         </div>
         <div className="ref-bottom">
-          <p>Les formats indiqués correspondent aux sachets présentés.</p>
+          <p>{t.note}</p>
           <a href="#accueil" className="top-link">
             Haut de page{' '}
             <svg className="ico" aria-hidden="true">
@@ -184,7 +142,7 @@ function CatalogueProduits() {
     </section>
   )
 }
-function Contact() {
+function Contact({ t, email }: Partie<'contact'> & { email: string }) {
   return (
     <section
       id="contact"
@@ -194,18 +152,15 @@ function Contact() {
       <div className="wrap">
         <div>
           <h2 id="contact-title">
-            À la recherche d’un <em>produit particulier ?</em>
+            <Titre texte={t.titre} />
           </h2>
-          <p>
-            Notre équipe est à votre disposition pour vous renseigner sur les
-            formats et les disponibilités.
-          </p>
+          <p>{t.texte}</p>
         </div>
         <button type="button" className="btn" id="contact-open">
           <svg className="ico" aria-hidden="true">
             <use href="#mail" />
           </svg>
-          Nous contacter
+          {t.bouton}
         </button>
       </div>
       <Sheet id="contact-dialog" labelledBy="contact-dialog-title" width={620}>
@@ -213,10 +168,10 @@ function Contact() {
         <h2 id="contact-dialog-title">
           Nous <em>contacter</em>
         </h2>
-        <a className="mail" href="mailto:contact@labaya.tn">
-          contact@labaya.tn
+        <a className="mail" href={`mailto:${email}`}>
+          {email}
         </a>
-        <form id="request">
+        <EnvoiForm id="request">
           <div className="pair">
             <label>
               Nom ou société
@@ -283,71 +238,26 @@ function Contact() {
               placeholder="Quels produits vous intéressent ?"
             />
           </label>
-          <button type="submit" className="btn primary">
-            <svg className="ico">
-              <use href="#mail" />
-            </svg>
-            Préparer mon e-mail
-          </button>
-          <p className="help">
-            Vous pourrez relire et envoyer la demande depuis votre messagerie.
-          </p>
-          <div id="draft" hidden>
-            <p role="status">
-              Votre e-mail est prêt. Si votre messagerie ne s’ouvre pas, copiez
-              la demande et envoyez-la à contact@labaya.tn.
-            </p>
-            <button className="copy" type="button">
-              <svg className="ico">
-                <use href="#copy" />
-              </svg>
-              <span>Copier la demande</span>
-            </button>
-            <textarea
-              hidden
-              readOnly
-              id="copy-field"
-              aria-label="Demande à copier"
-            />
-          </div>
-        </form>
+        </EnvoiForm>
       </div>
       </Sheet>
     </section>
   )
 }
-function Banner() {
+function Banner({ t }: Partie<'intro'>) {
   return (
     <div className="range-head">
       <div className="wrap">
         <div className="range-intro">
           <h1>
-            Nos <em>produits</em>
+            <Titre texte={t.titre} />
           </h1>
-          <p>
-            Frites, légumes et fruits surgelés pour les professionnels et les
-            familles.
-          </p>
+          <p>{t.texte}</p>
         </div>
         <div className="dishes" aria-hidden="true">
-          <img
-            src="/labaya-v2/assets/frites-sm.webp"
-            alt=""
-            width="720"
-            height="720"
-          />
-          <img
-            src="/labaya-v2/assets/legumes-sm.webp"
-            alt=""
-            width="720"
-            height="720"
-          />
-          <img
-            src="/labaya-v2/assets/fruits-sm.webp"
-            alt=""
-            width="720"
-            height="720"
-          />
+          {[t.photo1, t.photo2, t.photo3].map((p, i) => (
+            <Image key={i} photo={p} alt="" loading="eager" sizes="(max-width: 760px) 40vw, 20vw" />
+          ))}
         </div>
       </div>
     </div>

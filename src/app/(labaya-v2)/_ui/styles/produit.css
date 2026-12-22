@@ -192,6 +192,19 @@
   width: 22px;
   height: 22px;
 }
+:where(html.labaya-v2-root:has(.lbv2.product-page)) :is(.gallery, .gallery-bar) {
+  min-width: 0;
+}
+:where(html.labaya-v2-root:has(.lbv2.product-page)) .thumbs {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+:where(html.labaya-v2-root:has(.lbv2.product-page)) .thumbs button,
+:where(html.labaya-v2-root:has(.lbv2.product-page)) .gallery-nav {
+  flex: none;
+}
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .gallery-bar {
   justify-content: space-between;
   margin-top: var(--s-4);
@@ -1153,8 +1166,6 @@
   color: var(--ink);
   opacity: 1;
 }
-:where(html.labaya-v2-root:has(.lbv2.product-page)) #request .help,
-:where(html.labaya-v2-root:has(.lbv2.product-page)) #draft,
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-dialog small {
   color: var(--ink);
   font-size: var(--fs-2);
@@ -1167,12 +1178,6 @@
   :is(input, select):focus-visible {
   outline: 2px solid var(--green);
 }
-:where(html.labaya-v2-root:has(.lbv2.product-page)) #draft {
-  border-color: var(--keyline);
-}
-:where(html.labaya-v2-root:has(.lbv2.product-page)) #request .copy {
-  color: var(--green);
-}
 :where(html.labaya-v2-root:has(.lbv2.product-page)) #request .primary,
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-dialog .primary {
   background: var(--green);
@@ -1180,7 +1185,7 @@
   min-height: 50px;
   padding: var(--s-3) var(--s-5);
 }
-:where(html.labaya-v2-root:has(.lbv2.product-page)) #request .primary:hover,
+:where(html.labaya-v2-root:has(.lbv2.product-page)) #request .primary:hover:not(:active),
 :where(html.labaya-v2-root:has(.lbv2.product-page)) .product-dialog .primary:hover {
   background: var(--gold);
   color: var(--green);
@@ -1536,5 +1541,15 @@
     height: 0;
     min-height: 320px;
     aspect-ratio: auto;
+  }
+}
+
+/* Un ou deux conseils au lieu de trois : ils restent centrés */
+@media (min-width: 761px) {
+  :where(html.labaya-v2-root:has(.lbv2.product-page)) .cook-cards:has(> :last-child:nth-child(2)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :where(html.labaya-v2-root:has(.lbv2.product-page)) .cook-cards:has(> :only-child) {
+    grid-template-columns: 1fr;
   }
 }

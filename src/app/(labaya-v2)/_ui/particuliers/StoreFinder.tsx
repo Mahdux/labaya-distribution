@@ -2,37 +2,10 @@
 'use client'
 import { useMemo, useRef, useState } from 'react'
 import { contient, mots, norm } from '../shared/norm'
-import { stores, zones, type Store } from './stores'
-
-// Villes sans magasin pour l'instant : on oriente vers la région la plus proche.
-// EXEMPLE à reprendre dans le back-office avec les vraies zones.
-const villesProches: { ville: string; zone: string }[] = [
-  { ville: 'Bizerte', zone: 'Grand Tunis' },
-  { ville: 'Zaghouan', zone: 'Grand Tunis' },
-  { ville: 'Manouba', zone: 'Grand Tunis' },
-  { ville: 'Béja', zone: 'Grand Tunis' },
-  { ville: 'Jendouba', zone: 'Grand Tunis' },
-  { ville: 'Le Kef', zone: 'Grand Tunis' },
-  { ville: 'Siliana', zone: 'Grand Tunis' },
-  { ville: 'Kélibia', zone: 'Cap Bon' },
-  { ville: 'Korba', zone: 'Cap Bon' },
-  { ville: 'Menzel Temime', zone: 'Cap Bon' },
-  { ville: 'Kairouan', zone: 'Sahel' },
-  { ville: 'Mahdia', zone: 'Sahel' },
-  { ville: 'Msaken', zone: 'Sahel' },
-  { ville: 'Gabès', zone: 'Sfax' },
-  { ville: 'Gafsa', zone: 'Sfax' },
-  { ville: 'Djerba', zone: 'Sfax' },
-  { ville: 'Médenine', zone: 'Sfax' },
-  { ville: 'Sidi Bouzid', zone: 'Sfax' },
-  { ville: 'Tozeur', zone: 'Sfax' },
-  { ville: 'Tataouine', zone: 'Sfax' },
-  { ville: 'Kébili', zone: 'Sfax' },
-  { ville: 'Kasserine', zone: 'Sfax' },
-]
+import type { Magasin, Magasins } from '@/v2/catalogue'
 
 // Chaque mot doit se trouver dans l'un des champs : « Carrefour Tunis », « Sousse Khezama ».
-const matches = (s: Store, q: readonly string[]) =>
+const matches = (s: Magasin, q: readonly string[]) =>
   contient(norm([s.name, s.city, s.district, s.zone].join(' ')), q)
 
 // « Kef » trouve « Le Kef », « MG Bizerte » trouve « Bizerte ».
@@ -43,34 +16,34 @@ const correspond = (ville: string, q: readonly string[]) => {
 
 const plural = (n: number) => (n === 1 ? '1 magasin' : `${n} magasins`)
 
-const itineraire = (s: Store) =>
+const itineraire = (s: Magasin) =>
   'https://www.google.com/maps/search/?api=1&query=' +
-  encodeURIComponent(`${s.name}, ${s.address}, ${s.city}, Tunisie`)
+  encodeURIComponent([s.name, s.address, s.city, 'Tunisie'].filter(Boolean).join(', '))
 
-export function StoreFinder() {
+export function StoreFinder({ magasins, zones, villesProches }: Magasins) {
   const [query, setQuery] = useState('')
   const [zone, setZone] = useState<string>('Toutes')
   const input = useRef<HTMLInputElement>(null)
 
   const results = useMemo(() => {
     const q = mots(query)
-    return stores.filter((s) => (zone === 'Toutes' || s.zone === zone) && matches(s, q))
-  }, [query, zone])
+    return magasins.filter((s) => (zone === 'Toutes' || s.zone === zone) && matches(s, q))
+  }, [magasins, query, zone])
 
   // Ce qu'on propose quand la liste est vide.
   const suggestion = useMemo(() => {
     if (results.length > 0) return null
     const q = mots(query)
-    const ailleurs = stores.filter((s) => matches(s, q)).length
+    const ailleurs = magasins.filter((s) => matches(s, q)).length
     if (zone !== 'Toutes' && ailleurs > 0) return { type: 'ailleurs' as const, n: ailleurs }
     const proche =
       q.join('').length >= 3 ? villesProches.find((v) => correspond(v.ville, q)) : undefined
     if (proche) {
-      const n = stores.filter((s) => s.zone === proche.zone).length
+      const n = magasins.filter((s) => s.zone === proche.zone).length
       return { type: 'proche' as const, ville: proche.ville, zone: proche.zone, n }
     }
     return { type: 'regions' as const }
-  }, [results.length, query, zone])
+  }, [magasins, villesProches, results.length, query, zone])
 
   const voirRegion = (z: string) => {
     setZone(z)
@@ -145,7 +118,7 @@ export function StoreFinder() {
                 <div className="sf-store">
                   <span className="sf-name">{s.name}</span>
                   <span className="sf-place">
-                    {s.district}, {s.city} · {s.address}
+                    {[[s.district, s.city].filter(Boolean).join(', '), s.address].filter(Boolean).join(' · ')}
                   </span>
                 </div>
                 <div className="sf-side">
@@ -202,9 +175,9 @@ export function StoreFinder() {
               <>
                 <p>Pas encore de point de vente trouvé ici. Essayez une région&nbsp;:</p>
                 <div className="sf-suggest">
-                  {zones.map((z) => (
+                  {zones.filter((z) => magasins.some((s) => s.zone === z)).map((z) => (
                     <button key={z} type="button" className="sf-chip" onClick={() => voirRegion(z)}>
-                      {z} · {stores.filter((s) => s.zone === z).length}
+                      {z} · {magasins.filter((s) => s.zone === z).length}
                     </button>
                   ))}
                 </div>

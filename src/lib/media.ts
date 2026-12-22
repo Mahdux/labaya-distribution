@@ -1,6 +1,6 @@
 import type { Media } from '@/payload-types'
 
-type Size = 'thumbnail' | 'card' | 'hero'
+type Size = 'thumbnail' | 'card' | 'petit' | 'moyen' | 'hero'
 
 /** Une relation upload peut être un id (profondeur 0) ou le document complet. */
 export const asMedia = (value: unknown): Media | null =>

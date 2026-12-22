@@ -35,6 +35,9 @@ COPY . .
 ARG NEXT_PUBLIC_SITE_URL
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 RUN test -n "$NEXT_PUBLIC_SITE_URL" || (echo "NEXT_PUBLIC_SITE_URL manque : ajoutez --build-arg NEXT_PUBLIC_SITE_URL=https://votre-domaine.tn" && exit 1)
+# Clé publique anti-robot, elle aussi figée pendant le build. Sans elle, les formulaires sont refusés en ligne.
+ARG NEXT_PUBLIC_TURNSTILE_SITE_KEY
+ENV NEXT_PUBLIC_TURNSTILE_SITE_KEY=$NEXT_PUBLIC_TURNSTILE_SITE_KEY
 
 RUN \
   if [ -f yarn.lock ]; then yarn run build; \

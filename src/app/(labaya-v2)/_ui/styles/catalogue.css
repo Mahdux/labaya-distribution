@@ -723,6 +723,9 @@
   align-items: center;
   min-height: 44px;
 }
+:where(html.labaya-v2-root:has(.lbv2.catalog-page)) #contact-dialog .envoi-merci {
+  margin-top: var(--s-4);
+}
 :where(html.labaya-v2-root:has(.lbv2.catalog-page)) #contact-dialog form {
   margin-top: var(--s-3);
   gap: var(--s-4);
@@ -738,18 +741,7 @@
 :where(html.labaya-v2-root:has(.lbv2.catalog-page)) #contact-dialog textarea::placeholder {
   color: var(--ink);
 }
-:where(html.labaya-v2-root:has(.lbv2.catalog-page)) #contact-dialog :is(.help, #draft) {
-  font-size: var(--fs-2);
-  color: var(--ink);
-  margin-top: calc(-1 * var(--s-1));
-}
-:where(html.labaya-v2-root:has(.lbv2.catalog-page)) #contact-dialog .copy {
-  color: var(--green);
-}
-:where(html.labaya-v2-root:has(.lbv2.catalog-page)) #contact-dialog #draft {
-  border-color: var(--line);
-}
-:where(html.labaya-v2-root:has(.lbv2.catalog-page)) #contact-dialog .btn:hover {
+:where(html.labaya-v2-root:has(.lbv2.catalog-page)) #contact-dialog .btn:hover:not(:active) {
   transform: none;
 }
 @media (max-width: 760px) {

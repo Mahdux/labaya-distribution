@@ -1,18 +1,27 @@
 import { notFound } from 'next/navigation'
+import { getCatalogue } from '@/v2/lire'
 import { ProductDetail } from '../../../_ui/produit/ProductDetail'
 import { metaProduit } from '../../../_ui/shared/seo'
-import { adresseProduit, ficheByAdresse, fiches } from '../../../_ui/produit/fiches'
 
+// Page en cache, refaite dès qu'un contenu est enregistré dans le back-office, au plus tard toutes les heures.
+export const revalidate = 3600
+type Props = { params: Promise<{ slug: string }> }
+
+// Un produit ajouté après la mise en ligne reçoit sa page à la première visite.
 // Un produit inconnu passe par notFound() : c'est la page 404 de la V2 qui s'affiche.
-export function generateStaticParams() {
-  return fiches.map((f) => ({ slug: adresseProduit(f.id) }))
+export async function generateStaticParams() {
+  return (await getCatalogue()).fiches.map(({ slug }) => ({ slug }))
 }
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const fiche = ficheByAdresse((await params).slug)
+const lireFiche = async ({ params }: Props) => {
+  const { slug } = await params
+  return (await getCatalogue()).fiches.find((f) => f.slug === slug)
+}
+export async function generateMetadata(props: Props) {
+  const fiche = await lireFiche(props)
   return fiche ? metaProduit(fiche) : {}
 }
-export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
-  const fiche = ficheByAdresse((await params).slug)
+export default async function Page(props: Props) {
+  const fiche = await lireFiche(props)
   if (!fiche) notFound()
   return <ProductDetail fiche={fiche} />
 }

@@ -89,6 +89,7 @@ export const PartnershipRequests: CollectionConfig = {
       label: 'Type de partenariat',
       required: true,
       options: [
+        { label: 'Revendeur (magasin, épicerie)', value: 'reseller' },
         { label: 'Distribution / revente', value: 'distribution' },
         { label: 'Fournisseur / producteur', value: 'supplier' },
         { label: 'Export / import', value: 'export' },

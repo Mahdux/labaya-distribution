@@ -1,28 +1,20 @@
 import { expect, test } from '@playwright/test'
 
-test.describe('Site public', () => {
-  test('redirige / vers /fr', async ({ page }) => {
-    await page.goto('http://localhost:3000/')
-    await expect(page).toHaveURL(/\/fr$/)
+import { ACCUEIL } from '../../src/v2/adresses'
+
+const SITE = 'http://localhost:3000'
+
+test.describe('Site public (V2)', () => {
+  test('les adresses de la V1 mènent à la page V2 correspondante', async ({ page }) => {
+    await page.goto(`${SITE}/`)
+    await expect(page).toHaveURL(SITE + ACCUEIL)
+    await page.goto(`${SITE}/ar/produits/fraises`)
+    await expect(page).toHaveURL(`${SITE}${ACCUEIL}/produits/fraises-surgelees`)
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
-    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr')
   })
 
-  test('la version arabe est en RTL', async ({ page }) => {
-    await page.goto('http://localhost:3000/ar')
-    await expect(page.locator('html')).toHaveAttribute('lang', 'ar')
-    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
-  })
-
-  test('le sélecteur de langue garde la page courante', async ({ page }) => {
-    await page.goto('http://localhost:3000/fr/recettes')
-    await page.getByRole('link', { name: 'Lire le site en arabe' }).click()
-    await expect(page).toHaveURL(/\/ar\/recettes$/)
-  })
-
-  test('une URL inconnue renvoie une 404 traduite', async ({ page }) => {
-    const res = await page.goto('http://localhost:3000/fr/nexiste-pas')
+  test('une URL inconnue renvoie une 404', async ({ page }) => {
+    const res = await page.goto(`${SITE}${ACCUEIL}/nexiste-pas`)
     expect(res?.status()).toBe(404)
-    await expect(page.locator('h1')).toHaveText('Page introuvable')
   })
 })

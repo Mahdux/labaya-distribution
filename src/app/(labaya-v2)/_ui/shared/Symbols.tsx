@@ -68,10 +68,6 @@ export function Symbols() {
         <path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 0 1 14 0Z" />
         <circle cx="12" cy="10" r="2.6" />
       </symbol>
-      <symbol id="copy" viewBox="0 0 24 24">
-        <rect x="9" y="9" width="12" height="12" rx="2" />
-        <path d="M14 6V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h2" />
-      </symbol>
       <symbol id="go" viewBox="0 0 24 24">
         <path d="M4 12h16m-7-7 7 7-7 7" />
       </symbol>
