@@ -1469,6 +1469,9 @@
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .features li:nth-child(n + 3) {
     padding-bottom: 0;
   }
+  :where(html.labaya-v2-root:has(.lbv2.product-page)) .features li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
   :where(html.labaya-v2-root:has(.lbv2.product-page)) .features .feature-label {
     font-size: var(--fs-1);
   }

@@ -1,15 +1,19 @@
+import { norm } from '../shared/norm'
 import type { ProductSample } from './products'
 export function ProductCard({
   product,
   family,
+  eager = false,
 }: {
   product: ProductSample
   family: 'legumes' | 'fruits' | 'frites'
+  /** Visible dès l'arrivée sur la page : image chargée tout de suite. */
+  eager?: boolean
 }) {
   const { src, srcSet, sizes, width, height, alt, name, brand, format } =
     product
   return (
-    <article className={'reference ' + family} data-name={(name + ' ' + brand).toLowerCase()}>
+    <article className={'reference ' + family} data-name={norm(name + ' ' + brand)}>
       <div className="packshot">
         <img
           className="pack-img"
@@ -20,6 +24,7 @@ export function ProductCard({
           height={height}
           alt={alt}
           decoding="async"
+          loading={eager ? undefined : 'lazy'}
         />
       </div>
       <button

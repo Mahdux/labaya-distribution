@@ -57,7 +57,7 @@ export const products = {
     slug: 'haricots',
     brand: 'The Nile',
     title: 'Haricots verts',
-    image: 'haricots-2800.webp',
+    image: 'haricots-1600.webp',
     intro:
       'Un légume facile à associer à vos grillades ou à intégrer dans une salade composée.',
     idea: 'Après cuisson, faites revenir les haricots avec de l’ail et quelques amandes effilées.',

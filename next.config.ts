@@ -33,7 +33,23 @@ const nextConfig: NextConfig = {
     ],
   },
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }]
+    const cache = (source: string, value: string) => ({
+      source,
+      headers: [{ key: 'Cache-Control', value }],
+    })
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      // Images et polices de la V2 gardées par le navigateur. Pour remplacer un fichier,
+      // lui donner un NOUVEAU nom : sinon les visiteurs gardent l'ancien jusqu'à 30 jours.
+      // Pas en développement, pour voir tout de suite chaque changement.
+      ...(process.env.NODE_ENV === 'production'
+        ? [
+            cache('/labaya-v2/:path*', 'public, max-age=2592000'),
+            cache('/labaya-hero/:path*', 'public, max-age=2592000'),
+            cache('/labaya-v2/polices/:path*', 'public, max-age=31536000, immutable'),
+          ]
+        : []),
+    ]
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {

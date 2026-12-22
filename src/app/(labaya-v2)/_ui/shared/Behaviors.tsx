@@ -1,5 +1,6 @@
 'use client'
 import { useEffect } from 'react'
+import { norm } from './norm'
 
 /*
  * Interactions de la maquette V2.
@@ -343,9 +344,18 @@ export function Behaviors() {
 
     /* ---------- Catalogue : recherche et sélection ---------- */
     const search = document.getElementById('recherche') as HTMLInputElement | null
+    // Lu par les lecteurs d'écran, même quand la barre de résultats est masquée.
+    const announce = (text?: string | null) => {
+      const live = document.getElementById('annonce')
+      if (live) live.textContent = text ?? ''
+    }
+    const showOnlySaved = (on: boolean) => {
+      document.body.classList.toggle('only-saved', on)
+      document.getElementById('voir-selection')?.setAttribute('aria-pressed', String(on))
+    }
     const runSearch = () => {
       if (!search) return
-      const q = search.value.trim().toLowerCase()
+      const q = norm(search.value)
       const onlySaved = document.body.classList.contains('only-saved')
       let total = 0
       document.querySelectorAll<HTMLElement>('#resultats .family').forEach((family) => {
@@ -364,6 +374,8 @@ export function Behaviors() {
       const nothing = document.querySelector<HTMLElement>('.nothing')
       const totalEl = document.getElementById('total')
       const clear = document.getElementById('effacer')
+      const reset = meta?.querySelector<HTMLElement>('.unfilter')
+      if (reset) reset.hidden = false
       if (meta) meta.hidden = (!q && !onlySaved) || total === 0
       if (nothing) nothing.hidden = total > 0
       if (clear) clear.hidden = !q
@@ -374,6 +386,7 @@ export function Behaviors() {
             : q || onlySaved
               ? `${total} produit${total > 1 ? 's' : ''}${onlySaved ? ' dans votre sélection' : ''}${q ? ` pour « ${search.value.trim()} »` : ''}`
               : 'Tous les produits'
+      announce(totalEl?.textContent)
     }
     if (search) {
       search.addEventListener('input', runSearch)
@@ -611,26 +624,40 @@ export function Behaviors() {
         const count = document.querySelectorAll('.save-ref[aria-pressed="true"]').length
         const badge = document.querySelector('#voir-selection b')
         if (badge) badge.textContent = String(count)
-        const totalEl = document.getElementById('total')
-        if (totalEl) totalEl.textContent = `${count} produit${count > 1 ? 's' : ''} sélectionné${count > 1 ? 's' : ''}`
+        document
+          .getElementById('voir-selection')
+          ?.setAttribute('aria-label', `Ma sélection, ${count} produit${count > 1 ? 's' : ''}`)
+        // Dernier produit retiré : on revient au catalogue complet.
+        if (!count) showOnlySaved(false)
+        runSearch()
+        // La carte retirée disparaît : le focus clavier passe à la suivante.
+        if (save.closest<HTMLElement>('.reference')?.hidden)
+          (
+            document.querySelector<HTMLElement>('#resultats .reference:not([hidden]) .save-ref') ??
+            document.getElementById('voir-selection')
+          )?.focus({ preventScroll: true })
         return
       }
       const selBtn = el('#voir-selection')
       if (selBtn) {
         const any = document.querySelector('.save-ref[aria-pressed="true"]')
-        const totalEl = document.getElementById('total')
+        showOnlySaved(!!any && !document.body.classList.contains('only-saved'))
+        runSearch()
         if (!any) {
+          // Rien à filtrer : le message s'affiche, sans le bouton « Tout afficher ».
+          const meta = document.querySelector<HTMLElement>('.result-meta')
+          const totalEl = document.getElementById('total')
+          const reset = meta?.querySelector<HTMLElement>('.unfilter')
           if (totalEl) totalEl.textContent = 'Aucun produit sélectionné'
-          return
+          if (reset) reset.hidden = true
+          if (meta) meta.hidden = false
+          announce('Aucun produit sélectionné')
         }
-        const onlySaved = document.body.classList.toggle('only-saved')
-        selBtn.setAttribute('aria-pressed', String(onlySaved))
-        return runSearch()
+        return
       }
       if (el('#effacer') || el('.unfilter')) {
         if (search) search.value = ''
-        document.body.classList.remove('only-saved')
-        document.getElementById('voir-selection')?.setAttribute('aria-pressed', 'false')
+        showOnlySaved(false)
         runSearch()
         search?.focus()
         return

@@ -69,6 +69,8 @@ function CatalogueProduits() {
             id="voir-selection"
             className="selection-btn"
             type="button"
+            aria-pressed="false"
+            aria-label="Ma sélection, 0 produit"
           >
             <svg className="ico" aria-hidden="true">
               <use href="#favori" />
@@ -79,8 +81,9 @@ function CatalogueProduits() {
         </div>
       </div>
       <div className="wrap results-zone">
+        <p id="annonce" className="annonce" role="status" />
         <div className="result-meta" hidden>
-          <p id="total" role="status" aria-live="polite" />
+          <p id="total" />
           <button className="unfilter" type="button">
             Tout afficher{' '}
             <svg className="ico" aria-hidden="true">
@@ -101,11 +104,12 @@ function CatalogueProduits() {
               <p>Des légumes toute l’année dans vos cuisines.</p>
             </div>
             <div className="references">
-              {legumes.map((product) => (
+              {legumes.map((product, i) => (
                 <ProductCard
                   key={product.id}
                   product={product}
                   family="legumes"
+                  eager={i < 6}
                 />
               ))}
             </div>

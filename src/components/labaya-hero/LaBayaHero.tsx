@@ -24,6 +24,9 @@ function Cross() {
     </svg>
   )
 }
+/** Attribut d'image normal, ou mis de côté dans data-* pour un chargement différé. */
+const later = (wait: boolean, name: 'src' | 'srcSet', value: string) =>
+  wait ? { ['data-' + name.toLowerCase()]: value } : { [name]: value }
 export type LaBayaHeroProps = {
   initialPlate?: 0 | 1 | 2
   embedded?: boolean
@@ -83,12 +86,20 @@ export function LaBayaHero({
                 }
                 aria-hidden={i !== initialPlate}
               >
+                {/* Seule la première photo est chargée tout de suite ; le contrôleur
+                    demande les autres (data-*) une fois la page affichée. */}
                 <source
                   media="(max-width: 720px)"
-                  srcSet={base + '/' + slug + '-sm.webp'}
+                  {...later(i !== initialPlate, 'srcSet', `${base}/${slug}-sm.webp`)}
                 />
                 <img
-                  src={base + '/' + slug + '.webp'}
+                  sizes="50vw"
+                  {...later(
+                    i !== initialPlate,
+                    'srcSet',
+                    `${base}/${slug}-sm.webp 720w, ${base}/${slug}.webp 1254w`,
+                  )}
+                  {...later(i !== initialPlate, 'src', `${base}/${slug}.webp`)}
                   alt={alt}
                   width={1254}
                   height={1254}
@@ -119,6 +130,16 @@ export function LaBayaHero({
             ))}
           </div>
           <div className="lbh-sr" aria-live="off" />
+          <button
+            type="button"
+            className="lbh-play"
+            aria-label="Suspendre la rotation des photos"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M9 6v12m6-12v12" />
+              <path d="M8 5l11 7-11 7Z" />
+            </svg>
+          </button>
         </div>
         <div
           className="lbh-tabs"

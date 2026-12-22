@@ -299,7 +299,7 @@ function CollectionNile() {
             }
           >
             <span className="pack-art">
-              <img width={500} height={500} src={image} alt="" />
+              <img width={500} height={500} src={image} alt="" loading="lazy" />
             </span>
             <span>{name}</span>
           </a>
@@ -421,7 +421,7 @@ function Questions() {
           <summary>Où acheter vos surgelés en Tunisie ?</summary>
           <p>
             Indiquez votre ville ou votre quartier et le produit que vous cherchez dans votre{' '}
-            <a href="/labaya-v2.preview/contact">demande de point de vente</a>. Nous pourrons vous orienter vers un
+            <a href="/labaya-v2.preview/contact?demande=question#formulaire">demande de point de vente</a>. Nous pourrons vous orienter vers un
             distributeur.
           </p>
         </details>
@@ -429,7 +429,7 @@ function Questions() {
           <summary>Comment obtenir un devis professionnel ?</summary>
           <p>
             Précisez votre activité, les produits, les quantités et la ville de livraison dans votre{' '}
-            <a href="/labaya-v2.preview/contact">demande de devis</a>. L’équipe pourra vous proposer des formats et
+            <a href="/labaya-v2.preview/contact?demande=devis#formulaire">demande de devis</a>. L’équipe pourra vous proposer des formats et
             des conditions adaptés.
           </p>
         </details>
@@ -458,6 +458,7 @@ function PartnerLogos({ duplicate = false }: { duplicate?: boolean }) {
       <li>
         <img
           className="carrefour"
+          loading="lazy"
           src="/labaya-v2/assets/partenaires/carrefour.png"
           alt="Carrefour"
           width="2000"
@@ -467,6 +468,7 @@ function PartnerLogos({ duplicate = false }: { duplicate?: boolean }) {
       <li>
         <img
           className="geant"
+          loading="lazy"
           src="/labaya-v2/assets/partenaires/geant.jpg"
           alt="Géant"
           width="900"
@@ -476,6 +478,7 @@ function PartnerLogos({ duplicate = false }: { duplicate?: boolean }) {
       <li>
         <img
           className="mg"
+          loading="lazy"
           src="/labaya-v2/assets/partenaires/mg.jpg"
           alt="MG"
           width="154"
@@ -485,6 +488,7 @@ function PartnerLogos({ duplicate = false }: { duplicate?: boolean }) {
       <li>
         <img
           className="cash-carry"
+          loading="lazy"
           src="/labaya-v2/assets/partenaires/cash-carry.jpg"
           alt="Cash &amp; Carry"
           width="640"

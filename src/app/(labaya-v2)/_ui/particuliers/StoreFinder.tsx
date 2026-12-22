@@ -1,14 +1,8 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- liens classiques voulus : chaque page recharge ses interactions */
 'use client'
 import { useMemo, useRef, useState } from 'react'
+import { norm } from '../shared/norm'
 import { stores, zones, type Store } from './stores'
-
-// Recherche sans accents ni majuscules : « menzeh », « Ménzah » et « MENZAH » se valent.
-const norm = (s: string) =>
-  s
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim()
 
 // Villes sans magasin pour l'instant : on oriente vers la région la plus proche.
 // EXEMPLE à reprendre dans le back-office avec les vraies zones.
@@ -211,7 +205,7 @@ export function StoreFinder() {
                 </div>
               </>
             )}
-            <a href="/labaya-v2.preview/contact">Demandez-nous le plus proche</a>
+            <a href="/labaya-v2.preview/contact?demande=question#formulaire">Demandez-nous le plus proche</a>
           </div>
         )}
       </div>

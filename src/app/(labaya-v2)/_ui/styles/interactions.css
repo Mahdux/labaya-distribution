@@ -42,10 +42,6 @@
 :where(html.labaya-v2-root) .meter span {
   transition: transform 0.2s linear;
 }
-:where(html.labaya-v2-root) .save-ref[aria-pressed='true'] {
-  background: var(--gold);
-  color: var(--green);
-}
 :where(html.labaya-v2-root) .product-pdf[aria-disabled='true'],
 :where(html.labaya-v2-root) .languages [aria-disabled='true'] {
   opacity: 0.55;

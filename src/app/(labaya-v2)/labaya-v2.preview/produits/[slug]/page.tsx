@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 import { ProductDetail } from '../../../_ui/produit/ProductDetail'
 import { ficheById, fiches } from '../../../_ui/produit/fiches'
 
-export const dynamicParams = false
+// Un produit inconnu passe par notFound() : c'est la page 404 de la V2 qui s'affiche.
 export function generateStaticParams() {
   return fiches.map((f) => ({ slug: f.id }))
 }

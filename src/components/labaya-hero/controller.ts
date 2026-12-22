@@ -23,6 +23,7 @@ export function mountHero(root: HTMLElement, initial: number, base: string) {
     showcase = one('.lbh-showcase'),
     spots = one('.lbh-spots')
   const description = one('.lbh-sr')
+  const playButton = one('.lbh-play')
   const compactLayout = matchMedia('(max-width:719.98px)')
   const holdTime = 6500
   let active: number = initial,
@@ -53,6 +54,20 @@ export function mountHero(root: HTMLElement, initial: number, base: string) {
     spots.hidden = false
     description.textContent = plates[active].querySelector('img')!.alt
   }
+  /** Charge la photo mise de côté au rendu ; vrai quand elle est prête à s'afficher. */
+  function loadPlate(index: number) {
+    const plate = plates[index]
+    for (const el of Array.from(
+      plate.querySelectorAll<HTMLElement>('[data-srcset], [data-src]'),
+    ))
+      for (const name of ['srcset', 'src'])
+        if (el.dataset[name]) {
+          el.setAttribute(name, el.dataset[name]!)
+          delete el.dataset[name]
+        }
+    const img = plate.querySelector('img')!
+    return img.complete && img.naturalWidth > 0
+  }
   function stopClock() {
     clearTimeout(timer)
     timer = 0
@@ -76,14 +91,27 @@ export function mountHero(root: HTMLElement, initial: number, base: string) {
   function schedule() {
     stopClock()
     if (!canAdvance()) return
-    timer = window.setTimeout(() => {
-      if (canAdvance()) chooseSlide(active + 1)
-      else stopClock()
-    }, holdTime)
+    const tick = () => {
+      if (!canAdvance()) return stopClock()
+      // Connexion lente ou photo en échec : jamais de vide, on prend la première prête.
+      const next = [1, 2]
+        .map((n) => normalize(active + n))
+        .find((i) => loadPlate(i))
+      if (next === undefined) timer = window.setTimeout(tick, 500)
+      else chooseSlide(next)
+    }
+    timer = window.setTimeout(tick, holdTime)
   }
   function setPlaying(value: boolean) {
     playing = value
     description.setAttribute('aria-live', playing ? 'off' : 'polite')
+    playButton.classList.toggle('lbh-stopped', !playing)
+    playButton.setAttribute(
+      'aria-label',
+      playing
+        ? 'Suspendre la rotation des photos'
+        : 'Relancer la rotation des photos',
+    )
     schedule()
   }
   function commit(index: number) {
@@ -104,6 +132,7 @@ export function mountHero(root: HTMLElement, initial: number, base: string) {
   }
   function chooseSlide(index: number) {
     const next = normalize(index)
+    loadPlate(next)
     pick(next)
     stopClock()
     if (flight) {
@@ -123,6 +152,17 @@ export function mountHero(root: HTMLElement, initial: number, base: string) {
     }
     const first = plates[active],
       second = plates[next]
+    const photo = second.querySelector('img')!
+    if (!photo.complete) {
+      // La photo actuelle reste affichée jusqu'à l'arrivée de celle choisie.
+      const go = () => {
+        if (selected === next && active !== next && !flight) chooseSlide(next)
+      }
+      photo.addEventListener('load', go, { once: true, ...opts })
+      photo.addEventListener('error', go, { once: true, ...opts })
+      markers()
+      return
+    }
     if (
       reduced.matches ||
       typeof first.animate !== 'function' ||
@@ -174,7 +214,15 @@ export function mountHero(root: HTMLElement, initial: number, base: string) {
     }
   }
   plateButtons.forEach((el, i) => {
-    el.addEventListener('click', () => chooseSlide(i), opts)
+    el.addEventListener(
+      'click',
+      () => {
+        // Un choix du visiteur arrête la rotation : la photo choisie reste.
+        setPlaying(false)
+        chooseSlide(i)
+      },
+      opts,
+    )
     el.addEventListener(
       'keydown',
       (event) => {
@@ -194,9 +242,19 @@ export function mountHero(root: HTMLElement, initial: number, base: string) {
       opts,
     )
   })
+  playButton.addEventListener(
+    'click',
+    () => {
+      // Relance explicite : la souris posée sur la photo ne doit plus la bloquer.
+      if (!playing) hovering.clear()
+      setPlaying(!playing)
+    },
+    opts,
+  )
   hero.addEventListener(
     'focusin',
     (e) => {
+      if (playButton.contains(e.target as Node)) return
       if ((e.target as Element).matches(':focus-visible')) setPlaying(false)
       else if (spots.contains(e.target as Node)) stopClock()
     },
@@ -255,6 +313,7 @@ export function mountHero(root: HTMLElement, initial: number, base: string) {
       swipe = null
       if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.25) {
         event.preventDefault()
+        setPlaying(false)
         chooseSlide(selected + (dx < 0 ? 1 : -1))
       } else schedule()
     },
@@ -522,6 +581,10 @@ export function mountHero(root: HTMLElement, initial: number, base: string) {
   pick(initial)
   markers()
   setPlaying(playing)
+  // Les autres photos arrivent après tout le reste de la page.
+  const loadRest = () => plates.forEach((_, i) => loadPlate(i))
+  if (document.readyState === 'complete') loadRest()
+  else window.addEventListener('load', loadRest, { once: true, ...opts })
   return () => {
     abort.abort()
     observer?.disconnect()

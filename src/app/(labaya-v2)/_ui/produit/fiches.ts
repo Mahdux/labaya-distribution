@@ -29,6 +29,7 @@ type Extra = {
   photo: string
   photoWidth: number
   photoHeight: number
+  /** Photo du sachet de CE produit. À laisser vide tant qu'on n'a pas la vraie photo. */
   sachet?: string
   recipe?: string
 }
@@ -57,7 +58,7 @@ const extras: Record<string, Extra> = {
     ingredient: 'Brocoli en fleurettes.',
     prep: 'À cuire',
     nutrition: n(110, 26, 0.42, 0.08, 1.5, 1.24, 2.75, 2.78, 0.05),
-    photo: `${D}brocolis-1024.webp`,
+    photo: `${D}brocolis-1024-v2.webp`,
     photoWidth: 1024,
     photoHeight: 1536,
     sachet: `${SACHET}brocolis.webp`,
@@ -214,7 +215,6 @@ const extras: Record<string, Extra> = {
     prep: 'Au four ou en friteuse',
     nutrition: n(565, 135, 4.6, 0.5, 19.8, 0.5, 2.6, 2.4, 0.6),
     ...tall('wedges'),
-    sachet: '/labaya-v2/assets/crown-pommes-frites.webp',
     recipe: 'recipe-wedges',
   },
   allumettes: {
@@ -227,7 +227,6 @@ const extras: Record<string, Extra> = {
     photo: `${D}allumettes-736.webp`,
     photoWidth: 736,
     photoHeight: 1308,
-    sachet: '/labaya-v2/assets/hot-crispy-pommes-frites-450g.webp',
     recipe: 'recipe-frites',
   },
   classiques: {
@@ -260,7 +259,6 @@ const extras: Record<string, Extra> = {
     prep: 'Au four ou en friteuse',
     nutrition: n(570, 136, 4.2, 0.5, 21.5, 0.4, 2.3, 2.4, 0.05),
     ...tall('larges'),
-    sachet: '/labaya-v2/assets/hot-crispy-pommes-frites-450g.webp',
     recipe: 'recipe-frites',
   },
 }
@@ -286,8 +284,14 @@ export const familyLabel: Record<Family, string> = {
   frites: 'Frites surgelées',
 }
 
-/** Format affiché : « Sachet 400 g », ou le format tel quel. */
-export const packLabel = (f: Fiche) => (/^\d+(,\d+)? ?k?g$/.test(f.format) ? `Sachet ${f.format}` : f.format)
+/**
+ * Conditionnement affiché : « Sachet 400 g », « En sachet », « 7 × 7 mm · 2,5 kg ».
+ * Rien quand le format ne décrit que la coupe (« Coupe classique ») : le poids est inconnu.
+ */
+export const packLabel = (f: Fiche): string | null => {
+  if (/^\d+(,\d+)? ?k?g$/.test(f.format)) return `Sachet ${f.format}`
+  return /\d ?k?g$|sachet/i.test(f.format) ? f.format : null
+}
 
 export const fmt = (v: number) => String(v).replace('.', ',')
 

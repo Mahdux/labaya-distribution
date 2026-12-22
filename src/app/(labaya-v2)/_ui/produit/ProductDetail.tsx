@@ -39,19 +39,29 @@ export function ProductDetail({ fiche }: { fiche: Fiche }) {
   )
 }
 
+/** Tailles de la grande photo : recadrée en carré, une photo large doit être chargée plus grande. */
+const photoSet = (f: Fiche) => {
+  const large = Math.max(1, f.photoWidth / f.photoHeight)
+  return {
+    srcSet: f.srcSet.includes(`${f.photo} `) ? f.srcSet : `${f.srcSet}, ${f.photo} ${f.photoWidth}w`,
+    sizes: `(max-width: 760px) ${Math.round(88 * large)}vw, ${Math.round(44 * large)}vw`,
+  }
+}
+
 function gallery(f: Fiche) {
   const own = recipes.find((r) => r.id === f.recipe)
   return [
-    { src: f.photo, alt: f.alt, label: f.name, w: f.photoWidth, h: f.photoHeight },
+    { src: f.photo, mini: f.src, alt: f.alt, label: f.name, w: f.photoWidth, h: f.photoHeight },
     ...(f.sachet
-      ? [{ src: f.sachet, alt: `Le sachet ${f.name} ${f.brand}`, label: `Sachet ${f.brand}`, w: 800, h: 800 }]
+      ? [{ src: f.sachet, mini: f.sachet, alt: `Le sachet ${f.name} ${f.brand}`, label: `Sachet ${f.brand}`, w: 800, h: 800 }]
       : []),
-    ...(own ? [{ src: own.image, alt: own.title, label: 'Suggestion de présentation', w: 950, h: 712 }] : []),
+    ...(own ? [{ src: own.image, mini: own.image, alt: own.title, label: 'Suggestion de présentation', w: 950, h: 712 }] : []),
   ]
 }
 
 function Presentation({ f }: { f: Fiche }) {
   const photos = gallery(f)
+  const pack = packLabel(f)
   return (
     <section className="intro wrap" aria-labelledby="product-name">
       <div className="trail">
@@ -84,6 +94,7 @@ function Presentation({ f }: { f: Fiche }) {
             <img
               id="photo-main"
               src={photos[0].src}
+              {...photoSet(f)}
               alt={photos[0].alt}
               width={photos[0].w}
               height={photos[0].h}
@@ -106,7 +117,7 @@ function Presentation({ f }: { f: Fiche }) {
                       data-src={p.src}
                       data-alt={p.alt}
                     >
-                      <img src={p.src} width={90} height={90} alt="" loading="lazy" />
+                      <img src={p.mini} width={90} height={90} alt="" loading="lazy" />
                     </button>
                   ))}
                 </div>
@@ -124,7 +135,7 @@ function Presentation({ f }: { f: Fiche }) {
           </div>
           <Sheet id="viewer" labelledBy="viewer-title" closeLabel="Fermer la photo" width={760}>
             <div className="viewer-photo">
-              <img id="zoomed" src={photos[0].src} alt={photos[0].alt} draggable={false} />
+              <img id="zoomed" loading="lazy" src={photos[0].src} alt={photos[0].alt} draggable={false} />
             </div>
             <div className="viewer-bar">
               {photos.length > 1 && (
@@ -150,7 +161,7 @@ function Presentation({ f }: { f: Fiche }) {
             <p className="lead">{f.lead}</p>
             <ul className="features" role="list">
               {[
-                ['bag', 'Conditionnement', packLabel(f)],
+                ...(pack ? [['bag', 'Conditionnement', pack]] : []),
                 ['snow', 'Conservation', '−18 °C'],
                 ['pot', 'Préparation', f.prep],
                 ['pin', 'Origine', 'Voir le sachet'],
@@ -251,7 +262,7 @@ function Nutrition({ f }: { f: Fiche }) {
     <section id="zone-5" className="product-zone nutrition-zone" aria-labelledby="nutrition-title">
       <div className="wrap nutrition-grid">
         <div className="ingredient-panel">
-          <img loading="lazy" width={f.photoWidth} height={f.photoHeight} src={f.photo} alt={f.alt} />
+          <img loading="lazy" width={f.photoWidth} height={f.photoHeight} src={f.photo} {...photoSet(f)} alt={f.alt} />
         </div>
         <div className="nutrition-panel">
           <div className="label">Nutrition</div>
@@ -338,6 +349,7 @@ function IdeeRecette({ f }: { f: Fiche }) {
 }
 
 function Questions({ f }: { f: Fiche }) {
+  const pack = packLabel(f)
   const faq: Array<[string, string, string?, string?]> = [
     [
       `Faut-il décongeler ${f.the} avant utilisation ?`,
@@ -345,7 +357,9 @@ function Questions({ f }: { f: Fiche }) {
         ? `Pour un smoothie ou une cuisson, utilisez-les directement ${f.frozen}. Pour les déguster tels quels, laissez-les décongeler au réfrigérateur.`
         : `Non. Faites-${pron(f)} cuire sans décongélation préalable, en suivant les indications du sachet.`,
     ],
-    ['Quel est le conditionnement ?', `${f.name} ${f.brand} : ${packLabel(f).toLowerCase()}.`],
+    ...(pack
+      ? [['Quel est le conditionnement ?', `${f.name} ${f.brand} : ${pack.toLowerCase()}.`] as [string, string]]
+      : []),
     [
       'Comment conserver le sachet après ouverture ?',
       'Refermez-le et replacez-le aussitôt au congélateur à −18 °C. Ne recongelez jamais un produit décongelé.',
@@ -396,6 +410,7 @@ function Questions({ f }: { f: Fiche }) {
 }
 
 function Contact({ f }: { f: Fiche }) {
+  const pack = packLabel(f)
   return (
     <section id="zone-8" className="product-zone contact-zone" aria-labelledby="contact-title">
       <div id="contact" className="contact">
@@ -412,7 +427,8 @@ function Contact({ f }: { f: Fiche }) {
             <div className="contact-product">
               <Icon id="bag" />
               <span id="contact-item">
-                {f.name} {f.brand} · {packLabel(f)}
+                {f.name} {f.brand}
+                {pack && ` · ${pack}`}
               </span>
             </div>
             <a className="mail" href="mailto:contact@labaya.tn">
@@ -421,7 +437,7 @@ function Contact({ f }: { f: Fiche }) {
             </a>
           </div>
           <form id="request">
-            <input type="hidden" name="produit" value={`${f.name} ${f.brand} (${packLabel(f)})`} />
+            <input type="hidden" name="produit" value={`${f.name} ${f.brand}${pack ? ` (${pack})` : ''}`} />
             <div className="pair">
               <label>
                 Nom ou société
@@ -495,7 +511,10 @@ function ProduitsAssocies({ f }: { f: Fiche }) {
           <h2 id="related-title">
             À découvrir <em>aussi</em>
           </h2>
-          <p>D’autres {familyLabel[f.family].toLowerCase()} de la gamme The Nile.</p>
+          <p>
+            D’autres {familyLabel[f.family].toLowerCase()}
+            {f.family !== 'frites' && ' de la gamme The Nile'}.
+          </p>
         </div>
         <a className="text-link" href="/labaya-v2.preview/produits">
           Voir tous les produits <Icon id="go" />

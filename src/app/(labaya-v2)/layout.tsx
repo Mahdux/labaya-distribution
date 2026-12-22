@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { Metadata, Viewport } from 'next'
+import { preload } from 'react-dom'
 import './_ui/styles/tokens.css'
 import './_ui/styles/labaya.css'
 import './_ui/styles/societe.css'
@@ -27,7 +28,11 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
   themeColor: '#113d32',
 }
+// Polices visibles dès le premier écran : demandées avant la lecture du CSS.
+const POLICES = ['outfit-v1', 'spectral-v1', 'spectral-italic-v1']
 export default function PreviewLayout({ children }: { children: ReactNode }) {
+  for (const p of POLICES)
+    preload(`/labaya-v2/polices/${p}.woff2`, { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' })
   return (
     <html lang="fr" className="labaya-v2-root">
       <body>
