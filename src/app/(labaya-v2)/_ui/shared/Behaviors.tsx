@@ -93,18 +93,9 @@ export function Behaviors({ langue, ui }: { langue: Langue; ui: TextesInteractio
       if (status && fromUser) status.textContent = (tab?.textContent ?? '').trim()
       plate = next
     }
-    const heroBtn = document.querySelector<HTMLElement>('.hero-play')
-    const setHeroBtn = (playing: boolean) => {
-      heroBtn?.classList.toggle('stopped', !playing)
-      heroBtn?.setAttribute(
-        'aria-label',
-        playing ? ui.suspendrePhotos : ui.relancerPhotos,
-      )
-    }
     const stopAutoplay = () => {
       window.clearInterval(autoplay)
       autoplay = undefined
-      setHeroBtn(false)
     }
     const startAutoplay = () => {
       window.clearInterval(autoplay)
@@ -118,7 +109,6 @@ export function Behaviors({ langue, ui }: { langue: Langue; ui: TextesInteractio
           return
         showPlate((plate + 1) % plates().length)
       }, 5000)
-      setHeroBtn(true)
     }
     if (showcase) {
       // Rotation lente : avec « réduire les animations », le changement se fait en fondu.
@@ -652,7 +642,6 @@ export function Behaviors({ langue, ui }: { langue: Langue; ui: TextesInteractio
       }
 
       // Hero
-      if (el('.hero-play')) return autoplay ? stopAutoplay() : startAutoplay()
       const tab = el('.tabs [data-plate]')
       if (tab) {
         stopAutoplay()

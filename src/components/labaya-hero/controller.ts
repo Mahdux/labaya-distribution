@@ -1,12 +1,11 @@
 import { arcFrames } from './motion'
-import type { Ui } from '../../v2/ui'
 type Flight = {
   from: number
   to: number
   destination: number
   anims: Animation[]
 }
-export function mountHero(root: HTMLElement, initial: number, ui: Pick<Ui['hero'], 'suspendre' | 'relancer'>) {
+export function mountHero(root: HTMLElement, initial: number) {
   const abort = new AbortController()
   const opts = { signal: abort.signal }
   const one = (selector: string) => root.querySelector<HTMLElement>(selector)!
@@ -25,7 +24,6 @@ export function mountHero(root: HTMLElement, initial: number, ui: Pick<Ui['hero'
     showcase = one('.lbh-showcase'),
     spots = one('.lbh-spots')
   const description = one('.lbh-sr')
-  const playButton = one('.lbh-play')
   const compactLayout = matchMedia('(max-width:719.98px)')
   const holdTime = 6500
   let active: number = initial,
@@ -104,14 +102,10 @@ export function mountHero(root: HTMLElement, initial: number, ui: Pick<Ui['hero'
     }
     timer = window.setTimeout(tick, holdTime)
   }
+  /** Pas de bouton pause : choisir une photo, la balayer ou naviguer au clavier arrête la rotation. */
   function setPlaying(value: boolean) {
     playing = value
     description.setAttribute('aria-live', playing ? 'off' : 'polite')
-    playButton.classList.toggle('lbh-stopped', !playing)
-    playButton.setAttribute(
-      'aria-label',
-      playing ? ui.suspendre : ui.relancer,
-    )
     schedule()
   }
   function commit(index: number) {
@@ -252,19 +246,9 @@ export function mountHero(root: HTMLElement, initial: number, ui: Pick<Ui['hero'
       opts,
     )
   })
-  playButton.addEventListener(
-    'click',
-    () => {
-      // Relance explicite : la souris posée sur la photo ne doit plus la bloquer.
-      if (!playing) hovering.clear()
-      setPlaying(!playing)
-    },
-    opts,
-  )
   hero.addEventListener(
     'focusin',
     (e) => {
-      if (playButton.contains(e.target as Node)) return
       if ((e.target as Element).matches(':focus-visible')) setPlaying(false)
       else if (spots.contains(e.target as Node)) stopClock()
     },
