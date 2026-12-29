@@ -69,7 +69,7 @@ export function LaBayaHero({
 }: LaBayaHeroProps) {
   const ref = useRef<HTMLDivElement>(null)
   const uid = useId()
-  useEffect(() => mountHero(ref.current!, initialPlate, ui), [initialPlate, ui])
+  useEffect(() => mountHero(ref.current!, initialPlate), [initialPlate])
   return (
     <div
       ref={ref}
@@ -146,16 +146,6 @@ export function LaBayaHero({
             ))}
           </div>
           <div className="lbh-sr" aria-live="off" />
-          <button
-            type="button"
-            className="lbh-play"
-            aria-label={ui.suspendre}
-          >
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M9 6v12m6-12v12" />
-              <path d="M8 5l11 7-11 7Z" />
-            </svg>
-          </button>
         </div>
         <div
           className="lbh-tabs"
