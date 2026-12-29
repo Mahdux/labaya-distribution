@@ -1,0 +1,58 @@
+# Site en ligne : Caddy (HTTPS) devant Next.js. Lancé par deploy/mettre-a-jour.sh.
+# Données et réglages hors du dépôt, dans /srv/labaya : data/, media/, sauvegardes/, .env
+name: labaya
+
+x-construction: &construction
+  context: ..
+  args:
+    NEXT_PUBLIC_SITE_URL: https://${DOMAINE:?DOMAINE manque dans /srv/labaya/.env}
+    NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-}
+
+x-donnees: &donnees
+  - /srv/labaya/data:/app/data
+  - /srv/labaya/media:/app/media
+
+services:
+  site:
+    image: labaya-site
+    build: *construction
+    restart: unless-stopped
+    env_file: /srv/labaya/.env
+    environment:
+      NEXT_PUBLIC_SITE_URL: https://${DOMAINE}
+    volumes: *donnees
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:3000/robots.txt']
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+  # Commandes ponctuelles sur la base (pnpm db:sync, pnpm contenu:v2) : l'image du site n'a pas ces outils.
+  outils:
+    image: labaya-outils
+    profiles: [outils]
+    build:
+      <<: *construction
+      target: builder
+    env_file: /srv/labaya/.env
+    environment:
+      NEXT_PUBLIC_SITE_URL: https://${DOMAINE}
+    volumes: *donnees
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ['80:80', '443:443', '443:443/udp']
+    environment:
+      DOMAINE: ${DOMAINE}
+      ADRESSE_IP: ${ADRESSE_IP:?ADRESSE_IP manque dans /srv/labaya/.env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [site]
+
+volumes:
+  caddy_data:
+  caddy_config:

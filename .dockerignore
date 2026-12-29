@@ -1,0 +1,21 @@
+# Jamais dans l'image : secrets, base de données, photos envoyées par l'équipe.
+.env
+.env.*
+!.env.example
+data
+media
+*.db
+*.db-*
+
+.git
+.next
+node_modules
+.agents
+.claude
+.impeccable
+.vscode
+coverage
+dev.log
+playwright-report
+plans
+test-results
