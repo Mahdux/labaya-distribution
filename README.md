@@ -68,6 +68,30 @@ docker build --build-arg NEXT_PUBLIC_SITE_URL=https://votre-domaine.tn \
   --build-arg NEXT_PUBLIC_TURNSTILE_SITE_KEY=votre-cle -t labaya .
 ```
 
+## Mise en ligne
+
+Le serveur (Ubuntu, Docker, dossier `/srv/labaya`) suit la branche `main` de GitHub : chaque minute, il
+regarde s'il y a un nouveau commit, construit le site, met la base à jour (`db:sync`) et le remplace.
+**Fusionner une PR dans `main` suffit donc à mettre le site à jour.** Si la construction ou le démarrage
+échoue, la version précédente reste en ligne.
+
+| Fichier | Rôle |
+|---|---|
+| `deploy/compose.yml` | Site + Caddy (HTTPS automatique), et `outils` pour les commandes sur la base |
+| `deploy/mettre-a-jour.sh` | Publie `main` (`--force` pour reconstruire, après un changement de `.env` par exemple) |
+| `deploy/sauvegarde.sh` | Base + photos, chaque nuit et avant chaque publication, 14 copies gardées |
+| `deploy/installer.sh` | Installe les deux tâches automatiques |
+
+Sur le serveur, hors du dépôt : `.env` (les variables de `.env.example`, plus `DOMAINE` et `ADRESSE_IP`),
+`data/`, `media/` et `sauvegardes/`.
+
+```bash
+journalctl -u labaya-maj -n 50                      # dernière publication
+/srv/labaya/code/deploy/mettre-a-jour.sh --force    # reconstruire maintenant
+```
+
+Le contenu saisi dans le back-office en ligne reste sur le serveur : il ne passe pas par GitHub.
+
 ## Structure
 
 ```

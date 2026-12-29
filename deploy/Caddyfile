@@ -1,0 +1,21 @@
+{$DOMAINE} {
+	encode zstd gzip
+
+	# Lien provisoire : pas dans Google. À retirer le jour du vrai nom de domaine.
+	header X-Robots-Tag "noindex, nofollow"
+
+	reverse_proxy site:3000 {
+		# Pendant une mise à jour, le site redémarre : les visiteurs patientent au lieu de voir une erreur.
+		lb_try_duration 60s
+		lb_try_interval 500ms
+
+		# Le site limite les envois de formulaires par adresse IP et lit d'abord cet en-tête : sans
+		# Cloudflare devant, n'importe qui pourrait l'inventer. À retirer une fois derrière Cloudflare.
+		header_up -CF-Connecting-IP
+	}
+}
+
+# L'adresse IP seule mène au lien.
+http://{$ADRESSE_IP} {
+	redir https://{$DOMAINE}{uri} 307
+}
