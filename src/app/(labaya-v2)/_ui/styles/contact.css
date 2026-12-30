@@ -168,7 +168,8 @@
   opacity: 0.7;
 }
 :where(html.labaya-v2-root) .contact-page #formulaire {
-  scroll-margin-top: 72px;
+  /* Vert contre vert : le bloc touche le menu, sans bande blanche entre les deux */
+  scroll-margin-top: -8px;
 }
 @media (max-width: 900px) {
   :where(html.labaya-v2-root) .contact-intro {
