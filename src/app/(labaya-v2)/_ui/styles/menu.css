@@ -93,17 +93,10 @@
     width: 22px;
     height: 22px;
   }
-  /* Page en cours : texte doré et petit point */
+  /* Page en cours : texte doré et plus appuyé, comme sur ordinateur */
   :where(html.labaya-v2-root) nav#navigation [aria-current='page'] {
     color: var(--gold);
-  }
-  :where(html.labaya-v2-root) nav#navigation > a[aria-current='page']:after {
-    content: '';
-    display: block;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--gold);
+    font-weight: 600;
   }
   :where(html.labaya-v2-root) nav#navigation .subnav a {
     font-size: var(--fs-2);
