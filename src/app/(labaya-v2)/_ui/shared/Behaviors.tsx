@@ -471,20 +471,12 @@ export function Behaviors({ langue, ui }: { langue: Langue; ui: TextesInteractio
       })
     }
 
-    /* ---------- En-tête : partiellement fixe (caché en descendant, revient en remontant) ---------- */
+    /* ---------- En-tête toujours visible : ombre dès que la page défile ---------- */
     const slot = document.querySelector<HTMLElement>('.header-slot')
     const head = slot?.querySelector<HTMLElement>('header')
     const navPanel = document.getElementById('navigation')
-    let lastY = window.scrollY
-    let headState: 'static' | 'shown' | 'hidden' = 'static'
-    const setHead = (s: typeof headState) => {
-      if (!head || s === headState) return
-      headState = s
-      head.classList.toggle('is-pinned', s !== 'static')
-      head.classList.toggle('is-hidden', s === 'hidden')
-    }
     const measureHead = () => {
-      if (!slot || !head || headState !== 'static') return
+      if (!slot || !head) return
       const h = head.getBoundingClientRect().height
       slot.style.setProperty('--hh', h + 'px')
       document.documentElement.style.setProperty('--lbv2-head', h + 'px')
@@ -493,30 +485,14 @@ export function Behaviors({ langue, ui }: { langue: Langue; ui: TextesInteractio
     const headRO = head ? new ResizeObserver(measureHead) : null
     if (head && headRO) headRO.observe(head)
     const onHeadScroll = () => {
-      if (!slot || !head || navPanel?.classList.contains('open')) return
-      const y = window.scrollY
-      const top = slot.getBoundingClientRect().top + y
-      const bottom = top + slot.offsetHeight
-      if (y <= top) setHead('static')
-      else if (headState === 'static') {
-        if (y > bottom) setHead('hidden')
-      } else if (y < lastY - 8) setHead('shown')
-      else if (
-        y > lastY + 8 &&
-        !head.contains(document.activeElement) &&
-        document.getElementById('subnav')?.hidden !== false
-      )
-        setHead('hidden')
-      if (Math.abs(y - lastY) > 8 || y <= top) lastY = y
+      head?.classList.toggle('is-top', window.scrollY === 0)
+      head?.classList.toggle('is-pinned', window.scrollY > 0)
     }
+    onHeadScroll()
     window.addEventListener('scroll', onHeadScroll, { passive: true })
     cleanups.push(() => {
       window.removeEventListener('scroll', onHeadScroll)
       headRO?.disconnect()
-    })
-    // Un élément de l'en-tête qui reçoit le focus le fait réapparaître
-    head?.addEventListener('focusin', () => {
-      if (headState === 'hidden') setHead('shown')
     })
 
     /* ---------- Menu mobile : page inerte, libellé du bouton ---------- */
