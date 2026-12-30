@@ -471,33 +471,149 @@ export function Behaviors({ langue, ui }: { langue: Langue; ui: TextesInteractio
       })
     }
 
-    /* ---------- En-tête toujours visible : ombre dès que la page défile ---------- */
+    /* ---------- En-tête adaptatif ----------
+     * Ordinateur et tablette : il défile avec la page en haut, reste caché en descendant et
+     * revient dès qu'on remonte. Téléphone (même tourné) : toujours visible.
+     *   haut    : en haut de page, l'en-tête défile avec elle
+     *   visible : fixé en haut de l'écran
+     *   cache   : sorti de l'écran */
     const slot = document.querySelector<HTMLElement>('.header-slot')
     const head = slot?.querySelector<HTMLElement>('header')
     const navPanel = document.getElementById('navigation')
+    const adaptatif = matchMedia('(min-width: 720px) and (min-height: 500px)')
+    const DESCENTE = 12 // px à descendre avant de le cacher : un léger tremblement ne compte pas
+    const REMONTEE = 6 // px à remonter avant de le montrer
+    let etat: 'haut' | 'visible' | 'cache' = 'haut'
+    let repere = 0 // point extrême atteint depuis le dernier changement
+    let trajet = 0 // minuteur d'un défilement lancé par un lien, pas par le visiteur
+    let largeur = window.innerWidth
+    let reflux = 0 // jusqu'à quand ignorer les décalages dus à une rotation ou un redimensionnement
     const measureHead = () => {
       if (!slot || !head) return
-      const h = head.getBoundingClientRect().height
+      const h = head.offsetHeight
       slot.style.setProperty('--hh', h + 'px')
       document.documentElement.style.setProperty('--lbv2-head', h + 'px')
     }
     measureHead()
     const headRO = head ? new ResizeObserver(measureHead) : null
     if (head && headRO) headRO.observe(head)
-    const onHeadScroll = () => {
-      head?.classList.toggle('is-top', window.scrollY === 0)
-      head?.classList.toggle('is-pinned', window.scrollY > 0)
+    const setHead = (suivant: typeof etat, y: number, glisse = true) => {
+      repere = y
+      if (!head) return
+      const change = suivant !== etat
+      etat = suivant
+      if (change && !glisse) head.style.setProperty('transition', 'none', 'important')
+      head.classList.toggle('is-top', etat === 'haut')
+      head.classList.toggle('is-static', etat === 'haut' && adaptatif.matches)
+      head.classList.toggle('is-pinned', etat === 'visible')
+      head.classList.toggle('is-hidden', etat === 'cache')
+      if (change && !glisse) {
+        void head.offsetHeight
+        head.style.removeProperty('transition')
+      }
     }
-    onHeadScroll()
+    // Position de lecture, sans le rebond d'iOS en haut et en bas de page.
+    const finPage = () => document.documentElement.scrollHeight - window.innerHeight
+    const lireY = () => Math.max(0, Math.min(window.scrollY, finPage()))
+    const finTrajet = () => {
+      window.clearTimeout(trajet)
+      trajet = 0
+    }
+    const debutTrajet = (delai: number) => {
+      window.clearTimeout(trajet)
+      trajet = window.setTimeout(finTrajet, delai)
+    }
+    const fermerSousMenu = () => {
+      const panel = document.getElementById('subnav')
+      if (!panel || panel.hidden) return
+      panel.hidden = true
+      document.querySelector('.nav-products')?.setAttribute('aria-expanded', 'false')
+    }
+    const onHeadScroll = () => {
+      if (!slot || navPanel?.classList.contains('open')) return
+      const y = lireY()
+      // Depuis « caché », un saut en haut de page l'y repose sans glissement.
+      if (y === 0) return setHead('haut', y, etat !== 'cache')
+      if (!adaptatif.matches) return setHead('visible', y)
+      if (performance.now() < reflux) {
+        repere = y
+        return
+      }
+      const bas = slot.offsetHeight
+      if (trajet) {
+        debutTrajet(150)
+        if (etat === 'haut') {
+          // Il quitte l'écran avec la page, puis revient en glissant.
+          if (y <= bas) return
+          setHead('cache', y, false)
+        }
+        return setHead('visible', y)
+      }
+      if (etat === 'cache') {
+        // En fin de page, la barre de Safari peut décaler la position : ce n'est pas une remontée.
+        repere = y >= finPage() ? y : Math.max(repere, y)
+        if (repere - y > REMONTEE) setHead('visible', y)
+        return
+      }
+      if (etat === 'visible') {
+        repere = Math.min(repere, y)
+        if (y <= bas || y - repere <= DESCENTE) return
+      } else if (y <= bas) return
+      // Quelqu'un est dans l'en-tête au clavier : on ne le lui retire pas.
+      if (head?.querySelector(':focus-visible')) {
+        return setHead('visible', y, etat === 'visible')
+      }
+      fermerSousMenu()
+      setHead('cache', y, etat === 'visible')
+    }
+    // Page ouverte sur une ancre ou à l'endroit quitté : l'en-tête reste visible à l'arrivée.
+    debutTrajet(600)
+    setHead(lireY() === 0 ? 'haut' : 'visible', lireY())
     window.addEventListener('scroll', onHeadScroll, { passive: true })
+    // Un effleurement de la roulette ou un geste horizontal n'interrompt pas le trajet.
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) >= 4 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) finTrajet()
+    }
+    const onResize = () => {
+      if (window.innerWidth === largeur) return
+      largeur = window.innerWidth
+      reflux = performance.now() + 300
+    }
+    window.addEventListener('wheel', onWheel, { passive: true })
+    window.addEventListener('resize', onResize)
+    window.addEventListener('touchmove', finTrajet, { passive: true })
+    const onHash = () => debutTrajet(600)
+    window.addEventListener('hashchange', onHash)
+    on('keydown', finTrajet)
+    on('click', (e) => {
+      const lien = (e.target as Element).closest<HTMLAnchorElement>('a[href*="#"]')
+      if (lien && lien.pathname === location.pathname) debutTrajet(600)
+    })
+    // Au clavier, l'en-tête revient aussitôt, sans animation.
+    const onHeadFocus = () => {
+      if (etat === 'cache') setHead('visible', lireY(), false)
+    }
+    head?.addEventListener('focusin', onHeadFocus)
+    // Tablette tournée ou fenêtre redimensionnée.
+    const onAdaptatif = () => setHead(lireY() === 0 ? 'haut' : 'visible', lireY())
+    adaptatif.addEventListener('change', onAdaptatif)
     cleanups.push(() => {
+      finTrajet()
       window.removeEventListener('scroll', onHeadScroll)
+      window.removeEventListener('wheel', onWheel)
+      window.removeEventListener('resize', onResize)
+      window.removeEventListener('touchmove', finTrajet)
+      window.removeEventListener('hashchange', onHash)
+      head?.removeEventListener('focusin', onHeadFocus)
+      adaptatif.removeEventListener('change', onAdaptatif)
       headRO?.disconnect()
     })
 
     /* ---------- Menu mobile : page inerte, libellé du bouton ---------- */
     const syncMenu = () => {
       const open = !!navPanel?.classList.contains('open')
+      // Ouvert à mi-course : la barre (logo, Fermer) doit être entière à l'écran.
+      if (open && lireY() > 0) setHead('visible', lireY())
       document
         .querySelectorAll<HTMLElement>('.lbv2 > :not(.mast):not(svg), .mast > :not(.header-slot)')
         .forEach((el) => {
@@ -570,13 +686,7 @@ export function Behaviors({ langue, ui }: { langue: Langue; ui: TextesInteractio
         if (panel) panel.hidden = !open
         return
       }
-      if (!el('.submenu')) {
-        const panel = document.getElementById('subnav')
-        if (panel && !panel.hidden) {
-          panel.hidden = true
-          document.querySelector('.nav-products')?.setAttribute('aria-expanded', 'false')
-        }
-      }
+      if (!el('.submenu')) fermerSousMenu()
       // Réseau social sans adresse dans les réglages : son icône ne mène nulle part.
       if (el('[aria-disabled="true"]')) {
         e.preventDefault()
