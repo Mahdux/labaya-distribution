@@ -1333,48 +1333,69 @@ html:has(dialog.lbh-is-sheet[open]) {
     padding-block: clamp(56px, min(4.6875vw, 8vh), 76px);
   }
 }
+/* Téléphones : tout se règle sur svh, la hauteur visible barre du navigateur affichée.
+   Avec dvh ou @media (max-height), le titre et la photo changeaient de taille
+   au défilement, quand la barre se replie. */
 @media (max-width: 599.98px) {
   .lbh-root {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    /* Navigateurs sans svh (avant iOS 15.4, Chrome 108) : vh, lui aussi fixe au défilement. */
+    --lbh-ecran: 100vh;
+    /* Négatif jusqu'à 710px de haut, très grand au-delà : clamp(court, --lbh-haut, long)
+       choisit la valeur courte ou longue, comme le ferait @media (max-height: 710px). */
+    --lbh-haut: calc((var(--lbh-ecran) - 710px) * 999);
+    --lbh-btn-haut: 48px;
+    --lbh-onglet-air: 5px;
+    --lbh-onglet-photo: 49px;
   }
   .lbh-root.lbh-root .lbh-hero {
     min-height: 0;
     grid-template-rows: auto minmax(156px, 1fr) auto;
-    padding-block: clamp(14px, calc(12dvh - 60px), 58px)
-      max(16px, 4dvh, env(safe-area-inset-bottom));
-    row-gap: clamp(6px, 1.3dvh, 16px);
+    padding-block: clamp(14px, calc(12svh - 60px), 58px) max(16px, 4svh);
+    row-gap: clamp(6px, 1.3svh, 16px);
   }
   .lbh-root.lbh-root h1 {
-    font-size: min(12.6vw, 6.2dvh, 3.625rem);
+    font-size: clamp(
+      min(2rem, 12.6vw),
+      min(clamp(12vw, var(--lbh-haut), 12.6vw), var(--lbh-ecran) * 0.062),
+      3.625rem
+    );
+  }
+  .lbh-root.lbh-root .lbh-hero-copy p {
+    margin-top: clamp(10px, var(--lbh-haut), 15px);
+    line-height: clamp(1.35em, var(--lbh-haut), 1.5em);
+    font-size: clamp(1rem, var(--lbh-haut), clamp(1rem, 3.7vw, 1.12rem));
+  }
+  .lbh-root.lbh-root .lbh-hero-copy .lbh-btn {
+    margin-top: clamp(14px, var(--lbh-haut), 22px);
+    min-height: clamp(44px, var(--lbh-haut), var(--lbh-btn-haut));
+    padding-block: clamp(10px, var(--lbh-haut), 0.9em);
   }
   .lbh-root.lbh-root .lbh-showcase {
     width: auto;
     height: 100%;
-    max-height: min(82vw, 40dvh);
+    max-height: min(82vw, 40svh);
     margin: 0;
     min-height: 0;
   }
-}
-@media (max-width: 599.98px) and (max-height: 710px) {
-  .lbh-root.lbh-root h1 {
-    font-size: clamp(2rem, min(12vw, 6.2dvh), 2.75rem);
-  }
-  .lbh-root.lbh-root .lbh-hero-copy p {
-    margin-top: 10px;
-    line-height: 1.35;
-    font-size: 1rem;
-  }
-  .lbh-root.lbh-root .lbh-hero-copy .lbh-btn {
-    margin-top: 14px;
-    min-height: 44px;
-    padding-block: 10px;
+  .lbh-root.lbh-root .lbh-tabs button {
+    gap: clamp(3px, var(--lbh-haut), var(--lbh-onglet-air));
   }
   .lbh-root.lbh-root .lbh-tabs button span {
-    width: 42px;
+    width: clamp(42px, var(--lbh-haut), var(--lbh-onglet-photo));
   }
-  .lbh-root.lbh-root .lbh-tabs button {
-    gap: 3px;
+}
+@supports (height: 1svh) {
+  .lbh-root {
+    --lbh-ecran: 100svh;
+  }
+}
+@media (min-width: 520.02px) and (max-width: 599.98px) {
+  .lbh-root {
+    --lbh-btn-haut: 49px;
+    --lbh-onglet-air: 9px;
+    --lbh-onglet-photo: 46px;
   }
 }
 
@@ -1414,7 +1435,7 @@ html:has(dialog.lbh-is-sheet[open]) {
 }
 @media (max-width: 599.98px) {
   .lbh-root.lbh-bg {
-    min-height: calc(100dvh - var(--lbh-header-height, 0px));
+    min-height: calc(100svh - var(--lbh-header-height, 0px));
   }
 }
 @media (prefers-reduced-motion: reduce) {
