@@ -1482,3 +1482,10 @@ html:has(dialog.lbh-is-sheet[open]) {
     width: min(100%, calc(var(--lbh-hero-h) - 64px));
   }
 }
+
+/* Mobile : le hero commence directement par le titre, sans la ligne dorée au-dessus. */
+@media (max-width: 719.98px) {
+  .lbh-root .lbh-hero-copy .lbh-label {
+    display: none;
+  }
+}
