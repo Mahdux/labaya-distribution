@@ -2517,13 +2517,14 @@ html.labaya-v2-root .lbv2 .envoi-form .btn[aria-disabled] {
     padding-block: var(--s-8);
   }
 }
-/* Téléphones : une hauteur visible, en-tête compris. */
+/* Téléphones : une hauteur visible, en-tête compris. svh : la même barre du
+   navigateur affichée ou repliée, pour que le bandeau ne grandisse pas au défilement. */
 @media (max-width: 599.98px) {
   :where(html.labaya-v2-root) .mast {
     display: grid;
     grid-template: auto 1fr / minmax(0, 1fr);
     min-height: 100vh;
-    min-height: 100dvh;
+    min-height: 100svh;
   }
   :where(html.labaya-v2-root) .mast #contenu {
     display: grid;
